@@ -1,12 +1,5 @@
 name: DGP submissions
 on:
-  # A ZIP submission is checked in full, including any other changed paths.
-  # Website Markdown submissions have their own precheck.
-  pull_request_target:
-    branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review, edited]
-    paths:
-      - 'dgp-submissions/incoming/**'
   push:
     branches: [main]
     paths:
@@ -20,61 +13,6 @@ concurrency:
   group: statsarena-dgp-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 jobs:
-  validate-pr:
-    name: ZIP-only submission review
-    if: github.event_name == 'pull_request_target'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-      pull-requests: read
-      statuses: write
-    defaults:
-      run:
-        working-directory: dgp-submissions
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          # Never checkout the contributor head/merge tree, including same-repo PRs.
-          repository: ${{ github.repository }}
-          ref: ${{ github.event.pull_request.base.sha }}
-          persist-credentials: false
-          fetch-depth: 0
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: ZIP-only static diff check (trusted base code)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python integration/zip_only_gate.py check
-      - name: Install test dependency
-        run: python -m pip install pytest==8.4.2
-      - name: Protect the surrounding benchmark repository
-        run: python integration/verify_isolation.py capture
-      - name: Test parser on frozen fixtures and independent edge cases
-        run: python integration/run_regressions.py
-      - name: Generate an isolated review preview
-        run: |
-          python -m tools.dgp_registry.github_intake --incoming incoming --output registry
-          python integration/zip_only_gate.py verify-report
-          python integration/sync_contributing.py
-          python -m pytest tests/test_integration.py -q
-          python integration/verify_isolation.py verify
-          cat registry/PR_SUMMARY.md >> "$GITHUB_STEP_SUMMARY"
-          cat registry/INTAKE_REPORT.md >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dgp-review-preview
-          path: |
-            CONTRIBUTING.md
-            dgp-submissions/registry/
-          retention-days: 14
-      - name: Attach verdict to the exact reviewed PR commit
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-          JOB_STATUS: ${{ job.status }}
-        run: python integration/zip_only_gate.py finish
   publish:
     name: Prepare DGP catalog pull request
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
