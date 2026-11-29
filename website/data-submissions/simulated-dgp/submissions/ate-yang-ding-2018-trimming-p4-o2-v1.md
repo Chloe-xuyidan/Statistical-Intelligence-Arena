@@ -3,6 +3,7 @@
 ## Research question
 
 - **Primary domain.** `ate`
+- **Keywords.** Limited overlap; Effect heterogeneity; Nonlinear propensity scores; Propensity score trimming
 - **Question and intended use.** Can a method target the whole-population average treatment effect when assignment separates the arms along a nonlinear index? This is a candidate for evaluation.
 - **Behavior under test.** The treatment gain increases with a quadratic covariate index. Near-deterministic assignment in parts of the covariate space makes the effect in the full population harder to recover than in well-overlapped subsets.
 
