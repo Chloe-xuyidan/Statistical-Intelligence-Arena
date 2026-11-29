@@ -2,6 +2,8 @@
 
 ## Research question
 
+- **Primary domain.** `iv`
+- **Keywords.** Binary instrument; Compliance; Instrument strength; Instrument sharpness; Nonlinearity.
 - **Question and intended use.** Estimate the complier risk difference under a compliance model with separately calibrated strength and sharpness, without treating calibrated nuisance functions as observed inputs. Candidate for evaluation after scientific review.
 - **Behavior under test.** Test the distinct roles of instrument strength and compliance sharpness, while recovering a risk difference without observing the calibrated compliance function.
 
@@ -79,7 +81,7 @@ Y&=(1-A)\mathbf{1}\{\epsilon_0<.4\}+A\mathbf{1}\{\epsilon_1<.6\}.
 
 ## Data-generating process and estimand
 
-- **Estimand.** $\theta=E\{Y(1)-Y(0)\mid C=1\}=.6-.4=.2$, an additive risk difference for treatment 0 to 1.
+- **Estimand.** Local average treatment effect (LATE), on the risk-difference scale. $\theta=E\{Y(1)-Y(0)\mid C=1\}=.6-.4=.2$, an additive risk difference for treatment 0 to 1.
 - **Truth check.** The independent potential outcome risks give .2 analytically. Verification separately integrates compliance strength and sharpness and checks neighboring grid indices and a zero-effect case. The calibration helper is shared by the sampling implementation; the independent integral checks use the same mathematical normal CDF library, so this is not complete software independence.
 
 ## Benchmark comparison
