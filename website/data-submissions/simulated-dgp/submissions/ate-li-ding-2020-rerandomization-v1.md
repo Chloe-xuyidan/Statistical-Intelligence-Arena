@@ -3,6 +3,7 @@
 ## Research question
 
 - **Primary domain.** `ate`
+- **Keywords.** Rerandomization; Covariate balance; Measurement error; Dependent assignment
 - **Question and intended use.** How do effect estimates and intervals behave when the experimental designer rerandomizes on a stronger covariate than the one available to analysts? This is a candidate for evaluation.
 - **Behavior under test.** Balance is enforced on the unexported design covariate. The noisy observed proxy limits subsequent adjustment. Ordinary independent Bernoulli assignment calculations do not reproduce the table-level design.
 
