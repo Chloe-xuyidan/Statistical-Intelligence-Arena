@@ -2,7 +2,9 @@
 
 ## Research question
 
-- **Question and intended use.** Estimate the conditional effect of changing signed treatment from -1 to +1 at the zero covariate vector in an IV model originally used for optimal treatment rules. Candidate for evaluation after scientific review.
+- **Primary domain.** `iv`
+- **Keywords.** Signed treatment; Effect heterogeneity; Nonlinearity; Treatment rules.
+- **Question and intended use.** Estimate the conditional effect of changing signed treatment from -1 to +1 at the zero covariate vector in an IV model originally used for optimal treatment rules. Candidate for evaluation after scientific review. The primary domain is `iv` because evaluation uses the instrumental-variable identification framework; the target-specific name below distinguishes this task from a generic IV slope.
 - **Behavior under test.** Test conditional IV estimation under nonlinear latent-confounded assignment and signed treatment coding; converting a per-unit slope into a -1 to +1 contrast is essential.
 
 ## Study design and data source
@@ -77,7 +79,7 @@ Y&=h(X)+q(X)A+.5X_{\mathrm{latent}}+\epsilon_Y.
 
 ## Data-generating process and estimand
 
-- **Estimand.** $\theta=E\{Y(+1)-Y(-1)\mid X=x^*\}=2q(0)=.4$. Reporting the IV slope .2 as this contrast would be a factor-of-two error.
+- **Estimand.** Conditional average treatment effect (CATE) for signed treatment. $\theta=E\{Y(+1)-Y(-1)\mid X=x^*\}=2q(0)=.4$. Reporting the IV slope .2 as this contrast would be a factor-of-two error.
 - **Truth check.** The structural contrast is 2q(x). Independent bridge quadrature computes treatment and outcome differences between Z=+1 and -1 and checks twice their ratio at the query. It also checks bridge normalization and the zero-q path. The source coefficients and standard numerical distribution functions remain shared.
 
 ## Benchmark comparison
