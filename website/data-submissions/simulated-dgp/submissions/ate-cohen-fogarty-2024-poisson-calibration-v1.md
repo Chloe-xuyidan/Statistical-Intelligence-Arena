@@ -3,6 +3,7 @@
 ## Research question
 
 - **Primary domain.** `ate`
+- **Keywords.** Complete randomization; Poisson outcomes; Nonlinearity; Model misspecification; Unequal allocation
 - **Question and intended use.** How stable are population mean-effect estimates when one arm follows a Poisson log link and the other has a different nonlinear mean? This is a candidate for evaluation.
 - **Behavior under test.** The outcome model is correctly specified by a simple log-link fit in one arm. The asymmetric arm responses and the small control fraction expose misspecification in covariate adjustment without inducing observational confounding.
 
