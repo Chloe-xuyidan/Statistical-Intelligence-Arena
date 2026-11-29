@@ -3,6 +3,7 @@
 ## Research question
 
 - **Primary domain.** `ate`
+- **Keywords.** High-dimensional covariates; Leverage scores; Complete randomization; Finite-population inference
 - **Question and intended use.** How reliable is covariate adjustment for a finite-population treatment contrast when the response is constructed from high-dimensional leverage scores? This is a candidate for evaluation.
 - **Behavior under test.** The source constructs a nonlinear residual from all rows of the realized design matrix. Case-level scientific review is needed to approve this design-aware SATE track and the information available to competing methods.
 
