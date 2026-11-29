@@ -2,7 +2,9 @@
 
 ## Research question
 
-- **Question and intended use.** Estimate the common no-pleiotropy slope beta from noisy SNP-exposure and SNP-outcome association summaries with an independent SNP-selection sample. Candidate for evaluation after scientific review.
+- **Primary domain.** `iv`
+- **Keywords.** Mendelian randomization; Summary statistics; Three independent samples; Measurement error.
+- **Question and intended use.** Estimate the common no-pleiotropy slope beta from noisy SNP-exposure and SNP-outcome association summaries with an independent SNP-selection sample. Candidate for evaluation after scientific review. The primary domain is `iv` because evaluation uses the instrumental-variable identification framework; the target-specific name below distinguishes this task from a generic IV slope.
 - **Behavior under test.** Test errors-in-variables attenuation and debiasing with noisy SNP summaries, preserving the distinction between association estimates and patient-level treatments/outcomes.
 
 ## Study design and data source
@@ -75,7 +77,7 @@ Y&=\beta X_{\mathrm{latent}}+\sigma_Y\epsilon_Y.
 
 ## Data-generating process and estimand
 
-- **Estimand.** $\theta=\beta=.4$, the common slope for a unit change of the underlying exposure under the source IV interpretation. Within the summary model it equals $E[AY]/E[A^2-\sigma_A^2]$; it is not a do-effect of A=gamma_hat.
+- **Estimand.** Summary-data Mendelian randomization (MR) common exposure-effect slope. $\theta=\beta=.4$, the common slope for a unit change of the underlying exposure under the source IV interpretation. Within the summary model it equals $E[AY]/E[A^2-\sigma_A^2]$; it is not a do-effect of A=gamma_hat.
 - **Truth check.** E[latent association squared]=q*tau^2=.0001. Independent centered measurement errors imply E[AY]=beta*.0001 and E[A^2-sigma_A^2]=.0001, so the ratio is .4. Independent Gaussian quadrature integrates the latent mixture and both errors; null beta and naive-IVW attenuation (.1333333) are checked. It does not validate original GWAS SE estimation or the unimplemented author Case4 experiment.
 
 ## Benchmark comparison
