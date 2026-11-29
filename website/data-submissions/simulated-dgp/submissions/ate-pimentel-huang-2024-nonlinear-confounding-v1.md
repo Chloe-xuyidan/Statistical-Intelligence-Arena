@@ -3,6 +3,7 @@
 ## Research question
 
 - **Primary domain.** `ate`
+- **Keywords.** Nonlinear confounding; Limited overlap; Sharp null
 - **Question and intended use.** Can an observational estimator recover a zero population effect when a nonlinear common cause drives assignment and the outcome? This is a candidate for evaluation.
 - **Behavior under test.** A standardized cubic transformation changes the propensity and outcome mean together. The case tests adjustment for nonlinear confounding and pointwise overlap that can deteriorate in the tails.
 
