@@ -3,6 +3,7 @@
 ## Research question
 
 - **Primary domain.** `ate`
+- **Keywords.** Stratified randomization; Heavy tails; Heteroskedasticity
 - **Question and intended use.** How well do population-effect estimators and intervals accommodate block randomization with heavy-tailed and covariate-dependent outcome noise? This is a candidate for evaluation.
 - **Behavior under test.** Treatment counts are fixed within four baseline strata. The conditional variance changes with the square of the covariate scale, and Student disturbances provide a heavy-tailed test case.
 
