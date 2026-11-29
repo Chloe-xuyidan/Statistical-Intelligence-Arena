@@ -2,6 +2,8 @@
 
 ## Research question
 
+- **Primary domain.** `iv`
+- **Keywords.** Principal stratification; High-dimensional covariates; Nonlinearity.
 - **Question and intended use.** Recover the constant complier treatment contrast in a high-dimensional observational-IV design where outcome noise depends on principal stratum. Candidate for evaluation after scientific review.
 - **Behavior under test.** Test inference with p greater than n, correlated baseline covariates, and principal-stratum-dependent confounding noise; only five covariates enter the structural laws directly.
 
@@ -91,7 +93,7 @@ Y&=\alpha A+\sum_{j=1}^{5}X_j+(1-H)\{\rho L_0+\rho L_1+\sqrt{1-2\rho^2}\epsilon_
 
 ## Data-generating process and estimand
 
-- **Estimand.** $\theta=E\{Y(1)-Y(0)\mid D1>D0\}=\alpha=1$. Treatment 0 to 1 leaves stratum H and latent propensities fixed.
+- **Estimand.** Local average treatment effect (LATE) among compliers. $\theta=E\{Y(1)-Y(0)\mid D1>D0\}=\alpha=1$. Treatment 0 to 1 leaves stratum H and latent propensities fixed.
 - **Truth check.** The structural intervention changes only alpha*A. Independent integration uses the complier probability Phi(1-s)Phi(1+s), obtains the reduced-form/first-stage ratio, and checks covariance and variance construction. The null treatment path yields zero. Source coefficients are shared; the independent verifier does not import generator/truth code.
 
 ## Benchmark comparison
