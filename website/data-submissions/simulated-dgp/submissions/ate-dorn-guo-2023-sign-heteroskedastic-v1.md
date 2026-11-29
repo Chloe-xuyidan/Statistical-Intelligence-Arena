@@ -3,6 +3,7 @@
 ## Research question
 
 - **Primary domain.** `ate`
+- **Keywords.** Discontinuous conditional mean; Heteroskedasticity; Degenerate conditional variance; Sharp null
 - **Question and intended use.** Can marginal-effect estimation remain calibrated when the observed outcome has discontinuous conditional means and vanishing conditional variance in a part of the covariate space? This is a candidate for evaluation.
 - **Behavior under test.** The outcome and noise scale jump at sign changes. The conditional outcome is deterministic in one sign region even though treatment is stochastic throughout the covariate support.
 
