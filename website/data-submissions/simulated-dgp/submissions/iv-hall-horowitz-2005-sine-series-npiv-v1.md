@@ -2,7 +2,9 @@
 
 ## Research question
 
-- **Question and intended use.** Recover the nonparametric IV moment-solution value g(.5) in an ill-posed inverse problem. This candidate evaluates a statistical IV functional; it does not assert that the simulator has a causal treatment effect g. Candidate for evaluation after scientific review.
+- **Primary domain.** `iv`
+- **Keywords.** Nonparametric instrumental variables; Ill-posed inverse problem; Sine series; Nonlinearity.
+- **Question and intended use.** Recover the nonparametric IV moment-solution value g(.5) in an ill-posed inverse problem. This candidate evaluates a statistical IV functional; it does not assert that the simulator has a causal treatment effect g. Candidate for evaluation after scientific review. The primary domain is `iv` because evaluation uses the instrumental-variable identification framework; the target-specific name below distinguishes this task from a generic IV slope.
 - **Behavior under test.** Test regularization of an ill-posed nonparametric conditional-moment inverse problem without relabeling a statistical function value as a causal treatment effect.
 
 ## Study design and data source
@@ -73,7 +75,7 @@ E\{Y-g(A)\mid Z\}&=0.
 
 ## Data-generating process and estimand
 
-- **Estimand.** $\theta=g(.5)=\sqrt2\,G_{\rm Cat}\approx1.2953709659525536$. This is a function value in regressor units, not ATE, LATE or an effect of changing A from 0 to 1.
+- **Estimand.** Nonparametric instrumental variable (NPIV) structural-function value. $\theta=g(.5)=\sqrt2\,G_{\rm Cat}\approx1.2953709659525536$. This is a function value in regressor units, not ATE, LATE or an effect of changing A from 0 to 1.
 - **Truth check.** At .5 the even sine terms vanish and the odd terms yield sqrt(2) times Catalan's constant. Adaptive quadrature of atan(t)/t reports estimated error 1.44e-14. Independent complex dilogarithm and alternating odd-series calculation with a remainder bound verify the value; separate density/conditional-mean integrals verify the moment law and normalization. SciPy functions and the infinite model remain shared. A finite-100 grid diagnostic found minimum density about -.00490227 with 2618 negative grid values; these failures are preserved and never clipped.
 
 ## Benchmark comparison
