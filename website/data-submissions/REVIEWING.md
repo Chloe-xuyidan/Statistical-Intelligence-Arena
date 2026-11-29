@@ -36,3 +36,28 @@ If the lists already match `main`, no commit is created and any outstanding cata
 Before enabling this workflow, allow GitHub Actions to create pull requests under **Settings → Actions → General → Workflow permissions** (the setting is named **Allow GitHub Actions to create and approve pull requests**). Organization policy must also permit these settings. The job requests `contents: write` and `pull-requests: write` using the repository's `GITHUB_TOKEN`; no personal token or branch-rule exemption is needed for this PR flow. These settings must be configured separately from the workflow file.
 
 The workflow does not push directly to `main` or force-push the review branch. If `main` or the review branch changes during preparation, or GitHub rejects a push or PR creation, the run fails. Check the error and rerun on the latest `main`. The workflow summary links to the catalog PR for review and manual merging. If GitHub displays an **Approve workflows to run** prompt on the bot-created PR, a maintainer must approve those runs separately from the PR review, and any required checks must finish before merging.
+
+## Review DGP similarity reports
+
+The **Simulated DGP similarity review** workflow compares added or modified simulated-DGP proposals with the proposals in a snapshot of `main`. It updates one marked `github-actions[bot]` comment on the PR. This is independent of the existing format precheck. A normal completed run does not mean a proposal is scientifically unique.
+
+- **Suspected duplicate** means the extracted core definition text matches after conservative formatting normalization.
+- **Possible variant of the same mechanism family** means supported structural comparisons match while explicitly declared settings differ. Reviewers decide whether to retain a related variant or incorporate it into an existing proposal's scenarios.
+- **Partial similarity / reference candidate** means formula-token overlap identified a nearby proposal. Formula overlap ranks candidates, with behavior-description overlap used to break ties. The three highest-overlap reference candidates are displayed separately from strong rule matches; their ranking is not a duplicate probability.
+- **No strong match detected** does not establish uniqueness. Parsing warnings identify incomplete comparisons; execution or comment-publication failures fail the workflow instead of producing a clean verdict.
+
+The first implementation preserves complete equations and parameter tables, compares sampling, variable roles, assumptions and generation definitions, and reports estimand differences separately. Source, domain and keywords do not decide duplication. The family recognizer supports simple scalar table rows such as `| $c$ | Effect scale | $c=2$ |` or `| $n$ | Sample size | $n=500$ |`, with matching explicit assignments elsewhere. It conservatively retains unsupported coefficients, dimensions and expressions. Positive scale changes can match; zero/sign changes, exponent uses and unparsed structural differences remain for human review. General algebraic equivalence, arbitrary variable renaming and claims about irrelevant dimensions are not automatically resolved. No LLM or submitted code is executed.
+
+Each comment identifies the inspected PR commit and `main` commit and links to the compared definitions. Updating an existing proposal excludes its own baseline version (and its old path for a rename). Other unmerged PRs are not compared. If new proposals reach `main` after a report, run **Simulated DGP similarity review → Run workflow** on `main` with the open PR number to refresh it. Reviewers still approve and maintainers still merge manually; similarity findings do not automatically reject, approve or merge a PR.
+
+The workflow runs trusted comparison code from `main`, reads immutable proposal blobs through GitHub's API, and requests only `contents: read` and `pull-requests: write`. The latter permission is needed to maintain the comment. Organization policy must permit it. Deploy the workflow and script to `main` before expecting checks to run on incoming PRs.
+
+For a local preview, run:
+
+```bash
+python3 website/scripts/check_dgp_similarity.py \
+  --local-file website/data-submissions/simulated-dgp/submissions/your-design.md \
+  --output /tmp/dgp-similarity-report.md
+```
+
+This local command writes only the requested report and makes no GitHub API calls.
