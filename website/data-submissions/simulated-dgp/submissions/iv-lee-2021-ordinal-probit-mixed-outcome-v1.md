@@ -2,6 +2,8 @@
 
 ## Research question
 
+- **Primary domain.** `iv`
+- **Keywords.** Ordinal instrument; Probit selection; Censoring; Mixed outcome.
 - **Question and intended use.** Estimate the treatment effect on the observed mixed/censored response among compliers, distinguishing it from the latent linear response coefficient. Candidate for evaluation after scientific review.
 - **Behavior under test.** Test how outcome censoring and endogenous treatment change the complier observed-response contrast relative to a latent linear coefficient.
 
@@ -78,7 +80,7 @@ Y&=\min(0,Y_{\mathrm{star}}).
 
 ## Data-generating process and estimand
 
-- **Estimand.** $\theta=\beta_{cp}=E\{\min(0,Y_{\mathrm{star}}(1))-\min(0,Y_{\mathrm{star}}(0))\mid A(1)>A(0)\}\approx .4293336071138788$. The effect is for the observed outcome, treatment 0 to 1.
+- **Estimand.** Complier average causal effect (CACE/LATE) on the observed censored outcome. $\theta=\beta_{cp}=E\{\min(0,Y_{\mathrm{star}}(1))-\min(0,Y_{\mathrm{star}}(0))\mid A(1)>A(0)\}\approx .4293336071138788$. The effect is for the observed outcome, treatment 0 to 1.
 - **Truth check.** For x and latent e in the complier interval, set m=-3+x+.25x^2+e/sqrt(2), s=1/sqrt(2). The normal negative-part mean F(m)=m*Phi(-m/s)-s*phi(m/s) gives conditional effect F(m+1)-F(m). Sum its integral against phi(e) over 1-x< e<3-x with the four source covariate masses and divide by the total complier probability. Adaptive quadrature error estimate is 4.77e-15, not a universal rigorous bound. Independent Gauss–Legendre integration of a Gaussian-CDF tail identity agrees to machine precision; common SciPy CDF routines remain shared. Zero treatment and uncensored-response special cases are checked.
 
 ## Benchmark comparison
