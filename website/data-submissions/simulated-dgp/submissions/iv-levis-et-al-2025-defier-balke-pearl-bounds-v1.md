@@ -2,7 +2,9 @@
 
 ## Research question
 
-- **Question and intended use.** Estimate the covariate-adjusted sharp lower bound on the ATE under the basic binary IV model with defiers. Candidate for evaluation after scientific review.
+- **Primary domain.** `iv`
+- **Keywords.** Partial identification; Defiers; Binary outcome; Covariate adjustment.
+- **Question and intended use.** Estimate the covariate-adjusted sharp lower bound on the ATE under the basic binary IV model with defiers. Candidate for evaluation after scientific review. The primary domain is `iv` because evaluation uses the instrumental-variable identification framework; the target-specific name below distinguishes this task from a generic IV slope.
 - **Behavior under test.** Test partial-identification methods when defiers invalidate monotonicity, and distinguish estimation of an identified bound endpoint from estimation of a simulator-specific ATE.
 
 ## Study design and data source
@@ -80,7 +82,7 @@ r_{a,h}&=r_{0,h}+a d_h,\qquad Y=\mathbf{1}\{\epsilon_Y< r_{A,H}\}.
 
 ## Data-generating process and estimand
 
-- **Estimand.** $\theta=L(P)=.0835$, the sharp lower endpoint for $E[Y(1)-Y(0)]$ conditional-IV bounds averaged over X. The upper endpoint is .0935; the simulator ATE .09225 is auxiliary and must not replace the lower-bound target.
+- **Estimand.** Covariate-adjusted sharp lower bound on the average treatment effect (ATE). $\theta=L(P)=.0835$, the sharp lower endpoint for $E[Y(1)-Y(0)]$ conditional-IV bounds averaged over X. The upper endpoint is .0935; the simulator ATE .09225 is auxiliary and must not replace the lower-bound target.
 - **Truth check.** AT,NT,DF,CP masses are .005,.005,.15,.84. Their sharp conditional lower endpoints are -.7,-.9,.05,.10; weighted averaging gives .0835. Independent linear programming over the 16 deterministic binary response types with observed cell constraints yields both endpoints. ATE inclusion and perfect-compliance/zero-effect special cases are checked. With zero effects the bounds need not collapse to zero.
 
 ## Benchmark comparison
