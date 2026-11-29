@@ -3,6 +3,7 @@
 ## Research question
 
 - **Primary domain.** `ate`
+- **Keywords.** Binary outcomes; Unequal allocation; Nonlinearity; Model misspecification
 - **Question and intended use.** How much precision can adjustment recover for a risk difference when the two response surfaces have different nonlinear forms and one arm is smaller? This is a candidate for evaluation.
 - **Behavior under test.** An interaction-heavy logistic risk and a quadratic probability produce different types of misspecification for working logistic regressions.
 
