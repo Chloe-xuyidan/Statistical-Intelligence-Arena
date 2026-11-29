@@ -3,6 +3,7 @@
 ## Research question
 
 - **Primary domain.** `ate`
+- **Keywords.** High-dimensional confounding; Correlated covariates; Sparse outcome model; Limited overlap; Sharp null
 - **Question and intended use.** Can a population-effect method handle a dense treatment index and a sparser linear response under correlated covariates? This is a candidate for evaluation.
 - **Behavior under test.** All features contribute to the treatment model but only the first twenty enter the response. High correlation within rows and strong treatment separation test regularization and inference.
 
