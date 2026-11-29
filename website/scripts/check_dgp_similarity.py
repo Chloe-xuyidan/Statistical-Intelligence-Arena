@@ -3,13 +3,15 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
-import difflib
 import html
 import json
 import os
 from pathlib import Path
 import re
 from urllib.parse import quote
+from build_proposal_catalog import REF, plain
+from dgp_sources import compare_sources
+from dgp_mechanisms import analyze, compare_mechanisms
 from urllib.request import Request, build_opener
 
 from check_data_contribution import (
@@ -48,7 +50,8 @@ class Proposal:
 
 
 def extract(text, path):
-    text = re.sub(r'<!--.*?(?:-->|\Z)', '', text, flags=re.S)
+    original_lines = text.splitlines()
+    text = re.sub(r'<!--.*?(?:-->|\Z)', lambda m: '\n' * m[0].count('\n'), text, flags=re.S)
     fields, locations, equations, warnings = {}, {}, [], []
     active = None
     structural = False
@@ -78,10 +81,12 @@ def extract(text, path):
     if not equations:
         warnings.append('No supported display-math block in Structural equations.')
     for i, line in enumerate(text.splitlines(), 1):
-        for key in (*CORE, 'Estimand'):
+        for key in (*CORE, 'Estimand', 'Motivation and references', 'Question and intended use', 'Behavior under test'):
             if f'**{key}.**' in line or line.strip() == '### ' + key:
                 locations.setdefault(key, i)
-    return Proposal(path, {k: '\n'.join(v).strip() for k, v in fields.items()},
+    fields = {k: '\n'.join(v).strip() for k, v in fields.items()}
+    fields['_references'] = {plain(m[1]).casefold(): m[2] for line in original_lines if (m := REF.match(line))}
+    return Proposal(path, fields,
                     '\n'.join(equations), locations, warnings)
 
 
@@ -117,7 +122,7 @@ def family_view(proposal):
             if not uses or any(not re.match(r'\s*(?:=|\\[,; ]|\*|[A-Za-z(])', tail) for tail in uses):
                 continue
         pattern = re.compile(r'(?<![A-Za-z0-9_])' + re.escape(symbol) + r'\s*=\s*' + re.escape(value) + r'(?![\d.])')
-        for key in fields:
+        for key in fields.keys() & set(CORE):
             fields[key] = pattern.sub(symbol + '=PARAMETER', fields[key])
         changes[symbol] = value
     return tuple(normalize(fields.get(k, '')) for k in CORE), changes
@@ -162,41 +167,84 @@ def link(proposal, repository, sha, key='Structural equations'):
 
 
 def report(candidate, corpus, repository='', head='local', base='local'):
-    comparisons = [compare(candidate, p) for p in corpus if p.path != candidate.path]
-    strong = [r for r in comparisons if not r['category'].startswith('Partial')]
-    reference = sorted((r for r in comparisons if r not in strong and (r['formula_score'] > 0 or r['description_score'] > 0)),
-                       key=lambda r: (-r['formula_score'], -r['description_score'], r['proposal'].path))[:3]
+    comparisons = []
+    candidate_mechanism = analyze(candidate)
+    for other in corpus:
+        if other.path == candidate.path:
+            continue
+        result = compare(candidate, other)
+        result['source'] = compare_sources(candidate, other)
+        result['mechanism'] = compare_mechanisms(candidate_mechanism, analyze(other))
+        comparisons.append(result)
+    matches = [r for r in comparisons if r['source']['candidate'] or r['mechanism']['candidate']
+               or not r['category'].startswith('Partial')]
+    matches.sort(key=lambda r: (-bool(r['mechanism']['candidate']), -bool(r['source']['locations']),
+                               -bool(r['source']['candidate']), r['proposal'].path))
     out = [MARKER, '### DGP similarity review', '',
            f'Proposal: {link(candidate, repository, head)}',
            f'Checked PR commit: `{head}` · Compared against main: `{base}`',
            f'Compared proposals: {len(comparisons)}', '',
-           'Status: ' + ('Incomplete comparison' if candidate.warnings or any(p.warnings for p in corpus) else 'Completed'),
-           f'Strong rule matches: {len(strong)}. Reference candidates are ranked by formula-token overlap (mechanism-description overlap breaks ties), not duplicate probability.', '']
-    if not strong:
-        out.append('No strong match detected. This does not establish uniqueness.\n')
-    for p in [candidate, *corpus]:
-        if p.warnings:
-            out.append(f'- Incomplete parsing for {safe(Path(p.path).name)}: {safe("; ".join(p.warnings))}')
-    for result in strong + reference:
-        other = result['proposal']
-        out += ['', f'#### {link(other, repository, base)}', result['category'], '',
-                'Matching core sections: ' + ', '.join(k for k in CORE if k not in result['differences']),
-                'Different core sections: ' + (', '.join(result['differences']) or 'none'),
-                'Estimand definition: ' + ('text matches' if normalize(candidate.fields.get('Estimand','')) == normalize(other.fields.get('Estimand','')) else 'differs; review the target separately')]
-        for symbol, (new, old) in sorted(result['parameters'].items()):
-            out.append(f'- Parameter {safe(symbol)}: existing `{old}` → proposed `{new}`.')
-        excerpts = []
-        for key in result['differences']:
-            diff = difflib.unified_diff(other.fields.get(key, '').splitlines(),
-                                       candidate.fields.get(key, '').splitlines(),
-                                       fromfile='existing: ' + key, tofile='proposed: ' + key, lineterm='')
-            excerpts.append('\n'.join(diff)[:1800])
-        if excerpts:
-            out += ['<details><summary>Structural definition differences (excerpt)</summary>', '',
-                    '<pre>' + safe('\n\n'.join(excerpts)[:6000]) + '</pre>', '</details>']
-    out += ['', 'Advisory only. Reviewers decide whether the proposal is a duplicate, a related variant, or a distinct mechanism. '
-            'Only merged proposals at the stated main revision were compared. General algebraic equivalence, arbitrary variable renaming, '
-            'and undeclared irrelevant covariates are not resolved by these rules.']
+           f'Candidates requiring review: **{len(matches)}**. All candidate links are listed below.', '',
+           'Four layers: source identifiers; explicit title clues; source-location clues; source-independent mechanisms.',
+           'Advisory only. Citation matches do not establish identical DGPs; unknown conditions are not matches.', '']
+    if not matches:
+        out += ['No match detected within the stated corpus and supported rules. This does not establish uniqueness.', '']
+    if not any(not r['category'].startswith('Partial') for r in matches):
+        out += ['No strong match detected. Partial evidence and parsing coverage still require review.', '']
+    out += ['| Existing proposal | Source evidence | Location evidence | Mechanism evidence |',
+            '| --- | --- | --- | --- |']
+    for r in matches:
+        source, mechanism = r['source'], r['mechanism']
+        evidence = source['identifiers'] + ['Title clue: ' + x for x in source['titles']]
+        me = mechanism['evidence'] or ([r['category']] if not r['category'].startswith('Partial') else ['No supported mechanism match'])
+        out.append('| ' + ' | '.join([link(r['proposal'], repository, base),
+                   safe('; '.join(evidence) or 'No source match detected').replace('|', '&#124;'),
+                   safe(source['location_status'] + (': ' + ', '.join(source['locations']) if source['locations'] else '')),
+                   safe('; '.join(me)).replace('|', '&#124;')]) + ' |')
+    # Whole excerpts only; never cut a formula/table in the middle.
+    detail_budget = 35000
+    for r in matches[:3]:
+        other, mechanism = r['proposal'], r['mechanism']
+        out += ['', '<details><summary>Evidence: ' + safe(Path(other.path).name) + '</summary>', '',
+                r['category'], '', '**Component comparison**', '',
+                '| Component | Result | Evidence / limitation |', '| --- | --- | --- |']
+        for component in mechanism['components']:
+            out.append('| ' + ' | '.join(safe(str(component[k])).replace('|', '&#124;') for k in ('name','status','detail')) + ' |')
+        out += ['', 'Source versions (proposed / existing): ' + safe(str(r['source']['versions'])), '',
+                '**Original proposal excerpts — Structural definition differences and context**', '']
+        for key in ('Motivation and references', 'Structural equations', 'Population and sampling',
+                    'Variables and causal structure', 'Assumptions', 'Draw order and scenarios',
+                    'Question and intended use', 'Behavior under test', 'Estimand'):
+            pair = []
+            for p, sha, label in ((candidate, head, 'Proposed'), (other, base, 'Existing')):
+                raw = p.fields.get(key, '')
+                pair += [f'{label} — {safe(key)}: {link(p, repository, sha, key)}',
+                         '<pre>' + safe(raw or 'Not specified') + '</pre>']
+            excerpt = '\n\n'.join(pair)
+            if len(excerpt) <= detail_budget:
+                out += [excerpt]
+                detail_budget -= len(excerpt)
+            else:
+                out += [f'{safe(key)}: complete excerpt omitted for comment length; use the proposal links above.']
+        out += ['</details>']
+    if len(matches) > 3:
+        out += ['', f'Detailed excerpts shown for 3 of {len(matches)} candidates. Every remaining candidate is linked in the table.']
+    out += ['', '**Coverage and limitations**', '']
+    warnings = list(candidate.warnings) + compare_sources(candidate, candidate)['warnings']
+    warnings += candidate_mechanism['warnings']
+    def coverage(label, items):
+        # Diagnostics summarize parser coverage; original equations are preserved
+        # as whole excerpts above and in immutable proposal links.
+        items = list(dict.fromkeys(items))
+        if items:
+            kinds = sorted(set(item.split(':', 1)[0] for item in items))
+            out.append('- ' + label + f': {len(items)} coverage notice(s): ' + safe('; '.join(kinds)))
+    coverage('Proposed', warnings)
+    for r in comparisons:
+        coverage(link(r['proposal'], repository, base), r['proposal'].warnings + r['mechanism']['warnings'])
+    out += ['', 'Only merged proposals at the stated main revision were compared. No domain/source filter is used for mechanism comparisons. '
+            'Unknown or unsupported expressions are not evidence of uniqueness. General algebraic equivalence and arbitrary variable renaming are not resolved. '
+            'Reviewers decide whether candidates are duplicates, family variants or distinct mechanisms.']
     return '\n'.join(out)
 
 
@@ -257,9 +305,12 @@ def publish(api, repo, number, head, body):
     current = api(f'repos/{repo}/pulls/{number}')
     if current['state'] != 'open' or current['head']['sha'] != head:
         raise ValidationError('PR changed or closed; refusing to publish an obsolete result.')
-    # Keep the full report in the workflow summary; bound the PR comment.
+    # Preserve every proposal's candidate table. Remove only whole detail blocks.
     if len(body) > 55000:
-        body = body[:50000] + '\n\nReport truncated. See the full report in the Actions run summary.'
+        body = re.sub(r'<details>.*?</details>', '', body, flags=re.S)
+        body += '\n\nDetailed excerpts omitted for comment length. See the complete report in the Actions run summary.'
+    if len(body) > 55000:
+        raise ValidationError('Candidate tables exceed the single-comment size limit; full report is in the Actions summary.')
     if existing:
         api(f'repos/{repo}/issues/comments/{existing["id"]}', 'PATCH', {'body': body})
     else:
@@ -294,7 +345,8 @@ def run_pr(api, repo, number, summary, expected_head=None):
         publish(api, repo, number, head, body)
     except Exception:
         failure = MARKER + f'\n### DGP similarity review\n\nCheck failed for PR commit `{head}`. No duplicate conclusion is available. See the Actions run logs.'
-        Path(summary).write_text(failure, encoding='utf-8')
+        previous = Path(summary).read_text(encoding='utf-8') if Path(summary).exists() else ''
+        Path(summary).write_text(previous + '\n\n' + failure, encoding='utf-8')
         try:
             publish(api, repo, number, head, failure)
         except Exception:
