@@ -3,6 +3,7 @@
 ## Research question
 
 - **Primary domain.** `ate`
+- **Keywords.** Probit assignment; Nonlinear outcomes; Mixed covariates; Sharp null
 - **Question and intended use.** How sensitive is an estimator to a nonlinear response surface and a probit assignment law in a mixed covariate population? This is a candidate for evaluation.
 - **Behavior under test.** The non-Gaussian fifth feature enters a squared response term while the assignment index is linear with Gaussian threshold noise. Recovering the null population contrast requires handling both covariate imbalance and nonlinear response.
 
