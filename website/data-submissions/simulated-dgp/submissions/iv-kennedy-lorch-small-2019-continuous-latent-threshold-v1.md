@@ -2,6 +2,8 @@
 
 ## Research question
 
+- **Primary domain.** `iv`
+- **Keywords.** Continuous instrument; Threshold selection; Effect heterogeneity; Local instrumental variables.
 - **Question and intended use.** Estimate the slope of a local instrumental-variable effect curve under continuous-instrument threshold selection. Candidate for evaluation after scientific review.
 - **Behavior under test.** Test whether continuous-instrument methods recover an interior LIV-curve slope under latent threshold confounding and truncated support rather than substituting the marginal ATE.
 
@@ -80,7 +82,7 @@ f_Z(z\mid x)=\frac{\phi((z-m_Z(x))/2)}{2\{\Phi((2-m_Z(x))/2)-\Phi((-2-m_Z(x))/2)
 
 ## Data-generating process and estimand
 
-- **Estimand.** $\gamma(t)=E\{Y(1)-Y(0)\mid H=t\}=\psi t$, with registered scalar target $\theta=\psi=1$. This is a LIV-curve slope; the unconditional ATE in this simulator is zero and is a different target.
+- **Estimand.** Local instrumental variable (LIV) effect-curve slope. $\gamma(t)=E\{Y(1)-Y(0)\mid H=t\}=\psi t$, with registered scalar target $\theta=\psi=1$. This is a LIV-curve slope; the unconditional ATE in this simulator is zero and is a different target.
 - **Truth check.** Conditional on X=x, H is normal with mean beta-transpose-x and variance 2. The derivative in z of E[Y|Z=z,X=x] divided by the derivative of E[A|Z=z,X=x] equals psi*z. Independent finite-difference and quadrature checks recover this curve and its slope at nonzero interior instrument points, plus a zero-effect special case. Standard normal functions and coefficients are shared, but not generator/truth code.
 
 ## Benchmark comparison
