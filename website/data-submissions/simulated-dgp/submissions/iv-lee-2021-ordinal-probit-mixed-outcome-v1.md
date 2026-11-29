@@ -3,7 +3,7 @@
 ## Research question
 
 - **Primary domain.** `iv`
-- **Keywords.** Ordinal instrument; Probit selection; Censoring; Mixed outcome.
+- **Keywords.** Ordinal covariate; Probit selection; Censoring; Mixed outcome.
 - **Question and intended use.** Estimate the treatment effect on the observed mixed/censored response among compliers, distinguishing it from the latent linear response coefficient. Candidate for evaluation after scientific review.
 - **Behavior under test.** Test how outcome censoring and endogenous treatment change the complier observed-response contrast relative to a latent linear coefficient.
 
