@@ -2,7 +2,9 @@
 
 ## Research question
 
-- **Question and intended use.** Estimate the average treatment effect among treated subjects in the population S=1, using a treatment-free reference population to remove the instrument's direct outcome association. Candidate for evaluation after scientific review.
+- **Primary domain.** `iv`
+- **Keywords.** Invalid instruments; Negative-control population; Nonlinearity; Interactions.
+- **Question and intended use.** Estimate the average treatment effect among treated subjects in the population S=1, using a treatment-free reference population to remove the instrument's direct outcome association. Candidate for evaluation after scientific review. The primary domain is `iv` because evaluation uses the instrumental-variable identification framework; the target-specific name below distinguishes this task from a generic IV slope.
 - **Behavior under test.** Test whether a negative-control population can remove a direct instrument-outcome pathway without assuming ordinary exclusion; conventional IV can remain biased even with a strong first stage.
 
 ## Study design and data source
@@ -89,7 +91,7 @@ Y&=1+X_{\mathrm{latent}}+.5X_1+.5X_2-.5X_1X_2
 
 ## Data-generating process and estimand
 
-- **Estimand.** $\theta=E\{Y(1)-Y(0)\mid A=1,S=1\}=1$, treatment 0 to 1, in outcome units. Potential outcomes are defined by replacing A in the S=1 outcome equation while holding baseline variables fixed.
+- **Estimand.** Average treatment effect on the treated (ATT). $\theta=E\{Y(1)-Y(0)\mid A=1,S=1\}=1$, treatment 0 to 1, in outcome units. Potential outcomes are defined by replacing A in the S=1 outcome equation while holding baseline variables fixed.
 - **Truth check.** The intervention contrast is exactly 1. Independently enumerate the binary latent confounder at several fixed covariates; subtract the S=0 Z-outcome contrast from the S=1 contrast and divide by the S=1 Z-treatment contrast. This also gives 1. A zero treatment-coefficient special case gives zero while the direct Z term remains. The independent verification shares the stated coefficients, but does not import generator.py or truth.py; it is not an independent scientific review.
 
 ## Benchmark comparison
