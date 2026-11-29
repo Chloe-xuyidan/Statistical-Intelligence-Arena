@@ -2,7 +2,9 @@
 
 ## Research question
 
-- **Question and intended use.** Estimate a treatment CATE at the fixed covariate query (0,0), using an instrumented time contrast when single-period exclusion fails. Candidate for evaluation after scientific review.
+- **Primary domain.** `iv`
+- **Keywords.** Instrumented difference-in-differences; Repeated cross-sections; Effect heterogeneity; Nonlinearity.
+- **Question and intended use.** Estimate a treatment CATE at the fixed covariate query (0,0), using an instrumented time contrast when single-period exclusion fails. Candidate for evaluation after scientific review. The primary domain is `iv` because evaluation uses the instrumental-variable identification framework; the target-specific name below distinguishes this task from a generic IV slope.
 - **Behavior under test.** Test recovery when direct Z effects cancel across periods but individual-period IV exclusion fails, and prevent confusion of a treatment contrast with a time contrast.
 
 ## Study design and data source
@@ -87,7 +89,7 @@ Y&=\mu_T(A,Z,X_{\mathrm{latent}},X)+\epsilon_Y,\qquad X=(X_1,X_2).
 
 ## Data-generating process and estimand
 
-- **Estimand.** $\theta=E\{Y_t(1)-Y_t(0)\mid X=x^*\}=\tau(0,0)=-5$ for either t=0 or 1. The intervention is treatment 0 to 1 at a fixed period, not a period-1 versus period-0 contrast.
+- **Estimand.** Conditional average treatment effect (CATE) at a fixed query. $\theta=E\{Y_t(1)-Y_t(0)\mid X=x^*\}=\tau(0,0)=-5$ for either t=0 or 1. The intervention is treatment 0 to 1 at a fixed period, not a period-1 versus period-0 contrast.
 - **Truth check.** Subtracting the two treatment-specific outcome means gives tau(x). Independent numerical integration over the bridge distribution verifies that the time difference of reduced-form Z contrasts divided by the time difference of first stages gives -5 at x*. It also checks the normalized bridge density. The deterministic formula has zero numerical integration error; the verification quadrature is an additional diagnostic, not an identification proof.
 
 ## Benchmark comparison
