@@ -98,10 +98,30 @@ class CatalogTests(unittest.TestCase):
 
     def test_citation_title_and_fallback_text(self):
         text = 'Author (2020), *A paper title*, [DOI](https://doi.org/10.1234/x).'
-        self.assertEqual(source_links(text, {}), [('A paper title', 'https://doi.org/10.1234/x')])
+        self.assertEqual(source_links(text, {}), [('DOI', 'https://doi.org/10.1234/x')])
         record = parse_proposal(self.write(proposal(source='Author, A paper without URL.')))
         self.assertEqual(record['source'], 'Author, A paper without URL.')
         self.assertIn('No source link identified.', record['warnings'])
+
+    def test_formula_stars_cannot_become_a_source_title(self):
+        source = ('Nie and Wager (2021). DOI: 10.1093/biomet/asaa076. '
+                  '[Source](https://arxiv.org/abs/1712.04912). '
+                  "Legacy source locator: 'e*(x) = 1/2 for all x ... "
+                  "Xi ~ N(0, I_{d x d}), tau*(Xi) = Xi1 + log(1 + e^{Xi2})'.")
+        self.write(proposal(source=source))
+        build_catalog(self.inputs, self.output)
+        result = (self.output / 'cate.md').read_text()
+        self.assertIn('[Source](https://arxiv.org/abs/1712.04912) · '
+                      '[DOI](https://doi.org/10.1093/biomet/asaa076)', result)
+        self.assertNotIn('I_{d x d}', result)
+
+    def test_explicit_source_titles_are_preserved_with_formula_stars(self):
+        source = ('[Quasi-oracle estimation of heterogeneous treatment effects]'
+                  '(https://doi.org/10.1093/biomet/asaa076). '
+                  'Locator: e*(Xi) = 1/(1 + exp(Xi2+Xi3)), b*(Xi) = 2 log(1 + exp(Xi1)).')
+        self.assertEqual(source_links(source, {}), [
+            ('Quasi-oracle estimation of heterogeneous treatment effects',
+             'https://doi.org/10.1093/biomet/asaa076')])
 
     def test_public_materials_does_not_promote_arbitrary_code_link(self):
         text = proposal(source='') + '\n## Materials and access\n- **Public materials.** [Code](https://github.com/example/repo)'
@@ -143,6 +163,25 @@ class CatalogTests(unittest.TestCase):
         for raw, expected in cases.items():
             with self.subTest(raw=raw):
                 self.assertEqual(estimand_name(raw), expected)
+
+    def test_colon_separated_estimand_names(self):
+        cases = {
+            'ATE: $E[Y(1)-Y(0)]$': 'ATE',
+            'CATE: $definition$ on the additive scale.': 'CATE',
+            'CATE：$definition$': 'CATE',
+            'Population average treatment effect (PATE): $definition$': 'ATE',
+            'Restricted mean survival time difference: $definition$':
+                'Restricted mean survival time difference',
+            'Restricted mean survival time difference：$definition$':
+                'Restricted mean survival time difference',
+        }
+        for raw, expected in cases.items():
+            with self.subTest(raw=raw):
+                self.assertEqual(estimand_name(raw), expected)
+        self.write(proposal(target='CATE: $definition$'))
+        records = build_catalog(self.inputs, self.output)
+        self.assertNotIn('Estimand name needs clarification.', records[0]['warnings'])
+        self.assertIn('| CATE |', (self.output / 'cate.md').read_text())
 
     def test_unclear_names_still_need_clarification(self):
         for raw in ('', '$formula$. Restricted mean survival time difference.',
