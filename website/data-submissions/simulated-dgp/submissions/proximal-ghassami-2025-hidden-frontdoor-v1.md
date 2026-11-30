@@ -26,17 +26,16 @@ Ghassami 等，Biometrika，2025。[期刊原文](https://doi.org/10.1093/biomet
 
 - **Structural parents.** `X -> A, X_latent -> A, X -> M, A -> M, M -> W, X -> W, M -> Z, X -> Z, A -> Z, X -> Y, X_latent -> Y, M -> Y, W -> Y`
 
-$$
+```math
 \begin{aligned}
-
-X&\sim N(0,1),\quad X_{latent}\sim N(0,0.5),\\
-A\mid X,X_{latent}&\sim\mathrm{Bernoulli}(\mathrm{expit}(-0.21414497600219817X+0.25818094778258888X_{latent})),\\
-M&=-0.78465566371734052X+0.94814654446671898A+\epsilon_M,\\
-W&=+0.70118032177947898M+0.64176254088565932X+\epsilon_W,\\
-Z&=-0.83812745099006558M-0.95665072286122244X+0.77942704399544094A+\epsilon_Z,\\
-Y&=+1.0406307370010233X-1.5772008049512447X_{latent}-0.84741182636423484M-0.60778850420745933W+\epsilon_Y.
+X &\sim N(0,1), \qquad X_{latent}\sim N(0,0.5),\\
+A\mid X,X_{latent} &\sim \mathrm{Bernoulli}\bigl(\mathrm{expit}(-0.21414497600219817X+0.25818094778258888X_{latent})\bigr),\\
+M &= -0.78465566371734052X+0.94814654446671898A+\epsilon_M,\\
+W &= 0.70118032177947898M+0.64176254088565932X+\epsilon_W,\\
+Z &= -0.83812745099006558M-0.95665072286122244X+0.77942704399544094A+\epsilon_Z,\\
+Y &= 1.0406307370010233X-1.5772008049512447X_{latent}-0.84741182636423484M-0.60778850420745933W+\epsilon_Y.
 \end{aligned}
-$$
+```
 
 四个扰动均服从 $N(0,0.5)$，第二参数表示方差。两个根节点、四个误差与用于抽取处理的均匀随机数相互独立，个体之间也独立。
 
