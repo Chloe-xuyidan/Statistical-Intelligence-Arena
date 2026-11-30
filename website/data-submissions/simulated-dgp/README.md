@@ -40,7 +40,7 @@ Write each field on one line. Use variable IDs that start with an ASCII letter a
 - **Truth.** Tie the reference value to the exact estimand and scenario. Show an analytical calculation or give a reproducible numerical procedure. For Monte Carlo truth, document draw size and precision and check that approximation error is small enough for the proposed comparison.
 - **Comparison.** Use the same observed inputs and replicate tables across methods. Point-estimation tasks can use bias and RMSE. If methods return intervals, state the nominal level and report empirical coverage and interval length across replicates. Explain exclusions and report failures alongside the metrics.
 
-For example, a scenario grid can fix $c$ at $0$ or $0.5$ throughout each scenario. For a random coefficient, draw $\beta_t \sim \operatorname{Beta}(2,5)$ on $(0,1)$ once per table $t$, independently across tables and of the row-level disturbances. All rows in a table use that table's draw.
+For example, a scenario grid can fix $c$ at $0$ or $0.5$ throughout each scenario. For a random coefficient, draw $\beta_t \sim \mathrm{Beta}(2,5)$ on $(0,1)$ once per table $t$, independently across tables and of the row-level disturbances. All rows in a table use that table's draw.
 
 Public teaching examples can link authorized code and settings. Cite settings reported in a source paper and label them separately from the settings used for your run. For protected evaluation candidates, use named parameters for protected values in the complete equations. Give the full generator, exact run settings and seeds, official test tables, and scenario-specific truths to maintainers through the agreed private channel.
 

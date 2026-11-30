@@ -108,16 +108,12 @@ def source_links(text, references):
     for match in re.finditer(r'\b10\.\d{4,9}/[-._;()/:A-Za-z0-9]+', remainder):
         found.append(('DOI', 'https://doi.org/' + match[0].rstrip('.,;')))
     unique = {}
-    titles = re.findall(r'(?<!\*)\*([^*\n]+)\*(?!\*)', text)
-    doi_count = sum(urlsplit(url).hostname in ('doi.org', 'dx.doi.org') for _, url in found)
     for label, url in found:
         parts = urlsplit(url)
         if parts.scheme not in ('http', 'https') or not parts.hostname:
             continue
         if parts.hostname in ('doi.org', 'dx.doi.org'):
             url = 'https://doi.org/' + parts.path.lstrip('/')
-            if doi_count == 1 and len(titles) == 1 and plain(label).casefold() == 'doi':
-                label = titles[0]
         unique.setdefault(url, plain(label))
     return [(label, url) for url, label in unique.items()]
 
@@ -144,12 +140,13 @@ def estimand_name(text):
                 re.match(re.escape(name) + r'(?![\w-])', tail[1:].strip(), re.I)
                 for canonical, names in TARGETS.items() for name in (canonical, *names)):
             return 'Name pending'
-        if not tail or re.match(r'^[.,]|^(?:for|on|at|among)\b', tail, re.I):
+        if not tail or re.match(r'^[.,:：]|^(?:for|on|at|among)\b', tail, re.I):
             return label
 
-    # The template uses a period to separate a short name from its definition.
+    # A period or colon separates a short name from its definition.
     # Unknown names are display text, not a closed vocabulary or an inferred target.
-    name, separator, _ = prefix.partition('.')
+    parts = re.split(r'[.:：]', prefix, maxsplit=1)
+    name, separator = parts[0], len(parts) > 1
     name = name.strip()
     if (not separator or not name or len(name) > 160 or len(name.split()) > 20
             or not name[0].isalpha()
