@@ -6,7 +6,7 @@ Browse the proposal lists below. Edit the original proposal to update its listin
 | Domain | Proposals |
 | --- | ---: |
 | [Average Treatment Effect](ate.md) | 30 |
-| [Conditional Average Treatment Effect](cate.md) | 28 |
+| [Conditional Average Treatment Effect](cate.md) | 33 |
 | [Causal Mediation Analysis](mediation.md) | 0 |
 | [Instrumental Variables](iv.md) | 10 |
 | [Proximal Causal Inference](proximal.md) | 0 |
