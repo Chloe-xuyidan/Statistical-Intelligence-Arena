@@ -26,19 +26,22 @@ Cui 等，JASA，2024。[期刊原文](https://doi.org/10.1080/01621459.2023.219
 
 - **Structural parents.** `U -> Z, U -> W, U -> A, U -> Y, X -> A, X -> Y, Z -> A, A -> Y`
 
-各单位独立。分别抽取 $X\sim\mathrm{Bernoulli}(.5)$ 和 $U\in\{0,1,2\}$，后者概率为 $(.30,.45,.25)$。给定 $U$ 后，按下列矩阵对应行独立抽取 $Z,W\in\{0,1,2,3\}$。
-$$
-P_{Z|U}=\begin{pmatrix}.56&.24&.12&.08\\.12&.52&.24&.12\\.10&.17&.23&.50\end{pmatrix},\quad
-P_{W|U}=\begin{pmatrix}.50&.28&.13&.09\\.14&.49&.16&.21\\.12&.17&.27&.44\end{pmatrix}.
-$$
+各单位独立。分别独立抽取 X 和 U。X 服从成功概率为 0.5 的 Bernoulli 分布；U 取 0、1、2 的概率依次为 0.30、0.45、0.25。给定 U 后，按下列矩阵的对应行独立抽取 Z 和 W，两者均取 0、1、2、3。
+
+```math
+P_{Z\mid U}=\begin{pmatrix}.56&.24&.12&.08\\.12&.52&.24&.12\\.10&.17&.23&.50\end{pmatrix},\qquad
+P_{W\mid U}=\begin{pmatrix}.50&.28&.13&.09\\.14&.49&.16&.21\\.12&.17&.27&.44\end{pmatrix}.
+```
+
 用独立的 Bernoulli 随机扰动抽取处理和结局。
-$$
-\operatorname{logit} P(A=1\mid x,u,z)=-.5+.65x+.6u+.25z,
-$$
-$$
-\operatorname{logit} P(Y=1\mid a,x,u)=-1.4+\gamma_u+.6x+a(.35+.6x+.3u),\quad
-\gamma=(-1,.25,1).
-$$
+
+```math
+\mathrm{logit} P(A=1\mid x,u,z)=-.5+.65x+.6u+.25z,
+```
+
+```math
+\mathrm{logit} P(Y=1\mid a,x,u)=-1.4+\gamma_u+.6x+a(.35+.6x+.3u),\quad \gamma=(-1,.25,1).
+```
 
 | 符号 | 类型 | 定义或设置 |
 | --- | --- | --- |
