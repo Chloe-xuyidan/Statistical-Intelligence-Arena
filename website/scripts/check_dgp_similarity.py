@@ -55,10 +55,17 @@ def extract(text, path):
     fields, locations, equations, warnings = {}, {}, [], []
     active = None
     structural = False
+    math_scopes = []
+    scope = {"name": "shared", "text": [], "equations": []}
     try:
         for kind, value in markdown_items(text.splitlines()):
             if kind == 'text' and (heading := HEADING.fullmatch(value)):
                 level, title = heading.groups()
+                if structural and re.fullmatch(r'(?:Scenario|Setting)\s+[A-Za-z0-9_-]+', title, re.I):
+                    math_scopes.append(scope)
+                    scope = {'name': title, 'text': [], 'equations': []}
+                    active = 'Structural equations'
+                    continue
                 if len(level) <= 3:
                     structural = title == 'Structural equations'
                     active = 'Structural equations' if structural else None
@@ -71,8 +78,11 @@ def extract(text, path):
                 fields[active].append(field[2])
             elif active and kind in ('text', 'math'):
                 fields.setdefault(active, []).append(value)
+            if structural and kind in ('text', 'math'):
+                scope['text'].append(value)
             if structural and kind == 'math':
                 equations.append(value)
+                scope['equations'].append(value)
     except ValidationError as error:
         warnings.append(str(error))
     for key in CORE:
@@ -85,6 +95,9 @@ def extract(text, path):
             if f'**{key}.**' in line or line.strip() == '### ' + key:
                 locations.setdefault(key, i)
     fields = {k: '\n'.join(v).strip() for k, v in fields.items()}
+    if math_scopes:
+        math_scopes.append(scope)
+        fields['_math_scopes'] = math_scopes
     fields['_references'] = {plain(m[1]).casefold(): m[2] for line in original_lines if (m := REF.match(line))}
     return Proposal(path, fields,
                     '\n'.join(equations), locations, warnings)
@@ -229,19 +242,6 @@ def report(candidate, corpus, repository='', head='local', base='local'):
         out += ['</details>']
     if len(matches) > 3:
         out += ['', f'Detailed excerpts shown for 3 of {len(matches)} candidates. Every remaining candidate is linked in the table.']
-    out += ['', '**Coverage and limitations**', '']
-    warnings = list(candidate.warnings) + compare_sources(candidate, candidate)['warnings']
-    warnings += candidate_mechanism['warnings']
-    def coverage(label, items):
-        # Diagnostics summarize parser coverage; original equations are preserved
-        # as whole excerpts above and in immutable proposal links.
-        items = list(dict.fromkeys(items))
-        if items:
-            kinds = sorted(set(item.split(':', 1)[0] for item in items))
-            out.append('- ' + label + f': {len(items)} coverage notice(s): ' + safe('; '.join(kinds)))
-    coverage('Proposed', warnings)
-    for r in comparisons:
-        coverage(link(r['proposal'], repository, base), r['proposal'].warnings + r['mechanism']['warnings'])
     out += ['', 'Only merged proposals at the stated main revision were compared. No domain/source filter is used for mechanism comparisons. '
             'Unknown or unsupported expressions are not evidence of uniqueness. General algebraic equivalence and arbitrary variable renaming are not resolved. '
             'Reviewers decide whether candidates are duplicates, family variants or distinct mechanisms.']
