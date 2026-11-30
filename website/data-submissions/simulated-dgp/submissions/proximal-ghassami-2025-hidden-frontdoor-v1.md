@@ -30,7 +30,7 @@ $$
 \begin{aligned}
 
 X&\sim N(0,1),\quad X_{latent}\sim N(0,0.5),\\
-A\mid X,X_{latent}&\sim\mathrm{Bernoulli}(\operatorname{expit}(-0.21414497600219817X+0.25818094778258888X_{latent})),\\
+A\mid X,X_{latent}&\sim\mathrm{Bernoulli}(\mathrm{expit}(-0.21414497600219817X+0.25818094778258888X_{latent})),\\
 M&=-0.78465566371734052X+0.94814654446671898A+\epsilon_M,\\
 W&=+0.70118032177947898M+0.64176254088565932X+\epsilon_W,\\
 Z&=-0.83812745099006558M-0.95665072286122244X+0.77942704399544094A+\epsilon_Z,\\
