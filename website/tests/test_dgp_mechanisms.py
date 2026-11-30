@@ -18,8 +18,8 @@ def scalar(result, key='OUTCOME'):
 
 class MechanismTests(unittest.TestCase):
     def test_auxiliary_and_declared_alias_rewrite(self):
-        a = proposal('b(x)=1+x; h(x)=2x; Y=b(X)+A h(X)+epsilon')
-        b = proposal('Y=1+X+2TX+eta', roles='X baseline, T treatment, Y outcome.')
+        a = proposal('b(x)=1+x; h(x)=2x; Y=b(X)+A h(X)+epsilon', roles='X baseline, A treatment, Y outcome, epsilon noise.')
+        b = proposal('Y=1+X+2TX+eta', roles='X baseline, T treatment, Y outcome, eta noise.')
         result = compare_mechanisms(a, b)
         self.assertTrue(result['candidate'])
         self.assertEqual(scalar(result)['status'], 'match')
@@ -43,8 +43,8 @@ class MechanismTests(unittest.TestCase):
         self.assertEqual(analyze(a)['parameters'], {'c': '2'})
 
     def test_noise_and_distribution_differences_remain_visible(self):
-        a = proposal(r'Y=A X+epsilon; epsilon \sim N(0,1)')
-        b = proposal(r'Y=A X+eta; eta \sim Uniform(-1,1)')
+        a = proposal(r'Y=A X+epsilon; epsilon \sim N(0,1)', roles='X baseline, A treatment, Y outcome, epsilon noise.')
+        b = proposal(r'Y=A X+eta; eta \sim Uniform(-1,1)', roles='X baseline, A treatment, Y outcome, eta noise.')
         result = compare_mechanisms(a, b)
         self.assertTrue(result['candidate'])
         self.assertEqual(scalar(result)['status'], 'match')
