@@ -1,0 +1,79 @@
+# 随机处理与阈值跳跃异质效应
+
+## Research question
+
+- **Primary domain.** `ate`
+- **Keywords.** Binary treatment; Continuous outcome; Population average treatment effect
+- **Question and intended use.** Estimate a scalar population ATE under the inherited mechanism. This is a migration candidate, with scientific acceptance pending.
+- **Behavior under test.** Recover the population average of the specified effect function despite the nonlinear outcome response and, where applicable, covariate-dependent treatment assignment. Retain the source family rather than treating a changed target as a new mechanism.
+
+## Study design and data source
+
+- **Motivation and references.** [Xinkun Nie and Stefan Wager (2021). Quasi-oracle estimation of heterogeneous treatment effects. Biometrika 108(2):299–319. DOI 10.1093/biomet/asaa076](https://doi.org/10.1093/biomet/asaa076). Legacy source locator: Section 4.2, PDF p.9 / journal p.307, equation (9) and following discontinuous effect definition; Figure 2 PDF p.10 / journal p.308, sigma=1 noise setting. The citation and locator are inherited provenance, not a claim that this migration independently revalidated the original paper.
+- **Population and sampling.** Independent individuals, with 10 baseline covariates and the distribution below. Parameters are fixed across tables. Proposed public smoke-check size n=128 and benchmark size n=500 are editorial choices, not source experiment reproductions.
+- **Source adaptations.** Explicit target adaptation: integrate source conditional effect over the original covariate distribution to obtain population ATE; data-generating equations unchanged. Rename source treatment D or W to A; observed conditional law unchanged. Independent Python/NumPy implementation; no source estimator fitting or reported performance tables are reproduced.
+
+## DAG and identification
+
+- **Variables and causal structure.** X is the entire observed baseline vector; A is binary treatment; Y is the real-valued outcome. Grouping coordinates into X does not assert that every coordinate is active. Independent outcome noise has one child and is omitted from the graph. Treatment is randomized independently of X.
+- **DAG edges.** `X -> Y, A -> Y`
+- **Assumptions.** Consistency, no interference, independent rows, and independent assignment randomness and outcome noise given X imply conditional exchangeability. The displayed propensity lies strictly between zero and one on the support; Gaussian logistic designs need not have uniform overlap bounds.
+
+```mermaid
+flowchart LR
+  X["X (baseline covariates)"]
+  A["A (treatment)"]
+  Y["Y (outcome)"]
+  X --> Y
+  A --> Y
+```
+
+## Variables and data-generating process
+
+- **Variables and observed input.** One row per individual; columns X1 through X10, A and Y. Do not provide potential outcomes, true nuisance functions, effects, errors or reference values to estimators.
+- **Draw order and scenarios.** Draw X, assignment conditional on X, and independent standard-normal outcome noise, then Y. All rows use the one inherited scenario `original` below; no random coefficients are introduced. Coordinate independence is specified by the covariate law.
+
+### Structural equations
+
+- **Structural parents.** `X -> Y, A -> Y`
+
+```math
+X\sim N_{10}(0,I_{10}),
+e(X)=1/2,\quad A\mid X\sim\mathrm{Bernoulli}(e(X)),
+b(X)=3/(1+\exp(X_3-X_2)),
+\tau(X)=\mathbf1\{X_1>0\}/(1+\exp(-X_2)),
+\epsilon\sim N(0,1),\quad \epsilon\perp(X,A),
+\mu_0(X)=b(X)-\tau(X)/2,\quad\mu_1(X)=b(X)+\tau(X)/2,
+Y(a)=b(X)+(a-1/2)\tau(X)+\epsilon,\quad Y=Y(A).
+```
+
+| Symbol | Meaning | Definition or setting |
+| --- | --- | --- |
+| $X,X_j,j$ | Baseline vector, coordinate and index | Distribution above; j=1,...,10; exported as X1,...,X10. |
+| $I_d,d$ | Identity covariance and dimension | d=10; Gaussian coordinates, where used, have unit variance and zero covariance. |
+| $A,a,Y,Y(a)$ | Assignment, intervention value, observed and potential outcome | a in {0,1}; Y=Y(A); only A,Y observed. |
+| $e(X)$ | Assignment probability | $1/2$. |
+| $b(X)$ | Centered baseline | $3/(1+\exp(X_3-X_2))$. |
+| $\tau(X)$ | Conditional treatment contrast | $\mathbf1\{X_1>0\}/(1+\exp(-X_2))$. |
+| $\mu_0,\mu_1$ | Conditional arm means | Respectively b(X)-tau(X)/2 and b(X)+tau(X)/2, with all component formulas given above. |
+| $\epsilon$ | Outcome disturbance | Independent standard normal per row and independent of covariates and assignment randomness. |
+| $n,i$ | Table size and row index | i=1,...,n; public check n=128; proposed benchmark n=500. |
+| $\exp,\log,\max,\min,\sin,\pi,\mathbf1$ | Mathematical functions and constants | Natural exponential/logarithm, maximum/minimum, sine in radians, circle constant, and indicator; only functions appearing above are used. |
+| `dimension` | Inherited fixed configuration | 10; legacy scenario `original`. |
+| `noise_sd` | Inherited fixed configuration | 1.0; legacy scenario `original`. |
+| `treatment_probability` | Inherited fixed configuration | 0.5; legacy scenario `original`. |
+
+## Data-generating process and estimand
+
+- **Estimand.** ATE: $\theta=E[Y(1)-Y(0)]=E[\tau(X)]$, averaging over the entire specified covariate population on the outcome scale. This is not the realized sample average effect.
+- **Truth check.** Independence gives E[1{X1>0}*expit(X2)]=P(X1>0)*E[expit(X2)]=(1/2)*(1/2)=1/4. The strict >0 boundary is retained. Legacy reference: 0.25. This records a derivation/reference, not a new estimator benchmark result.
+
+## Benchmark comparison
+
+- **Output and comparator.** Proposed comparison: scalar ATE and optional 95% interval from outcome-regression standardization, propensity-score IPW and cross-fitted AIPW with identical observed inputs. Include the unadjusted difference of means as a diagnostic; it need not identify the target under confounding. Choose and freeze nuisance learners before running comparisons.
+- **Scoring and replication.** Unexecuted editorial proposal: attempt 1000 independent tables at n=500, using the same tables across methods. Report bias, RMSE, valid-interval coverage and average length, with Monte Carlo uncertainty. Report every missing, invalid or errored estimate as a failure out of all attempts, and give valid-result denominators for each metric. Do not pool distinct mechanisms. No performance or scientific acceptance is asserted.
+
+## Materials and access
+
+- **Public materials.** [legacy record](../../../../dgp-submissions/registry/drafts/ate-nie-wager-2020-09-24-eq9-discontinuous-v1.json); [legacy draft](../../../../dgp-submissions/registry/drafts/ate-nie-wager-2020-09-24-eq9-discontinuous-v1.md); [generator](../../../../dgp-submissions/registry/generators/ate-nie-wager-2020-09-24-eq9-discontinuous-v1.py); [archive](../../../../dgp-submissions/incoming/ate-nie-wager-2020-09-24-eq9-discontinuous-v1.zip). Preserve existing attribution and sharing terms; this migration does not grant new redistribution rights.
+- **Reproduction and protected materials.** In an isolated Python/NumPy environment without credentials, read the archive config.json scenario `original` and call `generator.generate(config,n=128,seed=1729)` using its parameter dictionary; check 12 equal-length observed columns, binary A and finite values, and compare truth.py with the derivation above. Record Python/NumPy versions. For an archive with nested contribution folders, use the folder matching `ate-nie-wager-2020-09-24-eq9-discontinuous-v1`. Seed 1729 is a proposed public check seed, not a protected evaluation seed. Future held-out configurations, tables and references require separate private review.
