@@ -72,7 +72,7 @@ Use the standard IDs where possible. A reviewer can clarify missing or unfamilia
 
 In **Motivation and references**, link each source using its title where possible. A DOI, publisher page, preprint page or official source page is suitable. Identify distinct sources separately.
 
-Begin **Estimand** with a name such as `ATE`, `ATT`, `CATE`, `LATE`, `NIE` or `NDE`, followed by the complete mathematical definition. These examples are not an exhaustive list. Keep the DGP-specific formulas in the proposal.
+Begin **Estimand** with a short name such as `ATE`, `ATT`, `CATE`, `LATE`, `NIE` or `NDE`. End the name with a period, then give the complete mathematical definition. For example, `CATE. $\tau(x)=E[Y(1)-Y(0)\mid X=x]$`. These examples are not an exhaustive list: a new name such as `Restricted mean survival time difference.` can be displayed without adding it to the catalog script. Known aliases are normalized (for example PATE and SATE display as ATE, and CACE as LATE); other short period-terminated names retain their wording. Formula-first or unclear declarations remain `Name pending` for reviewer clarification. Keep the DGP-specific formulas in the proposal.
 
 Continue adding or updating one file directly under `submissions/`; no domain subdirectory is required.
 
@@ -120,7 +120,7 @@ Continue adding or updating one file directly under `submissions/`; no domain su
 
 ## Data-generating process and estimand
 
-- **Estimand.** [TODO: Begin with the estimand name and acronym where applicable (for example ATE, ATT, CATE, LATE, NIE or NDE), then give its complete mathematical definition. Define the contrast, scale, population and time horizon where relevant.]
+- **Estimand.** [TODO: Begin with a short estimand name and acronym where applicable (for example ATE, ATT, CATE, LATE, NIE or NDE). End the name with a period, then give its complete mathematical definition. Define the contrast, scale, population and time horizon where relevant.]
 - **Truth check.** [TODO: Describe the analytical, numerical or Monte Carlo calculation reviewers can use to verify the reference value. Keep protected case-specific values and settings in private review.]
 
 ## Benchmark comparison

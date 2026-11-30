@@ -70,7 +70,7 @@ b(x)&=1+\sin\{\pi(x_1+x_2)/2\},\\
 
 ## Data-generating process and estimand
 
-- **Estimand.** $\tau(g_\star,x_\star)=\mathbb{E}[Y(1)-Y(0)\mid G=g_\star,X=x_\star]$. This is one prespecified scalar difference in outcome units; identify it by adjustment for $(G,X_1,X_2)$. The query is fixed across repeated datasets. The pointwise coverage probability is $\Pr\{\tau(q_\star)\in C(D_n;q_\star)\}$, where $q_\star$ denotes the declared query and $C$ an interval computed from the observed dataset $D_n$. It is not a simultaneous band or a population-average effect.
+- **Estimand.** CATE. $\tau(g_\star,x_\star)=\mathbb{E}[Y(1)-Y(0)\mid G=g_\star,X=x_\star]$. This is one prespecified scalar difference in outcome units; identify it by adjustment for $(G,X_1,X_2)$. The query is fixed across repeated datasets. The pointwise coverage probability is $\Pr\{\tau(q_\star)\in C(D_n;q_\star)\}$, where $q_\star$ denotes the declared query and $C$ an interval computed from the observed dataset $D_n$. It is not a simultaneous band or a population-average effect.
 - **Truth check.** The stratum-specific intervention means differ by $x^{\mathsf T}\beta_g$, so $\tau(g,x)=x^{\mathsf T}\beta_g$. This target conditions on the observed stratum and covariates; it is not a maximin projection parameter or policy value. Individuals are independent within the fixed balanced sampling design. An independent random mixture of strata is not used. A separately written scalar reconstruction and numerical integration in `verify.py` check multiple queries and structural controls. The fixed-query scalar reference stays in the private ZIP. These checks share the source specification and numerical library and do not replace independent human replication.
 
 ## Benchmark comparison

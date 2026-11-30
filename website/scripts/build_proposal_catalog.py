@@ -42,11 +42,12 @@ ALIASES = {
     'missingness': 'missing_data', 'mdi': 'missing_data', 'missing_data_inference': 'missing_data',
 }
 TARGETS = {
-    'ATE': ('average treatment effect',),
+    'ATE': ('average treatment effect', 'population average treatment effect',
+            'sample average treatment effect', 'PATE', 'SATE'),
     'ATT': ('average treatment effect on the treated', 'average treatment effect among the treated'),
     'ATU': ('average treatment effect on the untreated',),
     'CATE': ('conditional average treatment effect',),
-    'LATE': ('local average treatment effect',),
+    'LATE': ('local average treatment effect', 'complier average causal effect', 'CACE', 'CACE/LATE'),
     'NIE': ('natural indirect effect', 'joint natural indirect effect'),
     'NDE': ('natural direct effect',),
     'Interventional indirect effect': (), 'Interventional direct effect': (),
@@ -131,14 +132,32 @@ def estimand_name(text):
             match = re.match(re.escape(name) + r'(?![\w-])', prefix, re.I)
             if match:
                 matches.append((match.end(), label))
-    if not matches:
+    if matches:
+        end, label = max(matches)
+        tail = prefix[end:]
+        # Keep legacy name-first descriptions, but do not collapse a named bound
+        # or slope into the treatment effect whose name starts the phrase.
+        tail = re.sub(r'^\s*\([^)]*\)', '', tail).strip()
+        if re.match(r'^(?:/|;|and\b|or\b)\s*\w', tail, re.I):
+            return 'Name pending'
+        if tail.startswith(',') and any(
+                re.match(re.escape(name) + r'(?![\w-])', tail[1:].strip(), re.I)
+                for canonical, names in TARGETS.items() for name in (canonical, *names)):
+            return 'Name pending'
+        if not tail or re.match(r'^[.,]|^(?:for|on|at|among)\b', tail, re.I):
+            return label
+
+    # The template uses a period to separate a short name from its definition.
+    # Unknown names are display text, not a closed vocabulary or an inferred target.
+    name, separator, _ = prefix.partition('.')
+    name = name.strip()
+    if (not separator or not name or len(name) > 160 or len(name.split()) > 20
+            or not name[0].isalpha()
+            or re.search(r'[=<>\\{};]|\b(?:and|or|is|are|was|were)\b', name, re.I)
+            or re.match(r'^(?:not|no|unknown|unspecified|missing|pending|todo|tbd|we|this|it)\b', name, re.I)
+            or name.casefold() == 'name pending'):
         return 'Name pending'
-    end, label = max(matches)
-    # Avoid choosing the first target in an explicitly multi-target declaration.
-    tail = prefix[end:]
-    if re.match(r'\s*(?:/|,|;|\band\b|\bor\b)\s*\w', tail, re.I):
-        return 'Name pending'
-    return label
+    return name
 
 
 def parse_proposal(path):

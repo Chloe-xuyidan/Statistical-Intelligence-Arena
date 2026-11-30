@@ -67,7 +67,7 @@ Y_i &= Q_0(X_i,\,2A_i-1)+\epsilon_{Y,i}.
 
 ## Data-generating process and estimand
 
-- **Estimand.** $\tau(x_\star)=\mathbb E[Y(1)-Y(0)\mid X=x_\star]=2c\,g(x_\star)$, treatment $A=1$ versus control $A=0$. $\mu_0$ cancels; the factor 2 comes from the source's $\pm1$ coding. Pointwise, not an ATE or policy value.
+- **Estimand.** CATE. $\tau(x_\star)=\mathbb E[Y(1)-Y(0)\mid X=x_\star]=2c\,g(x_\star)$, treatment $A=1$ versus control $A=0$. $\mu_0$ cancels; the factor 2 comes from the source's $\pm1$ coding. Pointwise, not an ATE or policy value.
 - **Truth check.** `truth.py` evaluates the closed form. `verify.py` integrates the generator's arm means against the noise by Gauss–Hermite quadrature and matches the closed form, reproduces the source's Table 1 optimal value (a 10,000-row test-set estimate, PDF p. 24) by Monte Carlo over $X$ (tolerance 0.05), and confirms $\tau=0$ on the circle $x_1$² + $x_2$² = 0.8. The reference value stays private.
 
 ## Benchmark comparison

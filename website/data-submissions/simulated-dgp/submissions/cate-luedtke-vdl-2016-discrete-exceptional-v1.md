@@ -62,7 +62,7 @@ Y_i\mid A_i,X_i &\sim \mathrm{Bernoulli}\{\bar Q(A_i,X_i)\}.
 
 ## Data-generating process and estimand
 
-- **Estimand.** $\tau(x)=0.2\,\mathbf 1\{x=0\}$ at the fixed query $x_\star$, on the probability scale: $P(Y(1)=1\mid X=x_\star)-P(Y(0)=1\mid X=x_\star)$. Pointwise, not an ATE or the optimal value.
+- **Estimand.** CATE. $\tau(x)=0.2\,\mathbf 1\{x=0\}$ at the fixed query $x_\star$, on the probability scale: $P(Y(1)=1\mid X=x_\star)-P(Y(0)=1\mid X=x_\star)$. Pointwise, not an ATE or the optimal value.
 - **Truth check.** `truth.py` evaluates the closed form. `verify.py` reproduces the source's optimal value 0.45 from the generator's outcome probabilities, checks the generator against the closed form, and confirms $\tau=0$ on levels 1, 2 and 3. The reference value stays private.
 
 ## Benchmark comparison

@@ -63,7 +63,7 @@ b(x)&=1+(x_1-x_2)/2,\quad\mu_0(x)=b(x),\quad\mu_1(x)=b(x)+h(x),\\
 
 ## Data-generating process and estimand
 
-- **Estimand.** $\tau(x_\star)=\mathbb{E}[Y(1)-Y(0)\mid X=x_\star]$. This is one prespecified scalar difference in outcome units; identify it by adjustment for $X$. The query is fixed across repeated datasets. The pointwise coverage probability is $\Pr\{\tau(q_\star)\in C(D_n;q_\star)\}$, where $q_\star$ denotes the declared query and $C$ an interval computed from the observed dataset $D_n$. It is not a simultaneous band or a population-average effect.
+- **Estimand.** CATE. $\tau(x_\star)=\mathbb{E}[Y(1)-Y(0)\mid X=x_\star]$. This is one prespecified scalar difference in outcome units; identify it by adjustment for $X$. The query is fixed across repeated datasets. The pointwise coverage probability is $\Pr\{\tau(q_\star)\in C(D_n;q_\star)\}$, where $q_\star$ denotes the declared query and $C$ an interval computed from the observed dataset $D_n$. It is not a simultaneous band or a population-average effect.
 - **Truth check.** For independent $U,V,W\sim N(0,1)$, $\mathrm{VD}=\mathbb{E}[(-h(X))_+]=\delta\mathbb{E}[(V^2-U^2)_+]\mathbb{E}[W^2]=2\delta/\pi$. Since $U^2-V^2=(U-V)(U+V)$ with independent normal factors, the source setting $\mathrm{VD}=0.2$ yields $\delta=\pi/10$. The verifier independently integrates the absolute-normal first moment. The CATE is $\tau(x)=h(x)$. A separately written scalar reconstruction and numerical integration in `verify.py` check multiple queries and structural controls. The fixed-query scalar reference stays in the private ZIP. These checks share the source specification and numerical library and do not replace independent human replication.
 
 ## Benchmark comparison
