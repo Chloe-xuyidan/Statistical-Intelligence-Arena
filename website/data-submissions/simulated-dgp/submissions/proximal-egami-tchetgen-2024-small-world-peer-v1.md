@@ -26,25 +26,33 @@ Egami 和 Tchetgen Tchetgen，JRSS-B，2024。[期刊原文](https://doi.org/10.
 
 - **Structural parents.** `G -> X, G -> U, G -> A, G -> Z, G -> Degree, X -> W, X -> Y1, X -> Y, U -> W, U -> Y1, U -> Y, W -> Y1, W -> Y, Y1 -> Y, Y1 -> A, W -> Z, A -> Y`
 
-从 $n$ 个节点组成的无向四度环开始，每个节点连接偏移 $\pm1,\pm2$ 的节点。按排序访问原有边，各以0.15概率独立选中。将选中的边移除，并从当前没有边的无序节点对中均匀抽取替代边。允许选回刚移除的边，不允许自环。若出现孤立节点则重抽图。以 $N_i(s)$ 表示到节点 $i$ 最短路距离恰为 $s$ 的节点集合。空层贡献记为0。
-$$
-U_i=\sum_{s\ge0}0.8^s\operatorname{avg}_{j\in N_i(s)}u_j,
-\qquad X_{ik}=\sum_{s\ge0}0.8^s\operatorname{avg}_{j\in N_i(s)}x_{jk},\quad k=1,2,3.
-$$
-$$
+从 n 个节点组成的无向四度环开始，每个节点连接偏移 ±1、±2 的节点。按排序访问原有边，各以 0.15 概率独立选中。将选中的边移除，并从当前没有边的无序节点对中均匀抽取替代边。允许选回刚移除的边，不允许自环。若出现孤立节点则重抽图。以 Nᵢ(s) 表示到节点 i 的最短路径距离恰为 s 的节点集合。空层贡献记为 0。
+
+```math
+U_i=\sum_{s\ge0}0.8^s\mathrm{avg}_{j\in N_i(s)}u_j,
+\qquad X_{ik}=\sum_{s\ge0}0.8^s\mathrm{avg}_{j\in N_i(s)}x_{jk},\quad k=1,2,3.
+```
+
+```math
 W_i=U_i+0.05\sum_k X_{ik}+\epsilon_{i0},
 \qquad Y_{i1}=U_i+0.05W_i-\sum_k X_{ik}+\epsilon_{i1}.
-$$
-$$
-Z_i=\operatorname{avg}_{j\in N_i(1)}W_j,\quad A_i=\operatorname{avg}_{j\in N_i(1)}Y_{j1},\quad
-Y_i=0.3A_i+0.2Y_{i1}+3U_i+0.05W_i-\sum_k X_{ik}+\epsilon_{i2}.
-$$
-$u,x,\epsilon$ 为相互独立的标准正态扰动，并独立于抽图。固定一张图时，各节点行不独立。箭头 $Y1\to A$ 和 $W\to Z$ 均表示邻居字段进入均值。
+```
 
-$$
+```math
+Z_i=\mathrm{avg}_{j\in N_i(1)}W_j,\qquad A_i=\mathrm{avg}_{j\in N_i(1)}Y_{j1}.
+```
+
+```math
+Y_i=0.3A_i+0.2Y_{i1}+3U_i+0.05W_i-\sum_k X_{ik}+\epsilon_{i2}.
+```
+
+u、x、ε 为相互独立的标准正态扰动，并独立于抽图。固定一张图时，各节点行不独立。箭头 Y1 → A 和 W → Z 均表示邻居字段进入均值。
+
+```math
 \mathit{Node}_i=i,\qquad \mathit{Degree}_i=|N_i(1)|.
-$$
-上述抽图算法决定边表 G 的分布，图和各节点字段用分开的随机流。
+```
+
+上述抽图算法决定边表 G 的分布。图和各节点字段用分开的随机流。
 
 | 符号 | 类型 | 定义或设置 |
 | --- | --- | --- |
