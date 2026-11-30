@@ -111,13 +111,56 @@ class CatalogTests(unittest.TestCase):
         cases = {'CATE. $2x$': 'CATE', 'average treatment effect on the treated (ATT).': 'ATT',
                  'Natural indirect effect (NIE).': 'NIE', 'Conditional quantile.': 'Conditional quantile',
                  '$E[Y(1)-Y(0)]$. Not a CATE.': 'Name pending', 'Not an ATE.': 'Name pending',
-                 'CATE and ATE': 'Name pending', 'Unfamiliar target.': 'Name pending'}
+                 'CATE and ATE': 'Name pending', 'Unfamiliar target.': 'Unfamiliar target'}
         for raw, expected in cases.items():
             with self.subTest(raw=raw):
                 self.assertEqual(estimand_name(raw), expected)
         record = parse_proposal(self.write(proposal(domain='iv', target='$formula$', keywords='')))
         self.assertEqual(record['estimand'], 'Name pending')
         self.assertEqual(record['keywords'], 'Not specified')
+
+    def test_estimand_aliases_and_new_names(self):
+        cases = {
+            'Population average treatment effect (PATE), $definition$': 'ATE',
+            'Sample average treatment effect (SATE), $definition$': 'ATE',
+            'Population average treatment effect (PATE), the marginal risk difference $definition$': 'ATE',
+            'Local average treatment effect (LATE), on the risk-difference scale. $definition$': 'LATE',
+            'PATE. $definition$': 'ATE',
+            'SATE. $definition$': 'ATE',
+            'Complier average causal effect (CACE/LATE) on the observed outcome. $definition$': 'LATE',
+            'CACE/LATE. $definition$': 'LATE',
+            'Restricted mean survival time difference. $definition$': 'Restricted mean survival time difference',
+            'Nonparametric instrumental variable (NPIV) structural-function value. $definition$':
+                'Nonparametric instrumental variable (NPIV) structural-function value',
+            'Local instrumental variable (LIV) effect-curve slope. $definition$':
+                'Local instrumental variable (LIV) effect-curve slope',
+            'Covariate-adjusted sharp lower bound on the average treatment effect (ATE). $definition$':
+                'Covariate-adjusted sharp lower bound on the average treatment effect (ATE)',
+            'Summary-data Mendelian randomization (MR) common exposure-effect slope. $definition$':
+                'Summary-data Mendelian randomization (MR) common exposure-effect slope',
+            'ATE lower bound. $definition$': 'ATE lower bound',
+        }
+        for raw, expected in cases.items():
+            with self.subTest(raw=raw):
+                self.assertEqual(estimand_name(raw), expected)
+
+    def test_unclear_names_still_need_clarification(self):
+        for raw in ('', '$formula$. Restricted mean survival time difference.',
+                    'Not an ATE.', 'CATE and ATE. $definition$', 'ATE / ATT.',
+                    'ATE, ATT. $definition$', 'Name pending.', 'TODO: choose a name.',
+                    'We estimate the difference using the observed data.',
+                    'A new target without a separating period $definition$'):
+            with self.subTest(raw=raw):
+                self.assertEqual(estimand_name(raw), 'Name pending')
+
+    def test_unknown_name_is_rendered_without_formula_or_warning(self):
+        name = 'Restricted mean survival time difference'
+        self.write(proposal(domain='iv', target=name + '. $definition$ Further explanation.'))
+        records = build_catalog(self.inputs, self.output)
+        self.assertEqual(records[0]['estimand'], name)
+        self.assertNotIn('Estimand name needs clarification.', records[0]['warnings'])
+        self.assertIn('| ' + name + ' |', (self.output / 'iv.md').read_text())
+        self.assertNotIn('$definition$', (self.output / 'iv.md').read_text())
 
     def test_display_formula_cannot_expose_following_negated_name(self):
         record = parse_proposal(self.write(proposal(target='\n$$\nformula\n$$\nNot ATE.')))

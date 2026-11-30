@@ -65,7 +65,7 @@ Y_i&=b(X_i)+A_i h(X_i)+\epsilon_i.
 
 ## Data-generating process and estimand
 
-- **Estimand.** $\tau(x_\star)=\mathbb{E}[Y(1)-Y(0)\mid X=x_\star]$. This is one prespecified scalar difference in outcome units; identify it by adjustment for $X$. The query is fixed across repeated datasets. The pointwise coverage probability is $\Pr\{\tau(q_\star)\in C(D_n;q_\star)\}$, where $q_\star$ denotes the declared query and $C$ an interval computed from the observed dataset $D_n$. It is not a simultaneous band or a population-average effect.
+- **Estimand.** CATE. $\tau(x_\star)=\mathbb{E}[Y(1)-Y(0)\mid X=x_\star]$. This is one prespecified scalar difference in outcome units; identify it by adjustment for $X$. The query is fixed across repeated datasets. The pointwise coverage probability is $\Pr\{\tau(q_\star)\in C(D_n;q_\star)\}$, where $q_\star$ denotes the declared query and $C$ an interval computed from the observed dataset $D_n$. It is not a simultaneous band or a population-average effect.
 - **Truth check.** Independent zero-mean noise gives $\mathbb{E}[Y(a)\mid X=x]=b(x)+ah(x)$, hence $\tau(x)=h(x)$. Conditioning on $X_3$ alone also gives the same contrast because the averaged baseline cancels; this contribution prespecifies the full-covariate query. A separately written scalar reconstruction and numerical integration in `verify.py` check multiple queries and structural controls. The fixed-query scalar reference stays in the private ZIP. These checks share the source specification and numerical library and do not replace independent human replication.
 
 ## Benchmark comparison

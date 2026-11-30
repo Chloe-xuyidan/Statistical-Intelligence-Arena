@@ -41,7 +41,7 @@
 
 ## Data-generating process and estimand
 
-- **Estimand.** [TODO: Begin with the estimand name and acronym where applicable (for example ATE, ATT, CATE, LATE, NIE or NDE), then give its complete mathematical definition. Define the contrast, scale, population and time horizon where relevant.]
+- **Estimand.** [TODO: Begin with a short estimand name and acronym where applicable (for example ATE, ATT, CATE, LATE, NIE or NDE). End the name with a period, then give its complete mathematical definition. Define the contrast, scale, population and time horizon where relevant.]
 - **Truth check.** [TODO: Describe the analytical, numerical or Monte Carlo calculation reviewers can use to verify the reference value. Keep protected case-specific values and settings in private review.]
 
 ## Benchmark comparison
