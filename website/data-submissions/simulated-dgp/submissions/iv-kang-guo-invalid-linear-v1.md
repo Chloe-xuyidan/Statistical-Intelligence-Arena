@@ -62,10 +62,10 @@ Y&=b_Y+\beta A+\pi\sum_{j=1}^3 Z_j+0.8X_{\rm latent}+0.6\epsilon_Y,\quad \beta=1
 
 The following table preserves all original scenario identifiers and their submitted reference values; the truth calculation below explains their interpretation.
 
-| Legacy record | Scenario | Reference value |
-| --- | --- | --- |
-| `iv-kang-2016-invalid-linear-v1` | `author_readme_fixed` | 1.0 |
-| `iv-guo-2018-author-linear-v1` | `author_lowdim` | 1.0 |
+| Legacy record | Scenario | $b_A$ | $b_Y$ | Direct coefficient for Z1–Z3 | Reference value |
+| --- | --- | --- | --- | --- | --- |
+| `iv-kang-2016-invalid-linear-v1` | `author_readme_fixed` | 1.0 | 1.0 | 1 | 1.0 |
+| `iv-guo-2018-author-linear-v1` | `author_lowdim` | 0.5 | -0.5 | 3.0 | 1.0 |
 
 ## Data-generating process and estimand
 

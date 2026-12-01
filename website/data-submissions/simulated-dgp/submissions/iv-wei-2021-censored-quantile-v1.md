@@ -71,12 +71,12 @@ Y&=(W,E)=(\min(T,C),1\{T\leq C\}).
 
 
 
-The following table preserves all original scenario identifiers and their submitted reference values; the truth calculation below explains their interpretation.
+The two settings change both the complier log-time equation and the censoring distribution. The shared quantile index 0.5 is the scoring query for both settings.
 
-| Legacy record | Scenario | Reference value |
-| --- | --- | --- |
-| `iv-wei-2021-censored-quantile-v1` | `source_G` | 0.5 |
-| `iv-wei-2021-censored-quantile-v1` | `source_H` | 0.5809171213641415 |
+| Legacy record | Scenario | Complier log-time model | Censoring noise upper endpoint $b$ | Reference value |
+| --- | --- | --- | --- | --- |
+| `iv-wei-2021-censored-quantile-v1` | `source_G` | G | 2.2 | 0.5 |
+| `iv-wei-2021-censored-quantile-v1` | `source_H` | H | 1.4 | 0.5809171213641415 |
 
 ## Data-generating process and estimand
 

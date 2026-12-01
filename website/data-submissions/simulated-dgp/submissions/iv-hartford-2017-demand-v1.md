@@ -66,7 +66,7 @@ m(a,t,s)&=100+(10+a)s\psi(t)-2a.
 
 
 
-The following table preserves all original scenario identifiers and their submitted reference values; the truth calculation below explains their interpretation.
+The single scenario fixes the price and outcome disturbance correlation at 0.8 as specified above. Prices 20 and 21 select the scoring contrast and do not enter the sampling equations.
 
 | Legacy record | Scenario | Reference value |
 | --- | --- | --- |

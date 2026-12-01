@@ -105,12 +105,12 @@ R_1&=1\{Y_{\rm time}\geq1\},\quad O_1=(R_1X_1,R_1Z_1,R_1A_1).
 
 
 
-The following table preserves all original scenario identifiers and their submitted reference values; the truth calculation below explains their interpretation.
+The two settings differ only in the treatment coefficient of the failure hazard. The baseline hazard, visit and censoring laws are shared. The coefficient also gives the target log hazard ratio.
 
-| Legacy record | Scenario | Reference value |
-| --- | --- | --- |
-| `iv-cui-2023-longitudinal-survival-v1` | `source_effect_minus1` | -1.0 |
-| `iv-cui-2023-longitudinal-survival-v1` | `source_null` | 0.0 |
+| Legacy record | Scenario | Hazard coefficient $\psi$ | Reference value |
+| --- | --- | --- | --- |
+| `iv-cui-2023-longitudinal-survival-v1` | `source_effect_minus1` | -1.0 | -1.0 |
+| `iv-cui-2023-longitudinal-survival-v1` | `source_null` | 0.0 | 0.0 |
 
 ## Data-generating process and estimand
 

@@ -67,30 +67,30 @@ k&\in\{2,4\},\quad \omega\in\{0,1\},\quad c\in\{0,3\}.
 
 
 
-The following table preserves all original scenario identifiers and their submitted reference values; the truth calculation below explains their interpretation.
+Each row fixes the response functions, signal dimension, compliance coefficient and nuisance scale in the sampling equations. The covariate query is shared by all 16 rows and is used only for scoring. Changes in the compliance coefficient and nuisance scale can change the generated data without changing the target at that query.
 
-| Legacy record | Scenario | Reference value |
-| --- | --- | --- |
-| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_additive_k2_omega0_mu0` | 1.0 |
-| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_additive_k2_omega0_mu3` | 1.0 |
-| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_additive_k2_omega1_mu0` | 1.0 |
-| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_additive_k2_omega1_mu3` | 1.0 |
-| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_additive_k4_omega0_mu0` | 1.75 |
-| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_additive_k4_omega0_mu3` | 1.75 |
-| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_additive_k4_omega1_mu0` | 1.75 |
-| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_additive_k4_omega1_mu3` | 1.75 |
-| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_nonadditive_k2_omega0_mu0` | 0.5 |
-| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_nonadditive_k2_omega0_mu3` | 0.5 |
-| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_nonadditive_k2_omega1_mu0` | 0.5 |
-| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_nonadditive_k2_omega1_mu3` | 0.5 |
-| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_nonadditive_k4_omega0_mu0` | 1.0 |
-| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_nonadditive_k4_omega0_mu3` | 1.0 |
-| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_nonadditive_k4_omega1_mu0` | 1.0 |
-| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_nonadditive_k4_omega1_mu3` | 1.0 |
+| Legacy record | Scenario | Response functions | $k$ | $\omega$ | $c$ | Reference value |
+| --- | --- | --- | --- | --- | --- | --- |
+| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_additive_k2_omega0_mu0` | Additive | 2 | 0 | 0 | 1.0 |
+| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_additive_k2_omega0_mu3` | Additive | 2 | 0 | 3 | 1.0 |
+| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_additive_k2_omega1_mu0` | Additive | 2 | 1 | 0 | 1.0 |
+| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_additive_k2_omega1_mu3` | Additive | 2 | 1 | 3 | 1.0 |
+| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_additive_k4_omega0_mu0` | Additive | 4 | 0 | 0 | 1.75 |
+| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_additive_k4_omega0_mu3` | Additive | 4 | 0 | 3 | 1.75 |
+| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_additive_k4_omega1_mu0` | Additive | 4 | 1 | 0 | 1.75 |
+| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_additive_k4_omega1_mu3` | Additive | 4 | 1 | 3 | 1.75 |
+| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_nonadditive_k2_omega0_mu0` | Nonadditive | 2 | 0 | 0 | 0.5 |
+| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_nonadditive_k2_omega0_mu3` | Nonadditive | 2 | 0 | 3 | 0.5 |
+| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_nonadditive_k2_omega1_mu0` | Nonadditive | 2 | 1 | 0 | 0.5 |
+| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_nonadditive_k2_omega1_mu3` | Nonadditive | 2 | 1 | 3 | 0.5 |
+| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_nonadditive_k4_omega0_mu0` | Nonadditive | 4 | 0 | 0 | 1.0 |
+| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_nonadditive_k4_omega0_mu3` | Nonadditive | 4 | 0 | 3 | 1.0 |
+| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_nonadditive_k4_omega1_mu0` | Nonadditive | 4 | 1 | 0 | 1.0 |
+| `iv-athey-tibshirani-wager-2019-compliance-v1` | `source_nonadditive_k4_omega1_mu3` | Nonadditive | 4 | 1 | 3 | 1.0 |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Conditional LATE: $`\theta=E[Y(1)-Y(0)\mid A(1)>A(0),X=x^*]=\tau(x^*)`$. Equivalently the conditional Wald ratio at the specified query; equality to CATE is special to this effect model.
+- **Estimand.** Conditional LATE: $`\theta=E[Y(1)-Y(0)\mid A(1)\gt A(0),X=x^*]=\tau(x^*)`$. Equivalently the conditional Wald ratio at the specified query; equality to CATE is special to this effect model.
 - **Truth check.** Normal symmetry gives $E[Q\mid X]=1/2$, so the reduced-form difference is $\tau(X)/2$ and first stage is 1/2. Additive k=2/4 truth is 1/1.75; nonadditive k=2/4 truth is 0.5/1, independently of omega and c. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
 
 ## Benchmark comparison

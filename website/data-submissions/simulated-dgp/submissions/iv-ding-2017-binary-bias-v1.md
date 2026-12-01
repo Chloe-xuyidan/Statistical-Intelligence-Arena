@@ -58,23 +58,17 @@ Y(a)&=1\{\epsilon_Y\lt r_{a,X_{\rm latent}}\},\quad Y=Y(A),\\
 | $p,r$ | Treatment and outcome probability matrices | Row indices z/a and column index u are 0 then 1; numeric matrices in scenario table below. |
 | $\delta_u,\tau_u,\theta$ | Compliance probability, stratum effect and LATE | Formulas above; all first-stage denominators positive. |
 
-| Scenario suffix | p (rows z=0,1) | r (rows a=0,1) |
-| --- | --- | --- |
-| case1 | [[.1,.2],[.6,.8]] | [[.01,.02],[.06,.08]] |
-| case2 | [[.1,.3],[.2,.3]] | [[.01,.03],[.02,.03]] |
-| case3 | [[.1,.4],[.4,.5]] | [[.01,.04],[.04,.04]] |
+The three settings vary the treatment and outcome probability matrices. Both matrices order columns by the latent covariate values 0 and 1.
 
-The following table preserves all original scenario identifiers and their submitted reference values; the truth calculation below explains their interpretation.
-
-| Legacy record | Scenario | Reference value |
-| --- | --- | --- |
-| `iv-ding-2017-binary-bias-v1` | `source_table1_case1` | 0.05545454545454545 |
-| `iv-ding-2017-binary-bias-v1` | `source_table1_case2` | 0.01 |
-| `iv-ding-2017-binary-bias-v1` | `source_table1_case3` | 0.022500000000000003 |
+| Legacy record | Scenario | Treatment probabilities $p$ (rows $z=0,1$) | Outcome probabilities $r$ (rows $a=0,1$) | Reference value |
+| --- | --- | --- | --- | --- |
+| `iv-ding-2017-binary-bias-v1` | `source_table1_case1` | [[0.1, 0.2], [0.6, 0.8]] | [[0.01, 0.02], [0.06, 0.08]] | 0.05545454545454545 |
+| `iv-ding-2017-binary-bias-v1` | `source_table1_case2` | [[0.1, 0.3], [0.2, 0.3]] | [[0.01, 0.03], [0.02, 0.03]] | 0.01 |
+| `iv-ding-2017-binary-bias-v1` | `source_table1_case3` | [[0.1, 0.4], [0.4, 0.5]] | [[0.01, 0.04], [0.04, 0.04]] | 0.022500000000000003 |
 
 ## Data-generating process and estimand
 
-- **Estimand.** LATE: $\theta=E[Y(1)-Y(0)\mid A(1)>A(0)]$, a binary risk difference among compliers. The source population ATE is a distinct audit quantity.
+- **Estimand.** LATE: $\theta=E[Y(1)-Y(0)\mid A(1)\gt A(0)]$, a binary risk difference among compliers. The source population ATE is a distinct audit quantity.
 - **Truth check.** Enumerate u=0,1. Cases 1,2,3 give first stages .55,.05,.20 and reduced forms .0305,.0005,.0045; LATE is 61/1100, 1/100, 9/400. Their population ATEs are .055,.005,.015, respectively. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
 
 ## Benchmark comparison

@@ -29,7 +29,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** One row per individual with real-valued columns Z1, P and Y exported by the legacy generator. In this proposal, A denotes the source column P; this is a notation mapping only. X_latent and the disturbances remain internal. Methods receive only observed columns, their roles and the intervention levels; no true structural response or latent variable is supplied as an input column.
-- **Draw order and scenarios.** Independently draw Z1, X_latent and the two disturbances, then compute A and Y. Preserve the single `code_scale_alpha06_raw` scenario. All coefficients are fixed across datasets; there is no sample normalization. The covariance between treatment and structural outcome error is induced by their shared X_latent.
+- **Draw order and scenarios.** Independently draw Z1, X_latent and the two disturbances, then compute A and Y. The single `code_scale_alpha06_raw` setting fixes the first-stage instrument coefficient at 0.6. Intervention levels 0 and 0.5 specify the contrast for scoring. All coefficients are fixed across datasets; there is no sample normalization. The covariance between treatment and structural outcome error is induced by their shared X_latent.
 
 ### Structural equations
 

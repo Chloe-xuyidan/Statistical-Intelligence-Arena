@@ -64,22 +64,22 @@ Y(0)&=B,\quad Y(1)=1+B,\quad Y=Y(A),\qquad\lambda_{11}\in\{0.5,0.75,1,1.25\}.
 | $\epsilon_0,\epsilon_1,\epsilon_Y,K_{11},K_{00}$ | Unit innovations | Mutually independent, independent of X and instrument innovation; Normal and Poisson laws above. |
 | $A(0),A^*(1),A(1),S$ | Potential treatment and latent stratum | Max coupling enforces no defiers; S not exported. |
 | $B,Y(a),\lambda_{11}$ | Baseline potential outcome, potential responses and scenario parameter | B shared by both responses; lambda00=.5; all four lambda11 values retained. |
-| $\theta$ | LATE | E[Y(1)-Y(0) given A(1)>A(0)]=1. |
+| $\theta$ | LATE | E[Y(1)-Y(0) given A(1)\gt A(0)]=1. |
 
 
 
-The following table preserves all original scenario identifiers and their submitted reference values; the truth calculation below explains their interpretation.
+These four values set the Poisson shift in the baseline outcome of always-takers, for whom A(0)=1. The treatment contrast adds the same unit shift in all four scenarios.
 
-| Legacy record | Scenario | Reference value |
-| --- | --- | --- |
-| `iv-qiu-2021-principal-stratum-poisson-v1` | `source_lambda11_0p5` | 1.0 |
-| `iv-qiu-2021-principal-stratum-poisson-v1` | `source_lambda11_0p75` | 1.0 |
-| `iv-qiu-2021-principal-stratum-poisson-v1` | `source_lambda11_1` | 1.0 |
-| `iv-qiu-2021-principal-stratum-poisson-v1` | `source_lambda11_1p25` | 1.0 |
+| Legacy record | Scenario | Always-taker Poisson parameter $\lambda_{11}$ | Reference value |
+| --- | --- | --- | --- |
+| `iv-qiu-2021-principal-stratum-poisson-v1` | `source_lambda11_0p5` | 0.5 | 1.0 |
+| `iv-qiu-2021-principal-stratum-poisson-v1` | `source_lambda11_0p75` | 0.75 | 1.0 |
+| `iv-qiu-2021-principal-stratum-poisson-v1` | `source_lambda11_1` | 1 | 1.0 |
+| `iv-qiu-2021-principal-stratum-poisson-v1` | `source_lambda11_1p25` | 1.25 | 1.0 |
 
 ## Data-generating process and estimand
 
-- **Estimand.** LATE: $\theta=E[Y(1)-Y(0)\mid A(1)>A(0)]=1$. The conditional complier effect is also 1 at every X in this selected no-interaction design.
+- **Estimand.** LATE: $\theta=E[Y(1)-Y(0)\mid A(1)\gt A(0)]=1$. The conditional complier effect is also 1 at every X in this selected no-interaction design.
 - **Truth check.** The Gaussian and stratum-specific Poisson terms are exactly shared across potentials and cancel, leaving Y(1)-Y(0)=1. Conditional instrument independence and positive complier probability yield conditional Wald ratio 1. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
 
 ## Benchmark comparison

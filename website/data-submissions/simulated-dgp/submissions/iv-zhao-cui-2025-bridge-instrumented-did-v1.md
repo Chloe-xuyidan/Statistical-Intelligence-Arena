@@ -49,7 +49,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Columns X1,X2,T,Z,A,Y form one observed-period subject record. U_T, counterfactual periods and CATE labels are withheld. Baseline dimension is 2 and effective dimension is 2. Treatment-by-covariate and time-by-covariate terms are explicit; the logistic link is nonlinear. Actual available columns: `X1`, `X2`, `T`, `Z`, `A`, `Y`. All methods receive the same observed table; no oracle nuisance values or potential outcomes.
-- **Draw order and scenarios.** Draw independent X,T,Z, bridge confounder and noises per row, then A,Y. The sole `source_fixed` config uses query=[0,0] and effect_scale=10. The source law is retained but the fixed-query CATE is a contributor-selected target instead of the paper's policy objective. All roots declared independent above are mutually independent; dependence within a row arises exactly through the parent equations. Unless a conditional law is stated, root draws are independent. No interference, cluster dependence or unreported repeated measurements are added.
+- **Draw order and scenarios.** Draw independent X,T,Z, bridge confounder and noises per row, then A,Y. The sole `source_fixed` config uses the source effect scale 10 in the response equation. The contributor-selected query (0,0) is used only to score the CATE. All roots declared independent above are mutually independent; dependence within a row arises exactly through the parent equations. Unless a conditional law is stated, root draws are independent. No interference, cluster dependence or unreported repeated measurements are added.
 
 ### Structural equations
 

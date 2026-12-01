@@ -66,16 +66,18 @@ Normal second arguments are variances. All root noises and SNPs are mutually ind
 | 3 | 10 | 90 | 0 |
 | 4 | 10 | 0 | 90 |
 
-| Legacy record | Scenario | Reference slope |
-| --- | --- | --- |
-| `iv-ye-2024-genius-heteroskedastic-v1` | `setting1_new_draw` | 0.4 |
-| `iv-ye-2024-genius-heteroskedastic-v1` | `setting2_new_draw` | 0.4 |
-| `iv-ye-2024-genius-heteroskedastic-v1` | `setting3_new_draw` | 0.4 |
-| `iv-ye-2024-genius-heteroskedastic-v1` | `setting4_new_draw` | 0.4 |
-| `iv-ye-2024-genius-heteroskedastic-v1-conflict-8dd1770580` | `setting1_valid` | 0.4 |
-| `iv-ye-2024-genius-heteroskedastic-v1-conflict-8dd1770580` | `setting2_mixed40` | 0.4 |
-| `iv-ye-2024-genius-heteroskedastic-v1-conflict-8dd1770580` | `setting3_inside90` | 0.4 |
-| `iv-ye-2024-genius-heteroskedastic-v1-conflict-8dd1770580` | `setting4_correlated90` | 0.4 |
+Each row selects the coefficient vectors from its linked legacy record and the type counts from the source setting above. All eight rows share slope 0.4.
+
+| Legacy record | Scenario | Source setting | Reference slope |
+| --- | --- | --- | --- |
+| `iv-ye-2024-genius-heteroskedastic-v1` | `setting1_new_draw` | 1 | 0.4 |
+| `iv-ye-2024-genius-heteroskedastic-v1` | `setting2_new_draw` | 2 | 0.4 |
+| `iv-ye-2024-genius-heteroskedastic-v1` | `setting3_new_draw` | 3 | 0.4 |
+| `iv-ye-2024-genius-heteroskedastic-v1` | `setting4_new_draw` | 4 | 0.4 |
+| `iv-ye-2024-genius-heteroskedastic-v1-conflict-8dd1770580` | `setting1_valid` | 1 | 0.4 |
+| `iv-ye-2024-genius-heteroskedastic-v1-conflict-8dd1770580` | `setting2_mixed40` | 2 | 0.4 |
+| `iv-ye-2024-genius-heteroskedastic-v1-conflict-8dd1770580` | `setting3_inside90` | 3 | 0.4 |
+| `iv-ye-2024-genius-heteroskedastic-v1-conflict-8dd1770580` | `setting4_correlated90` | 4 | 0.4 |
 
 ## Data-generating process and estimand
 

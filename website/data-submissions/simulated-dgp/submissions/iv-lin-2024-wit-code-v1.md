@@ -61,12 +61,12 @@ A&=Z^\top\gamma+X_{\rm latent},\quad Y=A+Z^\top\alpha+0.6X_{\rm latent}+0.8\epsi
 
 
 
-The following table preserves all original scenario identifiers and their submitted reference values; the truth calculation below explains their interpretation.
+The scenarios change the first-stage coefficient on every instrument. They share the same direct-effect coefficients, covariance structure and target slope.
 
-| Legacy record | Scenario | Reference value |
-| --- | --- | --- |
-| `iv-lin-2024-wit-code-v1` | `code_case_2` | 1.0 |
-| `iv-lin-2024-wit-code-v1` | `code_case_1` | 1.0 |
+| Legacy record | Scenario | Common first-stage coefficient $\gamma_j$ | Reference value |
+| --- | --- | --- | --- |
+| `iv-lin-2024-wit-code-v1` | `code_case_2` | 0.15 | 1.0 |
+| `iv-lin-2024-wit-code-v1` | `code_case_1` | 0.4 | 1.0 |
 
 ## Data-generating process and estimand
 

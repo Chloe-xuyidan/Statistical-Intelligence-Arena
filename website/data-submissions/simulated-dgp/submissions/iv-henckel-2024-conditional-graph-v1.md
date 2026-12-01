@@ -101,12 +101,12 @@ Y&=b_{Y,A}A+b_{Y,M}M+b_{Y,X_C}X_C+b_{Y,X_{\rm latent2}}X_{\rm latent2}+\epsilon_
 
 The following table preserves all original scenario identifiers and their submitted reference values; the truth calculation below explains their interpretation.
 
-| Legacy record | Scenario | Reference value |
-| --- | --- | --- |
-| `iv-henckel-2024-conditional-graph-v1` | `frozen_gaussian` | -0.018451871582129575 |
-| `iv-henckel-2024-conditional-graph-v1` | `frozen_uniform` | -0.018451871582129575 |
-| `iv-henckel-2024-g1-sem-v1` | `G1_gaussian_new_draw` | 0.7324265699272281 |
-| `iv-henckel-2024-g1-sem-v1` | `G1_uniform_new_draw` | 0.7324265699272281 |
+| Legacy record | Scenario | Coefficient and variance column above | Disturbance family | Reference value |
+| --- | --- | --- | --- | --- |
+| `iv-henckel-2024-conditional-graph-v1` | `frozen_gaussian` | conditional-graph frozen draw | gaussian | -0.018451871582129575 |
+| `iv-henckel-2024-conditional-graph-v1` | `frozen_uniform` | conditional-graph frozen draw | uniform | -0.018451871582129575 |
+| `iv-henckel-2024-g1-sem-v1` | `G1_gaussian_new_draw` | g1-sem new draw | gaussian | 0.7324265699272281 |
+| `iv-henckel-2024-g1-sem-v1` | `G1_uniform_new_draw` | g1-sem new draw | uniform | 0.7324265699272281 |
 
 ## Data-generating process and estimand
 

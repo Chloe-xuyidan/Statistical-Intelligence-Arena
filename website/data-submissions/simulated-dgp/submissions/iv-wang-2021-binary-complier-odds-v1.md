@@ -69,7 +69,7 @@ p_1&=(n_*(1-q),n_*q,a_*(1-q)+c(1-f_1),a_*q+cf_1),\\
 
 
 
-The following table preserves all original scenario identifiers and their submitted reference values; the truth calculation below explains their interpretation.
+Both archives implement the conditional law above. The `binary-late` archive stores four identical nuisance coefficient pairs, each (-0.4, 0.8). The `binary-complier-odds` archive stores this pair once. Both use the same covariate support and target coefficient.
 
 | Legacy record | Scenario | Reference value |
 | --- | --- | --- |

@@ -75,6 +75,8 @@ All coefficient draws are independent across nodes and coefficient types before 
 | $w_i,K,p_k$ | Own-compliance weight, neighbor count and its mass | DGP1: K~Binomial(2L,.4), p_k=binom(2L,k)(.4)^k(.6)^(2L-k), w_i=sum from k=0 to 2L of p_k*1{gamma0i+k<0<=gamma0i+k+1}. DGP2: w_i=1{gamma0i<0<=gamma0i+1}. |
 | $Y_i(z,Z_{-i}),A_i(z,Z_{-i}),\theta$ | Encouragement interventions and ratio | Toggle only node i encouragement to z, hold other assignments fixed, average over independent Bernoulli(.4) Z_-i. Formula below. |
 
+Increasing L from 2 to 3 adds two neighbors per node. In DGP1 this changes the first-stage exposure to neighbors’ encouragements. In DGP2 it changes the outcome’s exposure to neighbors’ treatments, while the direct ratio is shared by both L values.
+
 | Legacy scenario | DGP | L | Reference direct ratio |
 | --- | --- | --- | --- |
 | `DGP1_L2_new_draw` | 1 | 2 | 1.5004749754609084 |
