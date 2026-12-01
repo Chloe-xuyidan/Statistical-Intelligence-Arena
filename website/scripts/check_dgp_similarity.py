@@ -1,4 +1,4 @@
-"""Advisory Markdown DGP comparisons. Never execute or evaluate proposal content."""
+"""Review shared source identifiers; never execute or rewrite proposal contents."""
 from __future__ import annotations
 
 import argparse
@@ -9,242 +9,153 @@ import os
 from pathlib import Path
 import re
 from urllib.parse import quote
-from build_proposal_catalog import REF, plain
-from dgp_sources import compare_sources
-from dgp_mechanisms import analyze, compare_mechanisms
 from urllib.request import Request, build_opener
 
+from build_proposal_catalog import REF, plain
+from dgp_sources import analyze_sources, compare_sources
 from check_data_contribution import (
-    HEADING, MAX_API_BYTES, MAX_MARKDOWN_BYTES, NoRedirects, ValidationError,
-    markdown_items, object_sha, read_git_markdown, repository_name,
+    FENCE, HEADING, MAX_API_BYTES, NoRedirects, ValidationError,
+    object_sha, read_git_markdown, repository_name,
 )
 
 DIRECTORY = 'website/data-submissions/simulated-dgp/submissions'
+# Keep the marker so existing bot comments are updated in place.
 MARKER = '<!-- simulated-dgp-similarity-report -->'
-CORE = ('Population and sampling', 'Variables and observed input', 'Draw order and scenarios',
-        'Variables and causal structure', 'Assumptions', 'Structural equations')
-FIELD = re.compile(r'^\s*-\s+\*\*([^*]+?)\.\*\*\s*(.*)$')
-TOKEN = re.compile(r'\\[A-Za-z]+|[A-Za-z]+|\d+(?:\.\d+)?|[^\s]')
-NUMBER = r'[+-]?\d+(?:\.\d+)?'
-
-
-def normalize(text):
-    text = re.sub(r'\\(?:begin|end)\{(?:aligned|align\*?|equation\*?)\}', '', text)
-    text = re.sub(r'\\(?:left|right)\b|\\[,;! ]', '', text)
-    text = text.replace(r'\dfrac', r'\frac').replace(r'\tfrac', r'\frac')
-    text = re.sub(r'([_^])\{([A-Za-z0-9])\}', r'\1\2', text)
-    return ' '.join(TOKEN.findall(text.replace('&', '').replace('\\\\', ' ')))
+SECTION = 'Variables and data-generating process'
+MAX_DETAILS = 3
+MAX_SECTION_CHARS = 12000
+MAX_COMMENT_CHARS = 55000
+FIELD = re.compile(r'^\s*[-*]\s+\*\*([^*]+?)\.\*\*\s*(.*)$')
 
 
 @dataclass
 class Proposal:
     path: str
     fields: dict
-    equations: str
-    lines: dict
-    warnings: list
+    section: str
+    section_line: int
+    section_closed: bool = True
 
-    @property
-    def core(self):
-        return tuple(normalize(self.fields.get(key, '')) for key in CORE)
+
+def visible_lines(text):
+    """Index visible text without treating fenced/math/comment headings as structure.
+
+    Only this parsing view is filtered. The displayed section is sliced directly
+    from the untouched original string, including all Markdown delimiters.
+    """
+    filtered = re.sub(r'<!--.*?(?:-->|\Z)',
+                      lambda m: re.sub(r'[^\r\n]', ' ', m[0]), text, flags=re.S)
+    visible, fence = [], ''
+    for index, line in enumerate(filtered.splitlines()):
+        marker = FENCE.fullmatch(line)
+        if fence == '$$':
+            if line.rstrip().endswith('$$'):
+                fence = ''
+        elif fence:
+            if marker and marker[1].startswith(fence) and not marker[2].strip():
+                fence = ''
+        elif marker:
+            fence = marker[1]
+        elif re.match(r' {0,3}\$\$', line):
+            if not line.strip()[2:].endswith('$$'):
+                fence = '$$'
+        else:
+            visible.append((index, line))
+    return visible, not fence
 
 
 def extract(text, path):
-    original_lines = text.splitlines()
-    text = re.sub(r'<!--.*?(?:-->|\Z)', lambda m: '\n' * m[0].count('\n'), text, flags=re.S)
-    fields, locations, equations, warnings = {}, {}, [], []
-    active = None
-    structural = False
-    math_scopes = []
-    scope = {"name": "shared", "text": [], "equations": []}
-    try:
-        for kind, value in markdown_items(text.splitlines()):
-            if kind == 'text' and (heading := HEADING.fullmatch(value)):
-                level, title = heading.groups()
-                if structural and re.fullmatch(r'(?:Scenario|Setting)\s+[A-Za-z0-9_-]+', title, re.I):
-                    math_scopes.append(scope)
-                    scope = {'name': title, 'text': [], 'equations': []}
-                    active = 'Structural equations'
-                    continue
-                if len(level) <= 3:
-                    structural = title == 'Structural equations'
-                    active = 'Structural equations' if structural else None
-                continue
-            if kind == 'text' and not structural and (field := FIELD.match(value)):
-                active = field[1]
-                if active in fields:
-                    warnings.append('Repeated field: ' + active)
-                fields.setdefault(active, [])
-                fields[active].append(field[2])
-            elif active and kind in ('text', 'math'):
-                fields.setdefault(active, []).append(value)
-            if structural and kind in ('text', 'math'):
-                scope['text'].append(value)
-            if structural and kind == 'math':
-                equations.append(value)
-                scope['equations'].append(value)
-    except ValidationError as error:
-        warnings.append(str(error))
-    for key in CORE:
-        if not fields.get(key):
-            warnings.append('Missing comparison content: ' + key)
-    if not equations:
-        warnings.append('No supported display-math block in Structural equations.')
-    for i, line in enumerate(text.splitlines(), 1):
-        for key in (*CORE, 'Estimand', 'Motivation and references', 'Question and intended use', 'Behavior under test'):
-            if f'**{key}.**' in line or line.strip() == '### ' + key:
-                locations.setdefault(key, i)
-    fields = {k: '\n'.join(v).strip() for k, v in fields.items()}
-    if math_scopes:
-        math_scopes.append(scope)
-        fields['_math_scopes'] = math_scopes
-    fields['_references'] = {plain(m[1]).casefold(): m[2] for line in original_lines if (m := REF.match(line))}
-    return Proposal(path, fields,
-                    '\n'.join(equations), locations, warnings)
-
-
-def family_view(proposal):
-    """Only mask explicitly declared simple sample-size/seed or positive scale assignments.
-
-    This is deliberately a small recognizer, not a general LaTeX algebra parser.
-    Unsupported inline coefficients and irrelevant-dimension claims remain literal.
-    """
-    fields = dict(proposal.fields)
-    changes = {}
-    table = proposal.fields.get('Structural equations', '')
-    for row in table.splitlines():
-        cells = row.strip().strip('|').split('|') if row.lstrip().startswith('|') else []
-        if len(cells) != 3:
+    lines = text.splitlines(keepends=True)
+    visible, closed = visible_lines(text)
+    fields, references = {}, {}
+    current = active = None
+    start = end = None
+    for index, line in visible:
+        if ref := REF.fullmatch(line):
+            references[plain(ref[1]).casefold()] = ref[2]
             continue
-        symbol, role, setting = (c.strip().strip('$').strip() for c in cells)
-        if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', symbol):
+        if heading := HEADING.fullmatch(line):
+            level, title = heading.groups()
+            active = None
+            title = re.sub(r'\s+#+$', '', title)
+            if len(level) <= 2:
+                if start is not None and end is None:
+                    end = index
+                if len(level) == 2 and title == SECTION and start is None:
+                    start = index
+                current, active = title if len(level) == 2 else None, None
             continue
-        assignment = re.fullmatch(re.escape(symbol) + r'\s*=\s*(' + NUMBER + r')', setting)
-        if not assignment:
-            continue
-        value = assignment[1]
-        sampling = role.lower() in ('sample size', 'random seed', 'seed')
-        scale = role.lower() in ('effect scale', 'effect strength', 'effect amplitude')
-        if not sampling and not scale:
-            continue
-        if scale:
-            # Zero/sign changes and structural uses need human assessment.
-            if float(value) <= 0 or re.search(r'\^\{?' + re.escape(symbol) + r'\b|\\(?:cases|mathbf|mathbb)', proposal.equations):
-                continue
-            uses = re.findall(r'(?<![A-Za-z])' + re.escape(symbol) + r'(?![A-Za-z0-9_])([^\n]{0,8})', proposal.equations)
-            if not uses or any(not re.match(r'\s*(?:=|\\[,; ]|\*|[A-Za-z(])', tail) for tail in uses):
-                continue
-        pattern = re.compile(r'(?<![A-Za-z0-9_])' + re.escape(symbol) + r'\s*=\s*' + re.escape(value) + r'(?![\d.])')
-        for key in fields.keys() & set(CORE):
-            fields[key] = pattern.sub(symbol + '=PARAMETER', fields[key])
-        changes[symbol] = value
-    return tuple(normalize(fields.get(k, '')) for k in CORE), changes
-
-
-def shingles(text):
-    tokens = normalize(text).split()
-    return set(zip(tokens, tokens[1:], tokens[2:]))
-
-
-def overlap(a, b):
-    return len(a & b) / len(a | b) if a | b else 0.0
-
-
-def compare(a, b):
-    complete = not a.warnings and not b.warnings
-    av, ap = family_view(a)
-    bv, bp = family_view(b)
-    differences = [k for k, x, y in zip(CORE, a.core, b.core) if x != y]
-    if complete and a.core == b.core:
-        category = 'Suspected duplicate: core definition text matches'
-    elif complete and av == bv and ap.keys() == bp.keys() and ap != bp:
-        category = 'Possible variant of the same mechanism family'
-    else:
-        category = 'Partial similarity / reference candidate — manual comparison needed'
-    return dict(proposal=b, category=category, differences=differences,
-                parameters={k: (ap[k], bp[k]) for k in ap.keys() & bp.keys() if ap[k] != bp[k]},
-                formula_score=overlap(shingles(a.equations), shingles(b.equations)),
-                description_score=overlap(shingles(a.fields.get('Behavior under test', '').lower()),
-                                          shingles(b.fields.get('Behavior under test', '').lower())))
+        if field := FIELD.fullmatch(line):
+            active = field[1]
+            allowed = ((current == 'Study design and data source' and active == 'Motivation and references') or
+                       (current == 'Materials and access' and active == 'Public materials'))
+            active = active if allowed else None
+            if active:
+                fields.setdefault(active, []).append(field[2])
+        elif active:
+            fields[active].append(line)
+    fields = {k: '\n'.join(v) for k, v in fields.items()}
+    fields['_references'] = references
+    section = ''.join(lines[start:end]) if start is not None else ''
+    return Proposal(path, fields, section, start + 1 if start is not None else 1,
+                    closed if end is None else True)
 
 
 def safe(text):
-    return html.escape(text, quote=False).replace('@', '&#64;').replace('`', '&#96;').replace('[', '&#91;').replace(']', '&#93;')
+    """Escape generated metadata only. Never pass the original DGP through this."""
+    return (html.escape(text, quote=False).replace('@', '&#64;').replace('`', '&#96;')
+            .replace('[', '&#91;').replace(']', '&#93;').replace('|', '&#124;'))
 
 
-def link(proposal, repository, sha, key='Structural equations'):
+def section_url(proposal, repository, sha):
+    return f'https://github.com/{repository}/blob/{sha}/{quote(proposal.path)}#L{proposal.section_line}'
+
+
+def link(proposal, repository, sha):
     label = safe(Path(proposal.path).name)
-    if not repository:
-        return label
-    return f'[{label}](https://github.com/{repository}/blob/{sha}/{quote(proposal.path)}#L{proposal.lines.get(key, 1)})'
+    return f'[{label}]({section_url(proposal, repository, sha)})' if repository else label
 
 
-def report(candidate, corpus, repository='', head='local', base='local'):
-    comparisons = []
-    candidate_mechanism = analyze(candidate)
-    for other in corpus:
-        if other.path == candidate.path:
-            continue
-        result = compare(candidate, other)
-        result['source'] = compare_sources(candidate, other)
-        result['mechanism'] = compare_mechanisms(candidate_mechanism, analyze(other))
-        comparisons.append(result)
-    matches = [r for r in comparisons if r['source']['candidate'] or r['mechanism']['candidate']
-               or not r['category'].startswith('Partial')]
-    matches.sort(key=lambda r: (-bool(r['mechanism']['candidate']), -bool(r['source']['locations']),
-                               -bool(r['source']['candidate']), r['proposal'].path))
-    out = [MARKER, '### DGP similarity review', '',
+def report(candidate, corpus, repository='', head='local', base='local', include_details=True):
+    others = [p for p in corpus if p.path != candidate.path]
+    matches = [(p, compare_sources(candidate, p)['identifiers']) for p in others]
+    matches = [(p, identifiers) for p, identifiers in matches if identifiers]
+    matches.sort(key=lambda r: (not any(k.startswith(('doi:', 'arxiv:')) for k in r[1]), r[0].path))
+    out = [MARKER, '### DGP source review', '',
            f'Proposal: {link(candidate, repository, head)}',
            f'Checked PR commit: `{head}` · Compared against main: `{base}`',
-           f'Compared proposals: {len(comparisons)}', '',
-           f'Candidates requiring review: **{len(matches)}**. All candidate links are listed below.', '',
-           'Four layers: source identifiers; explicit title clues; source-location clues; source-independent mechanisms.',
-           'Advisory only. Citation matches do not establish identical DGPs; unknown conditions are not matches.', '']
+           f'Compared proposals: {len(others)}', '',
+           'Shared sources identify review candidates; they do not establish duplicate DGPs.', '',
+           '#### 1. Proposals sharing a source', '']
+    if not analyze_sources(candidate)['ids']:
+        out += ['No comparable source identifier found in the proposed submission. Reviewer follow-up is needed.', '']
+    elif not matches:
+        out += ['No same-source candidates found in the inspected main revision.', '']
+    if matches:
+        out += ['| Candidate proposal | Shared source |', '| --- | --- |']
+        for other, identifiers in matches:
+            out.append('| ' + link(other, repository, base) + ' | ' + safe('; '.join(identifiers)) + ' |')
+    out += ['', '#### 2. Candidate generation definitions', '']
     if not matches:
-        out += ['No match detected within the stated corpus and supported rules. This does not establish uniqueness.', '']
-    if not any(not r['category'].startswith('Partial') for r in matches):
-        out += ['No strong match detected. Partial evidence and parsing coverage still require review.', '']
-    out += ['| Existing proposal | Source evidence | Location evidence | Mechanism evidence |',
-            '| --- | --- | --- | --- |']
-    for r in matches:
-        source, mechanism = r['source'], r['mechanism']
-        evidence = source['identifiers'] + ['Title clue: ' + x for x in source['titles']]
-        me = mechanism['evidence'] or ([r['category']] if not r['category'].startswith('Partial') else ['No supported mechanism match'])
-        out.append('| ' + ' | '.join([link(r['proposal'], repository, base),
-                   safe('; '.join(evidence) or 'No source match detected').replace('|', '&#124;'),
-                   safe(source['location_status'] + (': ' + ', '.join(source['locations']) if source['locations'] else '')),
-                   safe('; '.join(me)).replace('|', '&#124;')]) + ' |')
-    # Whole excerpts only; never cut a formula/table in the middle.
-    detail_budget = 35000
-    for r in matches[:3]:
-        other, mechanism = r['proposal'], r['mechanism']
-        out += ['', '<details><summary>Evidence: ' + safe(Path(other.path).name) + '</summary>', '',
-                r['category'], '', '**Component comparison**', '',
-                '| Component | Result | Evidence / limitation |', '| --- | --- | --- |']
-        for component in mechanism['components']:
-            out.append('| ' + ' | '.join(safe(str(component[k])).replace('|', '&#124;') for k in ('name','status','detail')) + ' |')
-        out += ['', 'Source versions (proposed / existing): ' + safe(str(r['source']['versions'])), '',
-                '**Original proposal excerpts — Structural definition differences and context**', '']
-        for key in ('Motivation and references', 'Structural equations', 'Population and sampling',
-                    'Variables and causal structure', 'Assumptions', 'Draw order and scenarios',
-                    'Question and intended use', 'Behavior under test', 'Estimand'):
-            pair = []
-            for p, sha, label in ((candidate, head, 'Proposed'), (other, base, 'Existing')):
-                raw = p.fields.get(key, '')
-                pair += [f'{label} — {safe(key)}: {link(p, repository, sha, key)}',
-                         '<pre>' + safe(raw or 'Not specified') + '</pre>']
-            excerpt = '\n\n'.join(pair)
-            if len(excerpt) <= detail_budget:
-                out += [excerpt]
-                detail_budget -= len(excerpt)
+        out.append('No candidate generation definitions to display.')
+    else:
+        shown = min(MAX_DETAILS, len(matches)) if include_details else 0
+        out += [f'Showing generation definitions for {shown} of {len(matches)} candidates. All candidates are linked above.', '']
+        if not include_details:
+            out.append('Inline definitions omitted for comment length; use the original proposal links above.')
+        for other, _ in matches[:shown]:
+            out += ['<details>', '<summary>' + safe(Path(other.path).name) + ' — ' + SECTION + '</summary>', '',
+                    f'[View original section]({section_url(other, repository, base)})' if repository else 'View original section: ' + safe(other.path), '']
+            if not other.section:
+                out.append('The requested section was not found; use the original proposal link.')
+            elif len(other.section) > MAX_SECTION_CHARS:
+                out.append('The complete section is too long to embed; use View original section. No partial excerpt is shown.')
+            elif not other.section_closed:
+                out.append('The section contains an unclosed Markdown block; use View original section.')
             else:
-                out += [f'{safe(key)}: complete excerpt omitted for comment length; use the proposal links above.']
-        out += ['</details>']
-    if len(matches) > 3:
-        out += ['', f'Detailed excerpts shown for 3 of {len(matches)} candidates. Every remaining candidate is linked in the table.']
-    out += ['', 'Only merged proposals at the stated main revision were compared. No domain/source filter is used for mechanism comparisons. '
-            'Unknown or unsupported expressions are not evidence of uniqueness. General algebraic equivalence and arbitrary variable renaming are not resolved. '
-            'Reviewers decide whether candidates are duplicates, family variants or distinct mechanisms.']
+                # Keep every character, fence, equation, table and blank line.
+                out.append(other.section)
+            out += ['', '</details>', '']
     return '\n'.join(out)
 
 
@@ -305,11 +216,7 @@ def publish(api, repo, number, head, body):
     current = api(f'repos/{repo}/pulls/{number}')
     if current['state'] != 'open' or current['head']['sha'] != head:
         raise ValidationError('PR changed or closed; refusing to publish an obsolete result.')
-    # Preserve every proposal's candidate table. Remove only whole detail blocks.
-    if len(body) > 55000:
-        body = re.sub(r'<details>.*?</details>', '', body, flags=re.S)
-        body += '\n\nDetailed excerpts omitted for comment length. See the complete report in the Actions run summary.'
-    if len(body) > 55000:
+    if len(body) > MAX_COMMENT_CHARS:
         raise ValidationError('Candidate tables exceed the single-comment size limit; full report is in the Actions summary.')
     if existing:
         api(f'repos/{repo}/issues/comments/{existing["id"]}', 'PATCH', {'body': body})
@@ -335,16 +242,18 @@ def run_pr(api, repo, number, summary, expected_head=None):
         selected = [f for f in files if f['filename'].startswith(DIRECTORY + '/') and
                     f['filename'].endswith('.md') and f['status'] in ('added', 'modified', 'renamed')]
         corpus = baseline(api, repo, base) if selected else []
-        reports = []
+        reports, compact_reports = [], []
         for file in selected:
             candidate = extract(read_git_markdown(api, repo, head, file).decode('utf-8-sig'), file['filename'])
             others = [p for p in corpus if p.path not in (file['filename'], file.get('previous_filename'))]
             reports.append(report(candidate, others, repo, head, base))
+            compact_reports.append(report(candidate, others, repo, head, base, include_details=False))
         body = '\n\n---\n\n'.join(reports) if reports else MARKER + '\nNo added or modified simulated DGP proposal to compare.'
         Path(summary).write_text(body, encoding='utf-8')
-        publish(api, repo, number, head, body)
+        comment = body if len(body) <= MAX_COMMENT_CHARS else '\n\n---\n\n'.join(compact_reports)
+        publish(api, repo, number, head, comment)
     except Exception:
-        failure = MARKER + f'\n### DGP similarity review\n\nCheck failed for PR commit `{head}`. No duplicate conclusion is available. See the Actions run logs.'
+        failure = MARKER + f'\n### DGP source review\n\nCheck failed for PR commit `{head}`. No duplicate conclusion is available. See the Actions run logs.'
         previous = Path(summary).read_text(encoding='utf-8') if Path(summary).exists() else ''
         Path(summary).write_text(previous + '\n\n' + failure, encoding='utf-8')
         try:
@@ -364,8 +273,8 @@ def main():
     if args.local_file:
         if not args.submissions.is_dir():
             parser.error('--submissions must be an existing proposal directory')
-        corpus = [extract(p.read_text(encoding='utf-8-sig'), str(p.resolve())) for p in sorted(args.submissions.glob('*.md'))]
-        body = report(extract(args.local_file.read_text(encoding='utf-8-sig'), str(args.local_file.resolve())), corpus)
+        corpus = [extract(p.read_bytes().decode('utf-8-sig'), str(p.resolve())) for p in sorted(args.submissions.glob('*.md'))]
+        body = report(extract(args.local_file.read_bytes().decode('utf-8-sig'), str(args.local_file.resolve())), corpus)
         if args.output:
             args.output.write_text(body, encoding='utf-8')
         else:
