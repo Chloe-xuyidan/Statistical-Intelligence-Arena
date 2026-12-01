@@ -65,20 +65,20 @@ Y&=\beta X_{\mathrm{latent}}+\sigma_Y\epsilon_Y.
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $X_{\mathrm{latent}},\delta_0$ | Latent SNP-exposure association and point mass at zero | Source gamma; iid spike-normal draw for each SNP row. Never exported. This is not a baseline covariate. |
-| $A,A_{\mathrm{selection}},Y$ | Observed association estimates from three independent samples | Columns `gamma_hat,gamma_selection,Gamma_hat`, respectively. A is not a patient-level treatment, Y not a patient outcome. |
-| $\sigma_A,\sigma_{\rm sel},\sigma_Y$ | Known association-estimation SDs | Observed constant columns `gamma_se,gamma_selection_se,Gamma_se`; positive square roots of the displayed variances. |
-| $\epsilon_A,\epsilon_Y,\epsilon_{\rm sel}$ | Measurement disturbances | Mutually independent standard normals, independent of latent SNP association and between rows; separate GWAS samples. |
-| $\beta$ | Common association/causal slope parameter | .4; source no-pleiotropy relation connects underlying outcome and exposure associations. |
-| $n_G,p_{\rm ref},s_{\rm ref}$ | Reference GWAS size and instrument/signal counts | 10000,2000,200, fixed calibration numbers. Requested n is the number of SNP records, not n_G and not p_ref. |
-| $h^2,q,\tau^2$ | Heritability calibration, signal fraction and nonzero coefficient variance | .1,.1,.001; source-inspired superpopulation adaptation, not a frozen finite vector with exactly s_ref nonzero entries. |
-| $v_U,v_Y$ | Population variance calibration constants | .54,1.492; used for constant SE approximation, not subject-level variables being sampled here. |
-| $\theta$ | Registered scalar target | $\theta=\beta=.4$, the common slope for a unit change of the underlying exposure under the source IV interpretation. Within the summary model it equals $E[AY]/E[A^2-\sigma_A^2]$; it is not a do-effect of A=gamma_hat. |
+| $`X_{\mathrm{latent}},\delta_0`$ | Latent SNP-exposure association and point mass at zero | Source gamma; iid spike-normal draw for each SNP row. Never exported. This is not a baseline covariate. |
+| $`A,A_{\mathrm{selection}},Y`$ | Observed association estimates from three independent samples | Columns `gamma_hat,gamma_selection,Gamma_hat`, respectively. A is not a patient-level treatment, Y not a patient outcome. |
+| $`\sigma_A,\sigma_{\rm sel},\sigma_Y`$ | Known association-estimation SDs | Observed constant columns `gamma_se,gamma_selection_se,Gamma_se`; positive square roots of the displayed variances. |
+| $`\epsilon_A,\epsilon_Y,\epsilon_{\rm sel}`$ | Measurement disturbances | Mutually independent standard normals, independent of latent SNP association and between rows; separate GWAS samples. |
+| $`\beta`$ | Common association/causal slope parameter | .4; source no-pleiotropy relation connects underlying outcome and exposure associations. |
+| $`n_G,p_{\rm ref},s_{\rm ref}`$ | Reference GWAS size and instrument/signal counts | 10000,2000,200, fixed calibration numbers. Requested n is the number of SNP records, not n_G and not p_ref. |
+| $`h^2,q,\tau^2`$ | Heritability calibration, signal fraction and nonzero coefficient variance | .1,.1,.001; source-inspired superpopulation adaptation, not a frozen finite vector with exactly s_ref nonzero entries. |
+| $`v_U,v_Y`$ | Population variance calibration constants | .54,1.492; used for constant SE approximation, not subject-level variables being sampled here. |
+| $`\theta`$ | Registered scalar target | $`\theta=\beta=.4`$, the common slope for a unit change of the underlying exposure under the source IV interpretation. Within the summary model it equals $`E[AY]/E[A^2-\sigma_A^2]`$; it is not a do-effect of $`A`$ (the column `gamma_hat`). |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Summary-data Mendelian randomization (MR) common exposure-effect slope. $\theta=\beta=.4$, the common slope for a unit change of the underlying exposure under the source IV interpretation. Within the summary model it equals $E[AY]/E[A^2-\sigma_A^2]$; it is not a do-effect of A=gamma_hat.
-- **Truth check.** E[latent association squared]=q*tau^2=.0001. Independent centered measurement errors imply E[AY]=beta*.0001 and E[A^2-sigma_A^2]=.0001, so the ratio is .4. Independent Gaussian quadrature integrates the latent mixture and both errors; null beta and naive-IVW attenuation (.1333333) are checked. It does not validate original GWAS SE estimation or the unimplemented author Case4 experiment.
+- **Estimand.** Summary-data Mendelian randomization (MR) common exposure-effect slope. $`\theta=\beta=.4`$, the common slope for a unit change of the underlying exposure under the source IV interpretation. Within the summary model it equals $`E[AY]/E[A^2-\sigma_A^2]`$; it is not a do-effect of $`A`$ (the column `gamma_hat`).
+- **Truth check.** $`E[X_{\mathrm{latent}}^2]=q\tau^2=0.0001`$. Independent centered measurement errors imply $`E[AY]=0.0001\beta`$ and $`E[A^2-\sigma_A^2]=0.0001`$, so the ratio is .4. Independent Gaussian quadrature integrates the latent mixture and both errors; null beta and naive-IVW attenuation (.1333333) are checked. It does not validate original GWAS SE estimation or the unimplemented author Case4 experiment.
 
 ## Benchmark comparison
 

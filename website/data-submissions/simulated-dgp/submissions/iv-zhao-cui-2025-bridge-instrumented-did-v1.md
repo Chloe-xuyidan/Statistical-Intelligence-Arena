@@ -44,21 +44,23 @@ flowchart LR
     A --> Y
 ```
 
-- **Assumptions.** Use consistency, no interference, source instrumented-DiD exogeneity/parallel-association restrictions, a treatment effect stable over time, and a nonzero difference in first stages. The direct 20Z term violates conventional exclusion but cancels in the difference over time of Z-outcome contrasts. The union DAG has both covariates as treatment parents: one coefficient vanishes in each period, as stated explicitly in the equations.
+- **Assumptions.** Use consistency, no interference, source instrumented-DiD exogeneity/parallel-association restrictions, a treatment effect stable over time, and a nonzero difference in first stages. The direct $`20Z`$ term violates conventional exclusion but cancels in the difference over time of Z-outcome contrasts. The union DAG has both covariates as treatment parents: one coefficient vanishes in each period, as stated explicitly in the equations.
 
 ## Variables and data-generating process
 
 - **Variables and observed input.** Columns X1,X2,T,Z,A,Y form one observed-period subject record. U_T, counterfactual periods and CATE labels are withheld. Baseline dimension is 2 and effective dimension is 2. Treatment-by-covariate and time-by-covariate terms are explicit; the logistic link is nonlinear. Actual available columns: `X1`, `X2`, `T`, `Z`, `A`, `Y`. All methods receive the same observed table; no oracle nuisance values or potential outcomes.
-- **Draw order and scenarios.** Draw independent X,T,Z, bridge confounder and noises per row, then A,Y. The sole `source_fixed` config uses query=[0,0] and effect_scale=10. The source law is retained but the fixed-query CATE is a contributor-selected target instead of the paper's policy objective. All roots declared independent above are mutually independent; dependence within a row arises exactly through the parent equations. Unless a conditional law is stated, root draws are independent. No interference, cluster dependence or unreported repeated measurements are added.
+- **Draw order and scenarios.** Draw independent X,T,Z, bridge confounder and noises per row, then A,Y. The sole `source_fixed` config uses the source effect scale 10 in the response equation. The contributor-selected query (0,0) is used only to score the CATE. All roots declared independent above are mutually independent; dependence within a row arises exactly through the parent equations. Unless a conditional law is stated, root draws are independent. No interference, cluster dependence or unreported repeated measurements are added.
 
 ### Structural equations
 
 - **Structural parents.** `X_1 -> A, X_2 -> A, X_latent -> A, T -> A, Z -> A, X_1 -> Y, X_2 -> Y, X_latent -> Y, T -> Y, Z -> Y, A -> Y`
 
 ```math
-X_1,X_2\sim N(0,1),\quad T,Z\sim\mathrm{Bernoulli}(1/2),\quad
-X_{\mathrm{latent}}\sim f_U(u)=\{2\pi\cosh(u/2)\}^{-1},\quad
-\epsilon_A\sim\mathrm{Uniform}(0,1),\quad\epsilon_Y\sim N(0,1).
+\begin{aligned}
+&X_1,X_2\sim N(0,1),\quad T,Z\sim\mathrm{Bernoulli}(1/2),\quad\\
+&X_{\mathrm{latent}}\sim f_U(u)=\{2\pi\cosh(u/2)\}^{-1},\quad\\
+&\epsilon_A\sim\mathrm{Uniform}(0,1),\quad\epsilon_Y\sim N(0,1).
+\end{aligned}
 ```
 
 ```math
@@ -74,23 +76,23 @@ Y&=\mu_T(A,Z,X_{\mathrm{latent}},X)+\epsilon_Y,\qquad X=(X_1,X_2).
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $X,X_1,X_2,x,x_1,x_2$ | Observed baseline vector and arguments | Columns `X1,X2`; independent standard normals; total/effective dimension 2/2. Lowercase denotes a fixed value. |
-| $T,t$ | Observed period and its index | Column `T`; 0 or 1, sampled independently with equal probabilities. One observed period per row. |
-| $Z,z$ | Observed candidate instrument and argument | Column `Z`; binary randomized with probability .5; direct outcome coefficient 20. |
-| $X_{\mathrm{latent}},u,f_U$ | Unobserved selected-period bridge variable and density | Source $U_T$ has density shown on the real line, bridge parameter .5; independent of T,X,Z; one fresh selected-period draw per row. |
-| $A,a,Y$ | Observed treatment, its argument, and outcome | Columns `A,Y`; binary and continuous. |
-| $\eta_0,\eta_1$ | Treatment linear predictors | Fully substituted period-specific formulas above; X2 is absent at t=0, X1 absent at t=1. |
-| $b_0,b_1,\tau,\mu_t$ | Baseline and treatment/outcome functions | Explicit formulas above; treatment coefficient function $\tau$ is common over time. |
-| $\epsilon_A,\epsilon_Y$ | Unit disturbances | Independent uniform(0,1) and N(0,1); independent of all roots and between rows. |
-| $\mathrm{expit},\mathbf{1}$ | Logistic link and event indicator | $\mathrm{expit}(v)=1/(1+e^{-v})$; indicator is 1 for a true event. |
-| $x^*$ | Contributor-selected query | $(0,0)$, fixed across tables; not a policy-learning target. |
+| $`X,X_1,X_2,x,x_1,x_2`$ | Observed baseline vector and arguments | Columns `X1,X2`; independent standard normals; total/effective dimension 2/2. Lowercase denotes a fixed value. |
+| $`T,t`$ | Observed period and its index | Column `T`; 0 or 1, sampled independently with equal probabilities. One observed period per row. |
+| $`Z,z`$ | Observed candidate instrument and argument | Column `Z`; binary randomized with probability .5; direct outcome coefficient 20. |
+| $`X_{\mathrm{latent}},u,f_U`$ | Unobserved selected-period bridge variable and density | Source $`U_T`$ has density shown on the real line, bridge parameter .5; independent of T,X,Z; one fresh selected-period draw per row. |
+| $`A,a,Y`$ | Observed treatment, its argument, and outcome | Columns `A,Y`; binary and continuous. |
+| $`\eta_0,\eta_1`$ | Treatment linear predictors | Fully substituted period-specific formulas above; X2 is absent at $`t=0`$, X1 absent at $`t=1`$. |
+| $`b_0,b_1,\tau,\mu_t`$ | Baseline and treatment/outcome functions | Explicit formulas above; treatment coefficient function $`\tau`$ is common over time. |
+| $`\epsilon_A,\epsilon_Y`$ | Unit disturbances | Independent uniform(0,1) and $`N(0,1)`$; independent of all roots and between rows. |
+| $`\mathrm{expit},\mathbf{1}`$ | Logistic link and event indicator | $`\mathrm{expit}(v)=1/(1+e^{-v})`$; indicator is 1 for a true event. |
+| $`x^*`$ | Contributor-selected query | $`(0,0)`$, fixed across tables; not a policy-learning target. |
 | Numeric coefficients | Fixed scenario values | All source numbers are substituted above, including outcome scale 10, latent coefficient 5 and direct Z coefficient 20. |
-| $\theta$ | Registered scalar target | $\theta=E\{Y_t(1)-Y_t(0)\mid X=x^*\}=\tau(0,0)=-5$ for either t=0 or 1. The intervention is treatment 0 to 1 at a fixed period, not a period-1 versus period-0 contrast. |
+| $`\theta`$ | Registered scalar target | $`\theta=E\{Y_t(1)-Y_t(0)\mid X=x^*\}=\tau(0,0)=-5`$ for either $`t\in\{0,1\}`$. The intervention is treatment 0 to 1 at a fixed period, not a period-1 versus period-0 contrast. |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Conditional average treatment effect (CATE) at a fixed query. $\theta=E\{Y_t(1)-Y_t(0)\mid X=x^*\}=\tau(0,0)=-5$ for either t=0 or 1. The intervention is treatment 0 to 1 at a fixed period, not a period-1 versus period-0 contrast.
-- **Truth check.** Subtracting the two treatment-specific outcome means gives tau(x). Independent numerical integration over the bridge distribution verifies that the time difference of reduced-form Z contrasts divided by the time difference of first stages gives -5 at x*. It also checks the normalized bridge density. The deterministic formula has zero numerical integration error; the verification quadrature is an additional diagnostic, not an identification proof.
+- **Estimand.** Conditional average treatment effect (CATE) at a fixed query. $`\theta=E\{Y_t(1)-Y_t(0)\mid X=x^*\}=\tau(0,0)=-5`$ for either $`t\in\{0,1\}`$. The intervention is treatment 0 to 1 at a fixed period, not a period-1 versus period-0 contrast.
+- **Truth check.** Subtracting the two treatment-specific outcome means gives $`\tau(x)`$. Independent numerical integration over the bridge distribution verifies that the time difference of reduced-form Z contrasts divided by the time difference of first stages gives -5 at $`x^*`$. It also checks the normalized bridge density. The deterministic formula has zero numerical integration error; the verification quadrature is an additional diagnostic, not an identification proof.
 
 ## Benchmark comparison
 
