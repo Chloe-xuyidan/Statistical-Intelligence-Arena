@@ -2,12 +2,14 @@
 
 ## Research question
 
+- **Primary domain.** `semi_supervised`
+- **Keywords.** Nonlinearity; U-statistics; Equicorrelated covariates; Oscillatory response
 - **Question and intended use.** Estimate the degree-2 U-statistic functional $`\psi = (\mathbb{E}[Y])^2 = \mathbb{E}[Y_i Y_j]`$ ($`i \neq j`$) $= 0.25$ and construct a nominal 95% confidence interval from $`n_{\mathrm{L}} = 500`$ labeled and $`n_{\mathrm{U}} = 10,000`$ unlabeled observations when the conditional mean contains oscillatory sine components in two of four equicorrelated covariates. This design is proposed as an evaluation benchmark candidate for semi-supervised U-statistic inference at a regular (non-degenerate) mean $\mu = 0.5$.
 - **Behavior under test.** The signal terms $`\sin(5X_1) + \sin(3X_2)`$ contribute substantially larger variance than the residual noise ($`\sigma^2 = 0.09`$), yet integrate to zero by Gaussian symmetry. Standard supervised U-statistics ignore the $20\times$ larger unlabeled covariate sample, whereas semi-supervised U-statistics can harness nonparametric regression predictions over the unlabeled cohort to achieve major variance reductions—provided they accurately capture oscillatory nonlinearities without overfitting. (Because $\mu = 0.5 \neq 0$, this single setting evaluates regular semi-supervised efficiency rather than degeneracy adaptation at $\mu = 0$.)
 
 ## Study design and data source
 
-- **Motivation and references.** Kim, Wasserman, Balakrishnan and Neykov (2025), *Semi-supervised U-statistics*, *The Annals of Statistics* 53(6), 2488–2515, [DOI](https://doi.org/10.1214/25-AOS2550), verified from the author manuscript [arXiv:2402.18921v2](https://arxiv.org/html/2402.18921v2), Sections 2, 7.2, and 8.2 (Model 2, Figure 2 right panel at $\mathbb{E}[Y] = 0.5$, pp. 25–26). The equicorrelated 4-dimensional Gaussian covariate distribution ($`\rho = 0.7`$), oscillatory regression model $`0.5 + \sin(5X_1) + \sin(3X_2) + 0.3\epsilon`$, and cohort counts $`n_{\mathrm{L}} = 500`$, $`n_{\mathrm{U}} = 10,000`$ follow Section 8.2 verbatim. Adaptations store missing responses as finite placeholder `0` (serialized as float `0.0`) in `Y_obs` paired with `R`, add pointwise 95% interval coverage alongside the paper's MSE ratio comparison, and preserve proportionate allocation at off-design sample sizes (with $n = 1$ retaining one unlabeled row for generator contract completeness only).
+- **Motivation and references.** Kim, Wasserman, Balakrishnan and Neykov (2025), [Semi-supervised U-statistics](https://doi.org/10.1214/25-AOS2550), *The Annals of Statistics* 53(6), 2488–2515, verified from the author manuscript [arXiv:2402.18921v2](https://arxiv.org/html/2402.18921v2), Sections 2, 7.2, and 8.2 (Model 2, Figure 2 right panel at $\mathbb{E}[Y] = 0.5$, pp. 25–26). The equicorrelated 4-dimensional Gaussian covariate distribution ($`\rho = 0.7`$), oscillatory regression model $`0.5 + \sin(5X_1) + \sin(3X_2) + 0.3\epsilon`$, and cohort counts $`n_{\mathrm{L}} = 500`$, $`n_{\mathrm{U}} = 10,000`$ follow Section 8.2 verbatim. Adaptations store missing responses as finite placeholder `0` (serialized as float `0.0`) in `Y_obs` paired with `R`, add pointwise 95% interval coverage alongside the paper's MSE ratio comparison, and preserve proportionate allocation at off-design sample sizes (with $n = 1$ retaining one unlabeled row for generator contract completeness only).
 - **Population and sampling.** Units are $n = 10,500$ i.i.d. draws from the identical joint population $(X, Y)$, with the first $`n_{\mathrm{L}} = 500`$ rows deterministically labeled ($`R_i = 1`$) and the remaining $`n_{\mathrm{U}} = 10,000`$ rows unlabeled ($`R_i = 0`$).
 
 ## DAG and identification
@@ -56,7 +58,7 @@ All $n = 10,500$ rows are i.i.d. draws from the identical joint population $(X, 
 
 ## Data-generating process and estimand
 
-- **Estimand.** The scalar target is the squared marginal response mean $`\psi = (\mathbb{E}[Y])^2 = \mathbb{E}[Y_i Y_j]`$ ($`i \neq j`$) $= 0.25$ in squared response units.
+- **Estimand.** Squared population outcome mean. Degree-2 U-statistic functional $`\psi = (\mathbb{E}[Y])^2 = \mathbb{E}[Y_i Y_j]`$ ($`i \neq j`$) $= 0.25$ in squared response units.
 - **Truth check.** Because $`X_{i1}`$ and $`X_{i2}`$ are centered Gaussians, the odd functions $`\sin(5X_{i1})`$ and $`\sin(3X_{i2})`$ have exact expectation zero, yielding $\mathbb{E}[Y] = 0.5$ and $\psi = 0.25$. Independent verification in `verify.py` integrates both sine expectations via Gaussian quadrature, confirming $\psi = 0.25$ within $10^{-12}$, checks reflection invariance, and verifies the empirical residual variance ($`0.09`$), labeled outcome moments, and cohort masking.
 
 ## Benchmark comparison
