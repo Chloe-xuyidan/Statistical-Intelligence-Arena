@@ -28,7 +28,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Supply one complete observation per row with columns `X`, `Y`. Provide the target query to every estimator. Random innovations and the reference value are reserved for scoring or generation.
-- **Draw order and scenarios.** Draw a uniform predictor, then draw the common conditional Gamma variable. Apply the shift for the selected setting to every row. Evaluate the same probability at X=5.5 in each setting.
+- **Draw order and scenarios.** Draw a uniform predictor, then draw the common conditional Gamma variable. Apply the shift for the selected setting to every row. Evaluate the same probability at $`X=5.5`$ in each setting.
 
 ### Structural equations
 
@@ -43,7 +43,7 @@ Y&=G+d_s(X),\qquad d_1(x)=0,\quad d_2(x)=10\mathbf1\{x\ge5\},\quad d_3(x)=-2\mat
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $`X,G`$ | Predictor and latent positive response | Gamma arguments give shape and scale in that order. Redraw the zero-probability endpoint X=0. |
+| $`X,G`$ | Predictor and latent positive response | Gamma arguments give shape and scale in that order. Redraw the zero-probability endpoint $`X=0`$. |
 | $`d_s,Y`$ | Shift and observed response | In scenario order the conditional support closures are $`[d_s(x),\infty)`$. |
 
 ## Data-generating process and estimand
@@ -60,7 +60,7 @@ Y&=G+d_s(X),\qquad d_1(x)=0,\quad d_2(x)=10\mathbf1\{x\ge5\},\quad d_3(x)=-2\mat
 ## Benchmark comparison
 
 - **Output and comparator.** Return one scalar per requested query. Estimate the CDF by the fraction of neighboring responses at or below the threshold. Use the nearest $`k=\lceil\sqrt n\rceil`$ rows in Euclidean distance on the supplied predictor columns, breaking distance ties by input row order.
-- **Scoring and replication.** Attempt 200 replicates per scenario and sample size (2,400 tables total). Number the 12 scenario–size combinations from zero in scenario order, then ascending sample size. For combination $`c`$ and replicate $`r=0,\ldots,199`$, use seed $`100000+1000c+r`$. Give all methods the same replicate data. For each scenario and size, report bias and RMSE over successful outputs and the failure count out of 200. Count missing or nonfinite outputs and probabilities outside [0, 1] as failures. Leave error undefined when all attempts fail. Report each setting separately.
+- **Scoring and replication.** Attempt 200 replicates per scenario and sample size (2,400 tables total). Number the 12 scenario–size combinations from zero in scenario order, then ascending sample size. For combination $`c`$ and replicate $`r=0,\ldots,199`$, use seed $`100000+1000c+r`$. Give all methods the same replicate data. For each scenario and size, report bias and RMSE over successful outputs and the failure count out of 200. Count missing or nonfinite outputs and probabilities outside $`[0,1]`$ as failures. Leave error undefined when all attempts fail. Report each setting separately.
 
 ## Materials and access
 

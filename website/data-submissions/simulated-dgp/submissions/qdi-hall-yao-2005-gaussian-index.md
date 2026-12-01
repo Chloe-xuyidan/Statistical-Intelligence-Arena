@@ -45,7 +45,7 @@ X_1,\ldots,X_4,\epsilon\overset{\mathrm{iid}}{\sim}N(0,1),\quad L=(X_1+2X_2+3X_4
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $`X_j,L`$ | Predictors and Gaussian index | The four weights are proportional to (1, 2, 0, 3). |
+| $`X_j,L`$ | Predictors and Gaussian index | The four weights are proportional to $`(1,2,0,3)`$. |
 | $`\epsilon,Y`$ | Innovation and response | Draw a fresh standard normal innovation independently of the predictors in each row. |
 | $`\Phi,z_\tau`$ | Normal CDF and quantile | $`z_\tau=\Phi^{-1}(\tau)`$ for the standard normal law. |
 

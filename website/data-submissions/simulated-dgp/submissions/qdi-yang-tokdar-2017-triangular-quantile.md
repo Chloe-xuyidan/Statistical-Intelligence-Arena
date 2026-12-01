@@ -43,7 +43,7 @@ s&=X_1+X_2,\quad a=(1-s)/3,\quad b=(2+s)/3,\qquad Y=aZ+b(1+Z/5).
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $`X`$ | Joint predictor | Sample two independent uniforms u,v on (0,1). When u+v exceeds 1, replace them by 1−u,1−v. Return (−1+3v,1+u−2v). |
+| $`X`$ | Joint predictor | Sample two independent uniforms $`u,v`$ on $`(0,1)`$. When $`u+v\gt1`$, replace them by $`1-u,1-v`$. Return $`(-1+3v,1+u-2v)`$. |
 | $`s,a,b`$ | Index and interpolation weights | The index ranges from 0 to 1. The weights sum to one. |
 | $`Z,Y`$ | Shared Gaussian rank and response | Conditional mean is $`b`$ and standard deviation $`a+b/5`$. |
 | $`\Phi,z_\tau`$ | Normal CDF and quantile | $`z_\tau=\Phi^{-1}(\tau)`$ for the standard normal law. |

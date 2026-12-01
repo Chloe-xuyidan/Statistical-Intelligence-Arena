@@ -51,7 +51,7 @@ g_4(v)&=\begin{cases}(v-2)/3+\log 3&v\le2,\\ \log v&v\gt2.\end{cases}
 ## Data-generating process and estimand
 
 - **Estimand.** Conditional quantile. $`Q_\tau(x_0)=\inf\{y:\Pr(Y\le y\mid X=x_0)\ge\tau\}`$. Use $`x_0=0.5`$ and $`\tau=0.5`$.
-- **Truth check.** Softplus and cubic preserve order. The square has positive median $`1/8`$ because the zero atom has probability below 1/2 there. For the printed log law, $`q=\log 3-1/2\lt\log 2`$. Only the left branch contributes at q and its preimage is $`V\le0.5`$, with probability one half.
+- **Truth check.** Softplus and cubic preserve order. The square has positive median $`1/8`$ because the zero atom has probability below $`\tfrac12`$ there. For the printed log law, $`q=\log 3-1/2\lt\log 2`$. Only the left branch contributes at q and its preimage is $`V\le0.5`$, with probability one half.
 
 | Scenario | Training predictor support | Noise SD | Response transformation | Population reference |
 | --- | --- | --- | --- | ---: |
