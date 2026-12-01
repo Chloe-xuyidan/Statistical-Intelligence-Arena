@@ -9,7 +9,7 @@
 
 ## Study design and data source
 
-- **Motivation and references.** Zhao and Cui (2025), [A semiparametric instrumented difference-in-differences approach to policy learning](https://doi.org/10.1093/biomet/asaf043), `6 and the [authors’ simulation](https://github.com/panzhaooo/policy-learning-instrumented-DiD/blob/11f92f2c29316810531935985a981b567b8abab5/simulation/main.R). The simulation laws match the main design. The scalar target is the population mean of the conditional effect used in the policy problem.
+- **Motivation and references.** Zhao and Cui (2025), [A semiparametric instrumented difference-in-differences approach to policy learning](https://doi.org/10.1093/biomet/asaf043), Section 6, and the [authors’ simulation](https://github.com/panzhaooo/policy-learning-instrumented-DiD/blob/11f92f2c29316810531935985a981b567b8abab5/simulation/main.R). The simulation laws match the main design. The scalar target is the population mean of the conditional effect used in the policy problem.
 - **Population and sampling.** Draw independent individuals and retain one time period for each. The main design uses 5,000 rows. The second configuration uses 1,000 rows from the same law.
 
 ## DAG and identification
@@ -56,7 +56,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Supply `X1`, `X2`, `Z`, `T`, `A` and `Y`. The estimator sees only the period indexed by `T` for each individual.
-- **Draw order and scenarios.** Draw the covariates, instrument, time and two independent bridge variables. Draw the two treatments conditionally independently, then draw the outcome errors and retain the observed period. The two generators use Python and NumPy random-number streams respectively.
+- **Draw order and scenarios.** Draw covariates, instrument, time and two independent bridge variables. Draw the two treatments conditionally independently, then draw the independent outcome errors and retain the observed period. Both configurations use the same coefficients and distributions below and target the population ATE of −5. The Python generator uses `section6_main` at 5,000 rows. The NumPy generator uses `source_section6_ate_target` at 1,000 rows.
 
 ### Structural equations
 
@@ -95,7 +95,7 @@ A=(1-T)A_0+TA_1,\qquad Y=(1-T)Y_0+TY_1.
 ## Benchmark comparison
 
 - **Output and comparator.** Compare an instrumented DiD estimator based on the integrated conditional Wald contrast with the same ratio computed from unadjusted observed cell means. The adjusted method fits outcome and treatment regressions given instrument, time and covariates, forms the two trend contrasts and averages their ratio over observed covariates.
-- **Scoring and replication.** Use 1,000 proposed replicate tables per setting and identical inputs across methods. Report bias and RMSE among finite point estimates and the fraction of all attempts with a missing or invalid estimate. For 95% intervals, report coverage and length among valid intervals along with the interval failure fraction.
+- **Scoring and replication.** Use 1,000 proposed replicate tables at each of the two row counts and identical inputs across methods. Report bias and RMSE among finite point estimates and the fraction of all attempts with a missing or invalid estimate. For 95% intervals, report coverage and length among valid intervals along with the interval failure fraction.
 
 ## Materials and access
 

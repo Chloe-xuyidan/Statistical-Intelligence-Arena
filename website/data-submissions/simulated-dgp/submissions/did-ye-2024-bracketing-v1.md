@@ -34,7 +34,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** The two-setting generator supplies `G` (0, 1, 2 for groups a, b and treated) and `Y1` through `Y4`. The Case II code generator stores `C` (0 for treated, 1 for b, 2 for a), a binary treated indicator `G` and the same four outcomes as `Y_pre001` and `Y_post001` through `Y_post003`. Recode the group and outcomes before comparison.
-- **Draw order and scenarios.** Allocate groups, select a mean profile, and draw the four independent Gaussian innovations per row. Add the treatment shift in treated rows after period 1. The Case II code generator fixes the row count to 1,000 and places independent Gaussian cells in wide rows by within-group ordinal.
+- **Draw order and scenarios.** For each setting below, allocate the 1,000 rows to groups a, b and treated in counts of 200, 500 and 300. Draw four independent standard normal innovations per row and apply the common treatment shifts after period 1. The author-code implementation of Setting II generates cells by group and period and packs them into wide rows by within-group ordinal.
 
 ### Structural equations
 
@@ -51,10 +51,10 @@ Y_{it}=\mu_{G_i,t}+A_{it}\delta_t+\epsilon_{it},\qquad
 \end{aligned}
 ```
 
-| Setting | Untreated means, group a | Untreated means, group b | Untreated means, treated group |
+| Setting and configuration | Untreated means, group a | Untreated means, group b | Untreated means, treated group |
 | --- | --- | --- | --- |
-| I | (10, 11, 9, 8) | (4, 5, 3, 2) | (3, 4, 2, 1) |
-| II | (10, 11, 10, 11) | (4, 6, 2, 3) | (3, 4, 0, 1) |
+| I, `case1_parallel` | (10, 11, 9, 8) | (4, 5, 3, 2) | (3, 4, 2, 1) |
+| II, `case2_partial` and author-code `baseline` | (10, 11, 10, 11) | (4, 6, 2, 3) | (3, 4, 0, 1) |
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
@@ -66,12 +66,12 @@ Y_{it}=\mu_{G_i,t}+A_{it}\delta_t+\epsilon_{it},\qquad
 ## Data-generating process and estimand
 
 - **Estimand.** ATT. $`\mathbb E[Y_{i4}(1)-Y_{i4}(0)\mid G_i=\mathrm{trt}]`$ in outcome units at period 4.
-- **Truth check.** The shift between the two treated-group potential outcome means is $`\delta_4=1`$ in both settings. The code-only Case II defines this contrast through the population means.
+- **Truth check.** The shift between the two treated-group potential outcome means is $`\delta_4=1`$ in both settings. The author-code implementation also uses the Setting II means and the same period-4 contrast.
 
 ## Benchmark comparison
 
 - **Output and comparator.** Compare last-period ATT interval estimation with the reference bracketing method and ordinary DiD using each control group. All methods receive the same group indicator and four outcomes.
-- **Scoring and replication.** Use 1,000 proposed replicates per setting with 1,000 rows each. Report 95% coverage and mean interval length for valid intervals, and separately report failed or missing intervals over all attempts. For the ordinary DiD point estimates also report bias and RMSE among finite estimates.
+- **Scoring and replication.** Use 1,000 proposed replicates per mean profile with 1,000 rows each. Either implementation of Setting II supplies the same observed-data law. Report 95% coverage and mean interval length for valid intervals, and separately report failed or missing intervals over all attempts. For the ordinary DiD point estimates also report bias and RMSE among finite estimates.
 
 ## Materials and access
 
