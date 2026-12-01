@@ -10,7 +10,7 @@
 ## Study design and data source
 
 - **Motivation and references.** Lei, L., and Ding, P. (2021). Regression adjustment in completely randomized experiments with a diverging number of covariates. Biometrika, 108(4), 815–828. DOI 10.1093/biomet/asaa103. The leverage construction is Eq. (16) in §4.4 and Figure 2, with the projection argument in supplementary §C.2, PDF p. 44. Section 4 gives the simulation setup. Draw one fresh finite population per table and perform one complete assignment on it. The source repeats assignments within each fixed population. Use 45 columns as in the 2,000-unit gamma-one-half scenario and hold this dimension fixed for alternate smoke sizes. [Regression adjustment in completely randomized experiments with a diverging number of covariates](https://doi.org/10.1093/biomet/asaa103) · [Simulation equations](https://arxiv.org/pdf/1806.07585#page=10)
-- **Population and sampling.** A table is a realized finite population. Raw features have independent Student t draws, but centering and the leverage residual couple units through the full design matrix. The fraction treated is one fifth. Use n=2,000 and p=45 for the source scenario.
+- **Population and sampling.** A table is a realized finite population. Raw features have independent Student t draws, but centering and the leverage residual couple units through the full design matrix. The fraction treated is one fifth. Use $`n=2,000`$ and $`p=45`$ for the source scenario.
 
 ## DAG and identification
 

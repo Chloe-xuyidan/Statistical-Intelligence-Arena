@@ -9,8 +9,8 @@
 
 ## Study design and data source
 
-- **Motivation and references.** [Shujie Ma, Liping Zhu, Zhiwei Zhang, Chih-Ling Tsai and Raymond J. Carroll (2019). A robust and efficient approach to causal inference based on sparse sufficient dimension reduction. The Annals of Statistics 47(3):1505–1535. DOI 10.1214/18-AOS1722](https://doi.org/10.1214/18-AOS1722). Inherited locator: Section 7.2, PDF p.14 / journal p.1518, unnumbered Models 1 and 2 and shared X/noise paragraph; Section 7.3 PDF p.17 / journal p.1521 confirms ATE=1; collected Model 1. The selected configuration is retained from the archived implementation; deviations are described below.
-- **Population and sampling.** independent individual; Independent individuals; AR(1) Gaussian covariance within each individual. Outcome errors and treatment randomization use independent local draws. Scenario settings are preserved below. A proposed n=128 smoke check is distinct from the cited paper sample sizes and estimator experiments.
+- **Motivation and references.** [Shujie Ma, Liping Zhu, Zhiwei Zhang, Chih-Ling Tsai and Raymond J. Carroll (2019). A robust and efficient approach to causal inference based on sparse sufficient dimension reduction. The Annals of Statistics 47(3):1505–1535. DOI 10.1214/18-AOS1722](https://doi.org/10.1214/18-AOS1722). Inherited locator: Section 7.2, PDF p.14 / journal p.1518, unnumbered Models 1 and 2 and shared X/noise paragraph; Section 7.3 PDF p.17 / journal p.1521 confirms $`\mathrm{ATE}=1`$; collected Model 1. The selected configuration is retained from the archived implementation; deviations are described below.
+- **Population and sampling.** independent individual; Independent individuals; AR(1) Gaussian covariance within each individual. Outcome errors and treatment randomization use independent local draws. Scenario settings are preserved below. A proposed $`n=128`$ smoke check is distinct from the cited paper sample sizes and estimator experiments.
 - **Source adaptations.** Rename source treatment D or W to A; observed conditional law unchanged. Independent Python/NumPy implementation; no source estimator fitting or reported performance tables are reproduced.
 
 ## DAG and identification
@@ -58,39 +58,35 @@ Y=A+X_{1}^{2}+X_{2}^{2}+\varepsilon
 \varepsilon\sim \mathcal{N}(0,1)
 ```
 
-The following inherited equations and conditions are retained explicitly, including prose that is not represented by a display-math block:
-
-- X~N_20(0,Sigma), Sigma[j,k]=0.5**abs(j-k); independent individuals.
-- p(X)=expit((X1+X2)*(X3+1)/2); A|X~Bernoulli(p).
-- Y=A+X1**2+X2**2+epsilon; epsilon~N(0,1), independent across individuals and of X/assignment randomness.
+Individuals are sampled independently. The outcome noise is independent of covariates and assignment randomness.
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| i,n | Individual index and table size | i=1,...,n; independent rows under the declared factorization. |
-| A,W,a,Y | Treatment aliases, intervention and observed outcome | A=W when the source uses W for treatment; a in {0,1}; Y is the outcome under assigned treatment. |
-| exp,log,expit | Functions | Natural exponential/logarithm; expit(z)=1/(1+exp(-z)). |
-| X_j,j,Sigma | Observed Gaussian coordinates and covariance | j=1,...,20; X~N_20(0,Sigma); Sigma_jk=0.5^\|j-k\|. |
-| p(X),mu_a(X) | Propensity and arm mean | p=expit((X1+X2)(X3+1)/2); mu_a=a+X1^2+X2^2. |
-| epsilon | Outcome noise | Independent N(0,1); Y=mu_A(X)+epsilon. |
+| $`i,n`$ | Individual index and table size | $i=1,\ldots,n$; independent rows under the declared factorization. |
+| $`A,W,a,Y`$ | Treatment aliases, intervention and observed outcome | $A=W$ when the source uses $W$ for treatment. The binary intervention is $`a\in\{0,1\}`$, and $Y$ is the response under the assigned treatment. |
+| $`\exp,\log,\mathrm{expit}`$ | Functions | Natural exponential and logarithm, and $`\mathrm{expit}(z)=1/(1+\exp(-z))`$. |
+| $`X_j,j,\Sigma`$ | Observed Gaussian coordinates and covariance | $j=1,\ldots,20$, $X\sim N_{20}(0,\Sigma)$ and $\Sigma_{jk}=0.5^{\lvert j-k\rvert}$. |
+| $`p(X),\mu_a(X)`$ | Propensity and arm mean | $`p(X)=\mathrm{expit}((X_1+X_2)(X_3+1)/2)`$ and $\mu_a(X)=a+X_1^2+X_2^2$. |
+| $`\epsilon`$ | Outcome noise | Independent $N(0,1)$, with $Y=\mu_A(X)+\epsilon$. |
 | `dimension` | Fixed scenario parameter | 20 |
 | `rho` | Fixed scenario parameter | 0.5 |
 | `noise_sd` | Fixed scenario parameter | 1.0 |
 | `treatment_effect` | Fixed scenario parameter | 1.0 |
 | `propensity_scale` | Fixed scenario parameter | 0.5 |
 
-Scenario dictionaries (inherited public settings, not newly chosen parameters):
+### Scenario settings
 
-- `original`: {"dimension": 20, "rho": 0.5, "noise_sd": 1.0, "treatment_effect": 1.0, "propensity_scale": 0.5}. Truth: 1.0. The conditional arm contrast is exactly 1 for every covariate value; integrating over the full AR(1) Gaussian population leaves population ATE=1.
+The fixed settings above define scenario `original`.
 
 ## Data-generating process and estimand
 
-- **Estimand.** ATE: $E[Y(1)-Y(0)]$, the average intervention contrast over the full specified population, on the original outcome scale. ATE = E[Y(1)-Y(0)] in the full original covariate population; binary treatment 1 versus 0.
-- **Truth check.** Use the scenario-specific derivations and numerical reference values above. References are inherited public teaching values, not claims of completed benchmark estimation. Distinguish exact constant contrasts from quadrature approximations and verify convergence for the latter.
+- **Estimand.** ATE: $E[Y(1)-Y(0)]$, the average intervention contrast over the full specified population, on the original outcome scale. $`\mathrm{ATE}=\mathbb{E}[Y(1)-Y(0)]`$ in the full original covariate population; binary treatment 1 versus 0.
+- **Truth check.** The conditional arm contrast is exactly 1 for every covariate value. Averaging it over the full Gaussian population gives an ATE of 1.
 
 ## Benchmark comparison
 
-- **Output and comparator.** Return a scalar population ATE. Use the same observed table for all methods. Assign row i (starting at zero) to fold i modulo 5; fit nuisances on the other four folds and predict only held-out rows. Standardize covariates using training-fold means and standard deviations; leave zero-variance columns at zero. Fit ridge logistic propensity regression (unpenalized intercept, penalty (1/2) times the squared coefficient norm added to the mean negative log likelihood) and clip fitted probabilities to [0.01,0.99]. Fit separate ridge least-squares outcome regressions by treatment arm (unpenalized intercept; mean squared loss divided by 2 plus squared coefficient norm divided by 2). Compute standardization as the mean predicted arm difference, IPW as the mean of A*Y/e-(1-A)*Y/(1-e), and AIPW as the mean of the predicted arm difference plus A*(Y-mu1)/e-(1-A)*(Y-mu0)/(1-e). The penalty, folds and clipping are explicit editorial comparator choices, not oracle inputs or claims of correctly specified nuisances. In particular, linear nuisance regressions may be misspecified here. Fail a method if a training fold lacks either arm, optimization does not converge, or predictions are nonfinite; do not silently retry. Optional AIPW intervals use the held-out score standard deviation divided by sqrt(n), with normal critical value 1.96; their coverage is an empirical question. No estimator experiment has been executed.
-- **Scoring and replication.** Unexecuted editorial proposal: 1000 independent tables per inherited scenario at its source reference n when supplied, otherwise n=500. Report bias, RMSE, valid-interval coverage and length with Monte Carlo uncertainty separately by scenario. Report point metrics over finite estimates with their denominator. Count missing, nonfinite or errored estimates out of all 1000 attempts as failures. Report interval coverage and mean length over valid intervals with their denominator, and separately report all-attempt coverage counting invalid or missing intervals as noncoverage. Do not count invalid intervals as successful outputs.  Do not pool scenarios or equate a generator smoke check with a method benchmark.
+- **Output and comparator.** Return a scalar population ATE. Use the same observed table for all methods. Assign row i (starting at zero) to fold i modulo 5; fit nuisances on the other four folds and predict only held-out rows. Standardize covariates using training-fold means and standard deviations; leave zero-variance columns at zero. Fit ridge logistic propensity regression (unpenalized intercept, penalty (1/2) times the squared coefficient norm added to the mean negative log likelihood) and clip fitted probabilities to $`[0.01,0.99]`$. Fit separate ridge least-squares outcome regressions by treatment arm (unpenalized intercept; mean squared loss divided by 2 plus squared coefficient norm divided by 2). Compute standardization as the mean predicted arm difference, IPW as the mean of $`\frac{AY}{e}-\frac{(1-A)Y}{1-e}`$, and AIPW as the mean of the predicted arm difference plus $`\frac{A(Y-\mu_1)}{e}-\frac{(1-A)(Y-\mu_0)}{1-e}`$. The penalty, folds and clipping are explicit editorial comparator choices, not oracle inputs or claims of correctly specified nuisances. In particular, linear nuisance regressions may be misspecified here. Fail a method if a training fold lacks either arm, optimization does not converge, or predictions are nonfinite; do not silently retry. Optional AIPW intervals use the held-out score standard deviation divided by $`\sqrt n`$, with normal critical value 1.96; their coverage is an empirical question. No estimator experiment has been executed.
+- **Scoring and replication.** Unexecuted editorial proposal: 1000 independent tables per inherited scenario at its source reference n when supplied, otherwise $`n=500`$. Report bias, RMSE, valid-interval coverage and length with Monte Carlo uncertainty separately by scenario. Report point metrics over finite estimates with their denominator. Count missing, nonfinite or errored estimates out of all 1000 attempts as failures. Report interval coverage and mean length over valid intervals with their denominator, and separately report all-attempt coverage counting invalid or missing intervals as noncoverage. Do not count invalid intervals as successful outputs.  Do not pool scenarios or equate a generator smoke check with a method benchmark.
 
 ## Materials and access
 

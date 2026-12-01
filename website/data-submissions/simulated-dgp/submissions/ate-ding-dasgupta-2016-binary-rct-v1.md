@@ -10,7 +10,7 @@
 ## Study design and data source
 
 - **Motivation and references.** Ding and Dasgupta (2016), [A Potential Tale of Two-by-Two Tables From Completely Randomized Experiments](https://doi.org/10.1080/01621459.2014.995796). The legacy record cites [arXiv v1](https://arxiv.org/abs/1501.02389v1), Sections 2.1–2.2 and Section 6, Table 5, for the fixed potential-outcome cells. Preserve the submitted balanced allocation and the additional simple-random-sampling stage used by its interface. These are explicitly inherited adaptations; no claim is made to reproduce the paper's complete allocation grid or Appendix E cases.
-- **Population and sampling.** A fixed population of N=200 units has binary potential outcomes specified by four cell counts. Select n distinct units uniformly without replacement, with n even and 2 <= n <= 200, and randomize exactly n/2 selected units to treatment. At n=200 this uses the whole population. At n<200 the target remains the original population ATE, with expectation taken over both sampling and randomization. Rows are not iid. Proposed evaluation uses n=200 and n=128 as separate sample-size settings.
+- **Population and sampling.** A fixed population of $`N=200`$ units has binary potential outcomes specified by four cell counts. Select n distinct units uniformly without replacement, with n even and $`2\le n\le200`$, and randomize exactly $`n/2`$ selected units to treatment. At $`n=200`$ this uses the whole population. At $`n\lt200`$ the target remains the original population ATE, with expectation taken over both sampling and randomization. Rows are not iid. Proposed evaluation uses $`n=200`$ and $`n=128`$ as separate sample-size settings.
 
 ## DAG and identification
 
@@ -26,7 +26,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Each observed row contains only binary A and Y for a selected unit. The paired potential outcomes and their cell memberships are not given to estimators. The sample size and balanced allocation design are known.
-- **Draw order and scenarios.** Construct the fixed population in cell order (1,1), (1,0), (0,1), (0,0), where each pair denotes (Y(1),Y(0)). Uniformly select n units without replacement, uniformly select n/2 of those units for treatment, and reveal the corresponding outcomes. Cell counts and allocation rules remain fixed within each scenario across replicates. The twelve legacy scenario IDs and counts are preserved below.
+- **Draw order and scenarios.** Construct the fixed population in cell order (1,1), (1,0), (0,1), (0,0), where each pair denotes $`(Y(1),Y(0))`$. Uniformly select n units without replacement, uniformly select $`n/2`$ of those units for treatment, and reveal the corresponding outcomes. Cell counts and allocation rules remain fixed within each scenario across replicates. The twelve legacy scenario IDs and counts are preserved below.
 
 ### Structural equations
 
@@ -46,14 +46,14 @@ Assignment vectors not satisfying the fixed treated count have probability zero.
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,N$ | Population unit and size | $i=1,\ldots,200$; N=200 in every scenario. |
-| $a,b,N_{ab}$ | Binary potential-outcome values and cell counts | The pair is ordered as (Y(1),Y(0)); counts are in the scenario table below. |
+| $i,N$ | Population unit and size | $i=1,\ldots,200$; $`N=200`$ in every scenario. |
+| $a,b,N_{ab}$ | Binary potential-outcome values and cell counts | The pair is ordered as $`(Y(1),Y(0))`$; counts are in the scenario table below. |
 | $Y_i(1),Y_i(0)$ | Fixed potential outcomes | Construct the population by repeating the four ordered pairs according to the counts; no per-replicate redrawing. |
 | $n,S,s$ | Sample size, sampled set and its realization | Uniform subset of size n; even n between 2 and 200 inclusive. |
-| $A_S,\boldsymbol a,A_i$ | Joint assignment vector, realization and individual assignment | Exactly n/2 selected units treated, the remainder controls; assignments are dependent across units. |
+| $A_S,\boldsymbol a,A_i$ | Joint assignment vector, realization and individual assignment | Exactly $`n/2`$ selected units treated, the remainder controls; assignments are dependent across units. |
 | $Y_i$ | Observed binary outcome | The assigned potential outcome, exported in column Y. |
 | $\tau$ | ATE on the risk-difference scale | Exact population cell-count contrast above. |
-| $N_1,N_0$ | Legacy full-population allocation parameters | Both equal 100; for a subsample the actual treated and control counts are n/2, not 100. |
+| $N_1,N_0$ | Legacy full-population allocation parameters | Both equal 100; for a subsample the actual treated and control counts are $`n/2`$, not 100. |
 
 Each scenario fixes the four finite-population cell counts in the table. Within every scenario, the two proposed sample sizes select different numbers of units from the same 200-unit population and retain the same population ATE.
 
@@ -79,11 +79,11 @@ Each scenario fixes the four finite-population cell counts in the table. Within 
 
 ## Benchmark comparison
 
-- **Output and comparator.** Use the difference in observed treatment and control means as the baseline scalar estimate. Compare proposed interval methods against a Neyman-style interval based on the sum of arm sample-variance terms divided by arm sizes, explicitly accounting for the declared sampling design. For finite-population variances S1²,S0²,S_tau² defined with denominator N-1, the exact sampling-and-randomization variance is S1²/(n/2)+S0²/(n/2)-S_tau²/N. The usual plug-in Neyman variance omits the unidentifiable final term and is conservative in expectation; this does not guarantee finite-sample coverage of a normal/Wald interval. Oracle paired potential outcomes are not available to methods. No estimator performance is asserted by this migration.
+- **Output and comparator.** Use the difference in observed treatment and control means as the baseline scalar estimate. Compare proposed interval methods against a Neyman-style interval based on the sum of arm sample-variance terms divided by arm sizes, explicitly accounting for the declared sampling design. For finite-population variances $`S_1^2,S_0^2,S_\tau^2`$ defined with denominator $`N-1`$, the exact sampling-and-randomization variance is $`\frac{S_1^2}{n/2}+\frac{S_0^2}{n/2}-\frac{S_\tau^2}{N}`$. The usual plug-in Neyman variance omits the unidentifiable final term and is conservative in expectation; this does not guarantee finite-sample coverage of a normal/Wald interval. Oracle paired potential outcomes are not available to methods. No estimator performance is asserted by this migration.
 - **Scoring and replication.** Proposed, unexecuted plan: 1000 independent sampling/randomization replicates per scenario and per n in {128,200}; fix the population and vary only sampling and assignment. Report bias, RMSE, 95% coverage, average interval length and failures separately for each scenario/sample size, with Monte Carlo uncertainty. Do not replace the original-population truth by a sample-specific truth. This comparison plan is an editorial addition, not a report of completed legacy experiments.
  For point-estimation metrics, use finite returned estimates and report their denominator; count missing, nonfinite or errored estimates as failures out of all 1000 attempts. For intervals, count invalid or missing intervals separately and report coverage and length over valid intervals with that denominator. Do not silently exclude failures or pool scenarios.
 
 ## Materials and access
 
 - **Public materials.** Preserve the [legacy draft](../../../../dgp-submissions/registry/drafts/ate-ding-dasgupta-2016-binary-rct-v1.md), [JSON record](../../../../dgp-submissions/registry/drafts/ate-ding-dasgupta-2016-binary-rct-v1.json), [generator](../../../../dgp-submissions/registry/generators/ate-ding-dasgupta-2016-binary-rct-v1.py) and [original ZIP](../../../../dgp-submissions/incoming/ate-ding-dasgupta-2016-binary-rct-v1.zip). The paper and legacy artifacts retain their existing attribution and sharing terms; this proposal does not redistribute paper text or grant a new code license.
-- **Reproduction and protected materials.** In an isolated Python/NumPy working directory, select one entry from the ZIP's config.json `scenarios`, call `generator.generate(config,n=128,seed=1729)` and `truth.truth(config)`, and check that A sums to 64, both columns are binary, and the truth matches the cell-count identity. Repeat at n=200, where A sums to 100, and across the twelve scenarios. Record software versions. The check seed is a suggested public reproducibility setting; future held-out seeds, generated evaluation tables and scoring references must be managed separately through private review.
+- **Reproduction and protected materials.** In an isolated Python/NumPy working directory, select one entry from the ZIP's config.json `scenarios`, call `generator.generate(config,n=128,seed=1729)` and `truth.truth(config)`, and check that A sums to 64, both columns are binary, and the truth matches the cell-count identity. Repeat at $`n=200`$, where A sums to 100, and across the twelve scenarios. Record software versions. The check seed is a suggested public reproducibility setting; future held-out seeds, generated evaluation tables and scoring references must be managed separately through private review.

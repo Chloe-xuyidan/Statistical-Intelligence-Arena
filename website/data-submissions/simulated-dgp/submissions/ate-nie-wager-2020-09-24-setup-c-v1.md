@@ -12,7 +12,7 @@
 Additional accessible source: [source full text](https://arxiv.org/html/1712.04912v4).
 
 - **Motivation and references.** [Xinkun Nie and Stefan Wager (2021). Quasi-oracle estimation of heterogeneous treatment effects. Biometrika, 108(2):299–319. DOI 10.1093/biomet/asaa076](https://doi.org/10.1093/biomet/asaa076). Legacy source locator: Section 6.1, PDF p.15 / journal p.313, unnumbered shared sampling equations and Set-ups A–D; Section 6.2 / Figure 3, PDF p.16 / journal p.314 for dimension and noise settings; collected paragraph: Set-up C. The citation and locator are inherited provenance, not a claim that this migration independently revalidated the original paper.
-- **Population and sampling.** Independent individuals, with 6 baseline covariates and the distribution below. Parameters are fixed across tables. Proposed public smoke-check size n=128 and benchmark size n=500 are editorial choices, not source experiment reproductions.
+- **Population and sampling.** Independent individuals, with 6 baseline covariates and the distribution below. Parameters are fixed across tables. Proposed public smoke-check size $`n=128`$ and benchmark size $`n=500`$ are editorial choices, not source experiment reproductions.
 - **Source adaptations.** Target explicitly changed from conditional effect tau(x) to population ATE E[tau(X)]; original data-generating law retained. No claim that the source reports this ATE numerical value. Source treatment indicator is named A in the observed output; no scientific change. Independently implemented Python/NumPy sampler; source estimator fitting and large simulation replications are outside this collection task.
 
 ## DAG and identification
@@ -55,15 +55,15 @@ flowchart LR
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
 | $\theta$ | Population ATE | $E[Y(1)-Y(0)]$; numerical value and derivation below. |
-| $X,X_j,j$ | Baseline vector, coordinate and index | Distribution above; j=1,...,6; exported as X1,...,X6. |
-| $I_d,d$ | Identity covariance and dimension | d=6; Gaussian coordinates, where used, have unit variance and zero covariance. |
-| $A,a,Y,Y(a)$ | Assignment, intervention value, observed and potential outcome | a in {0,1}; Y=Y(A); only A,Y observed. |
+| $X,X_j,j$ | Baseline vector, coordinate and index | Distribution above; $`j=1,\ldots,6`$; exported as X1,...,X6. |
+| $I_d,d$ | Identity covariance and dimension | $`d=6`$; Gaussian coordinates, where used, have unit variance and zero covariance. |
+| $A,a,Y,Y(a)$ | Assignment, intervention value, observed and potential outcome | $`a\in\{0,1\}`$; $`Y=Y(A)`$; only A,Y observed. |
 | $e(X)$ | Assignment probability | $1/(1+\exp(X_2+X_3))$. |
 | $b(X)$ | Centered baseline | $2\log(1+\exp(X_1+X_2+X_3))$. |
 | $\tau(X)$ | Conditional treatment contrast | $1$. |
-| $\mu_0,\mu_1$ | Conditional arm means | $\mu_a(X)=2\log(1+\exp(X_1+X_2+X_3))+(a-1/2)(1)$, for a=0,1. |
+| $\mu_0,\mu_1$ | Conditional arm means | $\mu_a(X)=2\log(1+\exp(X_1+X_2+X_3))+(a-1/2)(1)$, for $`a=0,1`$. |
 | $\epsilon$ | Outcome disturbance | Independent standard normal per row and independent of covariates and assignment randomness. |
-| $n,i$ | Table size and row index | i=1,...,n; public check n=128; proposed benchmark n=500. |
+| $n,i$ | Table size and row index | $`i=1,\ldots,n`$; public check $`n=128`$; proposed benchmark $`n=500`$. |
 | $\exp,\log,\max,\min,\sin,\pi,\mathbf1$ | Mathematical functions and constants | Natural exponential/logarithm, maximum/minimum, sine in radians, circle constant, and indicator; only functions appearing above are used. |
 | `dimension` | Inherited fixed configuration | 6; legacy scenario `original`. |
 | `noise_sd` | Inherited fixed configuration | 1.0; legacy scenario `original`. |
@@ -72,14 +72,14 @@ flowchart LR
 ## Data-generating process and estimand
 
 - **Estimand.** ATE: $\theta=E[Y(1)-Y(0)]=E[\tau(X)]$, averaging over the entire specified covariate population on the outcome scale. This is not the realized sample average effect.
-- **Truth check.** The difference of conditional means is tau(X)=1 for every X, so ATE=1 under the full covariate population. Legacy reference: 1.0. This records a derivation/reference, not a new estimator benchmark result.
+- **Truth check.** The difference of conditional means is $`\tau(X)=1`$ for every X, so $`\mathrm{ATE}=1`$ under the full covariate population. Legacy reference: 1.0. This records a derivation/reference, not a new estimator benchmark result.
 
 ## Benchmark comparison
 
 A concrete regularized standardization comparator fits a separate ridge regression of Y on all observed X coordinates in each arm: minimize mean squared error plus the sum of squared slope coefficients (penalty coefficient 1, unpenalized intercept). Standardize each coordinate using the training-arm mean and population-standard-deviation formula; replace a zero standard deviation by 1. Predict both arms for every row and average their difference. This intentionally simple linear model can be misspecified; it is a reproducible comparator, not an oracle. The baseline definitions and penalty are editorial proposals, not methods reported in the source.
 
 - **Output and comparator.** Proposed comparison: scalar ATE and optional 95% interval from outcome-regression standardization, propensity-score IPW and cross-fitted AIPW with identical observed inputs. Include the unadjusted difference of means as a diagnostic; it need not identify the target under confounding. Choose and freeze nuisance learners before running comparisons.
-- **Scoring and replication.** Unexecuted editorial proposal: attempt 1000 independent tables at n=500, using the same tables across methods. Report bias, RMSE, valid-interval coverage and average length, with Monte Carlo uncertainty. Report every missing, invalid or errored estimate as a failure out of all attempts, and give valid-result denominators for each metric. Do not pool distinct mechanisms. No performance or scientific acceptance is asserted.
+- **Scoring and replication.** Unexecuted editorial proposal: attempt 1000 independent tables at $`n=500`$, using the same tables across methods. Report bias, RMSE, valid-interval coverage and average length, with Monte Carlo uncertainty. Report every missing, invalid or errored estimate as a failure out of all attempts, and give valid-result denominators for each metric. Do not pool distinct mechanisms. No performance or scientific acceptance is asserted.
 
 ## Materials and access
 
