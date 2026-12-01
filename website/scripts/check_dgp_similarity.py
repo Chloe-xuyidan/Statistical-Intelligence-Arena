@@ -3,21 +3,25 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
+from functools import cache
 import html
 import json
 import os
 from pathlib import Path
 import re
+import subprocess
+from urllib.error import HTTPError
 from urllib.parse import quote
 from urllib.request import Request, build_opener
 
 from build_proposal_catalog import REF, plain
 from dgp_sources import analyze_sources, compare_sources
 from check_data_contribution import (
-    FENCE, HEADING, MAX_API_BYTES, NoRedirects, ValidationError,
+    FENCE, HEADING, MAX_API_BYTES, MAX_MARKDOWN_BYTES, NoRedirects, ValidationError,
     object_sha, read_git_markdown, repository_name,
 )
 
+CHECKOUT = Path(__file__).resolve().parents[2]
 DIRECTORY = 'website/data-submissions/simulated-dgp/submissions'
 # Keep the marker so existing bot comments are updated in place.
 MARKER = '<!-- simulated-dgp-similarity-report -->'
@@ -159,18 +163,46 @@ def report(candidate, corpus, repository='', head='local', base='local', include
     return '\n'.join(out)
 
 
+class RateLimitError(ValidationError):
+    pass
+
+
 class API:
     def __init__(self, token):
         self.token = token
         self.opener = build_opener(NoRedirects())
+        self.request_count = 0
+        self.rate_headers = {}
+
+    def record_rate_headers(self, headers):
+        for name in ('x-ratelimit-remaining', 'x-ratelimit-reset', 'retry-after'):
+            if name in headers:
+                self.rate_headers[name] = headers[name]
+
+    def log_usage(self):
+        details = ''.join(f', {name}={value}' for name, value in self.rate_headers.items())
+        print(f'DGP source review made {self.request_count} GitHub API requests{details}')
 
     def __call__(self, path, method='GET', body=None):
         request = Request('https://api.github.com/' + path, method=method,
                           data=json.dumps(body).encode() if body is not None else None,
                           headers={'Authorization': 'Bearer ' + self.token, 'Accept': 'application/vnd.github+json',
                                    'Content-Type': 'application/json', 'User-Agent': 'DGP-similarity-review'})
-        with self.opener.open(request, timeout=30) as response:
-            raw = response.read(MAX_API_BYTES + 1)
+        self.request_count += 1
+        try:
+            with self.opener.open(request, timeout=30) as response:
+                self.record_rate_headers(response.headers)
+                raw = response.read(MAX_API_BYTES + 1)
+        except HTTPError as exc:
+            with exc:
+                self.record_rate_headers(exc.headers)
+                if exc.code == 429 or (exc.code == 403 and (
+                    exc.headers.get('x-ratelimit-remaining') == '0'
+                    or 'retry-after' in exc.headers
+                    or b'rate limit' in exc.read(4096).lower()
+                )):
+                    raise RateLimitError(f'GitHub API rate limit reached (HTTP {exc.code}).') from exc
+            raise
         if len(raw) > MAX_API_BYTES:
             raise ValidationError('GitHub response exceeded the inspection limit.')
         return json.loads(raw)
@@ -186,26 +218,26 @@ def pages(api, path):
     raise ValidationError('Could not inspect the complete paginated result.')
 
 
-def baseline(api, repo, sha):
-    tree = api(f'repos/{repo}/git/commits/{sha}')['tree']['sha']
-    for part in DIRECTORY.split('/'):
-        data = api(f'repos/{repo}/git/trees/{object_sha(tree)}')
-        if data.get('truncated'):
-            raise ValidationError('Incomplete baseline tree.')
-        entry = next(e for e in data['tree'] if e['path'] == part)
-        if entry['mode'] != '040000':
-            raise ValidationError('Expected a baseline directory.')
-        tree = entry['sha']
-    data = api(f'repos/{repo}/git/trees/{object_sha(tree)}')
-    if data.get('truncated'):
-        raise ValidationError('Incomplete proposal list.')
+def baseline(checkout):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=checkout)
+
+    sha = object_sha(git('rev-parse', 'HEAD').decode('ascii').strip())
     proposals = []
-    for entry in data['tree']:
-        if entry['path'].endswith('.md'):
-            file = dict(filename=DIRECTORY + '/' + entry['path'], sha=entry['sha'])
-            raw = read_git_markdown(api, repo, sha, file)
-            proposals.append(extract(raw.decode('utf-8-sig'), file['filename']))
-    return proposals
+    entries = git('ls-tree', '-l', '-z', f'{sha}:{DIRECTORY}')
+    for record in entries.split(b'\0')[:-1]:
+        metadata, name = record.split(b'\t', 1)
+        if not name.endswith(b'.md'):
+            continue
+        mode, kind, blob, size = metadata.split()
+        if (mode, kind) != (b'100644', b'blob'):
+            raise ValidationError('The baseline proposal must be a regular Markdown file.')
+        if int(size) > MAX_MARKDOWN_BYTES:
+            raise ValidationError('Use a Markdown summary of at most 32 KiB.')
+        path = DIRECTORY + '/' + name.decode('utf-8')
+        raw = git('cat-file', 'blob', blob.decode('ascii'))
+        proposals.append(extract(raw.decode('utf-8-sig'), path))
+    return sha, proposals
 
 
 def publish(api, repo, number, head, body):
@@ -224,7 +256,7 @@ def publish(api, repo, number, head, body):
         api(endpoint, 'POST', {'body': body})
 
 
-def run_pr(api, repo, number, summary, expected_head=None):
+def run_pr(api, repo, number, summary, expected_head=None, *, checkout=CHECKOUT):
     repo = repository_name(repo)
     if type(number) is not int or number <= 0:
         raise ValidationError('Expected a positive PR number.')
@@ -235,16 +267,18 @@ def run_pr(api, repo, number, summary, expected_head=None):
     if expected_head and head != expected_head:
         raise ValidationError('A newer PR revision superseded this event.')
     try:
-        base = object_sha(api(f'repos/{repo}/commits/main')['sha'])
         files = pages(api, f'repos/{repo}/pulls/{number}/files')
         if len(files) != pr['changed_files']:
             raise ValidationError('Incomplete changed-file list.')
         selected = [f for f in files if f['filename'].startswith(DIRECTORY + '/') and
                     f['filename'].endswith('.md') and f['status'] in ('added', 'modified', 'renamed')]
-        corpus = baseline(api, repo, base) if selected else []
+        base, corpus = baseline(checkout) if selected else (None, [])
+        # The Markdown reader only requests immutable commits, trees and blobs.
+        read_object = cache(api)
         reports, compact_reports = [], []
         for file in selected:
-            candidate = extract(read_git_markdown(api, repo, head, file).decode('utf-8-sig'), file['filename'])
+            raw = read_git_markdown(read_object, repo, head, file)
+            candidate = extract(raw.decode('utf-8-sig'), file['filename'])
             others = [p for p in corpus if p.path not in (file['filename'], file.get('previous_filename'))]
             reports.append(report(candidate, others, repo, head, base))
             compact_reports.append(report(candidate, others, repo, head, base, include_details=False))
@@ -252,14 +286,15 @@ def run_pr(api, repo, number, summary, expected_head=None):
         Path(summary).write_text(body, encoding='utf-8')
         comment = body if len(body) <= MAX_COMMENT_CHARS else '\n\n---\n\n'.join(compact_reports)
         publish(api, repo, number, head, comment)
-    except Exception:
+    except Exception as exc:
         failure = MARKER + f'\n### DGP source review\n\nCheck failed for PR commit `{head}`. No duplicate conclusion is available. See the Actions run logs.'
         previous = Path(summary).read_text(encoding='utf-8') if Path(summary).exists() else ''
         Path(summary).write_text(previous + '\n\n' + failure, encoding='utf-8')
-        try:
-            publish(api, repo, number, head, failure)
-        except Exception:
-            pass  # Original failure still makes the job fail; never report success.
+        if not isinstance(exc, RateLimitError):
+            try:
+                publish(api, repo, number, head, failure)
+            except Exception:
+                pass  # Preserve the original error when publishing the failure also fails.
         raise
 
 
@@ -282,8 +317,12 @@ def main():
     else:
         event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
         number = args.pr or event.get('number')
-        run_pr(API(os.environ['GH_TOKEN']), os.environ['GITHUB_REPOSITORY'], number,
-               os.environ['GITHUB_STEP_SUMMARY'], event.get('pull_request', {}).get('head', {}).get('sha'))
+        api = API(os.environ['GH_TOKEN'])
+        try:
+            run_pr(api, os.environ['GITHUB_REPOSITORY'], number, os.environ['GITHUB_STEP_SUMMARY'],
+                   event.get('pull_request', {}).get('head', {}).get('sha'))
+        finally:
+            api.log_usage()
 
 
 if __name__ == '__main__':
