@@ -10,11 +10,11 @@ Browse the proposal lists below. Edit the original proposal to update its listin
 | [Causal Mediation Analysis](mediation.md) | 0 |
 | [Instrumental Variables](iv.md) | 10 |
 | [Proximal Causal Inference](proximal.md) | 0 |
-| [Difference-in-Differences](did.md) | 0 |
+| [Difference-in-Differences](did.md) | 4 |
 | [Synthetic Control](synthetic_control.md) | 0 |
 | [Nonparametric Regression](nonparametric_regression.md) | 0 |
 | [Quantile Inference](quantile.md) | 0 |
-| [Semi-Supervised Inference](semi_supervised.md) | 0 |
+| [Semi-Supervised Inference](semi_supervised.md) | 16 |
 | [Missing Data](missing_data.md) | 0 |
 | [Needs classification](unclassified.md) | 0 |
 
