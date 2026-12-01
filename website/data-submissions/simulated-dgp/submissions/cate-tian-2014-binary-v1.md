@@ -21,7 +21,14 @@
 ## Variables and data-generating process
 
 - **Variables and observed input.** One row per individual with X1 through X1000 (real-valued), A and Y (binary), totaling 1002 columns. The common factor, coordinate and outcome innovations, T, L, arm probabilities and truth are not learner inputs. Inactive covariates may correlate with active coordinates.
-- **Draw order and scenarios.** For each independent row, draw common and coordinate normal innovations, form X, randomize A, recode T, draw the outcome innovation, compute the latent score and threshold it. Four fixed (k,rho) settings: (6,0), (6,1/3), (3,0), (3,1/3). No random coefficients. Each table has a local RNG. Same fixed profile across all settings; exact profile and seeds supplied privately.
+- **Draw order and scenarios.** For each independent row, draw common and coordinate normal innovations, form X, randomize A, recode T, draw the outcome innovation, compute the latent score and threshold it. Settings 1–4 vary the baseline denominator k and the common off-diagonal covariance rho. The table gives the setting pairs. No random coefficients. Each table has a local RNG. Same fixed profile across all settings; exact profile and seeds supplied privately.
+
+| Source setting | Baseline denominator k | Off-diagonal covariance rho |
+| --- | ---: | ---: |
+| 1 | 6 | 0 |
+| 2 | 6 | 1/3 |
+| 3 | 3 | 0 |
+| 4 | 3 | 1/3 |
 
 ### Structural equations
 
@@ -96,7 +103,7 @@ All primitive Gaussian innovations and randomized treatment draws are independen
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE (conditional average treatment effect), $\tau(x^*)=E[Y(1)-Y(0)\mid X=x^*]$, equivalently $P(Y(1)=1\mid X=x^*)-P(Y(0)=1\mid X=x^*)$. Contrast A=1 versus A=0, or source T=+1 versus T=-1, for the synthetic population at the shared fixed profile. Units are probability difference, not log odds or latent-score difference. Randomization identifies this contrast using conditional observed arm probabilities.
+- **Estimand.** CATE (conditional average treatment effect), $`\tau(x^*)=E[Y(1)-Y(0)\mid X=x^*]`$, equivalently $`P(Y(1)=1\mid X=x^*)-P(Y(0)=1\mid X=x^*)`$. Contrast A=1 versus A=0, or source T=+1 versus T=-1, for the synthetic population at the shared fixed profile. Units are probability difference, not log odds or latent-score difference. Randomization identifies this contrast using conditional observed arm probabilities.
 - **Truth check.** Normal symmetry gives the arm CDFs above. Subtract the control probability from the treated probability. The private implementation evaluates the CDF using erfc, checks an alternative tail expression, and verifies using independent Simpson integration of the standard normal density between the standardized control and treated means (4096 and 8192 panels). Zero and negative effects, changes in baseline-only variables, inactive-coordinate invariance, covariance identity and 32-row threshold replay are checked. Numerical error estimates are diagnostics, not uniform error bounds. The routes share the source equations and configuration; replay also shares RNG and draw order. No independent human reproduction claimed.
 
 ## Benchmark comparison

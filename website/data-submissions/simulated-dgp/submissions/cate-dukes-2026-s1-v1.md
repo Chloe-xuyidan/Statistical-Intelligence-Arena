@@ -21,7 +21,7 @@
 ## Variables and data-generating process
 
 - **Variables and observed input.** X1, X2, X3 in [-1,1], A in 0 or 1, Y real-valued in simulated outcome units. One row per individual, five observed columns plus a separately supplied query. No oracle, latent noise, or effect labels in the table.
-- **Draw order and scenarios.** Draw independent X coordinates, compute propensity, draw A, compute baseline and constant effect, draw independent normal noise, compute Y. Four scenarios vary only nominal sample size; query fixed across them. The smoke check overrides sample size to 128.
+- **Draw order and scenarios.** Draw independent X coordinates, compute propensity, draw A, compute baseline and constant effect, draw independent normal noise, compute Y. The four scenarios use nominal sample sizes of 250, 500, 1,000 and 2,000. They share the same three-covariate law, constant treatment effect of 3/4, outcome noise standard deviation of 3 and fixed query. The 128-row smoke check is a software check.
 
 ### Structural equations
 
@@ -94,7 +94,7 @@ Total dimension 3, active dimension 3, confounding dimension 2, CATE dimension 0
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE (conditional average treatment effect), $\tau(x^*)=E[Y(1)-Y(0)\mid X=x^*]$, treated minus control in outcome units at a fixed profile in the synthetic population, with no time index. Identified by the conditional arm mean contrast under the stated assumptions.
+- **Estimand.** CATE (conditional average treatment effect), $`\tau(x^*)=E[Y(1)-Y(0)\mid X=x^*]`$, treated minus control in outcome units at a fixed profile in the synthetic population, with no time index. Identified by the conditional arm mean contrast under the stated assumptions.
 - **Truth check.** Subtract the two arm means; the shared baseline and zero-mean noise cancel. Exact rational arithmetic gives the constant source effect. Independently evaluate both arm means in Decimal at several profiles, check a zero-path diagnostic and propensity symmetry/bounds, and replay 32 rows with an equivalent hyperbolic tangent link. Replay shares RNG and draw order, and all routes share scientific equations/configuration. Exact query, computed truth records and seeds are private; the source effect coefficient itself is public.
 
 ## Benchmark comparison
