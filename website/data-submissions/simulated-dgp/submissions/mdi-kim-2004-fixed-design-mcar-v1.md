@@ -2,12 +2,14 @@
 
 ## Research question
 
+- **Primary domain.** `missing_data`
+- **Keywords.** Missing completely at random; Fixed design; Linear regression; Finite-sample imputation
 - **Question and intended use.** Evaluate point estimation and 95% confidence-interval inference for the full-design expected mean outcome $`\mu = n^{-1}\sum_{i=1}^n \mathbb{E}[Y_i \mid x_i] = 42`$ when 40% of outcomes are missing completely at random under a fixed-quota simple random subset design. This case serves as a benchmark candidate for missing-data inference.
 - **Behavior under test.** Although missingness is completely at random, the strongly informative linear predictor $X$ creates a wide efficiency gap between complete-case averaging and covariate-assisted imputation estimators. Under finite sample size $n = 200$ and fixed respondent count $r = 120$, classical multiple-imputation variance estimators exhibit documented finite-sample bias relative to modified variance formulas (Kim 2004, Table 2), making this design a sharp test of both efficiency and finite-sample interval calibration.
 
 ## Study design and data source
 
-- **Motivation and references.** Kim (2004), *Finite sample properties of multiple imputation estimators*, *The Annals of Statistics* 32(2), 766–783, [DOI](https://doi.org/10.1214/009053604000000175), verified from the published electronic reprint [arXiv:math/0406453v1](https://arxiv.org/pdf/math/0406453v1), Section 5, equation (34) and Tables 1–2 ($`n = 200`$, $`r/n = 0.6`$). The fixed equally spaced interior grid, linear Gaussian response parameters, and uniform size-120 respondent subset follow the source verbatim. Adaptations select the scalar full-design mean $\mu = 42$ and 1,000 benchmark replicates (from a source study that also examined the slope using 50,000 replications per cell and 5 imputations), represent missing outcomes via `R` and finite placeholder `0` (serialized as float `0.0`) in `Y_obs`, and use integer quota $r = \lfloor (3n + 2)/5 \rfloor$ for off-design sizes (with $n = 1$ yielding one observed row for simulation-only use).
+- **Motivation and references.** Kim (2004), [Finite sample properties of multiple imputation estimators](https://doi.org/10.1214/009053604000000175), *The Annals of Statistics* 32(2), 766–783, verified from the published electronic reprint [arXiv:math/0406453v1](https://arxiv.org/pdf/math/0406453v1), Section 5, equation (34) and Tables 1–2 ($`n = 200`$, $`r/n = 0.6`$). The fixed equally spaced interior grid, linear Gaussian response parameters, and uniform size-120 respondent subset follow the source verbatim. Adaptations select the scalar full-design mean $\mu = 42$ and 1,000 benchmark replicates (from a source study that also examined the slope using 50,000 replications per cell and 5 imputations), represent missing outcomes via `R` and finite placeholder `0` (serialized as float `0.0`) in `Y_obs`, and use integer quota $r = \lfloor (3n + 2)/5 \rfloor$ for off-design sizes (with $n = 1$ yielding one observed row for simulation-only use).
 - **Population and sampling.** Each table contains $n = 200$ units on a deterministic interior covariate grid strictly inside $(5, 15)$ with independent $\mathcal{N}(0, 1)$ errors. Conditional on the fixed design, complete outcomes $`Y_1, \ldots, Y_{200}`$ are mutually independent with distinct means $`2 + 4x_i`$, whereas response indicators $`R_1, \ldots, R_{200}`$ have fixed sum $`\sum_{i=1}^{200} R_i = 120`$ and pairwise covariance $`\mathrm{Cov}(R_i, R_j) = -0.6(0.4)/199`$ ($`i \neq j`$).
 
 ## DAG and identification
@@ -57,7 +59,7 @@ The fixed covariates $`x_i`$ lie strictly inside $(5, 15)$ symmetrically around 
 
 ## Data-generating process and estimand
 
-- **Estimand.** The scalar target is the full-design expected mean response $`\mu = \frac{1}{200}\sum_{i=1}^{200} \mathbb{E}[Y_i \mid x_i] = 42`$ in response units.
+- **Estimand.** Fixed-design expected outcome mean. $`\mu = \frac{1}{200}\sum_{i=1}^{200} \mathbb{E}[Y_i \mid x_i] = 42`$ in response units.
 - **Truth check.** Because $`x_i + x_{n+1-i} = 20`$ for every $i = 1, \ldots, n$, the covariate average is identically $\bar{x} = 10$, yielding the exact closed-form target $\mu = 2 + 4(10) = 42$. Independent verification in `verify.py` confirms $\mu = 42$ via exact rational summation across all 200 grid points, checks the generated `X` vector against the full analytical interior grid, asserts the exact deterministic integer quota $`\sum_i R_i = 120`$, and verifies the design-adjusted respondent mean residual and generated respondent linear-regression slope.
 
 ## Benchmark comparison
