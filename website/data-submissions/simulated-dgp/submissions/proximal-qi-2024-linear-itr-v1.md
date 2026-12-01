@@ -43,7 +43,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Export one row per person with `X1, X2, A, Z, W, Y`. Baseline covariates, proxies and the outcome are real-valued. Treatment is binary. The continuous confounder $`X_L`$ is internal.
-- **Draw order and scenarios.** Draw the two baseline features, then assign treatment conditional on those features. Draw the proxies and latent confounder jointly conditional on treatment and features. Draw the independent outcome disturbance and compute the outcome. Run `L1` and `L2`.
+- **Draw order and scenarios.** Draw the two measured features and assign treatment conditional on them. Draw the proxies and latent confounder jointly conditional on treatment and features, then draw the independent outcome disturbance. The configurations share all parameters except $`c_4`$, the coefficient of the outcome-proxy argument in the treatment contrast.
 
 ### Structural equations
 
@@ -58,7 +58,7 @@ m(a,X)&=\begin{pmatrix}0.25\\0.25\\0.25\end{pmatrix}
 +a\begin{pmatrix}0.25\\0.125\\0.25\end{pmatrix}
 +0.25s\begin{pmatrix}1\\1\\1\end{pmatrix},\qquad
 \Sigma=\begin{pmatrix}1&0.25&0.5\\0.25&1&0.5\\0.5&0.5&1\end{pmatrix},\\
-g(X_L,X)&=0.125+0.125s+0.5X_L,\
+g(X_L,X)&=0.125+0.125s+0.5X_L,\\
 \epsilon_Y &\sim \mathrm{Uniform}(-1,1),\qquad \epsilon_Y\perp(X,A,Z,W,X_L),\\
 Y &=2+b(X)+k\,g(X_L,X)+2\{W-g(X_L,X)\}+A\,d\{g(X_L,X),X\}+\epsilon_Y,\\
 h(w,a,X)&=2+b(X)+kw+a\,d(w,X),\\
@@ -78,6 +78,11 @@ The covariance gives $`g(X_L,X)=E[W\mid A,Z,X_L,X]`$. In the forward factorizati
 | $`b(X),k,d(w,X)`$ | Baseline surface, bridge proxy coefficient and arm contrast | $`b(X)=0.25s,\ k=8,\ d(w,X)=0.5+3X_1-5X_2+c_4w`$. `L1` uses $`c_4=0.25`$ and `L2` uses $`c_4=0`$. |
 | $`Y,\epsilon_Y`$ | Outcome and independent disturbance | Observed outcome uses the stated surface with independent uniform noise on $`[-1,1]`$. |
 | $`h(w,a,X),w`$ | Outcome bridge and candidate proxy value | $`2+b(X)+kw+a\,d(w,X)`$ with the scenario's explicit baseline and arm contrast above. |
+
+| Configuration | `c_4` in treatment contrast | Individuals per table | Reference ATE |
+| --- | ---: | ---: | ---: |
+| `L1` | 0.25 | 1,000 | 0.108887115510184 |
+| `L2` | 0 | 1,000 | 0 |
 
 ## Data-generating process and estimand
 

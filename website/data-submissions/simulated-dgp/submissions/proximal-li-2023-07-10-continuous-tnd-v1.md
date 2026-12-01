@@ -49,7 +49,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** One selected person per row with `X, A, Z, W, Y`. $`X`$ is bounded between 0 and 1, the proxies are real-valued and treatment and outcome are binary. The latent baseline, other illness and selection mechanism are internal.
-- **Draw order and scenarios.** Set $`\eta_0=\log(0.01)`$ in every setting and use the Table S.1 risk ratios $`0.2,0.5,0.7,1`$. Each Bernoulli draw uses fresh exogenous randomness. Reject candidates with $`S=0`$ until the requested sample size is reached. The sampler checks probabilities and returns an error if it cannot fill the table within 100 million candidates.
+- **Draw order and scenarios.** Draw measured and latent baselines, assign treatment and draw the Gaussian proxies conditional on their parents. Use fresh independent randomness for the disease, other-illness and selection draws. Retain candidates with $`S=1`$ until exactly 1,000 selected individuals are collected for each benchmark table. The sampler checks probabilities and returns an error if it cannot fill the table within 100 million candidates.
 
 ### Structural equations
 
@@ -74,9 +74,18 @@ S\mid Y,D,X,X_L &\sim\mathrm{Bernoulli}\{\max(Y,D)\sigma(-1.4+0.5X+2X_L+XX_L)\}.
 | $`Z,W,\epsilon_Z,\epsilon_W`$ | Real-valued negative controls and disturbances | Conditional proxy means are $`0.25A+0.25X+5X_L`$ and $`0.25X+2X_L`$. Errors are independent centered normals of SD $`0.25`$, independent of baseline and Bernoulli draws. |
 | $`\sigma(v)`$ | Logistic link | $`1/(1+\exp(-v))`$. |
 | $`A,a,Y,Y(a)`$ | Treatment, assigned value, observed and potential outcome | Treatment and outcome are binary. Take $`a\in\{0,1\}`$ as the fixed treatment in the displayed outcome risk law. |
-| $`\eta_0,\beta`$ | Baseline log risk and common causal log risk ratio | $`\eta_0=\log(0.01)`$. The scenario keys are `table-eta001-rr020`, `table-eta001-rr050`, `table-eta001-rr070` and `table-eta001-rr100`, for $`\beta=\log(0.2),\log(0.5),\log(0.7),0`$ respectively. |
+| $`\eta_0,\beta`$ | Baseline log risk and common causal log risk ratio | $`\eta_0=\log(0.01)`$. Use the reference log risk ratio in the table below for the value of beta. |
 | $`D,S`$ | Other illness and selection indicators | Binary and internal. Only selected candidate rows enter the table. |
 | $`\max,\exp,\log`$ | Functions | Maximum, exponential and natural logarithm. |
+
+All four configurations use the displayed equations with $`\eta_0=\log(0.01)`$. Only the treatment coefficient $`\beta`$ in the disease log risk changes. Its value is the reference log risk ratio below.
+
+| Configuration | Source-population risk ratio | Selected rows | Reference log risk ratio |
+| --- | ---: | ---: | --- |
+| `table-eta001-rr020` | 0.2 | 1,000 | $`\log(0.2)`$ |
+| `table-eta001-rr050` | 0.5 | 1,000 | $`\log(0.5)`$ |
+| `table-eta001-rr070` | 0.7 | 1,000 | $`\log(0.7)`$ |
+| `table-eta001-rr100` | 1 | 1,000 | $`0`$ |
 
 ## Data-generating process and estimand
 

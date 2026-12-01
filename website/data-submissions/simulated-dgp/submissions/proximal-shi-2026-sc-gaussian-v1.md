@@ -36,7 +36,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** One row per period with `time, A, Y, W1, W2, W3, W4, W5, Z1, Z2, Z3, Z4, Z5`. Outcomes and controls are continuous. The factor values are internal.
-- **Draw order and scenarios.** At each time draw the stationary factor values and all unit-specific observations conditional on the factors. Set the treatment index deterministically from the time index. Each period uses independent draws. Use `journal_r5_stationary`. To match the source pre-treatment lengths with an even split, use total horizons 160, 280 and 400.
+- **Draw order and scenarios.** At each time draw the stationary factor values and all unit-specific observations conditional on the factors. Set the treatment index deterministically from the time index. Each period uses independent draws. Use `journal_r5_stationary`. The parameters in the equations below stay fixed across the three horizons.
 
 ### Structural equations
 
@@ -60,6 +60,12 @@ h(W_t)&=\frac{W_{t1}}{3}+\frac{W_{t2}+W_{t3}+W_{t4}+W_{t5}}{6}.
 | $`Y_t,W_t,Z_t`$ | Treated outcome and donor and additional control outcomes | One treated outcome of conditional mean $`2A_t+\sum_kF_{tk}`$ and two five-vectors each of conditional mean $`DF_t`$. |
 | $`\epsilon_{0t},\epsilon_{Wt},\epsilon_{Zt}`$ | Treated and control disturbances | All 11 disturbance components in a period are independent $`N(0,1.5^2)`$, independent of factors and across periods. |
 | $`h(W_t)`$ | Stable additive bridge | $`W_{t1}/3+(W_{t2}+W_{t3}+W_{t4}+W_{t5})/6`$. The loadings give $`E[h(W_t)\mid F_t]=\sum_k F_{tk}`$. |
+
+| Total periods | Pre-treatment periods | Post-treatment periods | Target | Reference |
+| ---: | ---: | ---: | --- | ---: |
+| 160 | 80 | 80 | Post-period average ETT | 2 |
+| 280 | 140 | 140 | Post-period average ETT | 2 |
+| 400 | 200 | 200 | Post-period average ETT | 2 |
 
 ## Data-generating process and estimand
 

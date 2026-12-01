@@ -36,7 +36,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** One row per period with `time, A, Y, W, Z`. The last three columns are nonnegative integer counts. The continuous factor is internal.
-- **Draw order and scenarios.** At each time draw the stationary factor values and all unit-specific observations conditional on the factors. Set the treatment index deterministically from the time index. Each period uses independent draws. The factor is sampled by rejection from a Gaussian draw until it lies inside the truncation interval. Use `journal_r1_no_covariates`. The source pre-treatment lengths 100, 150 and 200 correspond to total horizons 200, 300 and 400 with the equal split.
+- **Draw order and scenarios.** At each time draw the stationary factor values and all unit-specific observations conditional on the factors. Set the treatment index deterministically from the time index. Each period uses independent draws. The factor is sampled by rejection from a Gaussian draw until it lies inside the truncation interval. Use `journal_r1_no_covariates`. The parameters in the equations below stay fixed across the three horizons.
 
 ### Structural equations
 
@@ -58,6 +58,12 @@ h(W_t)&=\exp(W_t).
 | $`F_t,\beta`$ | Latent factor and log mean ratio | Untruncated normal mean and SD are $`0.5`$ and $`0.1`$. Retain draws in $`(0,1)`$. The treatment coefficient is $`-2`$. |
 | $`Y_t,W_t,Z_t`$ | Treated and control counts | The three counts are mutually independent given factor and treatment status. The conditional means are $`\exp(F_t-2A_t)`$ for the outcome and $`F_t/(\exp(1)-1)`$ for each control. |
 | $`h(W_t)`$ | Exponential outcome bridge | $`\exp(W_t)`$ has conditional mean $`\exp(F_t)`$ by the Poisson moment-generating function. |
+
+| Total periods | Pre-treatment periods | Post-treatment periods | Target | Reference |
+| ---: | ---: | ---: | --- | ---: |
+| 200 | 100 | 100 | Log mean ratio in a post-treatment period | −2 |
+| 300 | 150 | 150 | Log mean ratio in a post-treatment period | −2 |
+| 400 | 200 | 200 | Log mean ratio in a post-treatment period | −2 |
 
 ## Data-generating process and estimand
 
