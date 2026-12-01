@@ -41,11 +41,13 @@ flowchart LR
 - **Structural parents.** `X -> A, X -> Y, A -> Y`
 
 ```math
-p=2000,\quad\rho\in\{0.5,0.9\},\quad X_i\sim N_p(0,\Sigma),\quad\Sigma_{jk}=\rho^{|j-k|}.
-k_j=23(j-1)\bmod p,\quad j=1,\ldots,p.
-r_j=\begin{cases}(1+k_j)^{-1/2}&\text{dense},\\(10+k_j)^{-1}&\text{harmonic},\\10\mathbf1(k_j<10)+\mathbf1(10\le k_j<100)&\text{moderately sparse},\\\mathbf1(k_j<10)&\text{very sparse}.\end{cases}
-\beta_Y=r/\|r\|_2,\quad A_i\mid X_i\sim\mathrm{Bernoulli}\left(\operatorname{expit}\left(\sum_{j=1}^{100}X_{ij}/40\right)\right).
-\epsilon_i\sim N(0,1),\quad Y_i=X_i^T\beta_Y+0.5A_i+\epsilon_i.
+\begin{aligned}
+&p=2000,\quad\rho\in\{0.5,0.9\},\quad X_i\sim N_p(0,\Sigma),\quad\Sigma_{jk}=\rho^{|j-k|}.\\
+&k_j=23(j-1)\bmod p,\quad j=1,\ldots,p.\\
+&r_j=\begin{cases}(1+k_j)^{-1/2}&\text{dense},\\(10+k_j)^{-1}&\text{harmonic},\\10\mathbf1(k_j<10)+\mathbf1(10\le k_j<100)&\text{moderately sparse},\\\mathbf1(k_j<10)&\text{very sparse}.\end{cases}\\
+&\beta_Y=r/\|r\|_2,\quad A_i\mid X_i\sim\mathrm{Bernoulli}\left(\mathrm{expit}\left(\sum_{j=1}^{100}X_{ij}/40\right)\right).\\
+&\epsilon_i\sim N(0,1),\quad Y_i=X_i^T\beta_Y+0.5A_i+\epsilon_i.
+\end{aligned}
 ```
 
 The following inherited equations and conditions are retained explicitly, including prose that is not represented by a display-math block:

@@ -40,13 +40,15 @@ flowchart LR
 - **Structural parents.** `X -> Y, A -> Y`
 
 ```math
-X\sim N_{10}(0,I_{10}),
-e(X)=1/2,\quad A\mid X\sim\mathrm{Bernoulli}(e(X)),
-b(X)=3/(1+\exp(X_3-X_2)),
-\tau(X)=1/(1+\exp(X_1-X_2)),
-\epsilon\sim N(0,1),\quad \epsilon\perp(X,A),
-\mu_0(X)=b(X)-\tau(X)/2,\quad\mu_1(X)=b(X)+\tau(X)/2,
-Y(a)=b(X)+(a-1/2)\tau(X)+\epsilon,\quad Y=Y(A).
+\begin{aligned}
+&X\sim N_{10}(0,I_{10}),\\
+&e(X)=1/2,\quad A\mid X\sim\mathrm{Bernoulli}(e(X)),\\
+&b(X)=3/(1+\exp(X_3-X_2)),\\
+&\tau(X)=1/(1+\exp(X_1-X_2)),\\
+&\epsilon\sim N(0,1),\quad \epsilon\perp(X,A),\\
+&\mu_0(X)=b(X)-\tau(X)/2,\quad\mu_1(X)=b(X)+\tau(X)/2,\\
+&Y(a)=b(X)+(a-1/2)\tau(X)+\epsilon,\quad Y=Y(A).
+\end{aligned}
 ```
 
 | Symbol | Meaning | Definition or setting |

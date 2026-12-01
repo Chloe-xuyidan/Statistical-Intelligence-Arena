@@ -41,13 +41,15 @@ flowchart LR
 - **Structural parents.** `X -> A, X -> Y, A -> Y`
 
 ```math
-X_j\overset{\mathrm{iid}}\sim\mathrm{Uniform}(0,1),\quad j=1,\ldots,6,
-e(X)=\max(0.1,\min(\sin(\pi X_1X_2),0.9)),\quad A\mid X\sim\mathrm{Bernoulli}(e(X)),
-b(X)=\sin(\pi X_1X_2)+2(X_3-0.5)^2+X_4+0.5X_5,
-\tau(X)=(X_1+X_2)/2,
-\epsilon\sim N(0,1),\quad \epsilon\perp(X,A),
-\mu_0(X)=b(X)-\tau(X)/2,\quad\mu_1(X)=b(X)+\tau(X)/2,
-Y(a)=b(X)+(a-1/2)\tau(X)+\epsilon,\quad Y=Y(A).
+\begin{aligned}
+&X_j\overset{\mathrm{iid}}\sim\mathrm{Uniform}(0,1),\quad j=1,\ldots,6,\\
+&e(X)=\max(0.1,\min(\sin(\pi X_1X_2),0.9)),\quad A\mid X\sim\mathrm{Bernoulli}(e(X)),\\
+&b(X)=\sin(\pi X_1X_2)+2(X_3-0.5)^2+X_4+0.5X_5,\\
+&\tau(X)=(X_1+X_2)/2,\\
+&\epsilon\sim N(0,1),\quad \epsilon\perp(X,A),\\
+&\mu_0(X)=b(X)-\tau(X)/2,\quad\mu_1(X)=b(X)+\tau(X)/2,\\
+&Y(a)=b(X)+(a-1/2)\tau(X)+\epsilon,\quad Y=Y(A).
+\end{aligned}
 ```
 
 | Symbol | Meaning | Definition or setting |

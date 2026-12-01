@@ -45,12 +45,14 @@ flowchart LR
 - **Structural parents.** `X_centers -> X, X_latent -> X, X_latent -> A, X -> Y, A -> Y`
 
 ```math
-p=4000,\quad c_k\overset{iid}\sim N_p(0,I_p),\quad k=1,\ldots,20\quad\text{once per table}.
-K_i\sim\mathrm{Uniform}\{1,\ldots,20\},\quad C_i=c_{K_i},\quad Z_i\sim N_p(0,I_p),\quad X_i=C_i+Z_i.
-A_i\mid K_i\sim\mathrm{Bernoulli}\big(\eta\mathbf1(K_i\le10)+(1-\eta)\mathbf1(K_i>10)\big),\quad\eta\in\{0.1,0.25\}.
-r_j=\begin{cases}j^{-1/2}&\text{dense},\\(j+9)^{-1}&\text{harmonic},\\10\mathbf1(j\le10)+\mathbf1(10<j\le100)&\text{moderately sparse},\\\mathbf1(j\le10)&\text{very sparse}.\end{cases}
-\beta=3r/\|r\|_2.
-\epsilon_i\sim N(0,1),\quad \epsilon_i\perp\text{all other draws},\qquad Y_i=X_i^T\beta+A_i+\epsilon_i.
+\begin{aligned}
+&p=4000,\quad c_k\overset{iid}\sim N_p(0,I_p),\quad k=1,\ldots,20\quad\text{once per table}.\\
+&K_i\sim\mathrm{Uniform}\{1,\ldots,20\},\quad C_i=c_{K_i},\quad Z_i\sim N_p(0,I_p),\quad X_i=C_i+Z_i.\\
+&A_i\mid K_i\sim\mathrm{Bernoulli}\big(\eta\mathbf1(K_i\le10)+(1-\eta)\mathbf1(K_i>10)\big),\quad\eta\in\{0.1,0.25\}.\\
+&r_j=\begin{cases}j^{-1/2}&\text{dense},\\(j+9)^{-1}&\text{harmonic},\\10\mathbf1(j\le10)+\mathbf1(10\lt j\le100)&\text{moderately sparse},\\\mathbf1(j\le10)&\text{very sparse}.\end{cases}\\
+&\beta=3r/\|r\|_2.\\
+&\epsilon_i\sim N(0,1),\quad \epsilon_i\perp\text{all other draws},\qquad Y_i=X_i^T\beta+A_i+\epsilon_i.
+\end{aligned}
 ```
 
 The following inherited equations and conditions are retained explicitly, including prose that is not represented by a display-math block:

@@ -54,7 +54,7 @@ A_i&=\mathbf{1}\{i\in S\},\qquad{} Y_i=Y_i(A_i).
 | $\lambda_0,\lambda_1$ | Conditional Poisson rates | $\lambda_0(x)=72-0.45\exp(x)$ and $\lambda_1(x)=\exp(x)$. Both rates are positive on the source interval. |
 | $Y_i(a)$ | Potential count under arm $a$ | Independent Poisson draws conditional on $X_i$. Independent across units. |
 | $s,S,k$ | Possible and realized treated index sets and their size | $k=\lceil0.8n\rceil$. Sample $S$ uniformly among the subsets of size $k$ after the potential outcomes are drawn. |
-| $A_i,Y_i$ | Observed assignment and count | $A_i=\mathbf{1}\{i\in S\}$ becomes T. $Y_i=Y_i(A_i)$ becomes Y. |
+| $A_i,Y_i$ | Observed assignment and count | $`A_i=\mathbf{1}\{i\in S\}`$ becomes T. $Y_i=Y_i(A_i)$ becomes Y. |
 
 ## Data-generating process and estimand
 

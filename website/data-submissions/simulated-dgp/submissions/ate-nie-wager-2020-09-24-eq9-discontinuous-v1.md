@@ -40,13 +40,15 @@ flowchart LR
 - **Structural parents.** `X -> Y, A -> Y`
 
 ```math
-X\sim N_{10}(0,I_{10}),
-e(X)=1/2,\quad A\mid X\sim\mathrm{Bernoulli}(e(X)),
-b(X)=3/(1+\exp(X_3-X_2)),
-\tau(X)=\mathbf1\{X_1>0\}/(1+\exp(-X_2)),
-\epsilon\sim N(0,1),\quad \epsilon\perp(X,A),
-\mu_0(X)=b(X)-\tau(X)/2,\quad\mu_1(X)=b(X)+\tau(X)/2,
-Y(a)=b(X)+(a-1/2)\tau(X)+\epsilon,\quad Y=Y(A).
+\begin{aligned}
+&X\sim N_{10}(0,I_{10}),\\
+&e(X)=1/2,\quad A\mid X\sim\mathrm{Bernoulli}(e(X)),\\
+&b(X)=3/(1+\exp(X_3-X_2)),\\
+&\tau(X)=\mathbf1\{X_1>0\}/(1+\exp(-X_2)),\\
+&\epsilon\sim N(0,1),\quad \epsilon\perp(X,A),\\
+&\mu_0(X)=b(X)-\tau(X)/2,\quad\mu_1(X)=b(X)+\tau(X)/2,\\
+&Y(a)=b(X)+(a-1/2)\tau(X)+\epsilon,\quad Y=Y(A).
+\end{aligned}
 ```
 
 | Symbol | Meaning | Definition or setting |
@@ -57,8 +59,8 @@ Y(a)=b(X)+(a-1/2)\tau(X)+\epsilon,\quad Y=Y(A).
 | $A,a,Y,Y(a)$ | Assignment, intervention value, observed and potential outcome | a in {0,1}; Y=Y(A); only A,Y observed. |
 | $e(X)$ | Assignment probability | $1/2$. |
 | $b(X)$ | Centered baseline | $3/(1+\exp(X_3-X_2))$. |
-| $\tau(X)$ | Conditional treatment contrast | $\mathbf1\{X_1>0\}/(1+\exp(-X_2))$. |
-| $\mu_0,\mu_1$ | Conditional arm means | $\mu_a(X)=3/(1+\exp(X_3-X_2))+(a-1/2)(\mathbf1\{X_1>0\}/(1+\exp(-X_2)))$, for a=0,1. |
+| $\tau(X)$ | Conditional treatment contrast | $`\mathbf1\{X_1>0\}/(1+\exp(-X_2))`$. |
+| $\mu_0,\mu_1$ | Conditional arm means | $`\mu_a(X)=3/(1+\exp(X_3-X_2))+(a-1/2)(\mathbf1\{X_1>0\}/(1+\exp(-X_2)))`$, for a=0,1. |
 | $\epsilon$ | Outcome disturbance | Independent standard normal per row and independent of covariates and assignment randomness. |
 | $n,i$ | Table size and row index | i=1,...,n; public check n=128; proposed benchmark n=500. |
 | $\exp,\log,\max,\min,\sin,\pi,\mathbf1$ | Mathematical functions and constants | Natural exponential/logarithm, maximum/minimum, sine in radians, circle constant, and indicator; only functions appearing above are used. |

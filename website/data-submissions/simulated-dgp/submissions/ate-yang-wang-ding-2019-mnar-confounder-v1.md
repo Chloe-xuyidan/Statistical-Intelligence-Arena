@@ -111,7 +111,7 @@ The following inherited equations and conditions are retained explicitly, includ
 | $\mu_0,\mu_1$ | Arm means | mu0(X)=0.5+2X1+X2; mu1(X)=3X1+2X2. |
 | $R_1,p,R$ | Covariate response indicator, response probability and DAG alias | R=R1; R1~Bernoulli(p) given X,A; p=expit(-2+2X1+A(1.5+X2)); 1 means X1 observed. |
 | $X_{obs}$ | Available baseline information | X2 is always observed; X1 is available only if R1=1, otherwise encoded as zero with R1=0. This zero is a missing-value sentinel, not an imputation. R1,A,Y are observed. |
-| $\operatorname{logit},\operatorname{expit}$ | Link and inverse link | logit(p)=log(p/(1-p)); expit(z)=1/(1+exp(-z)). |
+| $\mathrm{logit},\mathrm{expit}$ | Link and inverse link | logit(p)=log(p/(1-p)); expit(z)=1/(1+exp(-z)). |
 
 Scenario dictionaries (inherited public settings, not newly chosen parameters):
 

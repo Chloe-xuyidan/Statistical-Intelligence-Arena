@@ -41,9 +41,11 @@ flowchart LR
 - **Structural parents.** `X -> A, X -> Y, A -> Y`
 
 ```math
-p=1600,\quad X_i\sim N_p(0,I_p),\quad\theta_i=\log(1+\exp(-2-2X_{i1}))/0.915.
-A_i\mid X_i\sim\mathrm{Bernoulli}(1-\exp(-\theta_i)),\quad\epsilon_i\sim N(0,1).
-Y_i=\sum_{j=1}^{10}X_{ij}+\theta_i(A_i-1/2)+\epsilon_i.
+\begin{aligned}
+&p=1600,\quad X_i\sim N_p(0,I_p),\quad\theta_i=\log(1+\exp(-2-2X_{i1}))/0.915.\\
+&A_i\mid X_i\sim\mathrm{Bernoulli}(1-\exp(-\theta_i)),\quad\epsilon_i\sim N(0,1).\\
+&Y_i=\sum_{j=1}^{10}X_{ij}+\theta_i(A_i-1/2)+\epsilon_i.
+\end{aligned}
 ```
 
 The following inherited equations and conditions are retained explicitly, including prose that is not represented by a display-math block:

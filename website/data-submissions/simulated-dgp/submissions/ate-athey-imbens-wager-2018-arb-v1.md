@@ -43,12 +43,14 @@ flowchart LR
 - **Structural parents.** `X_latent -> X, X_latent -> A, X -> Y, A -> Y`
 
 ```math
-p=2000,\quad C_i\in\{0,\delta\},\quad P(C_i=0)=1/2,\quad Z_i\sim N_p(0,I_p),\quad X_i=C_i+Z_i.
-P(A_i=1\mid C_i=0)=0.2,\quad P(A_i=1\mid C_i=\delta)=0.8.
-\delta_j=4/\sqrt n\ (\text{dense}),\quad\delta_j=(40/\sqrt n)\mathbf1(j\equiv1\pmod {10})\ (\text{sparse}).
-r_j=\begin{cases}j^{-1/2}&\text{dense},\\(j+9)^{-1}&\text{harmonic},\\10\mathbf1(j\le10)+\mathbf1(10<j\le100)&\text{moderately sparse},\\\mathbf1(j\le10)&\text{very sparse}.\end{cases}
-\beta=2r/\|r\|_2.
-\epsilon_i\sim N(0,1),\quad \epsilon_i\perp\text{all other draws},\qquad Y_i=X_i^T\beta+A_i+\epsilon_i.
+\begin{aligned}
+&p=2000,\quad C_i\in\{0,\delta\},\quad P(C_i=0)=1/2,\quad Z_i\sim N_p(0,I_p),\quad X_i=C_i+Z_i.\\
+&P(A_i=1\mid C_i=0)=0.2,\quad P(A_i=1\mid C_i=\delta)=0.8.\\
+&\delta_j=4/\sqrt n\ (\text{dense}),\quad\delta_j=(40/\sqrt n)\mathbf1(j\equiv1\pmod {10})\ (\text{sparse}).\\
+&r_j=\begin{cases}j^{-1/2}&\text{dense},\\(j+9)^{-1}&\text{harmonic},\\10\mathbf1(j\le10)+\mathbf1(10\lt j\le100)&\text{moderately sparse},\\\mathbf1(j\le10)&\text{very sparse}.\end{cases}\\
+&\beta=2r/\|r\|_2.\\
+&\epsilon_i\sim N(0,1),\quad \epsilon_i\perp\text{all other draws},\qquad Y_i=X_i^T\beta+A_i+\epsilon_i.
+\end{aligned}
 ```
 
 The following inherited equations and conditions are retained explicitly, including prose that is not represented by a display-math block:

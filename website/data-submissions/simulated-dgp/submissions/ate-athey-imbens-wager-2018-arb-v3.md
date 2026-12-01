@@ -41,11 +41,13 @@ flowchart LR
 - **Structural parents.** `X -> A, X -> Y, A -> Y`
 
 ```math
-p=2000,\quad X_i\sim N_p(0,\Sigma),\quad\Sigma_{jk}=0.5^{|j-k|}.
-r_{Y,j}=j^{-2},\quad r_{W,j}=j^{-2}\ (\text{very-sparse label})\ \text{or}\ j^{-1/2}\ (\text{dense}).
-\beta_Y=s_Y r_Y/\|r_Y\|_2,\quad\beta_W=s_W r_W/\|r_W\|_2,\quad(s_Y,s_W)\in\{1,4\}^2.
-\epsilon_{i1},\epsilon_{i2}\overset{iid}\sim N(0,1),\quad\theta_i=X_i^T\beta_W+\epsilon_{i1},\quad A_i\mid\theta_i\sim\mathrm{Bernoulli}((1+e^{\theta_i})^{-1}).
-Y_i=X_i^T\beta_Y+0.5A_i+\epsilon_{i2}.
+\begin{aligned}
+&p=2000,\quad X_i\sim N_p(0,\Sigma),\quad\Sigma_{jk}=0.5^{|j-k|}.\\
+&r_{Y,j}=j^{-2},\quad r_{W,j}=j^{-2}\ (\text{very-sparse label})\ \text{or}\ j^{-1/2}\ (\text{dense}).\\
+&\beta_Y=s_Y r_Y/\|r_Y\|_2,\quad\beta_W=s_W r_W/\|r_W\|_2,\quad(s_Y,s_W)\in\{1,4\}^2.\\
+&\epsilon_{i1},\epsilon_{i2}\overset{iid}\sim N(0,1),\quad\theta_i=X_i^T\beta_W+\epsilon_{i1},\quad A_i\mid\theta_i\sim\mathrm{Bernoulli}((1+e^{\theta_i})^{-1}).\\
+&Y_i=X_i^T\beta_Y+0.5A_i+\epsilon_{i2}.
+\end{aligned}
 ```
 
 The following inherited equations and conditions are retained explicitly, including prose that is not represented by a display-math block:
