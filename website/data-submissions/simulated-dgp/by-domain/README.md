@@ -14,7 +14,7 @@ Browse the proposal lists below. Edit the original proposal to update its listin
 | [Synthetic Control](synthetic_control.md) | 0 |
 | [Nonparametric Regression](nonparametric_regression.md) | 10 |
 | [Quantile Inference](quantile.md) | 19 |
-| [Semi-Supervised Inference](semi_supervised.md) | 16 |
+| [Semi-Supervised Inference](semi_supervised.md) | 18 |
 | [Missing Data](missing_data.md) | 8 |
 | [Needs classification](unclassified.md) | 0 |
 
