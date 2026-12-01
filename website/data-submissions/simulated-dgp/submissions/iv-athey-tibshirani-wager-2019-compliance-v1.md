@@ -46,9 +46,9 @@ flowchart LR
 
 ```math
 \begin{aligned}
-X&\sim N_{10}(0,I_{10}),\quad X_{\rm latent}\sim N(0,1),\quad Z\sim\operatorname{Bernoulli}(1/3),\\
-Q\mid X_{\rm latent}&\sim\operatorname{Bernoulli}(\operatorname{expit}(\omega X_{\rm latent})),\quad A=ZQ,\\
-Y&=\mu(X)+(A-1/2)\tau(X)+X_{\rm latent},\qquad \operatorname{expit}(v)=(1+e^{-v})^{-1},\\
+X&\sim N_{10}(0,I_{10}),\quad X_{\rm latent}\sim N(0,1),\quad Z\sim\mathrm{Bernoulli}(1/3),\\
+Q\mid X_{\rm latent}&\sim\mathrm{Bernoulli}(\mathrm{expit}(\omega X_{\rm latent})),\quad A=ZQ,\\
+Y&=\mu(X)+(A-1/2)\tau(X)+X_{\rm latent},\qquad \mathrm{expit}(v)=(1+e^{-v})^{-1},\\
 \tau_{\rm add}(x)&=\sum_{j=1}^k\max(0,x_j),\quad \mu_{\rm add}(x)=c[\max(0,x_5)+\max(0,x_6)],\\
 \tau_{\rm nonadd}(x)&=\max(0,\sum_{j=1}^k x_j),\quad \mu_{\rm nonadd}(x)=c\max(0,x_5+x_6),\\
 k&\in\{2,4\},\quad \omega\in\{0,1\},\quad c\in\{0,3\}.
@@ -61,8 +61,8 @@ k&\in\{2,4\},\quad \omega\in\{0,1\},\quad c\in\{0,3\}.
 | $X,x,X_{\rm latent},Z$ | Baseline, query, shared latent cause and encouragement | Mutually independent root draws given above; X1–X10 and Z observed. |
 | $Q,A,Y$ | Compliance, treatment and outcome | Q binary and internal; A=ZQ; Y equation above. |
 | $k,\omega,c$ | Fixed scenario controls | All 16 combinations of additive/nonadditive, k=2/4, omega=0/1, c=0/3; effect_scale=1. |
-| $\mu,\tau,\operatorname{expit}$ | Nuisance, effect and logistic link | Explicit functions above; use both additive functions together or both nonadditive functions together. |
-| $x^*,\theta$ | Fixed query and conditional effect | $x^*=(1,-0.5,0.75,-0.25,0.4,-0.6,0,0,0,0)$; $\theta=\tau(x^*)$. |
+| $\mu,\tau,\mathrm{expit}$ | Nuisance, effect and logistic link | Explicit functions above; use both additive functions together or both nonadditive functions together. |
+| $x^*,\theta$ | Fixed query and conditional effect | $`x^*=(1,-0.5,0.75,-0.25,0.4,-0.6,0,0,0,0)`$; $`\theta=\tau(x^*)`$. |
 | $Y(a),A(z)$ | Intervention outcomes and uptake | Replace A by a in Y; $A(z)=zQ$. |
 
 
@@ -90,7 +90,7 @@ The following table preserves all original scenario identifiers and their submit
 
 ## Data-generating process and estimand
 
-- **Estimand.** Conditional LATE: $\theta=E[Y(1)-Y(0)\mid A(1)>A(0),X=x^*]=\tau(x^*)$. Equivalently the conditional Wald ratio at the specified query; equality to CATE is special to this effect model.
+- **Estimand.** Conditional LATE: $`\theta=E[Y(1)-Y(0)\mid A(1)>A(0),X=x^*]=\tau(x^*)`$. Equivalently the conditional Wald ratio at the specified query; equality to CATE is special to this effect model.
 - **Truth check.** Normal symmetry gives $E[Q\mid X]=1/2$, so the reduced-form difference is $\tau(X)/2$ and first stage is 1/2. Additive k=2/4 truth is 1/1.75; nonadditive k=2/4 truth is 0.5/1, independently of omega and c. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
 
 ## Benchmark comparison

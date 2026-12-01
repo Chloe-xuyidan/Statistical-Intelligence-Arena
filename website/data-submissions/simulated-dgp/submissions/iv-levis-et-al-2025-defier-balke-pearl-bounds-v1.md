@@ -50,8 +50,10 @@ flowchart LR
 - **Structural parents.** `X_1 -> H, X_2 -> H, H -> A, Z -> A, H -> Y, A -> Y`
 
 ```math
-X_1\sim\mathrm{Bernoulli}(.7),\quad X_2\sim\mathrm{Uniform}(-1,1),\quad
-Z\sim\mathrm{Bernoulli}(.5),\quad\epsilon_Y\sim\mathrm{Uniform}(0,1).
+\begin{aligned}
+&X_1\sim\mathrm{Bernoulli}(.7),\quad X_2\sim\mathrm{Uniform}(-1,1),\quad\\
+&Z\sim\mathrm{Bernoulli}(.5),\quad\epsilon_Y\sim\mathrm{Uniform}(0,1).
+\end{aligned}
 ```
 
 ```math

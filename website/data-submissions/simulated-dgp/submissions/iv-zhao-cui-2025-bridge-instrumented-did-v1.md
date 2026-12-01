@@ -56,9 +56,11 @@ flowchart LR
 - **Structural parents.** `X_1 -> A, X_2 -> A, X_latent -> A, T -> A, Z -> A, X_1 -> Y, X_2 -> Y, X_latent -> Y, T -> Y, Z -> Y, A -> Y`
 
 ```math
-X_1,X_2\sim N(0,1),\quad T,Z\sim\mathrm{Bernoulli}(1/2),\quad
-X_{\mathrm{latent}}\sim f_U(u)=\{2\pi\cosh(u/2)\}^{-1},\quad
-\epsilon_A\sim\mathrm{Uniform}(0,1),\quad\epsilon_Y\sim N(0,1).
+\begin{aligned}
+&X_1,X_2\sim N(0,1),\quad T,Z\sim\mathrm{Bernoulli}(1/2),\quad\\
+&X_{\mathrm{latent}}\sim f_U(u)=\{2\pi\cosh(u/2)\}^{-1},\quad\\
+&\epsilon_A\sim\mathrm{Uniform}(0,1),\quad\epsilon_Y\sim N(0,1).
+\end{aligned}
 ```
 
 ```math
@@ -85,11 +87,11 @@ Y&=\mu_T(A,Z,X_{\mathrm{latent}},X)+\epsilon_Y,\qquad X=(X_1,X_2).
 | $\mathrm{expit},\mathbf{1}$ | Logistic link and event indicator | $\mathrm{expit}(v)=1/(1+e^{-v})$; indicator is 1 for a true event. |
 | $x^*$ | Contributor-selected query | $(0,0)$, fixed across tables; not a policy-learning target. |
 | Numeric coefficients | Fixed scenario values | All source numbers are substituted above, including outcome scale 10, latent coefficient 5 and direct Z coefficient 20. |
-| $\theta$ | Registered scalar target | $\theta=E\{Y_t(1)-Y_t(0)\mid X=x^*\}=\tau(0,0)=-5$ for either t=0 or 1. The intervention is treatment 0 to 1 at a fixed period, not a period-1 versus period-0 contrast. |
+| $\theta$ | Registered scalar target | $`\theta=E\{Y_t(1)-Y_t(0)\mid X=x^*\}=\tau(0,0)=-5`$ for either t=0 or 1. The intervention is treatment 0 to 1 at a fixed period, not a period-1 versus period-0 contrast. |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Conditional average treatment effect (CATE) at a fixed query. $\theta=E\{Y_t(1)-Y_t(0)\mid X=x^*\}=\tau(0,0)=-5$ for either t=0 or 1. The intervention is treatment 0 to 1 at a fixed period, not a period-1 versus period-0 contrast.
+- **Estimand.** Conditional average treatment effect (CATE) at a fixed query. $`\theta=E\{Y_t(1)-Y_t(0)\mid X=x^*\}=\tau(0,0)=-5`$ for either t=0 or 1. The intervention is treatment 0 to 1 at a fixed period, not a period-1 versus period-0 contrast.
 - **Truth check.** Subtracting the two treatment-specific outcome means gives tau(x). Independent numerical integration over the bridge distribution verifies that the time difference of reduced-form Z contrasts divided by the time difference of first stages gives -5 at x*. It also checks the normalized bridge density. The deterministic formula has zero numerical integration error; the verification quadrature is an additional diagnostic, not an identification proof.
 
 ## Benchmark comparison

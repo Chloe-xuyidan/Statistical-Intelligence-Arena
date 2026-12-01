@@ -49,9 +49,11 @@ flowchart LR
 - **Structural parents.** `X -> A, X_latent -> A, Z -> A, X -> Y, X_latent -> Y, A -> Y`
 
 ```math
-X_j\sim\mathrm{Uniform}(-1,1),\quad j=1,\ldots,5,\quad
-P(Z=-1)=P(Z=1)=1/2,\quad X_{\mathrm{latent}}\sim f_U(u)=\{2\pi\cosh(u/2)\}^{-1},\quad
-\epsilon_A\sim\mathrm{Uniform}(0,1),\quad\epsilon_Y\sim N(0,1).
+\begin{aligned}
+&X_j\sim\mathrm{Uniform}(-1,1),\quad j=1,\ldots,5,\quad\\
+&P(Z=-1)=P(Z=1)=1/2,\quad X_{\mathrm{latent}}\sim f_U(u)=\{2\pi\cosh(u/2)\}^{-1},\quad\\
+&\epsilon_A\sim\mathrm{Uniform}(0,1),\quad\epsilon_Y\sim N(0,1).
+\end{aligned}
 ```
 
 ```math
@@ -73,13 +75,13 @@ Y&=h(X)+q(X)A+.5X_{\mathrm{latent}}+\epsilon_Y.
 | $h,q$ | Baseline mean and treatment slope functions | Numeric coefficients substituted above. q is a slope per unit of signed A, not the -1 to +1 treatment contrast. |
 | $\epsilon_A,\epsilon_Y$ | Unit disturbances | Independent uniform(0,1) and standard normal; independent of all roots and between subjects. |
 | $\mathrm{expit},\mathbf{1}$ | Logistic link and indicator | Standard logistic link and event indicator. |
-| $x^*$ | Fixed query | Five-dimensional zero vector; $q(x^*)=.2$ and contrast $2q(x^*)=.4$. |
+| $x^*$ | Fixed query | Five-dimensional zero vector; $`q(x^*)=.2`$ and contrast $`2q(x^*)=.4`$. |
 | Numeric coefficients | Fixed adaptation/source settings | All displayed h and q coefficients are from source scenario 2; .5 is the latent outcome coefficient and 2.5 the signed instrument coefficient. |
-| $\theta$ | Registered scalar target | $\theta=E\{Y(+1)-Y(-1)\mid X=x^*\}=2q(0)=.4$. Reporting the IV slope .2 as this contrast would be a factor-of-two error. |
+| $\theta$ | Registered scalar target | $`\theta=E\{Y(+1)-Y(-1)\mid X=x^*\}=2q(0)=.4`$. Reporting the IV slope .2 as this contrast would be a factor-of-two error. |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Conditional average treatment effect (CATE) for signed treatment. $\theta=E\{Y(+1)-Y(-1)\mid X=x^*\}=2q(0)=.4$. Reporting the IV slope .2 as this contrast would be a factor-of-two error.
+- **Estimand.** Conditional average treatment effect (CATE) for signed treatment. $`\theta=E\{Y(+1)-Y(-1)\mid X=x^*\}=2q(0)=.4`$. Reporting the IV slope .2 as this contrast would be a factor-of-two error.
 - **Truth check.** The structural contrast is 2q(x). Independent bridge quadrature computes treatment and outcome differences between Z=+1 and -1 and checks twice their ratio at the query. It also checks bridge normalization and the zero-q path. The source coefficients and standard numerical distribution functions remain shared.
 
 ## Benchmark comparison

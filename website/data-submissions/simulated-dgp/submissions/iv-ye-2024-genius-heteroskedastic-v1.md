@@ -42,7 +42,7 @@ flowchart LR
 m&=100,\quad h^2=0.2,\quad\kappa=1,\quad s^2=h^2/(1.5m),\\
 \phi_{\gamma j},\phi_{\delta j}&\overset{\rm iid}{\sim}N(0,1),\quad \gamma_j=s\phi_{\gamma j},\quad\delta_j=\kappa s\phi_{\delta j},\\
 \alpha_j&=\begin{cases}0&j\text{ of type I},\\\text{one draw from }N(s,s^2)&j\text{ of type II},\\\gamma_j/2&j\text{ of type III},\end{cases}\\
-Z_j&\overset{\rm iid}{\sim}\operatorname{Binomial}(2,0.5),\quad X_{\rm latent}\sim N(0,0.48),\quad\epsilon_A,\epsilon_Y\overset{\rm iid}{\sim}N(0,0.32),\\
+Z_j&\overset{\rm iid}{\sim}\mathrm{Binomial}(2,0.5),\quad X_{\rm latent}\sim N(0,0.48),\quad\epsilon_A,\epsilon_Y\overset{\rm iid}{\sim}N(0,0.32),\\
 A&=\sum_{j=1}^{100}\gamma_jZ_j+X_{\rm latent}+(1+\sum_{j=1}^{100}\delta_jZ_j)\epsilon_A,\\
 Y&=0.4A+\sum_{j=1}^{100}\alpha_jZ_j+X_{\rm latent}+\epsilon_Y.
 \end{aligned}

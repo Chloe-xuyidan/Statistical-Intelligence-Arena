@@ -47,7 +47,7 @@ flowchart LR
 
 ```math
 \begin{aligned}
-X_T&\sim U(0,10),\quad X_S\sim\operatorname{DiscreteUniform}\{1,\ldots,7\},\quad Z,X_{\rm latent},\epsilon_Y\overset{\rm iid}{\sim}N(0,1),\\
+X_T&\sim U(0,10),\quad X_S\sim\mathrm{DiscreteUniform}\{1,\ldots,7\},\quad Z,X_{\rm latent},\epsilon_Y\overset{\rm iid}{\sim}N(0,1),\\
 \psi(t)&=2[(t-5)^4/600+\exp\{-4(t-5)^2\}+t/10-2],\\
 A&=25+(Z+3)\psi(X_T)+X_{\rm latent},\\
 Y&=100+(10+A)X_S\psi(X_T)-2A+0.8X_{\rm latent}+0.6\epsilon_Y,\\

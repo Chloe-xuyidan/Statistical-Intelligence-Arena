@@ -46,13 +46,13 @@ flowchart LR
 
 ```math
 \begin{aligned}
-X&\sim U((-1,-0.5)\cup(0.5,1)),\quad X_{\rm latent}\sim\operatorname{Bernoulli}(1/2),\\
+X&\sim U((-1,-0.5)\cup(0.5,1)),\quad X_{\rm latent}\sim\mathrm{Bernoulli}(1/2),\\
 t(x)&=\tanh(0.1+0.5x),\quad d(x)=\tanh(-0.5x),\quad q_D(x)=e^{-0.5+x},\quad q_Y(x)=e^{-x},\\
 B(d,q)&=q(2-d)+d,\quad F(d,q)=\frac{2q(1-d)}{B(d,q)+\sqrt{B(d,q)^2+4q(1-d)(1-q)}},\\
 F(d,1)&=(1-d)/2,\quad r_D=F(d(X),q_D(X))+0.1(2X_{\rm latent}-1),\\
 r_Y&=F(d(X)t(X),q_Y(X))+0.1(2X_{\rm latent}-1),\\
-Z&=1\{\epsilon_Z<\operatorname{expit}(0.1-0.5X)\},\quad A(z)=1\{\epsilon_A<r_D+zd(X)\},\\
-g_a&=r_Y-t(X)r_D+at(X),\quad Y(a)=1\{\epsilon_Y<g_a\},\quad A=A(Z),\quad Y=Y(A).
+Z&=1\{\epsilon_Z<\mathrm{expit}(0.1-0.5X)\},\quad A(z)=1\{\epsilon_A\lt r_D+zd(X)\},\\
+g_a&=r_Y-t(X)r_D+at(X),\quad Y(a)=1\{\epsilon_Y\lt g_a\},\quad A=A(Z),\quad Y=Y(A).
 \end{aligned}
 ```
 

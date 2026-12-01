@@ -41,23 +41,27 @@ flowchart LR
 - **Structural parents.** `Z_i -> A_i, Z_j -> A_j, Z_j -> A_i, Z_i -> A_j, A_i -> Y_i, A_j -> Y_j, A_j -> Y_i, A_i -> Y_j`
 
 ```math
-N=500,\qquad \mathcal N_i=\{i-L,\ldots,i-1,i+1,\ldots,i+L\}\pmod{500},\quad L\in\{2,3\},\quad Z_i\overset{\rm iid}{\sim}\operatorname{Bernoulli}(0.4).
+N=500,\qquad \mathcal N_i=\{i-L,\ldots,i-1,i+1,\ldots,i+L\}\pmod{500},\quad L\in\{2,3\},\quad Z_i\overset{\rm iid}{\sim}\mathrm{Bernoulli}(0.4).
 ```
 
 #### Scenario DGP1: encouragement interference in treatment
 
 ```math
-\beta_{0i}\sim N(1,1),\quad\beta_{1i}\sim U(1,2),\quad\gamma_{0i}\sim N(-1.5,1),\quad
-A_i=1\{\gamma_{0i}+Z_i+\sum_{j\in\mathcal N_i}Z_j\geq0\},\quad
-Y_i=\beta_{0i}+\beta_{1i}A_i.
+\begin{aligned}
+&\beta_{0i}\sim N(1,1),\quad\beta_{1i}\sim U(1,2),\quad\gamma_{0i}\sim N(-1.5,1),\quad\\
+&A_i=1\{\gamma_{0i}+Z_i+\sum_{j\in\mathcal N_i}Z_j\geq0\},\quad\\
+&Y_i=\beta_{0i}+\beta_{1i}A_i.
+\end{aligned}
 ```
 
 #### Scenario DGP2: treatment interference in outcome
 
 ```math
-\beta_{0i}\sim N(1,1),\quad\beta_{1i}\sim U(1,2),\quad\beta_{2i}\sim N(1,1),\quad\gamma_{0i}\sim N(-1,1),\quad
-A_i=1\{\gamma_{0i}+Z_i\geq0\},\quad
-Y_i=\beta_{0i}+\beta_{1i}A_i+\beta_{2i}\sum_{j\in\mathcal N_i}A_j.
+\begin{aligned}
+&\beta_{0i}\sim N(1,1),\quad\beta_{1i}\sim U(1,2),\quad\beta_{2i}\sim N(1,1),\quad\gamma_{0i}\sim N(-1,1),\quad\\
+&A_i=1\{\gamma_{0i}+Z_i\geq0\},\quad\\
+&Y_i=\beta_{0i}+\beta_{1i}A_i+\beta_{2i}\sum_{j\in\mathcal N_i}A_j.
+\end{aligned}
 ```
 
 All coefficient draws are independent across nodes and coefficient types before freezing, with no truncation; the second Normal argument is variance. They are independent of every encouragement experiment. There is no additional row-level outcome disturbance.

@@ -46,15 +46,15 @@ flowchart LR
 
 ```math
 \begin{aligned}
-X&\sim U(-1,1),\quad Z\mid X=x\sim\operatorname{Bernoulli}(\operatorname{expit}(0.1-x)),\\
-q(x)&=\operatorname{expit}(-0.4+0.8x),\quad \delta(x)=\tanh(-x),\quad r(x)=\exp(-0.4+x),\\
+X&\sim U(-1,1),\quad Z\mid X=x\sim\mathrm{Bernoulli}(\mathrm{expit}(0.1-x)),\\
+q(x)&=\mathrm{expit}(-0.4+0.8x),\quad \delta(x)=\tanh(-x),\quad r(x)=\exp(-0.4+x),\\
 (c,a_*,n_*)&=(q,(1-q)q,(1-q)^2),\quad P(S=\mathrm{CO},\mathrm{AT},\mathrm{NT}\mid x)=(c,a_*,n_*),\\
 f_0&=\frac{2r(1-\delta)}{r(2-\delta)+\delta+\sqrt{\delta^2(r-1)^2+4r}},\quad f_1=f_0+\delta,\\
 A&=Z\; (S=\mathrm{CO}),\quad A=1\;(S=\mathrm{AT}),\quad A=0\;(S=\mathrm{NT}),\\
-Y\mid x,S,A&\sim\operatorname{Bernoulli}\!\left(1\{S=\mathrm{CO}\}f_A+1\{S\ne\mathrm{CO}\}q\right),\\
+Y\mid x,S,A&\sim\mathrm{Bernoulli}\!\left(1\{S=\mathrm{CO}\}f_A+1\{S\ne\mathrm{CO}\}q\right),\\
 p_0&=(n_*(1-q)+c(1-f_0),n_*q+cf_0,a_*(1-q),a_*q),\\
 p_1&=(n_*(1-q),n_*q,a_*(1-q)+c(1-f_1),a_*q+cf_1),\\
-(A,Y)\mid x,Z=z&\sim\operatorname{Categorical}(p_z),\quad\text{cells }(00,01,10,11).
+(A,Y)\mid x,Z=z&\sim\mathrm{Categorical}(p_z),\quad\text{cells }(00,01,10,11).
 \end{aligned}
 ```
 
@@ -62,10 +62,10 @@ p_1&=(n_*(1-q),n_*q,a_*(1-q)+c(1-f_1),a_*q+cf_1),\\
 | --- | --- | --- |
 | $i,n,x,z$ | Rows, sample size and covariate/instrument levels | i=1,...,n; x in (-1,1); z in {0,1}. |
 | $X,Z,S,A,Y$ | Baseline, instrument, stratum, treatment, outcome | Only X/x,Z,D,Y observed; latent S not exported. A source D. |
-| $q,c,a_*,n_*$ | Common nuisance and stratum probabilities | Explicit functions above; c+a_*+n_*=1; all four source phi functions equal q. |
+| $`q,c,a_*,n_*`$ | Common nuisance and stratum probabilities | Explicit functions above; c+a_*+n_*=1; all four source phi functions equal q. |
 | $\delta,r,f_0,f_1$ | Conditional complier contrast, odds product and risks | f1-f0=delta; f0*f1/[(1-f0)(1-f1)]=r; formulas above. |
 | $p_0,p_1$ | Conditional observed joint law | Four cells ordered (A,Y)=(0,0),(0,1),(1,0),(1,1); alternative sampler, not a second sequential draw after S. |
-| $\operatorname{expit},\alpha_0,\alpha_1$ | Logistic link and complier-curve coefficients | expit(v)=1/(1+exp(-v)); delta(x)=tanh(alpha0+alpha1*x); alpha0=0, alpha1=-1. |
+| $\mathrm{expit},\alpha_0,\alpha_1$ | Logistic link and complier-curve coefficients | expit(v)=1/(1+exp(-v)); delta(x)=tanh(alpha0+alpha1*x); alpha0=0, alpha1=-1. |
 
 
 

@@ -47,10 +47,10 @@ flowchart LR
 ```math
 \begin{aligned}
 X&\sim N_{200}(0,\Sigma),\quad\Sigma_{jk}=0.5^{|j-k|},\quad \gamma_j=j^{-2},\quad \beta_j=2j^{-2},\\
-Z\mid X&\sim\operatorname{Bernoulli}(\operatorname{expit}(X^\top\gamma)),\quad \epsilon_0,\epsilon_1,\epsilon_Y\overset{\rm iid}{\sim}N(0,1),\\
+Z\mid X&\sim\mathrm{Bernoulli}(\mathrm{expit}(X^\top\gamma)),\quad \epsilon_0,\epsilon_1,\epsilon_Y\overset{\rm iid}{\sim}N(0,1),\\
 A(0)&=1\{X^\top\gamma-1+\epsilon_0\geq0\},\quad A^*(1)=1\{X^\top\gamma+1+\epsilon_1\geq0\},\\
 A(1)&=\max\{A^*(1),A(0)\},\quad S=(A(0),A(1)),\quad A=ZA(1)+(1-Z)A(0),\\
-K_{11}&\sim\operatorname{Poisson}(\lambda_{11}),\quad K_{00}\sim\operatorname{Poisson}(0.5),\\
+K_{11}&\sim\mathrm{Poisson}(\lambda_{11}),\quad K_{00}\sim\mathrm{Poisson}(0.5),\\
 B&=X^\top\beta+\epsilon_Y+K_{11}1\{A(0)=1\}+K_{00}1\{A(1)=0\},\\
 Y(0)&=B,\quad Y(1)=1+B,\quad Y=Y(A),\qquad\lambda_{11}\in\{0.5,0.75,1,1.25\}.
 \end{aligned}
@@ -60,7 +60,7 @@ Y(0)&=B,\quad Y(1)=1+B,\quad Y=Y(A),\qquad\lambda_{11}\in\{0.5,0.75,1,1.25\}.
 | --- | --- | --- |
 | $i,n,j,k,p,\Sigma$ | Row/coordinate indices and covariance | p=200; j,k=1,...,200; Gaussian AR(1) covariance above. |
 | $X,Z,A,Y$ | Observed baseline, instrument, exposure, outcome | Export X1–X200,Z,D,Y; D maps to A. |
-| $\gamma,\beta,\operatorname{expit}$ | Coefficients and link | gamma_j=1/j², beta_j=2/j²; expit(v)=1/(1+exp(-v)). |
+| $\gamma,\beta,\mathrm{expit}$ | Coefficients and link | gamma_j=1/j², beta_j=2/j²; expit(v)=1/(1+exp(-v)). |
 | $\epsilon_0,\epsilon_1,\epsilon_Y,K_{11},K_{00}$ | Unit innovations | Mutually independent, independent of X and instrument innovation; Normal and Poisson laws above. |
 | $A(0),A^*(1),A(1),S$ | Potential treatment and latent stratum | Max coupling enforces no defiers; S not exported. |
 | $B,Y(a),\lambda_{11}$ | Baseline potential outcome, potential responses and scenario parameter | B shared by both responses; lambda00=.5; all four lambda11 values retained. |

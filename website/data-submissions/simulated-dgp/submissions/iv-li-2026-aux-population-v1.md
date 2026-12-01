@@ -52,12 +52,12 @@ flowchart LR
 
 ```math
 \begin{aligned}
-X_k&\overset{\rm iid}{\sim}N(0,1),\quad v_k=\operatorname{expit}(2X_k-1),\quad k=1,\ldots,4,\\
+X_k&\overset{\rm iid}{\sim}N(0,1),\quad v_k=\mathrm{expit}(2X_k-1),\quad k=1,\ldots,4,\\
 \rho^2&=0.75+1.5v_1+1.5v_2-0.3v_3-0.3v_4,\quad X_{\rm latent}\mid X\sim U(-\rho,\rho),\\
-p_R&=\operatorname{expit}(0.8+3v_1-2v_2-v_3-v_4),\quad R\mid X\sim\operatorname{Bernoulli}(p_R),\\
-Z\mid X,R=1&\sim\operatorname{Bernoulli}(\operatorname{expit}(-0.5-v_1+1.5v_2+2v_3-v_4)),\quad Z_{\rm obs}=0\;(R=0),\\
-a_1(z)&=\operatorname{expit}(1.3-2.4z),\quad a_0(v)=\operatorname{expit}(v_1-v_2+0.8v_3-0.6v_4),\\
-A\mid X,X_{\rm latent},R,Z&\sim\operatorname{Bernoulli}(Ra_1(Z)+(1-R)a_0(v)+0.1X_{\rm latent}),\\
+p_R&=\mathrm{expit}(0.8+3v_1-2v_2-v_3-v_4),\quad R\mid X\sim\mathrm{Bernoulli}(p_R),\\
+Z\mid X,R=1&\sim\mathrm{Bernoulli}(\mathrm{expit}(-0.5-v_1+1.5v_2+2v_3-v_4)),\quad Z_{\rm obs}=0\;(R=0),\\
+a_1(z)&=\mathrm{expit}(1.3-2.4z),\quad a_0(v)=\mathrm{expit}(v_1-v_2+0.8v_3-0.6v_4),\\
+A\mid X,X_{\rm latent},R,Z&\sim\mathrm{Bernoulli}(Ra_1(Z)+(1-R)a_0(v)+0.1X_{\rm latent}),\\
 h(R,v)&=2-R+2v_1-v_2+v_3-0.5v_4,\quad Y=h(R,v)(1+A)+X_{\rm latent}+\epsilon_Y,\quad\epsilon_Y\sim N(0,0.25).
 \end{aligned}
 ```
@@ -65,7 +65,7 @@ h(R,v)&=2-R+2v_1-v_2+v_3-0.5v_4,\quad Y=h(R,v)(1+A)+X_{\rm latent}+\epsilon_Y,\q
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
 | $i,n,k,X_k,v_k$ | Unit/coordinate indices, observed and transformed covariates | k=1,...,4; X_k maps to V_k; v deterministic logistic transform. |
-| $\operatorname{expit},\rho,X_{\rm latent}$ | Link, latent support and common cause | expit(w)=1/(1+exp(-w)); rho positive square root of formula; source U conditional uniform. |
+| $\mathrm{expit},\rho,X_{\rm latent}$ | Link, latent support and common cause | expit(w)=1/(1+exp(-w)); rho positive square root of formula; source U conditional uniform. |
 | $R,p_R,Z,Z_{\rm obs}$ | Population, membership probability and instrument | R=0 target, R=1 auxiliary; Z missing at R=0 and encoded zero with mask R. |
 | $a_1,a_0,A$ | Fixed propensity functions and exposure | Formula above; source treatment column X renamed A; additive U coefficient .1, not a logistic shift. |
 | $h,\epsilon_Y,Y,Y(a)$ | Effect/baseline function and outcome | epsilon independent N(0,.25); effect_scale=1; Y(a) substitutes a for A. |
@@ -87,8 +87,10 @@ The following table preserves all original scenario identifiers and their submit
 The identification calculation in this particular model is explicit. For r=0,1 define e_r(v)=E[A given v,R=r], V_r(v)=e_r(v)(1-e_r(v)) and C_r(v)=Cov(A,Y given v,R=r). Independence of U from R given v and from Z given v,R=1 yields:
 
 ```math
-C_r(v)=h(r,v)V_r(v)+0.1\operatorname{Var}(U\mid v),\qquad
-h(0,v)=\frac{C_0(v)-C_1(v)+h(1,v)V_1(v)}{V_0(v)}.
+\begin{aligned}
+&C_r(v)=h(r,v)V_r(v)+0.1\mathrm{Var}(U\mid v),\qquad\\
+&h(0,v)=\frac{C_0(v)-C_1(v)+h(1,v)V_1(v)}{V_0(v)}.
+\end{aligned}
 ```
 
 Here h(1,v) is identified by the conditional Wald ratio in the auxiliary population. Estimate those conditional moments and standardize the resulting h(0,v) over observed target-population covariates. This shows the shared-confounding restriction used for transport; a generic auxiliary Wald ratio alone is insufficient. In the equations U is X_latent and v is the four-vector of deterministic transformations.

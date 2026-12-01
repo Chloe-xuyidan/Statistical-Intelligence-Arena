@@ -42,9 +42,9 @@ flowchart LR
 
 ```math
 \begin{aligned}
-Z&\sim\operatorname{Bernoulli}(1/2),\quad X_{\rm latent}\sim\operatorname{Bernoulli}(1/2),\quad \epsilon_A,\epsilon_Y\overset{\rm iid}{\sim}U(0,1),\\
-A(z)&=1\{\epsilon_A<p_{z,X_{\rm latent}}\},\quad A=A(Z),\\
-Y(a)&=1\{\epsilon_Y<r_{a,X_{\rm latent}}\},\quad Y=Y(A),\\
+Z&\sim\mathrm{Bernoulli}(1/2),\quad X_{\rm latent}\sim\mathrm{Bernoulli}(1/2),\quad \epsilon_A,\epsilon_Y\overset{\rm iid}{\sim}U(0,1),\\
+A(z)&=1\{\epsilon_A\lt p_{z,X_{\rm latent}}\},\quad A=A(Z),\\
+Y(a)&=1\{\epsilon_Y\lt r_{a,X_{\rm latent}}\},\quad Y=Y(A),\\
 \delta_u&=p_{1u}-p_{0u},\quad \tau_u=r_{1u}-r_{0u},\quad
 \theta=\frac{\sum_{u=0}^1\delta_u\tau_u/2}{\sum_{u=0}^1\delta_u/2}.
 \end{aligned}

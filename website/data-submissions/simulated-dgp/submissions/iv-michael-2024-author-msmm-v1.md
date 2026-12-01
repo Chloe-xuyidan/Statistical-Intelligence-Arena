@@ -72,8 +72,8 @@ flowchart LR
 \begin{aligned}
 X_{{\rm latent},t}&\overset{\rm iid}{\sim}N(0,1),\quad m_1=1,\quad m_t=A_{t-1}\;(t=2,3),\\
 X_t&=m_t+X_{{\rm latent},t},\quad\delta_t=\Phi(0.96+0.46X_t),\\
-Z_t\mid X_t&\sim\operatorname{Bernoulli}(\operatorname{expit}(0.53-0.10X_t)),\\
-p_t&=\Phi(-0.16+0.11X_t+0.26X_{{\rm latent},t})(1-\delta_t)+Z_t\delta_t,\quad A_t\mid X_t,X_{{\rm latent},t},Z_t\sim\operatorname{Bernoulli}(p_t),\\
+Z_t\mid X_t&\sim\mathrm{Bernoulli}(\mathrm{expit}(0.53-0.10X_t)),\\
+p_t&=\Phi(-0.16+0.11X_t+0.26X_{{\rm latent},t})(1-\delta_t)+Z_t\delta_t,\quad A_t\mid X_t,X_{{\rm latent},t},Z_t\sim\mathrm{Bernoulli}(p_t),\\
 Y&=\frac1{\sqrt3}\sum_{t=1}^3X_{{\rm latent},t}+\frac1{\sqrt3}\sum_{t=1}^3(X_t-m_t)+\sum_{t=1}^3A_t+\epsilon_Y\\
 &=\frac2{\sqrt3}\sum_{t=1}^3X_{{\rm latent},t}+\sum_{t=1}^3A_t+\epsilon_Y,\quad \epsilon_Y\sim N(0,1).
 \end{aligned}
@@ -84,7 +84,7 @@ Y&=\frac1{\sqrt3}\sum_{t=1}^3X_{{\rm latent},t}+\frac1{\sqrt3}\sum_{t=1}^3(X_t-m
 | $i,n,t,T$ | Individuals, sample size and visit indices | i=1,...,n; t=1,2,3; T=3 fixed. |
 | $X_{{\rm latent},t},X_t,m_t$ | Shared innovation, covariate and history term | Source Ut,Lt,mt; unit independent Normal innovations; Xt=mt+Ut makes Ut recoverable. |
 | $Z_t,A_t$ | Instruments and exposures | Binary, generated sequentially; observed Z1–Z3,A1–A3. |
-| $\delta_t,p_t,\Phi,\operatorname{expit}$ | First-stage gap, propensity and link functions | Formulas above; Phi standard Normal CDF; expit(v)=1/(1+exp(-v)). |
+| $\delta_t,p_t,\Phi,\mathrm{expit}$ | First-stage gap, propensity and link functions | Formulas above; Phi standard Normal CDF; expit(v)=1/(1+exp(-v)). |
 | $\epsilon_Y,Y,\beta_t$ | Outcome disturbance, final outcome and coefficients | Independent epsilon_Y~N(0,1); all beta_t=1; source parameters alpha=(.96,.46), nu=(-.16,.11,.26), gamma=(.53,-.10). |
 | $Y(\bar a),\bar a,\theta$ | Regime potential outcome and final-visit contrast | bar a=(a1,a2,a3); set the three treatment equations to a; theta contrasts final a3=1 versus 0 keeping a1,a2 fixed. |
 

@@ -66,7 +66,7 @@ Y&=\beta X_{\mathrm{latent}}+\sigma_Y\epsilon_Y.
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
 | $X_{\mathrm{latent}},\delta_0$ | Latent SNP-exposure association and point mass at zero | Source gamma; iid spike-normal draw for each SNP row. Never exported. This is not a baseline covariate. |
-| $A,A_{\mathrm{selection}},Y$ | Observed association estimates from three independent samples | Columns `gamma_hat,gamma_selection,Gamma_hat`, respectively. A is not a patient-level treatment, Y not a patient outcome. |
+| $`A,A_{\mathrm{selection}},Y`$ | Observed association estimates from three independent samples | Columns `gamma_hat,gamma_selection,Gamma_hat`, respectively. A is not a patient-level treatment, Y not a patient outcome. |
 | $\sigma_A,\sigma_{\rm sel},\sigma_Y$ | Known association-estimation SDs | Observed constant columns `gamma_se,gamma_selection_se,Gamma_se`; positive square roots of the displayed variances. |
 | $\epsilon_A,\epsilon_Y,\epsilon_{\rm sel}$ | Measurement disturbances | Mutually independent standard normals, independent of latent SNP association and between rows; separate GWAS samples. |
 | $\beta$ | Common association/causal slope parameter | .4; source no-pleiotropy relation connects underlying outcome and exposure associations. |

@@ -52,8 +52,10 @@ flowchart LR
 - **Structural parents.** `X -> Z, X -> A, X_latent -> A, Z -> A, X -> Y_star, X_latent -> Y_star, A -> Y_star, Y_star -> Y`
 
 ```math
-\bigl(P(X=0),P(X=1),P(X=2),P(X=3)\bigr)=(.2,.3,.3,.2),\quad
-X_{\mathrm{latent}},\epsilon_Z,\epsilon_Y\sim N(0,1).
+\begin{aligned}
+&\bigl(P(X=0),P(X=1),P(X=2),P(X=3)\bigr)=(.2,.3,.3,.2),\quad\\
+&X_{\mathrm{latent}},\epsilon_Z,\epsilon_Y\sim N(0,1).
+\end{aligned}
 ```
 
 ```math
@@ -76,11 +78,11 @@ Y&=\min(0,Y_{\mathrm{star}}).
 | Numeric coefficients | Fixed selected scenario | Probit quadratic coefficient .5; outcome quadratic coefficient .25; treatment coefficient 1; instrument treatment shift 2; intercepts -3. |
 | $\mathbf{1},\min$ | Indicator and censoring map | Standard event indicator and deterministic upper censoring at 0. |
 | $\beta_{cp}$ | Complier observed-outcome effect | Treatment 0-to-1 effect after censoring, conditional on the common-error complier interval; not the latent response coefficient 1. |
-| $\theta$ | Registered scalar target | $\theta=\beta_{cp}=E\{\min(0,Y_{\mathrm{star}}(1))-\min(0,Y_{\mathrm{star}}(0))\mid A(1)>A(0)\}\approx .4293336071138788$. The effect is for the observed outcome, treatment 0 to 1. |
+| $\theta$ | Registered scalar target | $`\theta=\beta_{cp}=E\{\min(0,Y_{\mathrm{star}}(1))-\min(0,Y_{\mathrm{star}}(0))\mid A(1)>A(0)\}\approx .4293336071138788`$. The effect is for the observed outcome, treatment 0 to 1. |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Complier average causal effect (CACE/LATE) on the observed censored outcome. $\theta=\beta_{cp}=E\{\min(0,Y_{\mathrm{star}}(1))-\min(0,Y_{\mathrm{star}}(0))\mid A(1)>A(0)\}\approx .4293336071138788$. The effect is for the observed outcome, treatment 0 to 1.
+- **Estimand.** Complier average causal effect (CACE/LATE) on the observed censored outcome. $`\theta=\beta_{cp}=E\{\min(0,Y_{\mathrm{star}}(1))-\min(0,Y_{\mathrm{star}}(0))\mid A(1)>A(0)\}\approx .4293336071138788`$. The effect is for the observed outcome, treatment 0 to 1.
 - **Truth check.** For x and latent e in the complier interval, set m=-3+x+.25x^2+e/sqrt(2), s=1/sqrt(2). The normal negative-part mean F(m)=m*Phi(-m/s)-s*phi(m/s) gives conditional effect F(m+1)-F(m). Sum its integral against phi(e) over 1-x< e<3-x with the four source covariate masses and divide by the total complier probability. Adaptive quadrature error estimate is 4.77e-15, not a universal rigorous bound. Independent Gauss–Legendre integration of a Gaussian-CDF tail identity agrees to machine precision; common SciPy CDF routines remain shared. Zero treatment and uncensored-response special cases are checked.
 
 ## Benchmark comparison

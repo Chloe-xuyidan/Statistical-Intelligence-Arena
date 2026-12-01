@@ -78,14 +78,14 @@ flowchart LR
 
 ```math
 \begin{aligned}
-X_{\rm latentT}&\sim\operatorname{Exponential}(1),\quad \epsilon_1,\ldots,\epsilon_4\overset{\rm iid}{\sim}N(0,0.25),\\
+X_{\rm latentT}&\sim\mathrm{Exponential}(1),\quad \epsilon_1,\ldots,\epsilon_4\overset{\rm iid}{\sim}N(0,0.25),\\
 X_0&=1.5X_{\rm latentT}+\epsilon_1,\quad X_{\rm latent0}=1.5X_{\rm latentT}+\epsilon_2,\\
-Z_0\mid X_0&\sim\operatorname{Bernoulli}(\Phi(-0.5+0.2X_0)),\quad\Delta_0=\Phi(0.2X_0),\\
-A_0\mid X_0,X_{\rm latent0},Z_0&\sim\operatorname{Bernoulli}(\Phi(0.2X_0-0.8X_{\rm latent0})(1-\Delta_0)+Z_0\Delta_0),\\
+Z_0\mid X_0&\sim\mathrm{Bernoulli}(\Phi(-0.5+0.2X_0)),\quad\Delta_0=\Phi(0.2X_0),\\
+A_0\mid X_0,X_{\rm latent0},Z_0&\sim\mathrm{Bernoulli}(\Phi(0.2X_0-0.8X_{\rm latent0})(1-\Delta_0)+Z_0\Delta_0),\\
 X_1&=X_0-X_{\rm latent0}+1.5A_0+X_{\rm latentT}+\epsilon_3,\\
 X_{\rm latent1}&=0.5X_0-X_{\rm latent0}+A_0+X_{\rm latentT}+\epsilon_4,\\
-Z_1\mid X_1,A_0,Z_0&\sim\operatorname{Bernoulli}(\Phi(-1+0.2X_1+0.2A_0+0.2Z_0)),\quad \Delta_1=\Phi(0.2X_1),\\
-A_1\mid X_1,X_{\rm latent1},Z_1&\sim\operatorname{Bernoulli}(\Phi(0.2X_1-0.8X_{\rm latent1})(1-\Delta_1)+Z_1\Delta_1),\\
+Z_1\mid X_1,A_0,Z_0&\sim\mathrm{Bernoulli}(\Phi(-1+0.2X_1+0.2A_0+0.2Z_0)),\quad \Delta_1=\Phi(0.2X_1),\\
+A_1\mid X_1,X_{\rm latent1},Z_1&\sim\mathrm{Bernoulli}(\Phi(0.2X_1-0.8X_{\rm latent1})(1-\Delta_1)+Z_1\Delta_1),\\
 q_t&=\exp(\psi A_t),\quad\psi\in\{-1,0\},\\
 T&=\begin{cases}X_{\rm latentT}/q_0&X_{\rm latentT}\leq q_0,\\1+(X_{\rm latentT}-q_0)/q_1&X_{\rm latentT}>q_0,\end{cases}\\
 \widetilde C&\sim U(0,4),\quad C=\min(\widetilde C,2),\quad Y=(Y_{\rm time},E)=(\min(T,C),1\{T\leq C\}),\\
@@ -114,8 +114,8 @@ The following table preserves all original scenario identifiers and their submit
 
 ## Data-generating process and estimand
 
-- **Estimand.** Marginal structural Cox log hazard ratio: $\theta=\psi=\log\{\lambda_{T^{a=1}}(s)/\lambda_{T^{a=0}}(s)\}$ at common time away from the visit switch, under fixed intervention histories. The two scenarios have psi=-1 and 0; this is not a survival-probability difference or LATE.
-- **Truth check.** The exact inverse satisfies $T00=\int_0^T\exp\{\psi a(s)\}ds$. Under a fixed regime exponential T00 implies survival exp(-integral exp(psi*a)) and hazard exp(psi*a); hence log ratio psi. Verify both branches at the switch and censor/masking separately. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
+- **Estimand.** Marginal structural Cox log hazard ratio: $`\theta=\psi=\log\{\lambda_{T^{a=1}}(s)/\lambda_{T^{a=0}}(s)\}`$ at common time away from the visit switch, under fixed intervention histories. The two scenarios have psi=-1 and 0; this is not a survival-probability difference or LATE.
+- **Truth check.** The exact inverse satisfies $`T00=\int_0^T\exp\{\psi a(s)\}ds`$. Under a fixed regime exponential T00 implies survival exp(-integral exp(psi*a)) and hazard exp(psi*a); hence log ratio psi. Verify both branches at the switch and censor/masking separately. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
 
 ## Benchmark comparison
 

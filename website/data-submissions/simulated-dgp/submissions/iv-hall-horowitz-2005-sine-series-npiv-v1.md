@@ -70,12 +70,12 @@ E\{Y-g(A)\mid Z\}&=0.
 | $S,\mathrm{Li}_2,\mathrm{Im},i$ | Odd dilogarithmic sine sum, dilogarithm, imaginary part and imaginary unit | Complex dilogarithm on the unit circle, standard analytic branch; i squared=-1. |
 | $g,r$ | Structural moment solution and conditional response mean | Fully specified infinite sine series and rational/special-function expression above. These are not observed nuisance columns. |
 | $Y,\epsilon_Y$ | Observed response and equation-only noise | Column `Y`; independent normal noise with SD .1, independent of the joint (A,Z) draw and across rows. |
-| $a^*,G_{\rm Cat}$ | Query and Catalan constant | a*=.5; $G_{\rm Cat}=\int_0^1\arctan(t)/t\,dt$, with continuous integrand limit at t=0. |
-| $\theta$ | Registered scalar target | $\theta=g(.5)=\sqrt2\,G_{\rm Cat}\approx1.2953709659525536$. This is a function value in regressor units, not ATE, LATE or an effect of changing A from 0 to 1. |
+| $a^*,G_{\rm Cat}$ | Query and Catalan constant | a*=.5; $`G_{\rm Cat}=\int_0^1\arctan(t)/t\,dt`$, with continuous integrand limit at t=0. |
+| $\theta$ | Registered scalar target | $`\theta=g(.5)=\sqrt2\,G_{\rm Cat}\approx1.2953709659525536`$. This is a function value in regressor units, not ATE, LATE or an effect of changing A from 0 to 1. |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Nonparametric instrumental variable (NPIV) structural-function value. $\theta=g(.5)=\sqrt2\,G_{\rm Cat}\approx1.2953709659525536$. This is a function value in regressor units, not ATE, LATE or an effect of changing A from 0 to 1.
+- **Estimand.** Nonparametric instrumental variable (NPIV) structural-function value. $`\theta=g(.5)=\sqrt2\,G_{\rm Cat}\approx1.2953709659525536`$. This is a function value in regressor units, not ATE, LATE or an effect of changing A from 0 to 1.
 - **Truth check.** At .5 the even sine terms vanish and the odd terms yield sqrt(2) times Catalan's constant. Adaptive quadrature of atan(t)/t reports estimated error 1.44e-14. Independent complex dilogarithm and alternating odd-series calculation with a remainder bound verify the value; separate density/conditional-mean integrals verify the moment law and normalization. SciPy functions and the infinite model remain shared. A finite-100 grid diagnostic found minimum density about -.00490227 with 2618 negative grid values; these failures are preserved and never clipped.
 
 ## Benchmark comparison

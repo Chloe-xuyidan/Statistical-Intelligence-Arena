@@ -77,11 +77,11 @@ Y&=(1-A)\mathbf{1}\{\epsilon_0<.4\}+A\mathbf{1}\{\epsilon_1<.6\}.
 | $A,Y$ | Treatment and observed binary outcome | Columns `A,Y`; noncompliers have a randomized fixed treatment state, and all subjects have outcome risks .4/.6 under treatment 0/1. |
 | $\epsilon_C,\epsilon_Z,\epsilon_A,\epsilon_0,\epsilon_1$ | Unit disturbances | Mutually independent uniform(0,1), independent of X and across subjects. The shared noncomplier treatment draw is held fixed when intervening on Z. |
 | $\mathrm{expit},\mathbf{1}$ | Logistic link and indicator | Logistic link and event indicator. |
-| $\theta$ | Registered scalar target | $\theta=E\{Y(1)-Y(0)\mid C=1\}=.6-.4=.2$, an additive risk difference for treatment 0 to 1. |
+| $\theta$ | Registered scalar target | $`\theta=E\{Y(1)-Y(0)\mid C=1\}=.6-.4=.2`$, an additive risk difference for treatment 0 to 1. |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Local average treatment effect (LATE), on the risk-difference scale. $\theta=E\{Y(1)-Y(0)\mid C=1\}=.6-.4=.2$, an additive risk difference for treatment 0 to 1.
+- **Estimand.** Local average treatment effect (LATE), on the risk-difference scale. $`\theta=E\{Y(1)-Y(0)\mid C=1\}=.6-.4=.2`$, an additive risk difference for treatment 0 to 1.
 - **Truth check.** The independent potential outcome risks give .2 analytically. Verification separately integrates compliance strength and sharpness and checks neighboring grid indices and a zero-effect case. The calibration helper is shared by the sampling implementation; the independent integral checks use the same mathematical normal CDF library, so this is not complete software independence.
 
 ## Benchmark comparison

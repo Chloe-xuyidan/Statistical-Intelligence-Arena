@@ -60,9 +60,11 @@ flowchart LR
 - **Structural parents.** `X_1 -> S, X_2 -> S, X_1 -> Z, X_2 -> Z, X_1 -> A, X_2 -> A, X_latent -> A, S -> A, Z -> A, X_1 -> Y, X_2 -> Y, X_latent -> Y, S -> Y, Z -> Y, A -> Y`
 
 ```math
-X_1\sim\mathrm{Bernoulli}(1/2),\quad X_2\sim N(0,1),\quad
-X_{\mathrm{latent}}\sim\mathrm{Bernoulli}(1/2),\quad
-\epsilon_S,\epsilon_Z,\epsilon_A\sim\mathrm{Uniform}(0,1),\quad\epsilon_Y\sim N(0,1).
+\begin{aligned}
+&X_1\sim\mathrm{Bernoulli}(1/2),\quad X_2\sim N(0,1),\quad\\
+&X_{\mathrm{latent}}\sim\mathrm{Bernoulli}(1/2),\quad\\
+&\epsilon_S,\epsilon_Z,\epsilon_A\sim\mathrm{Uniform}(0,1),\quad\epsilon_Y\sim N(0,1).
+\end{aligned}
 ```
 
 ```math
@@ -87,11 +89,11 @@ Y&=1+X_{\mathrm{latent}}+.5X_1+.5X_2-.5X_1X_2
 | $\epsilon_S,\epsilon_Z,\epsilon_A,\epsilon_Y$ | Unit disturbances | Independent uniform thresholds and standard normal outcome noise; independent of baseline roots and between rows. |
 | $\mathrm{expit},v,\mathbf{1}$ | Link, argument, indicator | Logistic link, real argument, and event indicator. |
 | Numeric coefficients | Fixed source settings | Every number in the displayed equations is fixed at the source initial-experiments setting; treatment coefficient is 1. No coefficient is estimated from generated data. |
-| $\theta$ | Registered scalar target | $\theta=E\{Y(1)-Y(0)\mid A=1,S=1\}=1$, treatment 0 to 1, in outcome units. Potential outcomes are defined by replacing A in the S=1 outcome equation while holding baseline variables fixed. |
+| $\theta$ | Registered scalar target | $`\theta=E\{Y(1)-Y(0)\mid A=1,S=1\}=1`$, treatment 0 to 1, in outcome units. Potential outcomes are defined by replacing A in the S=1 outcome equation while holding baseline variables fixed. |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Average treatment effect on the treated (ATT). $\theta=E\{Y(1)-Y(0)\mid A=1,S=1\}=1$, treatment 0 to 1, in outcome units. Potential outcomes are defined by replacing A in the S=1 outcome equation while holding baseline variables fixed.
+- **Estimand.** Average treatment effect on the treated (ATT). $`\theta=E\{Y(1)-Y(0)\mid A=1,S=1\}=1`$, treatment 0 to 1, in outcome units. Potential outcomes are defined by replacing A in the S=1 outcome equation while holding baseline variables fixed.
 - **Truth check.** The intervention contrast is exactly 1. Independently enumerate the binary latent confounder at several fixed covariates; subtract the S=0 Z-outcome contrast from the S=1 contrast and divide by the S=1 Z-treatment contrast. This also gives 1. A zero treatment-coefficient special case gives zero while the direct Z term remains. The independent verification shares the stated coefficients, but does not import generator.py or truth.py; it is not an independent scientific review.
 
 ## Benchmark comparison

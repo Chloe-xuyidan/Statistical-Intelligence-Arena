@@ -50,8 +50,8 @@ flowchart LR
 
 ```math
 \begin{aligned}
-X_1&\sim U(0,1),\quad X_2\sim\operatorname{Bernoulli}(1/2),\quad P(S=\mathrm{CO},\mathrm{AT},\mathrm{NT})=(2/3,1/6,1/6),\\
-\epsilon_Z,\epsilon_T&\overset{\rm iid}{\sim}N(0,0.25),\quad u\sim U(0,1),\quad Z\mid X,\epsilon_Z\sim\operatorname{Bernoulli}(\operatorname{expit}(0.1X_2+X_1^2+X_1X_2+\epsilon_Z)),\\
+X_1&\sim U(0,1),\quad X_2\sim\mathrm{Bernoulli}(1/2),\quad P(S=\mathrm{CO},\mathrm{AT},\mathrm{NT})=(2/3,1/6,1/6),\\
+\epsilon_Z,\epsilon_T&\overset{\rm iid}{\sim}N(0,0.25),\quad u\sim U(0,1),\quad Z\mid X,\epsilon_Z\sim\mathrm{Bernoulli}(\mathrm{expit}(0.1X_2+X_1^2+X_1X_2+\epsilon_Z)),\\
 A&=Z\;(\mathrm{CO}),\quad A=1\;(\mathrm{AT}),\quad A=0\;(\mathrm{NT}),\\
 \log T_{G,\mathrm{CO}}&=-0.2X_1-0.3X_2+0.5A+\log\{-\log(1-u)\},\\
 \log T_{H,\mathrm{CO}}&=-0.2X_1-0.3X_2+\log u+0.5e^{0.3u}A,\\

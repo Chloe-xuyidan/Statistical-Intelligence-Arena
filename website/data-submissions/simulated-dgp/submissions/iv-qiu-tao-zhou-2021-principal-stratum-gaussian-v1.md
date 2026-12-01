@@ -89,11 +89,11 @@ Y&=\alpha A+\sum_{j=1}^{5}X_j+(1-H)\{\rho L_0+\rho L_1+\sqrt{1-2\rho^2}\epsilon_
 | $\epsilon_Z,\epsilon_Y,\epsilon_C$ | Remaining unit disturbances | Independent uniform(0,1), N(0,1), N(0,1), respectively; independent of X and the latent vector and between rows. |
 | $\alpha,\rho$ | Fixed effect and noise correlations | 1 and .2, respectively; residual normal coefficient $\sqrt{1-2(.2)^2}$ preserves variance 1. |
 | $\mathrm{expit},\mathbf{1},\max$ | Link, indicator and monotonicity construction | Logistic link; event indicator; maximum enforces D1 greater than or equal to D0. |
-| $\theta$ | Registered scalar target | $\theta=E\{Y(1)-Y(0)\mid D1>D0\}=\alpha=1$. Treatment 0 to 1 leaves stratum H and latent propensities fixed. |
+| $\theta$ | Registered scalar target | $`\theta=E\{Y(1)-Y(0)\mid D1>D0\}=\alpha=1`$. Treatment 0 to 1 leaves stratum H and latent propensities fixed. |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Local average treatment effect (LATE) among compliers. $\theta=E\{Y(1)-Y(0)\mid D1>D0\}=\alpha=1$. Treatment 0 to 1 leaves stratum H and latent propensities fixed.
+- **Estimand.** Local average treatment effect (LATE) among compliers. $`\theta=E\{Y(1)-Y(0)\mid D1>D0\}=\alpha=1`$. Treatment 0 to 1 leaves stratum H and latent propensities fixed.
 - **Truth check.** The structural intervention changes only alpha*A. Independent integration uses the complier probability Phi(1-s)Phi(1+s), obtains the reduced-form/first-stage ratio, and checks covariance and variance construction. The null treatment path yields zero. Source coefficients are shared; the independent verifier does not import generator/truth code.
 
 ## Benchmark comparison

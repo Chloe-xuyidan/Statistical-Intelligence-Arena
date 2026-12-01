@@ -78,11 +78,11 @@ f_Z(z\mid x)=\frac{\phi((z-m_Z(x))/2)}{2\{\Phi((2-m_Z(x))/2)-\Phi((-2-m_Z(x))/2)
 | $\Phi,\phi,\mathbf{1}$ | Normal CDF, density and indicator | Standard normal functions and event indicator. |
 | $t$ | Threshold argument in the LIV curve | Within instrument support (-2,2); curve $\gamma(t)=\psi t$. |
 | $\gamma$ | LIV effect-curve function | $\gamma(t)=\psi t$, the conditional treatment contrast at threshold t, not an outcome-regression nuisance. |
-| $\theta$ | Registered scalar target | $\gamma(t)=E\{Y(1)-Y(0)\mid H=t\}=\psi t$, with registered scalar target $\theta=\psi=1$. This is a LIV-curve slope; the unconditional ATE in this simulator is zero and is a different target. |
+| $\theta$ | Registered scalar target | $`\gamma(t)=E\{Y(1)-Y(0)\mid H=t\}=\psi t`$, with registered scalar target $\theta=\psi=1$. This is a LIV-curve slope; the unconditional ATE in this simulator is zero and is a different target. |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Local instrumental variable (LIV) effect-curve slope. $\gamma(t)=E\{Y(1)-Y(0)\mid H=t\}=\psi t$, with registered scalar target $\theta=\psi=1$. This is a LIV-curve slope; the unconditional ATE in this simulator is zero and is a different target.
+- **Estimand.** Local instrumental variable (LIV) effect-curve slope. $`\gamma(t)=E\{Y(1)-Y(0)\mid H=t\}=\psi t`$, with registered scalar target $\theta=\psi=1$. This is a LIV-curve slope; the unconditional ATE in this simulator is zero and is a different target.
 - **Truth check.** Conditional on X=x, H is normal with mean beta-transpose-x and variance 2. The derivative in z of E[Y|Z=z,X=x] divided by the derivative of E[A|Z=z,X=x] equals psi*z. Independent finite-difference and quadrature checks recover this curve and its slope at nonzero interior instrument points, plus a zero-effect special case. Standard normal functions and coefficients are shared, but not generator/truth code.
 
 ## Benchmark comparison
