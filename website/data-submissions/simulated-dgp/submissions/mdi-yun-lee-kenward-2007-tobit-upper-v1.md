@@ -2,12 +2,14 @@
 
 ## Research question
 
+- **Primary domain.** `missing_data`
+- **Keywords.** Missing not at random; Right censoring; Fixed design; Tobit regression
 - **Question and intended use.** Estimate the complete-data linear regression slope $`\beta_1 = 3`$ and construct a nominal 95% confidence interval when outcomes exceeding the known upper reporting threshold $c = 3$ are right-censored. This design is proposed as a benchmark candidate for missing-data inference under identified threshold-based MNAR censoring.
 - **Behavior under test.** Because censoring ($`Y_i > 3`$) occurs disproportionately at the upper end of the fixed covariate grid ($`x_i \to 1`$, where $`\mathbb{E}[Y_i \mid x_i] = 4`$), complete-case ordinary least squares suffers severe downward attenuation bias even though overall expected censoring is only $18.48\%$. The case evaluates whether estimators correctly incorporate the censored tail probability $`\Pr(Y_i > 3 \mid x_i)`$ through Tobit or hierarchical-likelihood inference in a moderate sample ($`n = 100`$).
 
 ## Study design and data source
 
-- **Motivation and references.** Yun, Lee and Kenward (2007), *Using hierarchical likelihood for missing data problems*, *Biometrika* 94(4), 905–919, [DOI](https://doi.org/10.1093/biomet/asm063), verified from the [published PDF mirror](https://citeseerx.ist.psu.edu/document?doi=a6c166bb97a4a7deee230820b300ac48cd78c69e&repid=rep1&type=pdf), Example 4 (pp. 911–913, Figure 1 and Table 1(a)). The fixed regressor grid $`x_i = -1 + 2i/100`$, Gaussian regression parameters $(1, 3, \sigma^2 = 1)$, upper threshold $c = 3$, and sample size $n = 100$ follow the source verbatim. Adaptations adopt 1,000 benchmark replicates (versus 10,000 in the source study), store censored outcomes as finite placeholder `0` (serialized as float `0.0`) in `Y_obs` paired with the uncensored indicator `R` (recoverable to top-coded Tobit input via $`R_i Y_{\mathrm{obs},i} + 3(1 - R_i)`$), and extend $`x_i = -1 + 2i/n`$ for alternative sample sizes $n \ge 2$ (the generator rejects $n < 2$ because at least two distinct design points are required to identify the slope).
+- **Motivation and references.** Yun, Lee and Kenward (2007), [Using hierarchical likelihood for missing data problems](https://doi.org/10.1093/biomet/asm063), *Biometrika* 94(4), 905–919, verified from the [published PDF mirror](https://citeseerx.ist.psu.edu/document?doi=a6c166bb97a4a7deee230820b300ac48cd78c69e&repid=rep1&type=pdf), Example 4 (pp. 911–913, Figure 1 and Table 1(a)). The fixed regressor grid $`x_i = -1 + 2i/100`$, Gaussian regression parameters $(1, 3, \sigma^2 = 1)$, upper threshold $c = 3$, and sample size $n = 100$ follow the source verbatim. Adaptations adopt 1,000 benchmark replicates (versus 10,000 in the source study), store censored outcomes as finite placeholder `0` (serialized as float `0.0`) in `Y_obs` paired with the uncensored indicator `R` (recoverable to top-coded Tobit input via $`R_i Y_{\mathrm{obs},i} + 3(1 - R_i)`$), and extend $`x_i = -1 + 2i/n`$ for alternative sample sizes $n \ge 2$ (the generator rejects $n < 2$ because at least two distinct design points are required to identify the slope).
 - **Population and sampling.** Each table contains $n = 100$ deterministic design points $`x_1, \ldots, x_{100}`$ with independent standard normal disturbances. Expected censoring across the fixed grid is $`\frac{1}{100}\sum_{i=1}^{100} \{1 - \Phi(2 - 3x_i)\} = 18.4771\%`$, and the realized censored count follows a Poisson–binomial distribution with fraction SD $\approx 0.02864$.
 
 ## DAG and identification
@@ -56,7 +58,7 @@ Disturbances $`\epsilon_i`$ are i.i.d. standard normal across the fixed design p
 
 ## Data-generating process and estimand
 
-- **Estimand.** The scalar target is the complete-data regression slope $`\beta_1 = 3`$ (response units per covariate unit).
+- **Estimand.** Complete-data linear regression slope. $`\beta_1 = 3`$ (response units per covariate unit).
 - **Truth check.** The structural conditional mean $`\mathbb{E}[Y_i \mid x_i] = 1 + 3x_i`$ gives $`\beta_1 = 3`$ directly. Independent verification in `verify.py` integrates the complete Gaussian first moment numerically at the grid endpoints $x = -0.98$ and $x = 1.00$ to recover $`\beta_1 = 3`$ within $10^{-12}$, checks the exact Poisson–binomial censoring variance, verifies elementwise $`R_i = 1 \Rightarrow Y_{\mathrm{obs},i} \le 3`$ safely even on empty uncensored slices, tests the censoring boundary at $Y = 3$ and $3 \pm \varepsilon$, and checks generated uncensored outcome moments.
 
 ## Benchmark comparison
