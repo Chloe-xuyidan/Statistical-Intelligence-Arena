@@ -75,7 +75,7 @@ Y&=-1+A+(3A-1.5)M+AX_1+5\sin X_1-2X_2^2+X_3+\epsilon_Y,\\
 ## Benchmark comparison
 
 - **Output and comparator.** Return a point estimate and interval. Use parametric mediation g-computation with correctly specified links as a baseline. Fit the mediator distribution and the outcome regression on the observed table, then integrate the outcome regression at treatment 1 against the fitted mediator laws for treatments 1 and 0 and average over baseline covariates.
-- **Scoring and replication.** Report signed bias and RMSE of point estimates, nominal coverage and mean width for supplied 95% intervals, and the number of failed or missing runs per scenario and sample size. Use the same independently drawn replicate tables for each method and count failures separately out of all attempted runs.
+- **Scoring and replication.** The proposed comparison attempts 1,000 independently seeded tables per fixed scenario at each listed sample size (1,000 and 2,000 individuals). Use the same table for each method within a replicate. Report bias and RMSE among finite point estimates and the fraction of missing or invalid estimates over all attempts. For 95% intervals, report coverage and mean length among valid intervals along with the interval failure fraction.
 
 ## Materials and access
 

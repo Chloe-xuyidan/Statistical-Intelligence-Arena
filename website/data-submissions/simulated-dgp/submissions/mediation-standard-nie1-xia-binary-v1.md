@@ -76,7 +76,7 @@ Y&=1+3A+6X+(6+2A)M+\epsilon_Y,\qquad \epsilon_Y\sim\mathcal N(0,4^2).
 ## Benchmark comparison
 
 - **Output and comparator.** Return a point estimate and interval. Use parametric mediation g-computation with correctly specified links as a baseline. Fit the mediator distribution and the outcome regression on the observed table, then integrate the outcome regression at treatment 1 against the fitted mediator laws for treatments 1 and 0 and average over baseline covariates.
-- **Scoring and replication.** Report signed bias and RMSE of point estimates, nominal coverage and mean width for supplied 95% intervals, and the number of failed or missing runs per scenario and sample size. Use the same independently drawn replicate tables for each method and count failures separately out of all attempted runs.
+- **Scoring and replication.** The proposed comparison attempts 1,000 independently seeded tables per fixed scenario at each listed sample size (1,500 individuals). Use the same table for each method within a replicate. Report bias and RMSE among finite point estimates and the fraction of missing or invalid estimates over all attempts. For 95% intervals, report coverage and mean length among valid intervals along with the interval failure fraction.
 
 ## Materials and access
 

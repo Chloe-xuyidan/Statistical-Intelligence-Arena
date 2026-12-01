@@ -86,7 +86,7 @@ Y&=1+2A+5X+(2+2A)M+(3+4A)C+\epsilon_Y,\qquad \epsilon_Y\sim\mathcal N(0,4^2).
 ## Benchmark comparison
 
 - **Output and comparator.** Return a point estimate and interval. Compare with parametric standardization using the observed treatment-specific conditional means of C and M and an additive outcome regression with A-by-C and A-by-M interactions.
-- **Scoring and replication.** Report signed bias and RMSE of point estimates, nominal coverage and mean width for supplied 95% intervals, and the number of failed or missing runs per scenario and sample size. Use the same independently drawn replicate tables for each method and count failures separately out of all attempted runs.
+- **Scoring and replication.** The proposed comparison attempts 1,000 independently seeded tables per fixed scenario at each listed sample size (1,500 individuals). Use the same table for each method within a replicate. Report bias and RMSE among finite point estimates and the fraction of missing or invalid estimates over all attempts. For 95% intervals, report coverage and mean length among valid intervals along with the interval failure fraction.
 
 ## Materials and access
 

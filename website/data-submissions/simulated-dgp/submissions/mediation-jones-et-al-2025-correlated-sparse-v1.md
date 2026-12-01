@@ -73,7 +73,7 @@ Y&=2A+M_1+M_2+M_4+M_5+M_6+\epsilon_Y,\\
 ## Benchmark comparison
 
 - **Output and comparator.** Return a joint NIE and an interval. Compare with a regularized product-of-coefficients estimate whose tuning uses only the observed table. Use the same mediator coordinates and randomized design for all methods.
-- **Scoring and replication.** Report signed bias and RMSE of point estimates, nominal coverage and mean width for supplied 95% intervals, and the number of failed or missing runs per scenario and sample size. Use the same independently drawn replicate tables for each method and count failures separately out of all attempted runs.
+- **Scoring and replication.** The proposed comparison attempts 1,000 independently seeded tables per fixed scenario at each listed sample size (200 individuals). Use the same table for each method within a replicate. Report bias and RMSE among finite point estimates and the fraction of missing or invalid estimates over all attempts. For 95% intervals, report coverage and mean length among valid intervals along with the interval failure fraction.
 
 ## Materials and access
 

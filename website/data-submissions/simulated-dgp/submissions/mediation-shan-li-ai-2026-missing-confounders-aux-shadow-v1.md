@@ -103,7 +103,7 @@ Z_j&=\Phi(0.6X_{\mathrm{shadow},j}+0.8\epsilon_{Z,j}),\quad
 ## Benchmark comparison
 
 - **Output and comparator.** Return a point estimate and interval. Compare with the paper’s sieve estimator using Z1 and Z2 as external shadows. Fit all methods using the exported masks and observed values.
-- **Scoring and replication.** Report signed bias and RMSE of point estimates, nominal coverage and mean width for supplied 95% intervals, and the number of failed or missing runs per scenario and sample size. Use the same independently drawn replicate tables for each method and count failures separately out of all attempted runs.
+- **Scoring and replication.** The proposed comparison attempts 1,000 independently seeded tables per fixed scenario at each listed sample size (1,000 and 2,000 individuals). Use the same table for each method within a replicate. Report bias and RMSE among finite point estimates and the fraction of missing or invalid estimates over all attempts. For 95% intervals, report coverage and mean length among valid intervals along with the interval failure fraction.
 
 ## Materials and access
 

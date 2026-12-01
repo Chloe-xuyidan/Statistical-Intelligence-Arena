@@ -85,7 +85,7 @@ f_N(X)=2(X_1-0.5)^2+X_2+2X_3.
 ## Benchmark comparison
 
 - **Output and comparator.** Return the joint NIE and an interval. Compare with the sum of products from correctly specified mediator and outcome regressions fit to the same table. Mediator-selection methods may also report the selected set.
-- **Scoring and replication.** Report signed bias and RMSE of point estimates, nominal coverage and mean width for supplied 95% intervals, and the number of failed or missing runs per scenario and sample size. Use the same independently drawn replicate tables for each method and count failures separately out of all attempted runs.
+- **Scoring and replication.** The proposed comparison attempts 1,000 independently seeded tables per fixed scenario at each listed sample size (1,000 individuals). Use the same table for each method within a replicate. Report bias and RMSE among finite point estimates and the fraction of missing or invalid estimates over all attempts. For 95% intervals, report coverage and mean length among valid intervals along with the interval failure fraction.
 
 ## Materials and access
 

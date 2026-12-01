@@ -81,7 +81,7 @@ Y&=0.2+0.2X+0.6A+(1,0.7,0.3)C+(-0.9-0.8A)M+\epsilon_Y.
 ## Benchmark comparison
 
 - **Output and comparator.** Return a point estimate and interval. Use a parametric edge g-computation baseline with fitted intermediate, mediator and outcome regressions and the same observed confounder vector.
-- **Scoring and replication.** Report signed bias and RMSE of point estimates, nominal coverage and mean width for supplied 95% intervals, and the number of failed or missing runs per scenario and sample size. Use the same independently drawn replicate tables for each method and count failures separately out of all attempted runs.
+- **Scoring and replication.** The proposed comparison attempts 1,000 independently seeded tables per fixed scenario at each listed sample size (5,000 individuals). Use the same table for each method within a replicate. Report bias and RMSE among finite point estimates and the fraction of missing or invalid estimates over all attempts. For 95% intervals, report coverage and mean length among valid intervals along with the interval failure fraction.
 
 ## Materials and access
 

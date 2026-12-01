@@ -94,7 +94,7 @@ Y&=-0.27-0.1X_{\mathrm{latent}}+0.25X_1+0.2X_2-0.08X_3+0.78X_4\\
 ## Benchmark comparison
 
 - **Output and comparator.** Return a point estimate and interval. Compare with sequential g-computation that fits the two mediator regressions in causal order and integrates the fitted outcome regression. The latent baseline–outcome common cause is internal to the generator.
-- **Scoring and replication.** Report signed bias and RMSE of point estimates, nominal coverage and mean width for supplied 95% intervals, and the number of failed or missing runs per scenario and sample size. Use the same independently drawn replicate tables for each method and count failures separately out of all attempted runs.
+- **Scoring and replication.** The proposed comparison attempts 1,000 independently seeded tables per fixed scenario at each listed sample size (2,000 individuals). Use the same table for each method within a replicate. Report bias and RMSE among finite point estimates and the fraction of missing or invalid estimates over all attempts. For 95% intervals, report coverage and mean length among valid intervals along with the interval failure fraction.
 
 ## Materials and access
 

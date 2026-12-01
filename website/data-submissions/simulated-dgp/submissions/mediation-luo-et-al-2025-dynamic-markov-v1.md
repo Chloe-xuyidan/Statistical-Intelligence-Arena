@@ -98,7 +98,7 @@ Q_0(a)&=\mathbb E\left[\sum_{t=1}^{10}R_t\mid \mathrm{do}(A_{1:10}=a,M_{1:10,1}=
 ## Benchmark comparison
 
 - **Output and comparator.** Return the point estimate and interval. Compare with parametric sequential g-computation from a fitted stage-specific transition model. Resample whole subjects when using a bootstrap.
-- **Scoring and replication.** Report signed bias and RMSE of point estimates, nominal coverage and mean width for supplied 95% intervals, and the number of failed or missing runs per scenario and sample size. Use the same independently drawn replicate tables for each method and count failures separately out of all attempted runs.
+- **Scoring and replication.** The proposed comparison attempts 1,000 independently seeded tables per fixed scenario at each listed sample size (100 subjects, each with all ten periods). Use the same table for each method within a replicate. Report bias and RMSE among finite point estimates and the fraction of missing or invalid estimates over all attempts. For 95% intervals, report coverage and mean length among valid intervals along with the interval failure fraction.
 
 ## Materials and access
 

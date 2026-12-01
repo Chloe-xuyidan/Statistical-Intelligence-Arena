@@ -82,7 +82,7 @@ Y&=210+1.5A-D+M+27.4X_1+13.7(X_2+X_3+X_4)+\epsilon_Y,\\
 ## Benchmark comparison
 
 - **Output and comparator.** Return a point estimate and interval. Fit the additive outcome model and the conditional logistic event law. Average the fitted event risk difference over the observed baseline distribution and apply the fitted outcome coefficients. Use only the supplied observed columns.
-- **Scoring and replication.** Report signed bias and RMSE of point estimates, nominal coverage and mean width for supplied 95% intervals, and the number of failed or missing runs per scenario and sample size. Use the same independently drawn replicate tables for each method and count failures separately out of all attempted runs.
+- **Scoring and replication.** The proposed comparison attempts 1,000 independently seeded tables per fixed scenario at each listed sample size (1,000 individuals). Use the same table for each method within a replicate. Report bias and RMSE among finite point estimates and the fraction of missing or invalid estimates over all attempts. For 95% intervals, report coverage and mean length among valid intervals along with the interval failure fraction.
 
 ## Materials and access
 
