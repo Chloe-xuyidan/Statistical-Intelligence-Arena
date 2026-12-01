@@ -2,12 +2,14 @@
 
 ## Research question
 
+- **Primary domain.** `semi_supervised`
+- **Keywords.** U-statistics; Rank correlation; Bivariate outcomes; Surrogate proxies
 - **Question and intended use.** Estimate the population Kendall rank correlation $`\tau = \mathbb{E}[\mathrm{sign}(V_i - V_j)\mathrm{sign}(W_i - W_j)] \approx 0.012701`$ ($`i \neq j`$) and construct a nominal 95% confidence interval from $`n_{\mathrm{L}} = 5,000`$ labeled outcome pairs and $`n_{\mathrm{U}} = 50,000`$ unlabeled high-fidelity proxy pairs under the weak-dependence alternative $\rho = 0.02$. This design adapts the paper's independence-testing power experiment into an evaluation benchmark candidate for scalar semi-supervised rank-correlation estimation and interval inference.
 - **Behavior under test.** Because the true dependence is weak ($`\rho = 0.02`$, $`\tau \approx 0.012701`$), the classical labeled-only Kendall's $\tau$ estimator has low precision at $`n_{\mathrm{L}} = 5,000`$. Because the observed proxies $`(X_1, X_2)`$ closely track $(V, W)$ (measurement-noise SD $`0.05`$), semi-supervised U-statistics leveraging the $10\times$ larger unlabeled cohort achieve substantial RMSE reduction; note that the source paper also documents finite-sample anti-conservatism for naive plug-in tests, and evaluating Type-I error size requires a separate null simulation at $\rho = 0$ (where $`H_0: \rho = 0`$, $`H_0: \tau = 0`$, and independence coincide in this Gaussian family).
 
 ## Study design and data source
 
-- **Motivation and references.** Kim, Wasserman, Balakrishnan and Neykov (2025), *Semi-supervised U-statistics*, *The Annals of Statistics* 53(6), 2488–2515, [DOI](https://doi.org/10.1214/25-AOS2550), verified from the author manuscript [arXiv:2402.18921v2](https://arxiv.org/html/2402.18921v2), Sections 2 and 8.3 (Figure 3 right panel at $\rho = 0.020$, pp. 27–28). The bivariate normal proxy correlation $\rho = 0.02$, paired additive Gaussian perturbations with SD $0.05$, and cohort counts $`n_{\mathrm{L}} = 5,000`$, $`n_{\mathrm{U}} = 50,000`$ follow Section 8.3 verbatim. Adaptations frame the single $\rho = 0.02$ alternative as a scalar estimation and 95% CI benchmark (distinct from a null size experiment), store masked response pairs as finite placeholder `0` (serialized as float `0.0`) in `Y_obs` and `W_obs` alongside `R`, and allocate proportionate sizes at non-source $n$.
+- **Motivation and references.** Kim, Wasserman, Balakrishnan and Neykov (2025), [Semi-supervised U-statistics](https://doi.org/10.1214/25-AOS2550), *The Annals of Statistics* 53(6), 2488–2515, verified from the author manuscript [arXiv:2402.18921v2](https://arxiv.org/html/2402.18921v2), Sections 2 and 8.3 (Figure 3 right panel at $\rho = 0.020$, pp. 27–28). The bivariate normal proxy correlation $\rho = 0.02$, paired additive Gaussian perturbations with SD $0.05$, and cohort counts $`n_{\mathrm{L}} = 5,000`$, $`n_{\mathrm{U}} = 50,000`$ follow Section 8.3 verbatim. Adaptations frame the single $\rho = 0.02$ alternative as a scalar estimation and 95% CI benchmark (distinct from a null size experiment), store masked response pairs as finite placeholder `0` (serialized as float `0.0`) in `Y_obs` and `W_obs` alongside `R`, and allocate proportionate sizes at non-source $n$.
 - **Population and sampling.** Units are $n = 55,000$ i.i.d. complete rows drawn from the common population $`(X_1, X_2, V, W)`$, with the first $`n_{\mathrm{L}} = 5,000`$ rows deterministically labeled ($`R_i = 1`$) and the remaining $`n_{\mathrm{U}} = 50,000`$ rows unlabeled ($`R_i = 0`$).
 
 ## DAG and identification
@@ -59,7 +61,7 @@ All $n = 55,000$ rows are i.i.d. draws from the identical joint population $(X, 
 
 ## Data-generating process and estimand
 
-- **Estimand.** The scalar target is the dimensionless population Kendall rank correlation $`\tau = \mathbb{E}[\mathrm{sign}(V_i - V_j)\mathrm{sign}(W_i - W_j)] \approx 0.0127014865`$ ($`i \neq j`$).
+- **Estimand.** Population Kendall rank correlation. Dimensionless rank correlation $`\tau = \mathbb{E}[\mathrm{sign}(V_i - V_j)\mathrm{sign}(W_i - W_j)] \approx 0.0127014865`$ ($`i \neq j`$).
 - **Truth check.** Since $`(V_i, W_i)`$ is bivariate normal with correlation $`\rho_{V,W} = 0.02 / (1 + 0.05^2) = 0.02 / 1.0025`$, Greiner's identity gives $`\tau = \frac{2}{\pi}\arcsin(\rho_{V,W}) \approx 0.0127014865`$. Independent verification in `verify.py` integrates the bivariate Gaussian orthant probability of pairwise differences $`(V_i - V_j, W_i - W_j)`$ via conditional Gaussian quadrature (matching to within $`10^{-12}`$), checks the independence limit ($`\rho = 0 \Rightarrow \tau = 0`$) and reflection antisymmetry, and verifies generated labeled response moments and measurement-noise variance.
 
 ## Benchmark comparison
