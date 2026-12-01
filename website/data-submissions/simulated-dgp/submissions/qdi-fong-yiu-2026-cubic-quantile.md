@@ -44,7 +44,7 @@ U\sim\mathrm{Uniform}(0,1),\quad Q(u)=4(u-0.4)^3+0.2u,\quad Y=Q(U),\qquad Q'(u)=
 ## Data-generating process and estimand
 
 - **Estimand.** Marginal population quantile. $`Q_\tau=\inf\{y:F_Y(y)\ge\tau\}`$. Use $`\tau=0.9`$ at both sample sizes.
-- **Truth check.** Since $`Q'(u)\ge0.2`$, direct substitution of 9/10 yields exactly $`17/25`$.
+- **Truth check.** Since $`Q'(u)\ge0.2`$, direct substitution of $`\tfrac9{10}`$ yields exactly $`17/25`$.
 
 | Scenario | Rows per table | Population reference |
 | --- | --- | ---: |

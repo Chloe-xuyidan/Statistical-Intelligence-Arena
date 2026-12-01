@@ -51,7 +51,7 @@ X\sim\mathrm{Uniform}(0,10),\quad \lambda(x)=\min(6,\max(1,x)),\qquad Y\mid X=x\
 ## Benchmark comparison
 
 - **Output and comparator.** Return one scalar per requested query. Estimate the CDF by the fraction of neighboring responses at or below the threshold. Use the nearest $`k=\lceil\sqrt n\rceil`$ rows in Euclidean distance on the supplied predictor columns, breaking distance ties by input row order.
-- **Scoring and replication.** Attempt 200 replicates per scenario and sample size (800 tables total). Number the 4 scenario–size combinations from zero in scenario order, then ascending sample size. For combination $`c`$ and replicate $`r=0,\ldots,199`$, use seed $`100000+1000c+r`$. Give all methods the same replicate data. For each scenario and size, report bias and RMSE over successful outputs and the failure count out of 200. Count missing or nonfinite outputs and probabilities outside [0, 1] as failures. Leave error undefined when all attempts fail. Report each setting separately.
+- **Scoring and replication.** Attempt 200 replicates per scenario and sample size (800 tables total). Number the 4 scenario–size combinations from zero in scenario order, then ascending sample size. For combination $`c`$ and replicate $`r=0,\ldots,199`$, use seed $`100000+1000c+r`$. Give all methods the same replicate data. For each scenario and size, report bias and RMSE over successful outputs and the failure count out of 200. Count missing or nonfinite outputs and probabilities outside $`[0,1]`$ as failures. Leave error undefined when all attempts fail. Report each setting separately.
 
 ## Materials and access
 
