@@ -2,12 +2,14 @@
 
 ## Research question
 
+- **Primary domain.** `missing_data`
+- **Keywords.** Missing not at random; Shadow variable; Linear regression; Outcome-dependent selection
 - **Question and intended use.** Estimate the full-data linear regression slope $`\beta_1 = -0.5`$ and construct a nominal 95% confidence interval when response depends directly on the unobserved outcome $Y$ (MNAR) and the fully observed predictor $X$ serves as a shadow variable. This design is proposed as an evaluation benchmark candidate for semiparametric MNAR regression inference.
 - **Behavior under test.** Outcome-dependent selection $`R \mid Y \sim \mathrm{Bernoulli}\{\mathrm{expit}(1 + Y)\}`$ ($`30.49\%`$ expected missingness) distorts the observed conditional distribution of $Y \mid (X, R = 1)$, biasing both complete-case OLS and MAR imputation estimators. Because $R \perp X \mid Y$, the conditional distribution of $X \mid (Y, R = 1)$ matches the full-data $X \mid Y$, enabling consistent estimation of $`\beta_1`$ without specifying the unknown nonignorable propensity score.
 
 ## Study design and data source
 
-- **Motivation and references.** Zhao and Ma (2022), *A Versatile Estimation Procedure Without Estimating the Nonignorable Missingness Mechanism*, *Journal of the American Statistical Association* 117(540), 1916–1930, [DOI](https://doi.org/10.1080/01621459.2021.1893176), verified from the [NSF PAR advance PDF](https://par.nsf.gov/servlets/purl/10282419), Sections 2–3 and 6.1 (first situation, Table 1, pp. 8–10). The Gaussian covariate law $\mathcal{N}(0.5, 0.25)$, linear outcome parameters $(0.25, -0.5, \sigma^2 = 1)$, logistic response law $\mathrm{expit}(1 + Y)$, and sample size $n = 500$ follow the source verbatim. Adaptations extract the scalar slope $`\beta_1 = -0.5`$, represent missing outcomes as finite placeholder `0` (serialized as float `0.0`) in `Y_obs` paired with `R`, and permit off-design sample sizes via the CLI.
+- **Motivation and references.** Zhao and Ma (2022), [A Versatile Estimation Procedure Without Estimating the Nonignorable Missingness Mechanism](https://doi.org/10.1080/01621459.2021.1893176), *Journal of the American Statistical Association* 117(540), 1916–1930, verified from the [NSF PAR advance PDF](https://par.nsf.gov/servlets/purl/10282419), Sections 2–3 and 6.1 (first situation, Table 1, pp. 8–10). The Gaussian covariate law $\mathcal{N}(0.5, 0.25)$, linear outcome parameters $(0.25, -0.5, \sigma^2 = 1)$, logistic response law $\mathrm{expit}(1 + Y)$, and sample size $n = 500$ follow the source verbatim. Adaptations extract the scalar slope $`\beta_1 = -0.5`$, represent missing outcomes as finite placeholder `0` (serialized as float `0.0`) in `Y_obs` paired with `R`, and permit off-design sample sizes via the CLI.
 - **Population and sampling.** Each replicate draws $n = 500$ i.i.d. units from the joint superpopulation $(X, Y, R)$. The theoretical response rate is $69.5113\%$ (expected missingness $`30.4887\%`$).
 
 ## DAG and identification
@@ -58,7 +60,7 @@ Rows are i.i.d. across units and tables; $\mathrm{expit}(t) = (1 + e^{-t})^{-1}$
 
 ## Data-generating process and estimand
 
-- **Estimand.** The scalar target is the full-data regression slope $`\beta_1 = \mathrm{Cov}(X, Y)/\mathrm{Var}(X) = -0.5`$ (outcome units per $X$ unit).
+- **Estimand.** Full-data linear regression slope. $`\beta_1 = \mathrm{Cov}(X, Y)/\mathrm{Var}(X) = -0.5`$ (outcome units per $X$ unit).
 - **Truth check.** The structural equation directly implies $`\beta_1 = -0.5`$. Independent verification in `verify.py` evaluates $\mathrm{Cov}(X, Y)/\mathrm{Var}(X)$ by univariate quadrature over $X$ after conditioning analytically on $X$ (matching $-0.5$ within $`10^{-11}`$), confirms the exact shadow reverse-regression parameters $b = -2/17$ and $v = 4/17$, fits the reverse regression $X \mid (Y, R = 1)$ on generated respondents combined with all generated $X$ to recover $`\beta_1`$, and verifies the theoretical response rate $0.69511265$ via Gaussian quadrature.
 
 ## Benchmark comparison
