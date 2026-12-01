@@ -9,7 +9,7 @@
 
 ## Study design and data source
 
-- **Motivation and references.** Wang, Fu and Zeng (2018), *Learning optimal personalized treatment rules in consideration of benefit and risk*, Journal of the American Statistical Association 113(521), 1–13; [DOI](https://doi.org/10.1080/01621459.2017.1303386), [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC6051551/). The source's setting 1 (efficacy outcome) supplies the covariate law, randomization, Gaussian response (N(0, 1)), $\mu_0$, $g$ and $c$ below. The source evaluates treatment rules; the 0/1 recoding, the fixed-query CATE target, the implementation and the proposed comparison are adaptations. The source also generates a risk outcome R = 2 + X1 + hR(X, A) + epsR with a truncated-normal error; R is not part of this CATE task and is not generated. Y does not depend on R, so the efficacy mechanism is unchanged.
+- **Motivation and references.** Wang, Fu and Zeng (2018), *Learning optimal personalized treatment rules in consideration of benefit and risk*, Journal of the American Statistical Association 113(521), 1–13; [DOI](https://doi.org/10.1080/01621459.2017.1303386), [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC6051551/). The source's setting 1 (efficacy outcome) supplies the covariate law, randomization, Gaussian response ($`N(0,1)`$), $\mu_0$, $g$ and $c$ below. The source evaluates treatment rules; the 0/1 recoding, the fixed-query CATE target, the implementation and the proposed comparison are adaptations. The source also generates a risk outcome $`R=2+X_1+h_R(X,A)+\epsilon_R`$ with a truncated-normal error; R is not part of this CATE task and is not generated. Y does not depend on R, so the efficacy mechanism is unchanged.
 - **Population and sampling.** Independent synthetic individuals, no clusters. Each table has $n=400$, one of the source sizes 200 and 400, with 10 independent uniform covariates and per-individual randomization. One scenario, `source_fixed_query`, with fixed source coefficients.
 
 ## DAG and identification
@@ -50,24 +50,24 @@ Y_i &= Q_0(X_i,\,2A_i-1)+\epsilon_{Y,i}.
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
 | $i,n$ | Row index and table size | $i=1,\ldots,n$; proposed $n=400$, one of the source sizes 200 and 400. |
-| $j$ | Covariate index | $j=1,\ldots,10$, fixed by the source. |
+| $`j`$ | Covariate index | $j=1,\ldots,10$, fixed by the source. |
 | $X_{ij},X_i$ | Observed covariates | Columns `X1`–`X10`; iid $\mathrm{Uniform}(0,1)$; $X_i=(X_{i1},\ldots,X_{i10})$. |
-| $x,x_j$ | Covariate argument | A point of the support and its $j$th coordinate. |
+| $x,x_j$ | Covariate argument | A point of the support and its $`j`$th coordinate. |
 | $A_i$ | Observed treatment | Column `A`; $\mathrm{Bernoulli}(1/2)$, constant propensity $1/2$. |
 | $2A_i-1$ | Source coding | Maps 0/1 to the source's $-1/+1$; deterministic. |
-| $\epsilon_{Y,i}$ | Outcome noise | $\mathcal N(0,1)$ (source: N(0, 1)); not given to methods. |
+| $\epsilon_{Y,i}$ | Outcome noise | $\mathcal N(0,1)$ (source: $`N(0,1)`$); not given to methods. |
 | $\mu_0(x)$ | Prognostic term | $\mu_0(x) = 1-2x_1+x_2-x_3$; fixed source coefficients. |
 | $g(x)$ | Effect shape | $g(x) = 1-x_1-x_2$; fixed source form. |
 | $c$ | Effect scale | $c=2$, fixed source value. |
 | $a$ | Source treatment level | $a=+1$ treatment, $a=-1$ control. |
-| $Q_0(x,a)$ | Arm mean | $\mu_0(x)+c\,g(x)\,a$. |
+| $Q_0(x,a)$ | Arm mean | $`\mu_0(x)+c\,g(x)\,a`$. |
 | $Y_i$ | Observed outcome | Column `Y`; arm mean plus noise. |
-| $\tau(x)$ | CATE function | $\tau(x)=Q_0(x,+1)-Q_0(x,-1)=2c\,g(x)$. |
+| $\tau(x)$ | CATE function | $`\tau(x)=Q_0(x,+1)-Q_0(x,-1)=2c\,g(x)`$. |
 | $x_\star$ | Fixed query | One interior point of the support, fixed across tables; coordinates in the private `config.json`, given equally to all methods. |
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE. $\tau(x_\star)=\mathbb E[Y(1)-Y(0)\mid X=x_\star]=2c\,g(x_\star)$, treatment $A=1$ versus control $A=0$. $\mu_0$ cancels; the factor 2 comes from the source's $\pm1$ coding. Pointwise, not an ATE or policy value.
+- **Estimand.** CATE. $`\tau(x_\star)=\mathbb E[Y(1)-Y(0)\mid X=x_\star]=2c\,g(x_\star)`$, treatment $A=1$ versus control $A=0$. $\mu_0$ cancels; the factor 2 comes from the source's $\pm1$ coding. Pointwise, not an ATE or policy value.
 - **Truth check.** `truth.py` evaluates the closed form. `verify.py` integrates the generator's arm means against the noise by Gauss–Hermite quadrature and matches the closed form, reproduces the source's maximal efficacy 0.670 of the efficacy-only optimal rule by Monte Carlo over $X$ (tolerance 0.02), and confirms $\tau=0$ on the line $x_1$ + $x_2$ = 1. The reference value stays private.
 
 ## Benchmark comparison

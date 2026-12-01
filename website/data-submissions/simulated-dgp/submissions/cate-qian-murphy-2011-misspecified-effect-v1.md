@@ -5,7 +5,7 @@
 - **Primary domain.** `cate`
 - **Keywords.** Randomized treatment; Effect heterogeneity; Discontinuous effect; Model misspecification
 - **Question and intended use.** Propose a candidate for scalar CATE evaluation at one prespecified interior covariate query: the conditional mean response under treatment minus that under control.
-- **Behavior under test.** The effect depends on $X_1$ alone through $\operatorname{sign}(x_1)(1-x_1)^2$: it jumps from about $-0.892$ to $+0.892$ at $x_1=0$ and vanishes at $x_1=1$. The source uses it as the case where a linear interaction working model is misspecified. It tests CATE estimation for a discontinuous, nonmonotone effect with a medium effect size. A single fixed query assesses local accuracy, not recovery of the whole effect surface.
+- **Behavior under test.** The effect depends on $X_1$ alone through $\mathrm{sign}(x_1)(1-x_1)^2$: it jumps from about $-0.892$ to $+0.892$ at $x_1=0$ and vanishes at $x_1=1$. The source uses it as the case where a linear interaction working model is misspecified. It tests CATE estimation for a discontinuous, nonmonotone effect with a medium effect size. A single fixed query assesses local accuracy, not recovery of the whole effect surface.
 
 ## Study design and data source
 
@@ -41,7 +41,7 @@ X_{ij} &\overset{\mathrm{iid}}{\sim} \mathrm{Uniform}(-1,1), && i=1,\ldots,n,\qu
 A_i &\sim \mathrm{Bernoulli}(1/2), && A_i\perp X_i,\\
 \epsilon_{Y,i} &\sim \mathcal N(0,1), && \epsilon_{Y,i}\perp (X_i,A_i),\\
 \mu_0(x) &= 1+2x_1+x_2+0.5x_3,\\
-g(x) &= \operatorname{sign}(x_1)\,(1-x_1)^2,\\
+g(x) &= \mathrm{sign}(x_1)\,(1-x_1)^2,\\
 Q_0(x,a) &= \mu_0(x)+c\,g(x)\,a, && a\in\{-1,+1\},\\
 Y_i &= Q_0(X_i,\,2A_i-1)+\epsilon_{Y,i}.
 \end{aligned}
@@ -50,25 +50,25 @@ Y_i &= Q_0(X_i,\,2A_i-1)+\epsilon_{Y,i}.
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
 | $i,n$ | Row index and table size | $i=1,\ldots,n$; proposed $n=256$, one of the source sizes $n=2^k$, $k=5,\ldots,10$. |
-| $j$ | Covariate index | $j=1,\ldots,5$, fixed by the source. |
+| $`j`$ | Covariate index | $j=1,\ldots,5$, fixed by the source. |
 | $X_{ij},X_i$ | Observed covariates | Columns `X1`–`X5`; iid $\mathrm{Uniform}(-1,1)$; $X_i=(X_{i1},\ldots,X_{i5})$. |
-| $x,x_j$ | Covariate argument | A point of the support and its $j$th coordinate. |
+| $x,x_j$ | Covariate argument | A point of the support and its $`j`$th coordinate. |
 | $A_i$ | Observed treatment | Column `A`; $\mathrm{Bernoulli}(1/2)$, constant propensity $1/2$. |
 | $2A_i-1$ | Source coding | Maps 0/1 to the source's $-1/+1$; deterministic. |
 | $\epsilon_{Y,i}$ | Outcome noise | $\mathcal N(0,1)$ (source: variance 1); not given to methods. |
 | $\mu_0(x)$ | Prognostic term | $\mu_0(x) = 1+2x_1+x_2+0.5x_3$; fixed source coefficients. |
-| $g(x)$ | Effect shape | $g(x) = \operatorname{sign}(x_1)\,(1-x_1)^2$; fixed source form. |
+| $g(x)$ | Effect shape | $`g(x) = \mathrm{sign}(x_1)\,(1-x_1)^2`$; fixed source form. |
 | $c$ | Effect scale | $c=0.446$, fixed source value. |
 | $a$ | Source treatment level | $a=+1$ treatment, $a=-1$ control. |
-| $Q_0(x,a)$ | Arm mean | $\mu_0(x)+c\,g(x)\,a$. |
+| $Q_0(x,a)$ | Arm mean | $`\mu_0(x)+c\,g(x)\,a`$. |
 | $Y_i$ | Observed outcome | Column `Y`; arm mean plus noise. |
-| $\tau(x)$ | CATE function | $\tau(x)=Q_0(x,+1)-Q_0(x,-1)=2c\,g(x)$. |
+| $\tau(x)$ | CATE function | $`\tau(x)=Q_0(x,+1)-Q_0(x,-1)=2c\,g(x)`$. |
 | $x_\star$ | Fixed query | One interior point of the support, fixed across tables; coordinates in the private `config.json`, given equally to all methods. |
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE. $\tau(x_\star)=\mathbb E[Y(1)-Y(0)\mid X=x_\star]=2c\,g(x_\star)$, treatment $A=1$ versus control $A=0$. $\mu_0$ cancels; the factor 2 comes from the source's $\pm1$ coding. Pointwise, not an ATE or policy value.
-- **Truth check.** `truth.py` evaluates the closed form. `verify.py` integrates the generator's arm means against the noise by Gauss–Hermite quadrature and matches the closed form, reproduces the source's medium effect size, d = -0.5 by Monte Carlo over $X$ (tolerance 0.03), and confirms $\tau=0$ on $x_1$ = 1. The reference value stays private.
+- **Estimand.** CATE. $`\tau(x_\star)=\mathbb E[Y(1)-Y(0)\mid X=x_\star]=2c\,g(x_\star)`$, treatment $A=1$ versus control $A=0$. $\mu_0$ cancels; the factor 2 comes from the source's $\pm1$ coding. Pointwise, not an ATE or policy value.
+- **Truth check.** `truth.py` evaluates the closed form. `verify.py` integrates the generator's arm means against the noise by Gauss–Hermite quadrature and matches the closed form, reproduces the source's medium effect size, $`d=-0.5`$ by Monte Carlo over $X$ (tolerance 0.03), and confirms $\tau=0$ on $x_1$ = 1. The reference value stays private.
 
 ## Benchmark comparison
 
