@@ -2,12 +2,14 @@
 
 ## Research question
 
+- **Primary domain.** `semi_supervised`
+- **Keywords.** Positive-unlabeled learning; Covariate shift; Gaussian mixture; Class prevalence
 - **Question and intended use.** Estimate the positive class prevalence $\pi = \Pr(Y = 1 \mid R = 0) = 0.3$ and construct a nominal 95% confidence interval from a positive-unlabeled (PU) dataset in which the labeled positive cohort and the unlabeled target positive subpopulation experience covariate mean shift across 7 of 15 Gaussian features. This case is proposed as an evaluation benchmark candidate for semi-supervised and PU inference under distribution shift.
 - **Behavior under test.** Conventional PU estimators assume selected-completely-at-random (SCAR) equality between the labeled-positive density and the target-positive density. Under this DD design, $`\mu_{1,1} = \mathbf{0}_{15}`$ differs from $`\mu_{0,1} = (\mathbf{1}_7, \mathbf{0}_8)^{\top}`$ while target negatives have mean $`\mu_{0,0} = \mathbf{1}_{15}`$, creating severe bias for single-tilt SCAR methods and testing double-exponential-tilting mixture (DETM) inference under the declared minority-positive orientation $0 < \pi < 1/2$.
 
 ## Study design and data source
 
-- **Motivation and references.** Liu, Yeh, Zhang, Tian and Li (2025), *Positive and Unlabeled Data: Model, Estimation, Inference, and Classification*, *Journal of the American Statistical Association* 120(552), 2547–2558, [DOI](https://doi.org/10.1080/01621459.2025.2474266), verified from the author manuscript [arXiv:2407.09735v3](https://arxiv.org/html/2407.09735v3), Section 2.3 (Theorem 1 and Remark 1 on label-switching orientation) and Section 5 (Estimations and Confidence Intervals for the Mixture Proportion, DD case, Table 2 and Figure 2 at $`\pi = 0.3`$). The three 15-dimensional identity-covariance Gaussian component laws, target prevalence $\pi = 0.3$, and sample sizes $`n_{\mathrm{L}} = 1000`$ and $`n_{\mathrm{U}} = 1000`$ follow the source verbatim. Adaptations explicitly impose the paper's minority-positive orientation $0 < \pi < 1/2$ as part of the benchmark model specification, encode missing labels with finite placeholder `0` in `Y_obs` paired with `R`, and allocate proportionate cohort sizes when non-source total $n$ is requested.
+- **Motivation and references.** Liu, Yeh, Zhang, Tian and Li (2025), [Positive and Unlabeled Data: Model, Estimation, Inference, and Classification](https://doi.org/10.1080/01621459.2025.2474266), *Journal of the American Statistical Association* 120(552), 2547–2558, verified from the author manuscript [arXiv:2407.09735v3](https://arxiv.org/html/2407.09735v3), Section 2.3 (Theorem 1 and Remark 1 on label-switching orientation) and Section 5 (Estimations and Confidence Intervals for the Mixture Proportion, DD case, Table 2 and Figure 2 at $`\pi = 0.3`$). The three 15-dimensional identity-covariance Gaussian component laws, target prevalence $\pi = 0.3$, and sample sizes $`n_{\mathrm{L}} = 1000`$ and $`n_{\mathrm{U}} = 1000`$ follow the source verbatim. Adaptations explicitly impose the paper's minority-positive orientation $0 < \pi < 1/2$ as part of the benchmark model specification, encode missing labels with finite placeholder `0` in `Y_obs` paired with `R`, and allocate proportionate cohort sizes when non-source total $n$ is requested.
 - **Population and sampling.** Each table stacks two independent case-control-style cohorts: $`n_{\mathrm{L}} = 1000`$ i.i.d. labeled positives ($`R = 1`$) and $`n_{\mathrm{U}} = 1000`$ i.i.d. draws from the two-component unlabeled target mixture ($`R = 0`$).
 
 ## DAG and identification
@@ -58,7 +60,7 @@ The labeled sample consists of $`n_{\mathrm{L}} = 1000`$ independent source posi
 
 ## Data-generating process and estimand
 
-- **Estimand.** The scalar target is the target-population positive prevalence $\pi = \Pr(Y = 1 \mid R = 0) = 0.3$ under the minority-positive orientation $0 < \pi < 1/2$.
+- **Estimand.** Target positive-class prevalence. $\pi = \Pr(Y = 1 \mid R = 0) = 0.3$ under the minority-positive orientation $0 < \pi < 1/2$.
 - **Truth check.** The target Bernoulli weight equals $0.3$ analytically. Independent verification in `verify.py` confirms observational equivalence of $`(0.3, \mu_{0,1}, \mu_{0,0})`$ and $`(0.7, \mu_{0,0}, \mu_{0,1})`$ on the unlabeled mixture density, verifies that the declared orientation rule $0 < \pi < 1/2$ uniquely selects $0.3$ and rejects the $\pi = 0.5$ tie, performs an oracle-conditional mixture-CDF inversion on the discriminating coordinates $`X_8, \ldots, X_{15}`$, confirms $`\|\mu_{0,1} - \mu_{0,0}\|_2^2 = 8`$, and validates generated source and target feature moments.
 
 ## Benchmark comparison
