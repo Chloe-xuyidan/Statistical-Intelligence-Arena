@@ -69,6 +69,8 @@ The following inherited equations and conditions are retained explicitly, includ
 
 Scenario dictionaries (inherited public settings, not newly chosen parameters):
 
+Only `n400_p1600` is implemented. The two arrays bearing the `source_table5` prefix document the paper's wider sample-size and dimension grids. The submitted generator fixes the covariate dimension at 1,600 and takes the number of rows from the calling interface.
+
 - `n400_p1600`: {"source_n": 400, "p": 1600, "theta_intercept": -2.0, "theta_x1_coefficient": -2.0, "theta_scale_denominator": 0.915, "outcome_first_p": 10, "outcome_effect_half_scale": 0.5, "outcome_noise_sd": 1.0, "source_table5_n_grid": [400, 1000], "source_table5_p_grid": [100, 200, 400, 800, 1600], "source_replications": 400, "selected_from_source_grid": true}. Truth: 0.38941678711815697. One-dimensional standard-normal expectation evaluated using 64- and 128-node Gauss-Hermite quadrature. A separately implemented composite Simpson integral over the standard-normal density on [-10,10] is used in verify.py. The reported error is a quadrature convergence diagnostic, not a formal uniform error bound.
 
 ## Data-generating process and estimand

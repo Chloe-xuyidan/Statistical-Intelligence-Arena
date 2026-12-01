@@ -30,7 +30,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** One person per row. The estimator receives `X1` on the interval from −5 to 5, binary treatment and the nonnegative integer count `Y`. Potential outcomes and conditional rates are internal. The treatment drawn as $A$ is exported as the column `T`.
-- **Draw order and scenarios.** Draw pretreatment covariates and both Poisson outcomes per subject. Then choose a treated subset uniformly and observe the selected arm. Each call generates one table from a local seeded random-number stream. The review run uses 200 rows.
+- **Draw order and scenarios.** Draw pretreatment covariates and both Poisson outcomes per subject. Then choose a treated subset uniformly and observe the selected arm. Each call generates one table from a local seeded random-number stream. The review run uses 200 rows. The generator uses the same uniform covariate law and Poisson rates across source sample sizes, with the treated count recalculated as the ceiling of 0.8 times the table size. The population ATE is common to these sizes.
 
 ### Structural equations
 

@@ -55,6 +55,8 @@ Assignment vectors not satisfying the fixed treated count have probability zero.
 | $\tau$ | ATE on the risk-difference scale | Exact population cell-count contrast above. |
 | $N_1,N_0$ | Legacy full-population allocation parameters | Both equal 100; for a subsample the actual treated and control counts are n/2, not 100. |
 
+Each scenario fixes the four finite-population cell counts in the table. Within every scenario, the two proposed sample sizes select different numbers of units from the same 200-unit population and retain the same population ATE.
+
 | Legacy scenario ID | N11 | N10 | N01 | N00 |
 | --- | --- | --- | --- | --- |
 | case01_independent_null | 50 | 50 | 50 | 50 |

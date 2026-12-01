@@ -89,6 +89,8 @@ The following inherited equations and conditions are retained explicitly, includ
 | `outcome_w1w2` | Fixed scenario parameter | 2.0 |
 | `description` | Fixed scenario parameter | Section 5.1 source DGP; nuisance-estimation scenarios I/II/III change which nuisance estimator is consistent, not the underlying data-generating law. |
 
+The generator has one setting, `section51_original`. The source scenarios I–III vary nuisance-estimator consistency while using this same table law and population ATE.
+
 Scenario dictionaries (inherited public settings, not newly chosen parameters):
 
 - `section51_original`: {"w1_low": -2.0, "w1_high": 2.0, "w2_probability": 0.5, "treatment_intercept": 0.0, "treatment_w1": -1.0, "treatment_w1w2": 2.0, "outcome_intercept": 0.0, "outcome_treatment": 0.2, "outcome_w1": -1.0, "outcome_w1w2": 2.0, "description": "Section 5.1 source DGP; nuisance-estimation scenarios I/II/III change which nuisance estimator is consistent, not the underlying data-generating law."}. Truth: 0.03802642731065545. Integrate Qbar(1,w)-Qbar(0,w) over W1~Uniform(-2,2) and W2~Bernoulli(1/2), using Gauss-Legendre quadrature; independently verify with composite Simpson integration.
