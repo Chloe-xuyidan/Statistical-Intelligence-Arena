@@ -33,7 +33,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Supply one row per individual with X, `R` and `Y_observed`. Use `R` to mask zero placeholders on unobserved rows.
-- **Draw order and scenarios.** Draw the covariates, generate the outcome, draw the observation indicator using a separate random draw, and apply the mask. The coefficients stay fixed as the sample size changes.
+- **Draw order and scenarios.** For each row, draw the Gaussian predictor and independent outcome error. Use the quadratic outcome mean and the logistic response law with coefficient one. Draw the response indicator and apply the mask. Use this same law and estimate the same full-data outcome mean at each benchmark size of 200 or 1,000 rows.
 
 ### Structural equations
 
