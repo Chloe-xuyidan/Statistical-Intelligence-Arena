@@ -2,12 +2,14 @@
 
 ## Research question
 
+- **Primary domain.** `missing_data`
+- **Keywords.** Missing not at random; Shadow variable; Bridge function; Nonlinearity
 - **Question and intended use.** Estimate the full-data population mean $\mu = \mathbb{E}[Y] = 0.5$ and construct a nominal 95% confidence interval when two-thirds of continuous outcomes are missing not at random according to a non-monotone polynomial response propensity $\pi(y) = 4y^2(1 - y)$ and only a binary shadow variable $Z$ is observed for every unit. This case is proposed as an evaluation benchmark candidate for nonparametric MNAR bridge-function inference.
 - **Behavior under test.** The full joint distribution of $(Y, Z, R)$ is nonparametrically nonidentifiable—as witnessed in Example 1 of the paper by $Y \sim \mathrm{Beta}(2, 2)$ with $\pi(y) = 2y/3$ and the same $Z \mid Y$, which produces the identical respondent subdensity $4y^2(1 - y)$ and marginal $\Pr(Z = 1) = 1/2$—and the complete-case mean is $0.6$ (upward bias $`+0.1`$). Nevertheless, the outcome bridge function $h(Z) = Z$ satisfies $\mathbb{E}[h(Z) \mid Y, R = 1] = Y$ almost surely, uniquely identifying $`\mu = \mathbb{E}[Y_{\mathrm{obs}} + (1 - R)Z] = 0.5`$ without identifying $\pi(y)$ or the joint density.
 
 ## Study design and data source
 
-- **Motivation and references.** Li, Miao and Tchetgen Tchetgen (2023), *Non-parametric inference about mean functionals of non-ignorable non-response data without identifying the joint distribution*, *Journal of the Royal Statistical Society Series B: Statistical Methodology* 85(3), 913–935, [DOI](https://doi.org/10.1093/jrsssb/qkad047), verified from the published version of record and [PMC10376447](https://pmc.ncbi.nlm.nih.gov/articles/PMC10376447/), Section 2 (Corollary 1 and Example 1, DGP 1, pp. 918–919) and Section 4.1 (Case II, pp. 929–930, Table 2). The uniform outcome law, binary shadow conditional distribution, polynomial propensity $4y^2(1-y)$, and sample size $n = 1000$ follow the source verbatim. Adaptations encode unobserved outcomes as finite placeholder `0` (serialized as float `0.0`) in `Y_obs` paired with `R` and allow off-design sample sizes via the CLI.
+- **Motivation and references.** Li, Miao and Tchetgen Tchetgen (2023), [Non-parametric inference about mean functionals of non-ignorable non-response data without identifying the joint distribution](https://doi.org/10.1093/jrsssb/qkad047), *Journal of the Royal Statistical Society Series B: Statistical Methodology* 85(3), 913–935, verified from the published version of record and [PMC10376447](https://pmc.ncbi.nlm.nih.gov/articles/PMC10376447/), Section 2 (Corollary 1 and Example 1, DGP 1, pp. 918–919) and Section 4.1 (Case II, pp. 929–930, Table 2). The uniform outcome law, binary shadow conditional distribution, polynomial propensity $4y^2(1-y)$, and sample size $n = 1000$ follow the source verbatim. Adaptations encode unobserved outcomes as finite placeholder `0` (serialized as float `0.0`) in `Y_obs` paired with `R` and allow off-design sample sizes via the CLI.
 - **Population and sampling.** Each table draws $n = 1000$ i.i.d. units from $(Y, Z, R)$. Exact integration gives response probability $`\int_0^1 4y^2(1-y)\,dy = 1/3`$, corresponding to $66.67\%$ expected missingness.
 
 ## DAG and identification
@@ -55,7 +57,7 @@ Rows are i.i.d. across units and tables; note that $0 < 4y^2(1-y) \le 16/27 < 1$
 
 ## Data-generating process and estimand
 
-- **Estimand.** The scalar target is the full-data population mean $\mu = \mathbb{E}[Y] = 0.5$ in outcome units.
+- **Estimand.** Full-data population outcome mean. $\mu = \mathbb{E}[Y] = 0.5$ in outcome units.
 - **Truth check.** Both direct integration of $Y \sim \mathrm{Uniform}(0, 1)$ and the observed-data bridge identity $`\mathbb{E}[Y_{\mathrm{obs}} + (1 - R)Z] = \int_0^1 [4y^3(1-y) + (1 - 4y^2(1-y))y]\,dy = 0.5`$ yield the exact truth. Independent verification in `verify.py` integrates the observed bridge functional, confirms $\Pr(R = 1) = 1/3$ and the complete-case mean $0.6$ (bias $`+0.1`$) within $10^{-13}$, checks binary `Z` and `Y_obs` $\in [0, 1]$, and verifies generated joint shadow/outcome moments ($`\mathbb{E}[RZ] = \mathbb{E}[RY] = 1/5`$ and $`\mathbb{E}[RYZ] = \mathbb{E}[RY^2] = 2/15`$).
 
 ## Benchmark comparison
