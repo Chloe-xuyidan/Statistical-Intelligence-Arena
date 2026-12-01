@@ -9,7 +9,7 @@
 
 ## Study design and data source
 
-- **Motivation and references.** Section 5 specifies a sine in the generating predictor and later shows a cosine in a normalized component. This design follows the explicit generating equation, using independent design j=1 and a new center-of-quadrant query. [Smooth backfitting in generalized additive models](https://arxiv.org/pdf/0803.1922v1)
+- **Motivation and references.** Section 5 specifies a sine in the generating predictor and later shows a cosine in a normalized component. This design follows the explicit generating equation, using independent design $`j=1`$ and a new center-of-quadrant query. [Smooth backfitting in generalized additive models](https://arxiv.org/pdf/0803.1922v1)
 - **Population and sampling.** Sample independent individuals. The proposed comparison uses 100 and 500 rows per table.
 
 ## DAG and identification
@@ -30,7 +30,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Observed columns are `X1`, `X2` (covariates) and `Y` (binary or nonnegative integer response). Supply the query coordinates separately to every estimator. Methods receive the observed table and query. Use the generating functions and reference values to score their estimates.
-- **Draw order and scenarios.** Independently sample each coordinate from a standard normal conditioned on [−1,1]. For each table choose one response family, then draw each outcome independently given its coordinates.
+- **Draw order and scenarios.** Independently sample each coordinate from a standard normal conditioned on $`[-1,1]`$. For each table choose one response family, then draw each outcome independently given its coordinates.
 
 ### Structural equations
 
@@ -46,7 +46,7 @@ Y_i\mid X_i=x&\sim\mathrm{Bernoulli}\!\left((1+e^{-\eta(x)})^{-1}\right)
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $`X_i,x`$ | Two-dimensional row design and possible value | Independent truncated standard-normal coordinates with common bounds [−1,1]. |
+| $`X_i,x`$ | Two-dimensional row design and possible value | Independent truncated standard-normal coordinates with common bounds $`[-1,1]`$. |
 | $`\eta,Y_i`$ | Additive predictor and response | Coefficients 1 and 0.5, frequency π and the table-specific response family above. |
 
 ## Data-generating process and estimand

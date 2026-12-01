@@ -30,7 +30,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** The stream Z supplies the observed lag vector X, stored as `X1` through `X30` from newest to oldest. `Y` is the current response. Supply the query coordinates separately to every estimator. Methods receive the observed table and query. Use the generating functions and reference values to score their estimates.
-- **Draw order and scenarios.** Generate n+29 iid standard normal draws conditioned to lie in [−2.5,2.5] by rejection sampling. Form consecutive windows in lag order and generate independent standard-normal response innovations. The zero vector and the first-coordinate query are two evaluations of this same time-series law.
+- **Draw order and scenarios.** Generate $`n+29`$ iid standard normal draws conditioned to lie in $`[-2.5,2.5]`$ by rejection sampling. Form consecutive windows in lag order and generate independent standard-normal response innovations. The zero vector and the first-coordinate query are two evaluations of this same time-series law.
 
 ### Structural equations
 
@@ -46,14 +46,14 @@ Y_t&=m(X_t)+a(X_t)\epsilon_t, & \epsilon_t&\sim N(0,1).
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $`t,j,Z,X`$ | Time, lag and underlying stream | Use indices 30 through n+29 for t and start the stream index at zero. Each row records 30 lags. |
+| $`t,j,Z,X`$ | Time, lag and underlying stream | Use indices 30 through $`n+29`$ for t and start the stream index at zero. Each row records 30 lags. |
 | $`L,m,a`$ | Average absolute lag, mean and signed noise multiplier | Use the formulas above, including division by 2 outside the square root. The conditional variance is $`a(x)^2`$ even when the multiplier is negative. |
 | $`Y_t,\epsilon_t`$ | Response and innovation | A fresh Gaussian innovation per window. |
 
 ## Data-generating process and estimand
 
 - **Estimand.** Pointwise conditional mean. $`E[Y_t\mid X_t=x]`$ in response units at the zero vector and at (1.25,0,…,0).
-- **Truth check.** All components vanish at the origin. Moving the first coordinate to 1.25 adds sin(π/2), so the two means are 0 and 1.
+- **Truth check.** All components vanish at the origin. Moving the first coordinate to 1.25 adds $`\sin(\pi/2)`$, so the two means are 0 and 1.
 
 ## Benchmark comparison
 

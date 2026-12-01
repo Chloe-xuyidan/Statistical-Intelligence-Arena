@@ -34,7 +34,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Each row contains an observed `cluster` ID, a modifier `U`, covariates `X1`–`X3` (X), cluster attributes `Z1`, `Z2` (Z) and `Y`. B is a latent slope vector shared by cluster members. Supply the query coordinates separately to every estimator. Methods receive the observed table and query. Use the generating functions and reference values to score their estimates.
-- **Draw order and scenarios.** With r individuals left, set the next cluster size to r if r is below 12. Otherwise draw the size as the integer part of 6+2 times the absolute value of a standard normal. Use r if that draw would leave fewer than six individuals. Draw Z and B once per cluster, then U, X and the response error for each member.
+- **Draw order and scenarios.** With r individuals left, set the next cluster size to r if r is below 12. Otherwise draw the size as the integer part of $`6+2\lvert V\rvert`$, where $`V\sim N(0,1)`$. Use r if that draw would leave fewer than six individuals. Draw Z and B once per cluster, then U, X and the response error for each member.
 
 ### Structural equations
 
@@ -59,7 +59,7 @@ Y_{gi}&=m(U_{gi},X_{gi},Z_g)+X_{gi}^{\mathsf T}B_g+\epsilon_{gi}, & \epsilon_{gi
 ## Data-generating process and estimand
 
 - **Estimand.** Pointwise conditional mean. $`E[Y\mid U=0.25,X=(0,0,0),Z=(0,0)]`$ for a member of a new cluster.
-- **Truth check.** The two zero vectors remove all slope and attribute terms. The population mean is sin(π/2)=1. At nonzero covariates the full mean also includes both individual and cluster terms.
+- **Truth check.** The two zero vectors remove all slope and attribute terms. The population mean is $`\sin(\pi/2)=1`$. At nonzero covariates the full mean also includes both individual and cluster terms.
 
 ## Benchmark comparison
 

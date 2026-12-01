@@ -9,7 +9,7 @@
 
 ## Study design and data source
 
-- **Motivation and references.** Section 5 of the versioned Dimitriadis et al. preprint supplies the five curves and the uniform design. Its band experiment uses 1,000 repetitions, nominal 95% coverage and a rounding scheme with K=1,000. Here the observed forecast is continuous and the target is one scalar probability. [Honest calibration assessment for binary outcome predictions](https://arxiv.org/abs/2203.04065v2)
+- **Motivation and references.** Section 5 of the versioned Dimitriadis et al. preprint supplies the five curves and the uniform design. Its band experiment uses 1,000 repetitions, nominal 95% coverage and a rounding scheme with $`K=1{,}000`$. Here the observed forecast is continuous and the target is one scalar probability. [Honest calibration assessment for binary outcome predictions](https://arxiv.org/abs/2203.04065v2)
 - **Population and sampling.** Each independent unit supplies a forecast and a binary realization. The proposed comparison uses the source sample sizes of 512, 1,024, 2,048, 4,096, 8,192, 16,384 and 32,768 rows per table.
 
 ## DAG and identification
@@ -28,7 +28,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** The observed columns are `X` (forecast between 0 and 1) and `Y` (binary event indicator). Supply the query coordinates separately to every estimator. Methods receive the observed table and query. Use the generating functions and reference values to score their estimates.
-- **Draw order and scenarios.** Fix one shape and s for a whole table. Draw each unrounded forecast uniformly, then draw its binary response. Use tenths from 0 to 0.9 for monomial, 0 to 1 for S-shaped and kink, and 0.1 to 1 for step and wave (all ranges inclusive). The three s=0 settings produce the identity and share one benchmark cell. At s=1 the kink anchors coincide in their horizontal coordinate; take the left-continuation slope for x below one and assign probability one at the endpoint.
+- **Draw order and scenarios.** Fix one shape and s for a whole table. Draw each unrounded forecast uniformly, then draw its binary response. Use tenths from 0 to 0.9 for monomial, 0 to 1 for S-shaped and kink, and 0.1 to 1 for step and wave (all ranges inclusive). The three $`s=0`$ settings produce the identity and share one benchmark cell. At $`s=1`$ the kink anchors coincide in their horizontal coordinate; take the left-continuation slope for x below one and assign probability one at the endpoint.
 
 ### Structural equations
 
@@ -54,14 +54,14 @@ p_s^{\mathrm{wave}}(x)&=0.5-(2s-1)(x-0.5)+8s(x-0.5)^3 .
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
 | $`i,X_i,Y_i`$ | Row, forecast, binary response | Independent pairs with unit-uniform X and the selected Bernoulli response. |
-| $`s,p_s`$ | Shape parameter and conditional event probability | Use the table-specific family and tenth-grid given above; s=0.5 is the default for every family. |
+| $`s,p_s`$ | Shape parameter and conditional event probability | Use the table-specific family and tenth-grid given above; $`s=0.5`$ is the default for every family. |
 | $`a,k`$ | Kink location and integer step count | Derived from s. The step has 5 to 14 equal-width intervals. |
 | $`x`$ | Forecast argument | The benchmark query is 0.5 for every setting. |
 
 ## Data-generating process and estimand
 
 - **Estimand.** Pointwise conditional mean. $`p_s(0.5)=E[Y\mid X=0.5]`$ on the probability scale.
-- **Truth check.** The monomial truth is $`2^{s-1}`$. Both the S-shape and wave give 0.5 at every setting. For the kink, substitute 0.5 into the branch determined by a; the s=1 value is 0.1. The staircase gives $`(\lfloor k/2\rfloor+1)/k`$. At s=0.5 the respective values for monomial, S-shape, kink, step and wave are $`1/\sqrt2,1/2,1/6,3/5,1/2`$. Wave curves have a decreasing region for $`s\gt0.5`$.
+- **Truth check.** The monomial truth is $`2^{s-1}`$. Both the S-shape and wave give 0.5 at every setting. For the kink, substitute 0.5 into the branch determined by a; the $`s=1`$ value is 0.1. The staircase gives $`(\lfloor k/2\rfloor+1)/k`$. At $`s=0.5`$ the respective values for monomial, S-shape, kink, step and wave are $`1/\sqrt2,1/2,1/6,3/5,1/2`$. Wave curves have a decreasing region for $`s\gt0.5`$.
 
 ## Benchmark comparison
 
