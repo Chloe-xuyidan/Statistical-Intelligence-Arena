@@ -28,7 +28,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Supply one complete observation per row with columns `X`, `Y`. Provide the target query to every estimator. Random innovations and the reference value are reserved for scoring or generation.
-- **Draw order and scenarios.** Apply the row law below independently, drawing predictors before conditional outcomes when present. The configuration keys, in the order used below, are `smooth_gamma`, `discontinuous_gamma`, `non_isotonic_gamma`.
+- **Draw order and scenarios.** Draw a uniform predictor, then draw the common conditional Gamma variable. Apply the shift for the selected setting to every row. Evaluate the same probability at X=5.5 in each setting.
 
 ### Structural equations
 
@@ -51,11 +51,11 @@ Y&=G+d_s(X),\qquad d_1(x)=0,\quad d_2(x)=10\mathbf1\{x\ge5\},\quad d_3(x)=-2\mat
 - **Estimand.** Conditional cumulative distribution function. $`F(y_0\mid x_0)=\Pr(Y\le y_0\mid X=x_0)`$. Use $`x_0=5.5`$ and $`y_0=10`$.
 - **Truth check.** For a positive residual threshold, evaluate the regularized lower incomplete gamma function at shape $`\sqrt{5.5}`$ and argument $`(10-d_s(5.5))/5.5`$. At residual threshold zero the probability is exactly zero.
 
-| Scenario | Population reference |
-| --- | ---: |
-| `smooth_gamma` | $`0.44022759069779993`$ |
-| `discontinuous_gamma` | $`0.0`$ |
-| `non_isotonic_gamma` | $`0.44022759069779993`$ |
+| Scenario | Response shift $`d_s(x)`$ | Shift at $`x=5.5`$ | Population reference |
+| --- | --- | --- | ---: |
+| `smooth_gamma` | $`0`$ | 0 | $`0.44022759069779993`$ |
+| `discontinuous_gamma` | $`10\mathbf1\{x\ge5\}`$ | 10 | $`0.0`$ |
+| `non_isotonic_gamma` | $`-2\mathbf1\{x\ge7\}`$ | 0 | $`0.44022759069779993`$ |
 
 ## Benchmark comparison
 

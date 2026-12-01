@@ -34,7 +34,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Supply one complete observation per row with columns `X1`, `X2`, `X3`, `X4`, `Y`. Provide the target query to every estimator. Random innovations and the reference value are reserved for scoring or generation.
-- **Draw order and scenarios.** Apply the row law below independently, drawing predictors before conditional outcomes when present. The configuration keys, in the order used below, are `source_law_fixed_query`.
+- **Draw order and scenarios.** Draw the four Gaussian predictors and a separate Gaussian innovation. Evaluate the sine sum and add the innovation. The 200- and 400-row comparisons use the same law and the same conditional probability query.
 
 ### Structural equations
 
@@ -53,11 +53,7 @@ X_1,\ldots,X_4,\epsilon\overset{\mathrm{iid}}{\sim}N(0,1),\qquad m(x)=\tfrac12\s
 ## Data-generating process and estimand
 
 - **Estimand.** Conditional cumulative distribution function. $`F(y_0\mid x_0)=\Pr(Y\le y_0\mid X=x_0)`$. Use $`x_0=(0.5,0.25,-0.5,1)`$ and $`y_0=0.5`$.
-- **Truth check.** Evaluate $`\Phi(0.5-m(x_0))`$. The first and third sine terms cancel.
-
-| Scenario | Population reference |
-| --- | ---: |
-| `source_law_fixed_query` | $`0.4822778463878529`$ |
+- **Truth check.** Evaluate $`\Phi(0.5-m(x_0))`$. The first and third sine terms cancel. The reference value is $`0.4822778463878529`$.
 
 ## Benchmark comparison
 
@@ -67,4 +63,4 @@ X_1,\ldots,X_4,\epsilon\overset{\mathrm{iid}}{\sim}N(0,1),\qquad m(x)=\tfrac12\s
 ## Materials and access
 
 - **Public materials.** [Simulation package 1](../../../../dgp-submissions/incoming/qdi-hall-yao-2005-additive-sine-v1.zip) (directory `qdi-hall-yao-2005-additive-sine-v1`). [Simulation package 2](../../../../dgp-submissions/incoming/qdi-8-mechanisms-submission-v2.zip) (directory `qdi-hall-yao-2005-additive-sine-v2`).
-- **Reproduction and protected materials.** In the package directory, use the supplied Python requirements and import `generate` from `generator.py` and `truth` from `truth.py`. Read `config.json`, select the parameter dictionary under `scenarios` for the desired key, then run `generate(config, n=128, seed=1729)` and `truth(config)`. Check the observed schema, row count and reference above. All settings needed for this check are public.
+- **Reproduction and protected materials.** In the package directory, use the supplied Python requirements and import `generate` from `generator.py` and `truth` from `truth.py`. Read `config.json`, select `source_law_fixed_query` under `scenarios`, then run `generate(config, n=128, seed=1729)` and `truth(config)`. Check the observed schema, row count and reference above. All settings needed for this check are public.

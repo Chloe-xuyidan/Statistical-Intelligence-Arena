@@ -26,7 +26,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Supply one complete observation per row with columns `Y`. Provide the target query to every estimator. Random innovations and the reference value are reserved for scoring or generation.
-- **Draw order and scenarios.** Apply the row law below independently, drawing predictors before conditional outcomes when present. The configuration keys, in the order used below, are `original_n50`, `original_n500`.
+- **Draw order and scenarios.** Generate every response from the same cubic transform of a uniform rank. The two settings use the same reference quantile and differ in the number of rows.
 
 ### Structural equations
 
@@ -46,10 +46,10 @@ U\sim\mathrm{Uniform}(0,1),\quad Q(u)=4(u-0.4)^3+0.2u,\quad Y=Q(U),\qquad Q'(u)=
 - **Estimand.** Marginal population quantile. $`Q_\tau=\inf\{y:F_Y(y)\ge\tau\}`$. Use $`\tau=0.9`$ at both sample sizes.
 - **Truth check.** Since $`Q'(u)\ge0.2`$, direct substitution of 9/10 yields exactly $`17/25`$.
 
-| Scenario | Population reference |
-| --- | ---: |
-| `original_n50` | $`0.68`$ |
-| `original_n500` | $`0.68`$ |
+| Scenario | Rows per table | Population reference |
+| --- | --- | ---: |
+| `original_n50` | 50 | $`0.68`$ |
+| `original_n500` | 500 | $`0.68`$ |
 
 ## Benchmark comparison
 

@@ -33,7 +33,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Supply one complete observation per row with columns `X1`, `X2`, `X3`, `X4`, `Y`. Provide the target query to every estimator. Random innovations and the reference value are reserved for scoring or generation.
-- **Draw order and scenarios.** Apply the row law below independently, drawing predictors before conditional outcomes when present. The configuration keys, in the order used below, are `source_law_fixed_query`.
+- **Draw order and scenarios.** Draw the four Gaussian predictors and a separate Gaussian innovation. Form the linear index from coordinates 1, 2 and 4 before adding the innovation. The 200- and 400-row comparisons use the same law and the same marginal quantile.
 
 ### Structural equations
 
@@ -52,11 +52,7 @@ X_1,\ldots,X_4,\epsilon\overset{\mathrm{iid}}{\sim}N(0,1),\quad L=(X_1+2X_2+3X_4
 ## Data-generating process and estimand
 
 - **Estimand.** Marginal population quantile. $`Q_\tau=\inf\{y:F_Y(y)\ge\tau\}`$. Use $`\tau=0.9`$, integrating over the joint predictor law.
-- **Truth check.** The independent index and innovation have unit variance each. Thus $`Y\sim N(0,2)`$ and the quantile is $`\sqrt2 z_{0.9}`$.
-
-| Scenario | Population reference |
-| --- | ---: |
-| `source_law_fixed_query` | $`1.8123876048736471`$ |
+- **Truth check.** The independent index and innovation have unit variance each. Thus $`Y\sim N(0,2)`$ and the quantile is $`\sqrt2 z_{0.9}`$. The reference value is $`1.8123876048736471`$.
 
 ## Benchmark comparison
 
@@ -66,4 +62,4 @@ X_1,\ldots,X_4,\epsilon\overset{\mathrm{iid}}{\sim}N(0,1),\quad L=(X_1+2X_2+3X_4
 ## Materials and access
 
 - **Public materials.** [Simulation package 1](../../../../dgp-submissions/incoming/qdi-hall-yao-2005-gaussian-index-v1.zip) (directory `qdi-hall-yao-2005-gaussian-index-v1`). [Simulation package 2](../../../../dgp-submissions/incoming/qdi-8-mechanisms-submission-v2.zip) (directory `qdi-hall-yao-2005-gaussian-index-v2`).
-- **Reproduction and protected materials.** In the package directory, use the supplied Python requirements and import `generate` from `generator.py` and `truth` from `truth.py`. Read `config.json`, select the parameter dictionary under `scenarios` for the desired key, then run `generate(config, n=128, seed=1729)` and `truth(config)`. Check the observed schema, row count and reference above. All settings needed for this check are public.
+- **Reproduction and protected materials.** In the package directory, use the supplied Python requirements and import `generate` from `generator.py` and `truth` from `truth.py`. Read `config.json`, select `source_law_fixed_query` under `scenarios`, then run `generate(config, n=128, seed=1729)` and `truth(config)`. Check the observed schema, row count and reference above. All settings needed for this check are public.

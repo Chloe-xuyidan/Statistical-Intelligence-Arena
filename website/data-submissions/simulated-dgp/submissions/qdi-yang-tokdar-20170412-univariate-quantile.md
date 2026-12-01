@@ -28,7 +28,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Supply one complete observation per row with columns `X`, `Y`. Provide the target query to every estimator. Random innovations and the reference value are reserved for scoring or generation.
-- **Draw order and scenarios.** Apply the row law below independently, drawing predictors before conditional outcomes when present. The configuration keys, in the order used below, are `original_law_x05_tau09`.
+- **Draw order and scenarios.** Draw the predictor and an independent uniform rank, then evaluate the conditional quantile function at the rank to obtain the response. Use this one generating law for the fixed upper-quantile query.
 
 ### Structural equations
 
@@ -49,11 +49,7 @@ L(u)&=\log\{1/[u(1-u)]\},\quad t=u-1/2,\quad Q(u,x)=(3t+4t^2x)L(u),\quad Y=Q(U,X
 ## Data-generating process and estimand
 
 - **Estimand.** Conditional quantile. $`Q_\tau(x_0)=\inf\{y:\Pr(Y\le y\mid X=x_0)\ge\tau\}`$. Use $`x_0=0.5`$ and $`\tau=0.9`$.
-- **Truth check.** Substituting $`t=0.4`$ gives $`Q(0.9,0.5)=(38/25)\log(100/9)`$.
-
-| Scenario | Population reference |
-| --- | ---: |
-| `original_law_x05_tau09` | $`3.6600773251508456`$ |
+- **Truth check.** Substituting $`t=0.4`$ gives $`Q(0.9,0.5)=(38/25)\log(100/9)`$. The reference value is $`3.6600773251508456`$.
 
 ## Benchmark comparison
 
@@ -63,4 +59,4 @@ L(u)&=\log\{1/[u(1-u)]\},\quad t=u-1/2,\quad Q(u,x)=(3t+4t^2x)L(u),\quad Y=Q(U,X
 ## Materials and access
 
 - **Public materials.** [Simulation package](../../../../dgp-submissions/incoming/qdi-yang-tokdar-20170412-univariate-quantile-v1.zip) (directory `.`).
-- **Reproduction and protected materials.** In the package directory, use the supplied Python requirements and import `generate` from `generator.py` and `truth` from `truth.py`. Read `config.json`, select the parameter dictionary under `scenarios` for the desired key, then run `generate(config, n=128, seed=1729)` and `truth(config)`. Check the observed schema, row count and reference above. All settings needed for this check are public.
+- **Reproduction and protected materials.** In the package directory, use the supplied Python requirements and import `generate` from `generator.py` and `truth` from `truth.py`. Read `config.json`, select `original_law_x05_tau09` under `scenarios`, then run `generate(config, n=128, seed=1729)` and `truth(config)`. Check the observed schema, row count and reference above. All settings needed for this check are public.

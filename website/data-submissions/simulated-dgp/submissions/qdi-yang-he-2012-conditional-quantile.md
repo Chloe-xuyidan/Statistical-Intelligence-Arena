@@ -30,7 +30,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Supply one complete observation per row with columns `X`, `Z`, `Y`. Provide the target query to every estimator. Random innovations and the reference value are reserved for scoring or generation.
-- **Draw order and scenarios.** Apply the row law below independently, drawing predictors before conditional outcomes when present. The configuration keys, in the order used below, are `model1_normal_homoscedastic`, `model2_lognormal_homoscedastic`, `model3_normal_heteroscedastic`, `model4_lognormal_heteroscedastic`.
+- **Draw order and scenarios.** Draw the independent predictors and standard-normal primitive U. Each setting fixes the transform of U and its multiplier in the response. Use the same query and quantile level for all four settings.
 
 ### Structural equations
 
@@ -56,12 +56,12 @@ E_1&=E_3=2U,\qquad E_2=E_4=e^U.
 - **Estimand.** Conditional quantile. $`Q_\tau(x_0)=\inf\{y:\Pr(Y\le y\mid X=2,Z=0)\ge\tau\}`$. Use $`(X,Z)=(2,0)`$ and $`\tau=0.95`$.
 - **Truth check.** Add two to the scenario scale times the error quantile. The Gaussian quantile is $`2z_{0.95}`$ and the lognormal quantile is $`\exp(z_{0.95})`$.
 
-| Scenario | Population reference |
-| --- | ---: |
-| `model1_normal_homoscedastic` | $`5.289707253902943`$ |
-| `model2_lognormal_homoscedastic` | $`7.18025160223301`$ |
-| `model3_normal_heteroscedastic` | $`8.579414507805886`$ |
-| `model4_lognormal_heteroscedastic` | $`12.36050320446602`$ |
+| Scenario | Error $`E_s`$ | Multiplier $`h_s(x)`$ | Population reference |
+| --- | --- | --- | ---: |
+| `model1_normal_homoscedastic` | $`2U`$ | $`1`$ | $`5.289707253902943`$ |
+| `model2_lognormal_homoscedastic` | $`e^U`$ | $`1`$ | $`7.18025160223301`$ |
+| `model3_normal_heteroscedastic` | $`2U`$ | $`1+x/2`$ | $`8.579414507805886`$ |
+| `model4_lognormal_heteroscedastic` | $`e^U`$ | $`1+x/2`$ | $`12.36050320446602`$ |
 
 ## Benchmark comparison
 

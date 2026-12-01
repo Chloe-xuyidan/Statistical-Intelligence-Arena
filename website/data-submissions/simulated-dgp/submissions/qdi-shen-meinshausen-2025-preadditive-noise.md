@@ -28,7 +28,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Supply one complete observation per row with columns `X`, `Y`. Provide the target query to every estimator. Random innovations and the reference value are reserved for scoring or generation.
-- **Draw order and scenarios.** Apply the row law below independently, drawing predictors before conditional outcomes when present. The configuration keys, in the order used below, are `softplus`, `square`, `cubic`, `log`.
+- **Draw order and scenarios.** For each table use the predictor support, noise SD and transformation for the selected setting. Draw each predictor and its independent Gaussian innovation before applying the transformation to their sum.
 
 ### Structural equations
 
@@ -53,12 +53,12 @@ g_4(v)&=\begin{cases}(v-2)/3+\log 3&v\le2,\\ \log v&v\gt2.\end{cases}
 - **Estimand.** Conditional quantile. $`Q_\tau(x_0)=\inf\{y:\Pr(Y\le y\mid X=x_0)\ge\tau\}`$. Use $`x_0=0.5`$ and $`\tau=0.5`$.
 - **Truth check.** Softplus and cubic preserve order. The square has positive median $`1/8`$ because the zero atom has probability below 1/2 there. For the printed log law, $`q=\log 3-1/2\lt\log 2`$. Only the left branch contributes at q and its preimage is $`V\le0.5`$, with probability one half.
 
-| Scenario | Population reference |
-| --- | ---: |
-| `softplus` | $`0.9740769841801067`$ |
-| `square` | $`0.125`$ |
-| `cubic` | $`0.041666666666666664`$ |
-| `log` | $`0.5986122886681097`$ |
+| Scenario | Training predictor support | Noise SD | Response transformation | Population reference |
+| --- | --- | --- | --- | ---: |
+| `softplus` | $`[-2,2]`$ | 1 | $`g_1(v)=\log(1+e^v)`$ | $`0.9740769841801067`$ |
+| `square` | $`[0,2]`$ | 1 | $`g_2(v)=\max(v,0)^2/2`$ | $`0.125`$ |
+| `cubic` | $`[-2,2]`$ | 1.1 | $`g_3(v)=v^3/3`$ | $`0.041666666666666664`$ |
+| `log` | $`[0,2]`$ | 1 | $`g_4(v)`$ (two branches above) | $`0.5986122886681097`$ |
 
 ## Benchmark comparison
 

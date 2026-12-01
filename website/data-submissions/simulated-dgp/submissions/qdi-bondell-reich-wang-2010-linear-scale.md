@@ -34,7 +34,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Supply one complete observation per row with columns `X1`, `X2`, `X3`, `X4`, `Y`. Provide the target query to every estimator. Random innovations and the reference value are reserved for scoring or generation.
-- **Draw order and scenarios.** Apply the row law below independently, drawing predictors before conditional outcomes when present. The configuration keys, in the order used below, are `source_law_fixed_query`.
+- **Draw order and scenarios.** Draw four independent unit-uniform coordinates and an independent standard-normal innovation for each row. Their sum determines both the location and scale of the response. Use this one generating law for the upper-quantile query.
 
 ### Structural equations
 
@@ -53,11 +53,7 @@ X_j\overset{\mathrm{iid}}{\sim}\mathrm{Uniform}(0,1),\quad S=\sum_{j=1}^4X_j,\qu
 ## Data-generating process and estimand
 
 - **Estimand.** Conditional quantile. $`Q_\tau(x_0)=\inf\{y:\Pr(Y\le y\mid X=x_0)\ge\tau\}`$. Use $`x_0=(0.5,0.5,0.5,0.5)`$ and $`\tau=0.9`$.
-- **Truth check.** At the query $`S=2`$, hence the quantile is $`3+1.2z_{0.9}`$.
-
-| Scenario | Population reference |
-| --- | ---: |
-| `source_law_fixed_query` | $`4.537861878653521`$ |
+- **Truth check.** At the query $`S=2`$, hence the quantile is $`3+1.2z_{0.9}`$. The reference value is $`4.537861878653521`$.
 
 ## Benchmark comparison
 
@@ -67,4 +63,4 @@ X_j\overset{\mathrm{iid}}{\sim}\mathrm{Uniform}(0,1),\quad S=\sum_{j=1}^4X_j,\qu
 ## Materials and access
 
 - **Public materials.** [Simulation package 1](../../../../dgp-submissions/incoming/qdi-bondell-reich-wang-2010-linear-scale-v1.zip) (directory `qdi-bondell-reich-wang-2010-linear-scale-v1`). [Simulation package 2](../../../../dgp-submissions/incoming/qdi-8-mechanisms-submission-v2.zip) (directory `qdi-bondell-reich-wang-2010-linear-scale-v2`).
-- **Reproduction and protected materials.** In the package directory, use the supplied Python requirements and import `generate` from `generator.py` and `truth` from `truth.py`. Read `config.json`, select the parameter dictionary under `scenarios` for the desired key, then run `generate(config, n=128, seed=1729)` and `truth(config)`. Check the observed schema, row count and reference above. All settings needed for this check are public.
+- **Reproduction and protected materials.** In the package directory, use the supplied Python requirements and import `generate` from `generator.py` and `truth` from `truth.py`. Read `config.json`, select `source_law_fixed_query` under `scenarios`, then run `generate(config, n=128, seed=1729)` and `truth(config)`. Check the observed schema, row count and reference above. All settings needed for this check are public.

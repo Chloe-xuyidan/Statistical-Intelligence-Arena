@@ -28,7 +28,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Supply one complete observation per row with columns `W1` through `W10`, and `Y`. Provide the target query to every estimator. Random innovations and the reference value are reserved for scoring or generation.
-- **Draw order and scenarios.** Apply the row law below independently, drawing predictors before conditional outcomes when present. The configuration keys, in the order used below, are `q50-active10-mixture`, `q90-active10-mixture`.
+- **Draw order and scenarios.** Draw the correlated predictors and an independent mixture innovation for each row, then add the linear predictor. The two settings use the same data law and conditioning vector. They ask for different quantile levels.
 
 ### Structural equations
 
@@ -53,10 +53,10 @@ B&\sim\mathrm{Bernoulli}(0.7),\quad U\sim N(0,1),\quad E=(B+5(1-B))U,\qquad Y=b^
 - **Estimand.** Conditional quantile. $`Q_\tau(x_0)=\inf\{y:\Pr(Y\le y\mid W=w_0)\ge\tau\}`$. Use $`w_0=(1,0,\ldots,0)`$ as the conditioning vector at $`\tau\in\{0.5,0.9\}`$.
 - **Truth check.** Solve $`0.7\Phi(q)+0.3\Phi(q/5)=\tau`$ and add $`b^\top w_0=1.8`$. Symmetry makes the median exactly 1.8. The numerical references below include the root solver’s roundoff.
 
-| Scenario | Population reference |
-| --- | ---: |
-| `q50-active10-mixture` | $`1.7999999999997158`$ |
-| `q90-active10-mixture` | $`4.2114834571051345`$ |
+| Scenario | Quantile level $`\tau`$ | Population reference |
+| --- | --- | ---: |
+| `q50-active10-mixture` | 0.5 | $`1.7999999999997158`$ |
+| `q90-active10-mixture` | 0.9 | $`4.2114834571051345`$ |
 
 ## Benchmark comparison
 

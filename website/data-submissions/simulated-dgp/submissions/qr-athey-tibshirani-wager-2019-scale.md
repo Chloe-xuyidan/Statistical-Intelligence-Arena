@@ -28,7 +28,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Supply one complete observation per row with columns `X1` through `X40`, and `Y`. Provide the target query to every estimator. Random innovations and the reference value are reserved for scoring or generation.
-- **Draw order and scenarios.** Apply the row law below independently, drawing predictors before conditional outcomes when present. The configuration keys, in the order used below, are `source_p40_q90_positive_query`.
+- **Draw order and scenarios.** Draw the 40 uniform predictors and an independent standard-normal innovation. A positive first coordinate doubles the response standard deviation. Evaluate one upper-quantile query on the positive side.
 
 ### Structural equations
 
@@ -47,11 +47,7 @@ X_j\overset{\mathrm{iid}}{\sim}\mathrm{Uniform}(-1,1),\quad j=1,\ldots,40,\qquad
 ## Data-generating process and estimand
 
 - **Estimand.** Conditional quantile. $`Q_\tau(x_0)=\inf\{y:\Pr(Y\le y\mid X=x_0)\ge\tau\}`$. Use $`\tau=0.9`$ and $`x_0=(0.5,0,\ldots,0)`$.
-- **Truth check.** Double the standard normal 90th percentile $`z_{0.9}`$.
-
-| Scenario | Population reference |
-| --- | ---: |
-| `source_p40_q90_positive_query` | $`2.5631031310892016`$ |
+- **Truth check.** Double the standard normal 90th percentile $`z_{0.9}`$. The reference value is $`2.5631031310892016`$.
 
 ## Benchmark comparison
 
@@ -61,4 +57,4 @@ X_j\overset{\mathrm{iid}}{\sim}\mathrm{Uniform}(-1,1),\quad j=1,\ldots,40,\qquad
 ## Materials and access
 
 - **Public materials.** [Simulation package](../../../../dgp-submissions/incoming/contributions.zip) (directory `contributions/qr-athey-tibshirani-wager-2019-scale-v1`).
-- **Reproduction and protected materials.** In the package directory, use the supplied Python requirements and import `generate` from `generator.py` and `truth` from `truth.py`. Read `config.json`, select the parameter dictionary under `scenarios` for the desired key, then run `generate(config, n=128, seed=1729)` and `truth(config)`. Check the observed schema, row count and reference above. All settings needed for this check are public.
+- **Reproduction and protected materials.** In the package directory, use the supplied Python requirements and import `generate` from `generator.py` and `truth` from `truth.py`. Read `config.json`, select `source_p40_q90_positive_query` under `scenarios`, then run `generate(config, n=128, seed=1729)` and `truth(config)`. Check the observed schema, row count and reference above. All settings needed for this check are public.

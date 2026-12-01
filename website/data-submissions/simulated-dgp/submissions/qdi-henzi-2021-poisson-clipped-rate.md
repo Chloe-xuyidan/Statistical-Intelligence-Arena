@@ -28,7 +28,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Supply one complete observation per row with columns `X`, `Y`. Provide the target query to every estimator. Random innovations and the reference value are reserved for scoring or generation.
-- **Draw order and scenarios.** Apply the row law below independently, drawing predictors before conditional outcomes when present. The configuration keys, in the order used below, are `original_poisson_qdi`.
+- **Draw order and scenarios.** Draw a uniform predictor and then draw the count at its clipped Poisson rate. The four sample sizes use this one law and the same conditional CDF query.
 
 ### Structural equations
 
@@ -46,11 +46,7 @@ X\sim\mathrm{Uniform}(0,10),\quad \lambda(x)=\min(6,\max(1,x)),\qquad Y\mid X=x\
 ## Data-generating process and estimand
 
 - **Estimand.** Conditional cumulative distribution function. $`F(y_0\mid x_0)=\Pr(Y\le y_0\mid X=x_0)`$. Use $`x_0=5`$ and $`y_0=3`$.
-- **Truth check.** Sum the four Poisson masses, $`e^{-5}\sum_{j=0}^3 5^j/j!`$. The outcome equal to three counts toward the event.
-
-| Scenario | Population reference |
-| --- | ---: |
-| `original_poisson_qdi` | $`0.2650259152973617`$ |
+- **Truth check.** Sum the four Poisson masses, $`e^{-5}\sum_{j=0}^3 5^j/j!`$. The outcome equal to three counts toward the event. The reference value is $`0.2650259152973617`$.
 
 ## Benchmark comparison
 
@@ -60,4 +56,4 @@ X\sim\mathrm{Uniform}(0,10),\quad \lambda(x)=\min(6,\max(1,x)),\qquad Y\mid X=x\
 ## Materials and access
 
 - **Public materials.** [Simulation package](../../../../dgp-submissions/incoming/qdi-henzi-2021-poisson-clipped-rate-v1.zip) (directory `.`). [Author R simulation](https://github.com/AlexanderHenzi/isodistrreg/blob/c339ffa652ca24111f183ed833aa7bd5fa43acfd/simulation_example.R).
-- **Reproduction and protected materials.** In the package directory, use the supplied Python requirements and import `generate` from `generator.py` and `truth` from `truth.py`. Read `config.json`, select the parameter dictionary under `scenarios` for the desired key, then run `generate(config, n=128, seed=1729)` and `truth(config)`. Check the observed schema, row count and reference above. All settings needed for this check are public.
+- **Reproduction and protected materials.** In the package directory, use the supplied Python requirements and import `generate` from `generator.py` and `truth` from `truth.py`. Read `config.json`, select `original_poisson_qdi` under `scenarios`, then run `generate(config, n=128, seed=1729)` and `truth(config)`. Check the observed schema, row count and reference above. All settings needed for this check are public.

@@ -28,7 +28,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Supply one complete observation per row with columns `X1`, `Y`. Provide the target query to every estimator. Random innovations and the reference value are reserved for scoring or generation.
-- **Draw order and scenarios.** Apply the row law below independently, drawing predictors before conditional outcomes when present. The configuration keys, in the order used below, are `source_law_fixed_query`.
+- **Draw order and scenarios.** Draw the uniform predictor and independent exponential innovation. Center the innovation by subtracting the log of 2.6 and scale it by the predictor-dependent factor. Use this one generating law for the upper-quantile query.
 
 ### Structural equations
 
@@ -46,11 +46,7 @@ X\sim\mathrm{Uniform}(0,5),\quad E\sim\mathrm{Exp}(1),\quad E\perp X,\quad Y=2+X
 ## Data-generating process and estimand
 
 - **Estimand.** Conditional quantile. $`Q_\tau(x_0)=\inf\{y:\Pr(Y\le y\mid X=x_0)\ge\tau\}`$. Use $`x_0=2`$ and $`\tau=0.9`$.
-- **Truth check.** The innovation quantile is $`-\log(1-\tau)`$. Substitute it for E to obtain $`4+e^{-2}\log(10/2.6)`$.
-
-| Scenario | Population reference |
-| --- | ---: |
-| `source_law_fixed_query` | $`4.182306593688138`$ |
+- **Truth check.** The innovation quantile is $`-\log(1-\tau)`$. Substitute it for E to obtain $`4+e^{-2}\log(10/2.6)`$. The reference value is $`4.182306593688138`$.
 
 ## Benchmark comparison
 
@@ -60,4 +56,4 @@ X\sim\mathrm{Uniform}(0,5),\quad E\sim\mathrm{Exp}(1),\quad E\perp X,\quad Y=2+X
 ## Materials and access
 
 - **Public materials.** [Simulation package 1](../../../../dgp-submissions/incoming/qdi-dette-volgushev-2008-exponential-scale-v1.zip) (directory `qdi-dette-volgushev-2008-exponential-scale-v1`). [Simulation package 2](../../../../dgp-submissions/incoming/qdi-8-mechanisms-submission-v2.zip) (directory `qdi-dette-volgushev-2008-exponential-scale-v2`).
-- **Reproduction and protected materials.** In the package directory, use the supplied Python requirements and import `generate` from `generator.py` and `truth` from `truth.py`. Read `config.json`, select the parameter dictionary under `scenarios` for the desired key, then run `generate(config, n=128, seed=1729)` and `truth(config)`. Check the observed schema, row count and reference above. All settings needed for this check are public.
+- **Reproduction and protected materials.** In the package directory, use the supplied Python requirements and import `generate` from `generator.py` and `truth` from `truth.py`. Read `config.json`, select `source_law_fixed_query` under `scenarios`, then run `generate(config, n=128, seed=1729)` and `truth(config)`. Check the observed schema, row count and reference above. All settings needed for this check are public.

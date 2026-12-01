@@ -30,7 +30,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Supply one complete observation per row with columns `X1`, `X2`, `Y`. Provide the target query to every estimator. Random innovations and the reference value are reserved for scoring or generation.
-- **Draw order and scenarios.** Apply the row law below independently, drawing predictors before conditional outcomes when present. The configuration keys, in the order used below, are `source_normal`, `source_t3`, `source_normal_mixture`.
+- **Draw order and scenarios.** Draw two independent uniform predictors and compute their common location surface. The scenario fixes the error distribution for the table. Draw fresh errors independently of the predictors and across rows.
 
 ### Structural equations
 
@@ -54,11 +54,11 @@ E&\sim N(0,1),\quad t_3,\quad\text{or}\quad 0.1N(0,25)+0.9N(0,1).
 - **Estimand.** Conditional quantile. $`Q_\tau(x_0)=\inf\{y:\Pr(Y\le y\mid X=x_0)\ge\tau\}`$. Use $`x_0=(0.5,0.5)`$ and $`\tau=0.1`$.
 - **Truth check.** Add the 10th percentile of each error to $`m(x_0)=20e^{-1.04}`$. For the mixture, solve $`0.1\Phi(q/5)+0.9\Phi(q)=0.1`$.
 
-| Scenario | Population reference |
-| --- | ---: |
-| `source_normal` | $`5.787542073631004`$ |
-| `source_t3` | $`5.431349285479395`$ |
-| `source_normal_mixture` | $`5.582372494783503`$ |
+| Scenario | Independent error law | Population reference |
+| --- | --- | ---: |
+| `source_normal` | $`N(0,1)`$ | $`5.787542073631004`$ |
+| `source_t3` | Student t with 3 degrees of freedom and unit scale | $`5.431349285479395`$ |
+| `source_normal_mixture` | $`0.1\,N(0,25)+0.9\,N(0,1)`$ | $`5.582372494783503`$ |
 
 ## Benchmark comparison
 

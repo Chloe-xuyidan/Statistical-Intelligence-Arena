@@ -28,7 +28,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Supply one complete observation per row with columns `X1`, `X2`, `Y`. Provide the target query to every estimator. Random innovations and the reference value are reserved for scoring or generation.
-- **Draw order and scenarios.** Apply the row law below independently, drawing predictors before conditional outcomes when present. The configuration keys, in the order used below, are `published_triangle_centroid`.
+- **Draw order and scenarios.** Draw a predictor uniformly by area inside the triangle, then a single independent Gaussian rank. Use that same rank in both terms of the response equation. Evaluate one quantile at the triangle centroid.
 
 ### Structural equations
 
@@ -51,11 +51,7 @@ s&=X_1+X_2,\quad a=(1-s)/3,\quad b=(2+s)/3,\qquad Y=aZ+b(1+Z/5).
 ## Data-generating process and estimand
 
 - **Estimand.** Conditional quantile. $`Q_\tau(x_0)=\inf\{y:\Pr(Y\le y\mid X=x_0)\ge\tau\}`$. Use $`x_0=(0,2/3)`$ and $`\tau=19/20`$.
-- **Truth check.** At the centroid the mean and standard deviation are $`8/9`$ and $`13/45`$. The quantile is $`8/9+(13/45)z_{0.95}`$.
-
-| Scenario | Population reference |
-| --- | ---: |
-| `published_triangle_centroid` | $`1.3640688255637583`$ |
+- **Truth check.** At the centroid the mean and standard deviation are $`8/9`$ and $`13/45`$. The quantile is $`8/9+(13/45)z_{0.95}`$. The reference value is $`1.3640688255637583`$.
 
 ## Benchmark comparison
 
@@ -65,4 +61,4 @@ s&=X_1+X_2,\quad a=(1-s)/3,\quad b=(2+s)/3,\qquad Y=aZ+b(1+Z/5).
 ## Materials and access
 
 - **Public materials.** [Simulation package](../../../../dgp-submissions/incoming/qdi-yang-tokdar-2017-triangular-quantile-v1.zip) (directory `.`).
-- **Reproduction and protected materials.** In the package directory, use the supplied Python requirements and import `generate` from `generator.py` and `truth` from `truth.py`. Read `config.json`, select the parameter dictionary under `scenarios` for the desired key, then run `generate(config, n=128, seed=1729)` and `truth(config)`. Check the observed schema, row count and reference above. All settings needed for this check are public.
+- **Reproduction and protected materials.** In the package directory, use the supplied Python requirements and import `generate` from `generator.py` and `truth` from `truth.py`. Read `config.json`, select `published_triangle_centroid` under `scenarios`, then run `generate(config, n=128, seed=1729)` and `truth(config)`. Check the observed schema, row count and reference above. All settings needed for this check are public.
