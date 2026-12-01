@@ -71,7 +71,7 @@ Y&=210+1.5A-D+M+27.4X_1+13.7(X_2+X_3+X_4)+\epsilon_Y,\\
 
 ## Data-generating process and estimand
 
-- **Estimand.** Intention-to-treat natural direct effect (ITT-NDE). The population outcome difference with the mediator set to M(0) in both arms. The event in each outcome follows that outcome’s treatment.
+- **Estimand.** Intention-to-treat natural direct effect (ITT-NDE). The population outcome difference with the mediator set to $`M(0)`$ in both arms. The event in each outcome follows that outcome’s treatment.
 
 ```math
 \psi=\mathbb{E}\left[Y(1,M(0))-Y(0,M(0))\right].

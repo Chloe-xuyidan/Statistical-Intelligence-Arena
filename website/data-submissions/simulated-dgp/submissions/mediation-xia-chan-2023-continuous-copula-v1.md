@@ -75,7 +75,7 @@ Y&=1+2A+5X+(2+2A)M+(3+4A)C+\epsilon_Y,\qquad \epsilon_Y\sim\mathcal N(0,4^2).
 
 ## Data-generating process and estimand
 
-- **Estimand.** Natural direct effect (NDE). The population mean difference with M held at its control potential value. Write Y(a,m) with C evaluated at its treatment-a potential value.
+- **Estimand.** Natural direct effect (NDE). The population mean difference with M held at its control potential value. Write $`Y(a,m)`$ with C evaluated at its treatment-a potential value.
 
 ```math
 \psi=\mathbb{E}\left[Y(1,M(0))-Y(0,M(0))\right].

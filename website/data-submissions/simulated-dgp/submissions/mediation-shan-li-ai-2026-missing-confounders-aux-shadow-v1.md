@@ -10,7 +10,7 @@
 ## Study design and data source
 
 - **Motivation and references.** The preprint arXiv:2402.05384, Section 5, supplies the complete-data law and DGP1’s residual-dependent observation law with two external shadows. Section 2.1 defines the mediation functional. [Shan, Li and Ai (2026), Efficient Nonparametric Inference for Mediation Analysis with Nonignorable Missing Confounders](https://doi.org/10.1080/01621459.2026.2654218)
-- **Population and sampling.** Independent individuals. Section 5 uses n=1,000 and n=2,000 for the missing-data experiments.
+- **Population and sampling.** Independent individuals. Section 5 uses $`n=1{,}000`$ and $`n=2{,}000`$ for the missing-data experiments.
 
 ## DAG and identification
 
@@ -85,7 +85,7 @@ Z_j&=\Phi(0.6X_{\mathrm{shadow},j}+0.8\epsilon_{Z,j}),\quad
 | $`X_1,X_2,X_3`$ | Baseline coordinates | The first two are continuous. X3 is binary and independent of the other baseline draws. |
 | $`\epsilon_M,\epsilon_Y`$ | Shared structural disturbances | Independent standard normal draws. DAG nodes X_M and X_Y map to these two terms, which also enter the response index. |
 | $`\Phi`$ | Standard normal CDF | Transforms independent standard normals to the two uniform baselines. |
-| $`X_{\mathrm{shadow},j}`$ | Latent baseline driver | For each j=1,2 draw one independent standard normal. The draw enters both the corresponding baseline coordinate and the external shadow variable. |
+| $`X_{\mathrm{shadow},j}`$ | Latent baseline driver | For each $`j=1,2`$ draw one independent standard normal. The draw enters both the corresponding baseline coordinate and the external shadow variable. |
 | $`V,R,r`$ | Response index, joint indicator and its realization | Draw a single four-category response pattern per individual. Each incomplete pattern has the same probability and three is fixed by the number of those patterns. |
 | $`R_j,X_{j,\mathrm{obs0}}`$ | Mask and transported covariate | A zero response flag selects a zero transport fill. |
 | $`Z_j,\epsilon_{Z,j}`$ | External shadow and its disturbance | Independent residual normal added on the probit scale. The correlation of the two Gaussian arguments is 0.6 for each j. The two shadow draws use separate errors. |

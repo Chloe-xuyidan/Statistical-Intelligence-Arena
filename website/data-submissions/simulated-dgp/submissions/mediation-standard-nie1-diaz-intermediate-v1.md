@@ -69,7 +69,7 @@ Y\mid X,A,M&\sim\mathrm{Bern}\{\sigma((A+M)/(S+1))\}.
 \psi=\mathbb{E}\left[Y(1,M(1))-Y(1,M(0))\right].
 ```
 
-- **Truth check.** Enumerate the eight baseline states. Multiply the treatment contrast in the mediator probability by the treatment-1 outcome risk difference comparing M=1 and M=0. Average over the joint law of X. The reference is 0.01686828166.
+- **Truth check.** Enumerate the eight baseline states. Multiply the treatment contrast in the mediator probability by the treatment-1 outcome risk difference comparing $`M=1`$ and $`M=0`$. Average over the joint law of X. The reference is 0.01686828166.
 
 ## Benchmark comparison
 

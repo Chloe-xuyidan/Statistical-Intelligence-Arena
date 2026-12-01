@@ -76,7 +76,7 @@ Y\mid X,A,M,Z&\sim\mathrm{Bern}\{\sigma((A-Z+M-AZ)/(S+1))\}.
 \psi=\mathbb{E}[Y(1,G_1)-Y(1,G_0)],\qquad G_a\mid X\sim\mathcal L(M(a)\mid X).
 ```
 
-- **Truth check.** Sum over the eight baseline states and the binary intermediate confounder and mediator. Compute the mediator probability at each intervention by summing its two conditional probabilities under the corresponding Z law. Use the Z law under A=1 for both outcome terms. The reference is 0.03026875405.
+- **Truth check.** Sum over the eight baseline states and the binary intermediate confounder and mediator. Compute the mediator probability at each intervention by summing its two conditional probabilities under the corresponding Z law. Use the Z law under $`A=1`$ for both outcome terms. The reference is 0.03026875405.
 
 ## Benchmark comparison
 
