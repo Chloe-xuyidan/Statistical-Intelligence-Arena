@@ -58,7 +58,7 @@ m(a,X)&=\begin{pmatrix}0.25\\0.25\\0.25\end{pmatrix}
 +a\begin{pmatrix}0.25\\0.125\\0.25\end{pmatrix}
 +0.25s\begin{pmatrix}1\\1\\1\end{pmatrix},\qquad
 \Sigma=\begin{pmatrix}1&0.25&0.5\\0.25&1&0.5\\0.5&0.5&1\end{pmatrix},\\
-g(X_L,X)&=0.125+0.125s+0.5X_L,\
+g(X_L,X)&=0.125+0.125s+0.5X_L,\\
 \epsilon_Y&\sim N(0,0.25^2),\qquad \epsilon_Y\perp(X,A,Z,W,X_L),\\
 Y&=2+2A+0.25s+2g(X_L,X)+2W+\epsilon_Y,\\
 h(w,a,X)&=2+2a+0.25s+4w.

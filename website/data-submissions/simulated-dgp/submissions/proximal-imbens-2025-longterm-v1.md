@@ -53,7 +53,7 @@ flowchart LR
 
 ## Variables and data-generating process
 
-- **Variables and observed input.** Export one row per person with `X1` through `X5`, `S1_1` through `S1_5`, `S2`, `S3_1` through `S3_5`, `G`, `A` and `GY`. Treatment and sample membership are binary. `GY` is an observed outcome only in rows with `G=1`. In experimental rows it is a structural zero and is interpreted using `G`.
+- **Variables and observed input.** Export one row per person with `X1` through `X5`, `S1_1` through `S1_5`, `S2`, `S3_1` through `S3_5`, `G`, `A` and `GY`. Treatment and sample membership are binary. `GY` is an observed outcome only in rows with $`G=1`$. In experimental rows it is a structural zero and is interpreted using `G`.
 - **Draw order and scenarios.** Fix sample membership by row position. Draw latent-scale baseline coordinates and assign treatment using the sample-specific probability. Draw short-term outcomes in their numbered order and then the long-term outcome. Apply the signed-square transforms and outcome mask when forming the table.
 
 ### Structural equations

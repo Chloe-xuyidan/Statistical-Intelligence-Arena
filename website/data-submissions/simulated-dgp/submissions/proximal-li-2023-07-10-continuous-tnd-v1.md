@@ -10,7 +10,7 @@
 ## Study design and data source
 
 - **Motivation and references.** [Li et al. (2024), *Double Negative Control Inference in Test-Negative Design Studies of Vaccine Effectiveness*](https://doi.org/10.1080/01621459.2023.2220935), supplement Section I, Table S.1, continuous block. The design fixes the baseline log risk and retains each of the four treatment effects.
-- **Population and sampling.** Candidates are independent source-population individuals. The sampler takes the first requested number of individuals with `S=1`. Table S.1 examines source-population draws with a random selected count. Here the selected count is fixed and used as the sample size.
+- **Population and sampling.** Candidates are independent source-population individuals. The sampler takes the first requested number of individuals with $`S=1`$. Table S.1 examines source-population draws with a random selected count. Here the selected count is fixed and used as the sample size.
 
 ## DAG and identification
 
