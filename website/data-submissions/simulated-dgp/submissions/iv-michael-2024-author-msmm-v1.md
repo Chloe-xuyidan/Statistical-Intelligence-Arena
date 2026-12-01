@@ -10,14 +10,14 @@
 ## Study design and data source
 
 - **Motivation and references.** [Michael H, Cui Y, Lorch SA, Tchetgen Tchetgen EJ (2024). Instrumental Variable Estimation of Marginal Structural Mean Models for Time-Varying Treatment. JASA 119(546):1240–1251. DOI:10.1080/01621459.2023.2183131.](https://github.com/haben-michael/iv-msmm/blob/b1e405f81400b13e58ea0bd3b0aa47728f681d8c/table/sim.R) Source locator: Pinned author MSMM simulation code; the complete three-visit parameterization is distinguished from the older preprint in the linked legacy audit.
-- **Source versus adaptation.** Use the complete pinned author-code mechanism with beta1=beta2=beta3=1; do not combine it with older preprint equation 41 coefficients. Preserve wide longitudinal history and the registered final-time target. The archive Python sampler is new and does not execute author R/bootstrap code. The present migration checks the archived specification and implementation; prior source-audit statements remain archive evidence, not a new claim to have replicated the paper's experiments or independently verified every publication version.
-- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses n=1000 and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
+- **Source versus adaptation.** Use the complete pinned author-code mechanism with $`\beta_1=\beta_2=\beta_3=1`$; do not combine it with older preprint equation 41 coefficients. Preserve wide longitudinal history and the registered final-time target. The archive Python sampler is new and does not execute author R/bootstrap code. The present migration checks the archived specification and implementation; prior source-audit statements remain archive evidence, not a new claim to have replicated the paper's experiments or independently verified every publication version.
+- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses $`n=1000`$ and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
 
 ## DAG and identification
 
-- **Variables and causal structure.** At visit t=1,2,3, Xt is source Lt (observed time-varying covariate), Zt observed instrument and At observed treatment; Y is final outcome. X_latent,t is source Ut. Although not exported directly, Ut=Lt-mt is recoverable from observed history; it is not irrecoverable hidden confounding. The graph uses the algebraically reduced outcome equation, eliminating cancelling Lt-mt terms.
+- **Variables and causal structure.** At visit $`t=1,2,3`$, Xt is source Lt (observed time-varying covariate), Zt observed instrument and At observed treatment; Y is final outcome. X_latent,t is source Ut. Although not exported directly, $`U_t=L_t-m_t`$ is recoverable from observed history; it is not irrecoverable hidden confounding. The graph uses the algebraically reduced outcome equation, eliminating cancelling Lt-mt terms.
 - **DAG edges.** `X_latent1 -> X1, X_latent1 -> A1, X_latent1 -> Y, X1 -> Z1, X1 -> A1, Z1 -> A1, A1 -> Y, X_latent2 -> X2, X_latent2 -> A2, X_latent2 -> Y, X2 -> Z2, X2 -> A2, Z2 -> A2, A2 -> Y, A1 -> X2, X_latent3 -> X3, X_latent3 -> A3, X_latent3 -> Y, X3 -> Z3, X3 -> A3, Z3 -> A3, A3 -> Y, A2 -> X3`
-- **Assumptions.** Consistency/no interference; sequential instrument exclusion and randomized innovations conditional on history; nonzero visit-specific delta. Current Zt does not interact with Ut in the first-stage contrast. The reduced SCM outcome has no direct Xt edge because Xt-mt=Ut identically; this simplification must also be used in the graph.
+- **Assumptions.** Consistency/no interference; sequential instrument exclusion and randomized innovations conditional on history; nonzero visit-specific delta. Current Zt does not interact with Ut in the first-stage contrast. The reduced SCM outcome has no direct Xt edge because $`X_t-m_t=U_t`$ identically; this simplification must also be used in the graph.
 
 ```mermaid
 flowchart LR
@@ -61,8 +61,8 @@ flowchart LR
 
 ## Variables and data-generating process
 
-- **Variables and observed input.** At visit t=1,2,3, Xt is source Lt (observed time-varying covariate), Zt observed instrument and At observed treatment; Y is final outcome. X_latent,t is source Ut. Although not exported directly, Ut=Lt-mt is recoverable from observed history; it is not irrecoverable hidden confounding. The graph uses the algebraically reduced outcome equation, eliminating cancelling Lt-mt terms. Methods receive only the observed columns, roles and target query. Latent quantities, potential outcomes and reference values are excluded from estimator inputs.
-- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent Uniform(0,1) innovations given their displayed parents; Normal laws use variance as their second argument.
+- **Variables and observed input.** At visit $`t=1,2,3`$, Xt is source Lt (observed time-varying covariate), Zt observed instrument and At observed treatment; Y is final outcome. X_latent,t is source Ut. Although not exported directly, $`U_t=L_t-m_t`$ is recoverable from observed history; it is not irrecoverable hidden confounding. The graph uses the algebraically reduced outcome equation, eliminating cancelling Lt-mt terms. Methods receive only the observed columns, roles and target query. Latent quantities, potential outcomes and reference values are excluded from estimator inputs.
+- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent $`\mathrm{Uniform}(0,1)`$ innovations given their displayed parents; Normal laws use variance as their second argument.
 
 ### Structural equations
 
@@ -81,12 +81,12 @@ Y&=\frac1{\sqrt3}\sum_{t=1}^3X_{{\rm latent},t}+\frac1{\sqrt3}\sum_{t=1}^3(X_t-m
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n,t,T$ | Individuals, sample size and visit indices | i=1,...,n; t=1,2,3; T=3 fixed. |
-| $X_{{\rm latent},t},X_t,m_t$ | Shared innovation, covariate and history term | Source Ut,Lt,mt; unit independent Normal innovations; Xt=mt+Ut makes Ut recoverable. |
-| $Z_t,A_t$ | Instruments and exposures | Binary, generated sequentially; observed Z1–Z3,A1–A3. |
-| $\delta_t,p_t,\Phi,\mathrm{expit}$ | First-stage gap, propensity and link functions | Formulas above; Phi standard Normal CDF; expit(v)=1/(1+exp(-v)). |
-| $\epsilon_Y,Y,\beta_t$ | Outcome disturbance, final outcome and coefficients | Independent epsilon_Y~N(0,1); all beta_t=1; source parameters alpha=(.96,.46), nu=(-.16,.11,.26), gamma=(.53,-.10). |
-| $Y(\bar a),\bar a,\theta$ | Regime potential outcome and final-visit contrast | bar a=(a1,a2,a3); set the three treatment equations to a; theta contrasts final a3=1 versus 0 keeping a1,a2 fixed. |
+| $`i,n,t,T`$ | Individuals, sample size and visit indices | $`i=1,\ldots,n`$; $`t=1`$,2,3; $`T=3`$ fixed. |
+| $`X_{{\rm latent},t},X_t,m_t`$ | Shared innovation, covariate and history term | Source Ut,Lt,mt; unit independent Normal innovations; $`X_t=m_t+U_t`$ makes Ut recoverable. |
+| $`Z_t,A_t`$ | Instruments and exposures | Binary, generated sequentially; observed Z1–Z3,A1–A3. |
+| $`\delta_t,p_t,\Phi,\mathrm{expit}`$ | First-stage gap, propensity and link functions | Formulas above; Phi standard Normal CDF; $`\mathrm{expit}(v)=1/(1+e^{-v})`$. |
+| $`\epsilon_Y,Y,\beta_t`$ | Outcome disturbance, final outcome and coefficients | Independent $`\epsilon_Y\sim N(0,1)`$; all $`\beta_t=1`$; source parameters $`\alpha=(0.96,0.46)`$, $`\nu=(-0.16,0.11,0.26)`$, $`\gamma=(0.53,-0.10)`$. |
+| $`Y(\bar a),\bar a,\theta`$ | Regime potential outcome and final-visit contrast | $`\bar a=(a_1,a_2,a_3)`$; set the three treatment equations to a; theta contrasts final $`a_3=1`$ versus 0 keeping a1,a2 fixed. |
 
 
 
@@ -98,8 +98,8 @@ The following table preserves all original scenario identifiers and their submit
 
 ## Data-generating process and estimand
 
-- **Estimand.** Final-visit marginal structural mean effect: $\theta=E[Y(a_1,a_2,1)-Y(a_1,a_2,0)]=\beta_3=1$. This is a final-time unit effect rather than an unspecified sum of all visit effects.
-- **Truth check.** Under a fixed intervention regime, Xt-mt remains Ut. Both innovation sums are unchanged; changing only A3 adds one. Recover Ut from observed Lt and previous A to verify the cancellation and avoid misclassifying the latent status. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
+- **Estimand.** Final-visit marginal structural mean effect: $`\theta=E[Y(a_1,a_2,1)-Y(a_1,a_2,0)]=\beta_3=1`$. This is a final-time unit effect rather than an unspecified sum of all visit effects.
+- **Truth check.** Under a fixed intervention regime, $`X_t-m_t`$ remains Ut. Both innovation sums are unchanged; changing only A3 adds one. Recover Ut from observed Lt and previous A to verify the cancellation and avoid misclassifying the latent status. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
 
 ## Benchmark comparison
 

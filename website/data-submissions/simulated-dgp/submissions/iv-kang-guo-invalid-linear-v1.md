@@ -10,8 +10,8 @@
 ## Study design and data source
 
 - **Motivation and references.** [Kang, H., Zhang, A., Cai, T. T. and Small, D. S. (2016). Instrumental Variables Estimation With Some Invalid Instruments and its Application to Mendelian Randomization. JASA 111(513), 132–144. DOI: 10.1080/01621459.2014.994705.](https://arxiv.org/abs/1401.5755v3) Source locator: Kang: arXiv:1401.5755v3 Section 4, and sisVIVE README example. Guo: example.R, commit 02d8c3983525182111efbb559dd505c9d168e351, lines 9–25; arXiv:1603.05224v3 Section 2.1 equations (1)–(3) and Section 5.1/5.2.
-- **Source versus adaptation.** Consolidate two related linear parameter settings without calling them identical distributions. Kang uses the pinned sisVIVE README example (ten instruments, first three invalid, rho=.8), rather than the paper concentration-calibrated n=2000 grid. Guo uses its pinned low-dimensional author example rather than Table 1. Preserve both intercept/direct-effect settings and separate implementations; new Python samplers do not reproduce R seeds. The present migration checks the archived specification and implementation; prior source-audit statements remain archive evidence, not a new claim to have replicated the paper's experiments or independently verified every publication version.
-- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses n=1000 and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
+- **Source versus adaptation.** Consolidate two related linear parameter settings without calling them identical distributions. Kang uses the pinned sisVIVE README example (ten instruments, first three invalid, $`\rho=0.8`$), rather than the paper concentration-calibrated $`n=2000`$ grid. Guo uses its pinned low-dimensional author example rather than Table 1. Preserve both intercept/direct-effect settings and separate implementations; new Python samplers do not reproduce R seeds. The present migration checks the archived specification and implementation; prior source-audit statements remain archive evidence, not a new claim to have replicated the paper's experiments or independently verified every publication version.
+- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses $`n=1000`$ and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
 
 ## DAG and identification
 
@@ -35,7 +35,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Z denotes the ten observed candidate instruments Z1–Z10; A is source column D and Y is observed. X_latent is the standard-Normal shared error component (Kang xi; Guo e). Only Z1–Z3 have direct outcome edges; the vector arrow Z -> Y represents that subset. Methods receive only the observed columns, roles and target query. Latent quantities, potential outcomes and reference values are excluded from estimator inputs.
-- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent Uniform(0,1) innovations given their displayed parents; Normal laws use variance as their second argument.
+- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent $`\mathrm{Uniform}(0,1)`$ innovations given their displayed parents; Normal laws use variance as their second argument.
 
 ### Structural equations
 
@@ -52,25 +52,25 @@ Y&=b_Y+\beta A+\pi\sum_{j=1}^3 Z_j+0.8X_{\rm latent}+0.6\epsilon_Y,\quad \beta=1
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n,j$ | Individuals and instrument index | i=1,...,n and j=1,...,10. |
-| $Z_j,A,Y$ | Observed instruments, exposure and outcome | Continuous; source A column is D; gamma_j=1 in both settings. |
-| $X_{\rm latent},\epsilon_Y$ | Independent unit Gaussian roots | Outcome residual is .8 X_latent+.6 epsilon_Y; treatment/outcome residual variances 1 and correlation .8. |
-| $b_A,b_Y,\pi$ | Fixed intercepts and invalid direct effects | Kang (1,1,1); Guo (.5,-.5,3); direct coefficient zero for Z4–Z10. |
-| $\beta,Y(a),\theta$ | Structural slope, intervention outcome and target | beta=1; substitute a for A; theta=E[Y(a+1)-Y(a)]=1. |
+| $`i,n,j`$ | Individuals and instrument index | $`i=1,\ldots,n`$ and $`j=1,\ldots,10`$. |
+| $`Z_j,A,Y`$ | Observed instruments, exposure and outcome | Continuous; source A column is D; $`\gamma_j=1`$ in both settings. |
+| $`X_{\rm latent},\epsilon_Y`$ | Independent unit Gaussian roots | Outcome residual is $`0.8X_{\mathrm{latent}}+0.6\epsilon_Y`$; treatment/outcome residual variances 1 and correlation .8. |
+| $`b_A,b_Y,\pi`$ | Fixed intercepts and invalid direct effects | Kang (1,1,1); Guo (.5,-.5,3); direct coefficient zero for Z4–Z10. |
+| $`\beta,Y(a),\theta`$ | Structural slope, intervention outcome and target | $`\beta=1`$; substitute a for A; $`\theta=E[Y(a+1)-Y(a)]=1`$. |
 
 
 
 The following table preserves all original scenario identifiers and their submitted reference values; the truth calculation below explains their interpretation.
 
-| Legacy record | Scenario | $b_A$ | $b_Y$ | Direct coefficient for Z1–Z3 | Reference value |
+| Legacy record | Scenario | $`b_A`$ | $`b_Y`$ | Direct coefficient for Z1–Z3 | Reference value |
 | --- | --- | --- | --- | --- | --- |
 | `iv-kang-2016-invalid-linear-v1` | `author_readme_fixed` | 1.0 | 1.0 | 1 | 1.0 |
 | `iv-guo-2018-author-linear-v1` | `author_lowdim` | 0.5 | -0.5 | 3.0 | 1.0 |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Population structural unit-change effect: $\theta=E[Y(a+1)-Y(a)]=\beta=1$ for every real a under natural Z and error distributions.
-- **Truth check.** Intervention cancellation gives 1 in both scenarios. For valid Z4–Z10, Cov(Zj,Y)/Cov(Zj,A)=1; for invalid Z1–Z3 the ratios are 2 in Kang and 4 in Guo. Check both intercepts as well as covariances. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
+- **Estimand.** Population structural unit-change effect: $`\theta=E[Y(a+1)-Y(a)]=\beta=1`$ for every real a under natural Z and error distributions.
+- **Truth check.** Intervention cancellation gives 1 in both scenarios. For valid Z4–Z10, $`\mathrm{Cov}(Z_j,Y)/\mathrm{Cov}(Z_j,A)=1`$; for invalid Z1–Z3 the ratios are 2 in Kang and 4 in Guo. Check both intercepts as well as covariances. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
 
 ## Benchmark comparison
 

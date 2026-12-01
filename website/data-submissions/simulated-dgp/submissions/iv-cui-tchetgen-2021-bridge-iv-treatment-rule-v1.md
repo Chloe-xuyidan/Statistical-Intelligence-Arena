@@ -37,11 +37,11 @@ flowchart LR
     A --> Y
 ```
 
-- **Assumptions.** Consistency, no interference, randomized Z, exclusion, positivity and a nonzero first stage. There is a shared latent confounder of A and Y. The conditional treatment effect is independent of that confounder, so the conditional reduced-form/first-stage ratio identifies q(X), and multiplying by two gives the signed treatment contrast.
+- **Assumptions.** Consistency, no interference, randomized Z, exclusion, positivity and a nonzero first stage. There is a shared latent confounder of A and Y. The conditional treatment effect is independent of that confounder, so the conditional reduced-form/first-stage ratio identifies $`q(X)`$, and multiplying by two gives the signed treatment contrast.
 
 ## Variables and data-generating process
 
-- **Variables and observed input.** Observed columns L1,...,L5,Z,A,Y only. Alias X_j=L_j; no bridge U or nuisance labels returned. Dimension/effective dimension 5/5; only X1 enters assignment directly, but all five enter the outcome. Treatment interactions are A*X1 and A*X2; the assignment link is nonlinear. Actual available columns: `L1`, `L2`, `L3`, `L4`, `L5`, `Z`, `A`, `Y`. All methods receive the same observed table; no oracle nuisance values or potential outcomes.
+- **Variables and observed input.** Observed columns L1,...,L5,Z,A,Y only. Alias $`X_j=L_j`$; no bridge U or nuisance labels returned. Dimension/effective dimension 5/5; only X1 enters assignment directly, but all five enter the outcome. Treatment interactions are $`AX_1\text{ and }AX_2`$; the assignment link is nonlinear. Actual available columns: `L1`, `L2`, `L3`, `L4`, `L5`, `Z`, `A`, `Y`. All methods receive the same observed table; no oracle nuisance values or potential outcomes.
 - **Draw order and scenarios.** Draw independent covariates, signed randomized instrument, bridge latent variable and noises, then signed A, then Y. The sole `explicit_adaptation` retains source scenario-2 h/q coefficients, uses z_values=[-1,1], and fixes latent outcome coefficient .5. The contributor evaluates the treatment contrast at the all-zero five-dimensional covariate query. The query is used only for scoring. All roots declared independent above are mutually independent; dependence within a row arises exactly through the parent equations. Unless a conditional law is stated, root draws are independent. No interference, cluster dependence or unreported repeated measurements are added.
 
 ### Structural equations
@@ -68,21 +68,21 @@ Y&=h(X)+q(X)A+.5X_{\mathrm{latent}}+\epsilon_Y.
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $X,X_j,x_j,j$ | Baseline vector, coordinates, arguments and index | Independent uniform(-1,1), five coordinates; columns `L1` through `L5`. Total/effective baseline dimension 5/5. |
-| $X_{\mathrm{latent}},u,f_U$ | Unobserved bridge confounder, argument and density | Real-valued, bridge parameter .5 with displayed density; independent of X and Z. |
-| $Z$ | Random signed instrument | Column `Z`; values -1,+1 with equal probabilities. This coding choice is an explicit adaptation. |
-| $A,Y$ | Signed treatment and continuous outcome | Columns `A,Y`; treatment is -1 or +1; response is real-valued. |
-| $h,q$ | Baseline mean and treatment slope functions | Numeric coefficients substituted above. q is a slope per unit of signed A, not the -1 to +1 treatment contrast. |
-| $\epsilon_A,\epsilon_Y$ | Unit disturbances | Independent uniform(0,1) and standard normal; independent of all roots and between subjects. |
-| $\mathrm{expit},\mathbf{1}$ | Logistic link and indicator | Standard logistic link and event indicator. |
-| $x^*$ | Fixed query | Five-dimensional zero vector; $`q(x^*)=.2`$ and contrast $`2q(x^*)=.4`$. |
+| $`X,X_j,x_j,j`$ | Baseline vector, coordinates, arguments and index | Independent uniform(-1,1), five coordinates; columns `L1` through `L5`. Total/effective baseline dimension 5/5. |
+| $`X_{\mathrm{latent}},u,f_U`$ | Unobserved bridge confounder, argument and density | Real-valued, bridge parameter .5 with displayed density; independent of X and Z. |
+| $`Z`$ | Random signed instrument | Column `Z`; values -1,+1 with equal probabilities. This coding choice is an explicit adaptation. |
+| $`A,Y`$ | Signed treatment and continuous outcome | Columns `A,Y`; treatment is -1 or +1; response is real-valued. |
+| $`h,q`$ | Baseline mean and treatment slope functions | Numeric coefficients substituted above. q is a slope per unit of signed A, not the -1 to +1 treatment contrast. |
+| $`\epsilon_A,\epsilon_Y`$ | Unit disturbances | Independent uniform(0,1) and standard normal; independent of all roots and between subjects. |
+| $`\mathrm{expit},\mathbf{1}`$ | Logistic link and indicator | Standard logistic link and event indicator. |
+| $`x^*`$ | Fixed query | Five-dimensional zero vector; $`q(x^*)=.2`$ and contrast $`2q(x^*)=.4`$. |
 | Numeric coefficients | Fixed adaptation/source settings | All displayed h and q coefficients are from source scenario 2; .5 is the latent outcome coefficient and 2.5 the signed instrument coefficient. |
-| $\theta$ | Registered scalar target | $`\theta=E\{Y(+1)-Y(-1)\mid X=x^*\}=2q(0)=.4`$. Reporting the IV slope .2 as this contrast would be a factor-of-two error. |
+| $`\theta`$ | Registered scalar target | $`\theta=E\{Y(+1)-Y(-1)\mid X=x^*\}=2q(0)=.4`$. Reporting the IV slope .2 as this contrast would be a factor-of-two error. |
 
 ## Data-generating process and estimand
 
 - **Estimand.** Conditional average treatment effect (CATE) for signed treatment. $`\theta=E\{Y(+1)-Y(-1)\mid X=x^*\}=2q(0)=.4`$. Reporting the IV slope .2 as this contrast would be a factor-of-two error.
-- **Truth check.** The structural contrast is 2q(x). Independent bridge quadrature computes treatment and outcome differences between Z=+1 and -1 and checks twice their ratio at the query. It also checks bridge normalization and the zero-q path. The source coefficients and standard numerical distribution functions remain shared.
+- **Truth check.** The structural contrast is $`2q(x)`$. Independent bridge quadrature computes treatment and outcome differences between $`Z=+1\text{ and }Z=-1`$ and checks twice their ratio at the query. It also checks bridge normalization and the zero-q path. The source coefficients and standard numerical distribution functions remain shared.
 
 ## Benchmark comparison
 

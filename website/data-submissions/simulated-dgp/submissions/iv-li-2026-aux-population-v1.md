@@ -10,14 +10,14 @@
 ## Study design and data source
 
 - **Motivation and references.** [Li W, Liu J, Ding P, Geng Z (2026). Identification and Multiply Robust Estimation of Causal Effects via Instrumental Variables from An Auxiliary Population. JASA 121(554):1372–1383. DOI:10.1080/01621459.2025.2576797. Read version has title ending auxiliary heterogeneous population.](https://arxiv.org/pdf/2407.18166v1) Source locator: arXiv:2407.18166v1 (2024-07-25), Section 2 (PDF pages 4–6), Assumptions 1–3, and Section 6 (PDF pages 14–15), including the rounded target 2.22. Journal-version equations have not been compared line by line.
-- **Source versus adaptation.** Use the explicitly archived preprint v1 mechanism, not an assertion of exact journal-version matching. Preserve missing auxiliary IV as Z_obs=0 plus R. Refine the rounded source 2.22 by numerical integration; source estimator misspecification options do not create new DGPs. The present migration checks the archived specification and implementation; prior source-audit statements remain archive evidence, not a new claim to have replicated the paper's experiments or independently verified every publication version.
-- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses n=1000 and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
+- **Source versus adaptation.** Use the explicitly archived preprint v1 mechanism, not an assertion of exact journal-version matching. Preserve missing auxiliary IV as $`Z_{\mathrm{obs}}=0`$ plus R. Refine the rounded source 2.22 by numerical integration; source estimator misspecification options do not create new DGPs. The present migration checks the archived specification and implementation; prior source-audit statements remain archive evidence, not a new claim to have replicated the paper's experiments or independently verified every publication version.
+- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses $`n=1000`$ and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
 
 ## DAG and identification
 
-- **Variables and causal structure.** X=(V1,...,V4) denotes observed Gaussian covariates, R observed population membership, Z observed only in R=1, A is source treatment column X, and Y is observed. Source U is X_latent. The table exports V1–V4,R,Z_obs,X,Y: use R to distinguish an unavailable instrument from a genuine zero.
+- **Variables and causal structure.** $`X`$ denotes observed Gaussian covariates `V1` through `V4`, and R denotes observed population membership, Z observed only in $`R=1`$, A is source treatment column X, and Y is observed. Source U is X_latent. The table exports V1–V4,R,Z_obs,X,Y: use R to distinguish an unavailable instrument from a genuine zero.
 - **DAG edges.** `X -> X_latent, X -> R, X -> Z, X -> A, X -> Y, R -> Z, R -> A, R -> Y, Z -> A, X_latent -> A, X_latent -> Y, A -> Y`
-- **Assumptions.** Instrument exclusion and conditional independence within R=1; relevance is negative but nonzero. Source cross-population identification additionally relies on its effect and confounding restrictions, represented here by the explicit shared h and mean-zero U given X. R depends only on X, with membership overlap. No claim that generic IV validity alone identifies the R=0 ATE.
+- **Assumptions.** Instrument exclusion and conditional independence within $`R=1`$; relevance is negative but nonzero. Source cross-population identification additionally relies on its effect and confounding restrictions, represented here by the explicit shared h and mean-zero U given X. R depends only on X, with membership overlap. No claim that generic IV validity alone identifies the $`R=0`$ ATE.
 
 ```mermaid
 flowchart LR
@@ -43,8 +43,8 @@ flowchart LR
 
 ## Variables and data-generating process
 
-- **Variables and observed input.** X=(V1,...,V4) denotes observed Gaussian covariates, R observed population membership, Z observed only in R=1, A is source treatment column X, and Y is observed. Source U is X_latent. The table exports V1–V4,R,Z_obs,X,Y: use R to distinguish an unavailable instrument from a genuine zero. Methods receive only the observed columns, roles and target query. Latent quantities, potential outcomes and reference values are excluded from estimator inputs.
-- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent Uniform(0,1) innovations given their displayed parents; Normal laws use variance as their second argument.
+- **Variables and observed input.** $`X`$ denotes observed Gaussian covariates `V1` through `V4`, and R denotes observed population membership, Z observed only in $`R=1`$, A is source treatment column X, and Y is observed. Source U is X_latent. The table exports V1–V4,R,Z_obs,X,Y: use R to distinguish an unavailable instrument from a genuine zero. Methods receive only the observed columns, roles and target query. Latent quantities, potential outcomes and reference values are excluded from estimator inputs.
+- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent $`\mathrm{Uniform}(0,1)`$ innovations given their displayed parents; Normal laws use variance as their second argument.
 
 ### Structural equations
 
@@ -64,12 +64,12 @@ h(R,v)&=2-R+2v_1-v_2+v_3-0.5v_4,\quad Y=h(R,v)(1+A)+X_{\rm latent}+\epsilon_Y,\q
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n,k,X_k,v_k$ | Unit/coordinate indices, observed and transformed covariates | k=1,...,4; X_k maps to V_k; v deterministic logistic transform. |
-| $\mathrm{expit},\rho,X_{\rm latent}$ | Link, latent support and common cause | expit(w)=1/(1+exp(-w)); rho positive square root of formula; source U conditional uniform. |
-| $R,p_R,Z,Z_{\rm obs}$ | Population, membership probability and instrument | R=0 target, R=1 auxiliary; Z missing at R=0 and encoded zero with mask R. |
-| $a_1,a_0,A$ | Fixed propensity functions and exposure | Formula above; source treatment column X renamed A; additive U coefficient .1, not a logistic shift. |
-| $h,\epsilon_Y,Y,Y(a)$ | Effect/baseline function and outcome | epsilon independent N(0,.25); effect_scale=1; Y(a) substitutes a for A. |
-| $\theta$ | Target-population ATE | E[h(0,v) given R=0], weighted integral below. |
+| $`i,n,k,X_k,v_k`$ | Unit/coordinate indices, observed and transformed covariates | $`k=1,\ldots,4`$; X_k maps to V_k; v deterministic logistic transform. |
+| $`\mathrm{expit},\rho,X_{\rm latent}`$ | Link, latent support and common cause | $`\mathrm{expit}(w)=1/(1+e^{-w})`$; rho positive square root of formula; source U conditional uniform. |
+| $`R,p_R,Z,Z_{\rm obs}`$ | Population, membership probability and instrument | $`R=0`$ target, $`R=1`$ auxiliary; Z missing at $`R=0`$ and encoded zero with mask R. |
+| $`a_1,a_0,A`$ | Fixed propensity functions and exposure | Formula above; source treatment column X renamed A; additive U coefficient .1, not a logistic shift. |
+| $`h,\epsilon_Y,Y,Y(a)`$ | Effect/baseline function and outcome | epsilon independent $`N(0,.25)`$; `effect_scale` fixed at 1; Y(a) substitutes a for A. |
+| $`\theta`$ | Target-population ATE | $`E[h(0,v)\mid R=0]`$, weighted integral below. |
 
 
 
@@ -81,10 +81,10 @@ The following table preserves all original scenario identifiers and their submit
 
 ## Data-generating process and estimand
 
-- **Estimand.** Target-population ATE: $\theta=E[Y(1)-Y(0)\mid R=0]=E[(1-p_R)h(0,v)]/E[1-p_R]$. The target population differs from the auxiliary instrument-observed population.
-- **Truth check.** Integrate the four-dimensional Gaussian baseline weighted by 1-pR; the archived converged quadrature value is 2.224373475244555, not exactly the rounded source 2.22. Check increasing quadrature orders. Independent support checks use expit monotonicity and affine rho² over boxes covering [0,1]^4: the R=0 envelope lies within [.0106603,.9997911], and R=1 analytic bounds within [.05609,.97948]. These floating-point bounds use outward padding and are not formal interval-arithmetic certificates; the generator rejects rather than clips invalid propensities. The quadrature truth has a convergence diagnostic, not an exact algebraic or rigorous error bound. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
+- **Estimand.** Target-population ATE: $`\theta=E[Y(1)-Y(0)\mid R=0]=E[(1-p_R)h(0,v)]/E[1-p_R]`$. The target population differs from the auxiliary instrument-observed population.
+- **Truth check.** Integrate the four-dimensional Gaussian baseline weighted by $`1-p_R`$; the archived converged quadrature value is 2.224373475244555, not exactly the rounded source 2.22. Check increasing quadrature orders. Independent support checks use expit monotonicity and affine $`\rho^2`$ over boxes covering $`[0,1]^4`$: the $`R=0`$ envelope lies within [.0106603,.9997911], and $`R=1`$ analytic bounds within [.05609,.97948]. These floating-point bounds use outward padding and are not formal interval-arithmetic certificates; the generator rejects rather than clips invalid propensities. The quadrature truth has a convergence diagnostic, not an exact algebraic or rigorous error bound. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
 
-The identification calculation in this particular model is explicit. For r=0,1 define e_r(v)=E[A given v,R=r], V_r(v)=e_r(v)(1-e_r(v)) and C_r(v)=Cov(A,Y given v,R=r). Independence of U from R given v and from Z given v,R=1 yields:
+The identification calculation in this particular model is explicit. For $`r=0`$,1 define e_r(v)=E[A given v,R=r], V_r(v)=e_r(v)(1-e_r(v)) and C_r(v)=Cov(A,Y given v,R=r). Independence of U from R given v and from Z given v,$`R=1`$ yields:
 
 ```math
 \begin{aligned}
@@ -97,7 +97,7 @@ Here h(1,v) is identified by the conditional Wald ratio in the auxiliary populat
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $e_r,V_r,C_r,r$ | Population-specific conditional propensity, treatment variance and treatment-outcome covariance | Definitions above; r=0 target, r=1 auxiliary; V0>0 under the declared propensity support. |
+| $`e_r,V_r,C_r,r`$ | Population-specific conditional propensity, treatment variance and treatment-outcome covariance | Definitions above; $`r=0`$ target, $`r=1`$ auxiliary; $`V_0\gt0`$ under the declared propensity support. |
 
 ## Benchmark comparison
 

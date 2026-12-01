@@ -10,8 +10,8 @@
 ## Study design and data source
 
 - **Motivation and references.** [Henckel, L., Buttenschoen, M. and Maathuis, M. H. (2024). Graphical tools for selecting conditional instrumental sets. Biometrika 111(3), 771-788. DOI:10.1093/biomet/asad066.](https://doi.org/10.1093/biomet/asad066) Source locator: Figure 1(a), Section 5 and Supplement E; arXiv 2208.03697v3, PDF pages 3, 5, 12 and 41; source graph and parameter-draw rules.
-- **Source versus adaptation.** Combine two records with the same expanded G1 graph while preserving both numerical parameter draws. Source laws draw variance Uniform(.1,1), edge magnitude Uniform(.1,2) with independent equiprobable sign, once per SEM. The archive freezes new draws (PCG64 1729 and seed 1618033); it does not recover the original 100 R SEMs. Both Gaussian/uniform branches are kept for each, instead of randomly selecting a branch. Source code node e is M; source treatment X is renamed A here. The present migration checks the archived specification and implementation; prior source-audit statements remain archive evidence, not a new claim to have replicated the paper's experiments or independently verified every publication version.
-- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses n=1000 and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
+- **Source versus adaptation.** Combine two records with the same expanded G1 graph while preserving both numerical parameter draws. Source laws draw variance $`\mathrm{Uniform}(0.1,1)`$, edge magnitude $`\mathrm{Uniform}(0.1,2)`$ with independent equiprobable sign, once per SEM. The archive freezes new draws (PCG64 1729 and seed 1618033); it does not recover the original 100 R SEMs. Both Gaussian/uniform branches are kept for each, instead of randomly selecting a branch. Source code node e is M; source treatment X is renamed A here. The present migration checks the archived specification and implementation; prior source-audit statements remain archive evidence, not a new claim to have replicated the paper's experiments or independently verified every publication version.
+- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses $`n=1000`$ and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
 
 ## DAG and identification
 
@@ -47,7 +47,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** One-to-one source mapping: source A -> Z0, B -> ZB, C -> X_C, D -> ZD, treatment X -> A, M/e -> M, L1/Hdx -> X_latent1, L2/Hxy -> X_latent2, Y -> Y. Observed Z0,ZB,X_C,ZD,A,M,Y retain the original column names A,B,C,D,X,M,Y; both common causes remain unobserved. M is a post-treatment mediator, not an adjustment covariate for total effect. Methods receive only the observed columns, roles and target query. Latent quantities, potential outcomes and reference values are excluded from estimator inputs.
-- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent Uniform(0,1) innovations given their displayed parents; Normal laws use variance as their second argument.
+- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent $`\mathrm{Uniform}(0,1)`$ innovations given their displayed parents; Normal laws use variance as their second argument.
 
 ### Structural equations
 
@@ -67,36 +67,36 @@ Y&=b_{Y,A}A+b_{Y,M}M+b_{Y,X_C}X_C+b_{Y,X_{\rm latent2}}X_{\rm latent2}+\epsilon_
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n,v$ | Individuals, sample size and node index | v ranges over the nine expanded nodes; iid individuals conditional on frozen coefficients. |
-| $Z0,ZB,ZD,X_C,A,M,Y$ | Observed nodes | Source mappings above; use Z0,ZB,ZD jointly as instrument candidates conditional on X_C. |
-| $X_{\rm latent1},X_{\rm latent2}$ | Hidden roots | Shared parents induce source bidirected D–X and X–Y dependence. |
-| $b_{child,parent},v_v$ | Edge coefficients and node noise variances | Every numeric value in the parameter table; all omitted edge coefficients zero; two frozen sets are distinct scenarios. |
-| $\epsilon_v$ | Independent mean-zero node disturbances | All Gaussian or all uniform within a scenario; no mixed family; variances v_v and support specified above. |
-| $Y(a),\theta$ | Intervention outcome and total unit effect | Intervene on A and propagate through M; theta includes direct and mediated paths. |
+| $`i,n,v`$ | Individuals, sample size and node index | v ranges over the nine expanded nodes; iid individuals conditional on frozen coefficients. |
+| $`Z0,ZB,ZD,X_C,A,M,Y`$ | Observed nodes | Source mappings above; use Z0,ZB,ZD jointly as instrument candidates conditional on X_C. |
+| $`X_{\rm latent1},X_{\rm latent2}`$ | Hidden roots | Shared parents induce source bidirected D–X and X–Y dependence. |
+| $`b_{child,parent},v_v`$ | Edge coefficients and node noise variances | Every numeric value in the parameter table; all omitted edge coefficients zero; two frozen sets are distinct scenarios. |
+| $`\epsilon_v`$ | Independent mean-zero node disturbances | All Gaussian or all uniform within a scenario; no mixed family; variances $`v_v`$ and support specified above. |
+| $`Y(a),\theta`$ | Intervention outcome and total unit effect | Intervene on A and propagate through M; theta includes direct and mediated paths. |
 
 | Parameter / node | conditional-graph frozen draw | g1-sem new draw |
 | --- | --- | --- |
-| $b_{ZD,Z0}$ | 0.2011394215552596 | 1.078350568059269 |
-| $b_{ZD,ZB}$ | 0.6007281031443422 | 1.4314237662236486 |
-| $b_{ZB,X_C}$ | -0.7840821402994613 | -1.3380081484566604 |
-| $b_{A,ZB}$ | -1.0690158213970873 | -0.6582891623640873 |
-| $b_{Y,X_C}$ | -0.7958570097254546 | -1.3509304193523184 |
-| $b_{M,A}$ | 0.3580013712774739 | 1.033103188500275 |
-| $b_{Y,M}$ | 1.4218960031282049 | 1.0356723621974981 |
-| $b_{Y,A}$ | -0.5274925905159862 | -0.33752984970061894 |
-| $b_{ZD,X_latent1}$ | 0.40685244250001207 | 0.12712545524379087 |
-| $b_{A,X_latent1}$ | 1.4038923130557954 | 1.9393743580911176 |
-| $b_{A,X_latent2}$ | -1.8992312433635747 | -0.23590266884958047 |
-| $b_{Y,X_latent2}$ | -0.7164168299597474 | 1.1734806519791738 |
-| $v_{Z0}$ | 0.12766782664465123 | 0.4628210043736475 |
-| $v_{X_C}$ | 0.25161173178845175 | 0.8052091648094688 |
-| $v_{X_latent1}$ | 0.3645554023407398 | 0.11104578216734791 |
-| $v_{ZB}$ | 0.6186267188666278 | 0.4565326107104911 |
-| $v_{ZD}$ | 0.8311346888002153 | 0.16621931024429953 |
-| $v_{X_latent2}$ | 0.9787206831460027 | 0.770908222306392 |
-| $v_{A}$ | 0.5185013271477072 | 0.833114314710704 |
-| $v_{M}$ | 0.22966228989364443 | 0.3321622143205957 |
-| $v_{Y}$ | 0.9243025436148947 | 0.18732084206610655 |
+| $`b_{ZD,Z0}`$ | 0.2011394215552596 | 1.078350568059269 |
+| $`b_{ZD,ZB}`$ | 0.6007281031443422 | 1.4314237662236486 |
+| $`b_{ZB,X_C}`$ | -0.7840821402994613 | -1.3380081484566604 |
+| $`b_{A,ZB}`$ | -1.0690158213970873 | -0.6582891623640873 |
+| $`b_{Y,X_C}`$ | -0.7958570097254546 | -1.3509304193523184 |
+| $`b_{M,A}`$ | 0.3580013712774739 | 1.033103188500275 |
+| $`b_{Y,M}`$ | 1.4218960031282049 | 1.0356723621974981 |
+| $`b_{Y,A}`$ | -0.5274925905159862 | -0.33752984970061894 |
+| $`b_{ZD,X_latent1}`$ | 0.40685244250001207 | 0.12712545524379087 |
+| $`b_{A,X_latent1}`$ | 1.4038923130557954 | 1.9393743580911176 |
+| $`b_{A,X_latent2}`$ | -1.8992312433635747 | -0.23590266884958047 |
+| $`b_{Y,X_latent2}`$ | -0.7164168299597474 | 1.1734806519791738 |
+| $`v_{Z0}`$ | 0.12766782664465123 | 0.4628210043736475 |
+| $`v_{X_C}`$ | 0.25161173178845175 | 0.8052091648094688 |
+| $`v_{X_latent1}`$ | 0.3645554023407398 | 0.11104578216734791 |
+| $`v_{ZB}`$ | 0.6186267188666278 | 0.4565326107104911 |
+| $`v_{ZD}`$ | 0.8311346888002153 | 0.16621931024429953 |
+| $`v_{X_latent2}`$ | 0.9787206831460027 | 0.770908222306392 |
+| $`v_{A}`$ | 0.5185013271477072 | 0.833114314710704 |
+| $`v_{M}`$ | 0.22966228989364443 | 0.3321622143205957 |
+| $`v_{Y}`$ | 0.9243025436148947 | 0.18732084206610655 |
 
 
 The following table preserves all original scenario identifiers and their submitted reference values; the truth calculation below explains their interpretation.
@@ -110,8 +110,8 @@ The following table preserves all original scenario identifiers and their submit
 
 ## Data-generating process and estimand
 
-- **Estimand.** Population total unit effect: $\theta=E[Y(a+1)-Y(a)]=b_{Y,A}+b_{M,A}b_{Y,M}$, not the direct edge alone.
-- **Truth check.** Path summation yields -.018451871582129575 for conditional-graph and .7324265699272281 for g1-sem, each unchanged between Gaussian/uniform errors. Independently form B (child by parent), covariance (I-B)^-1 diag(v) (I-B)^-T, residualize instruments and A/Y on X_C, and check the conditional-IV moment at the total effect. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
+- **Estimand.** Population total unit effect: $`\theta=E[Y(a+1)-Y(a)]=b_{Y,A}+b_{M,A}b_{Y,M}`$, not the direct edge alone.
+- **Truth check.** Path summation yields -.018451871582129575 for conditional-graph and .7324265699272281 for g1-sem, each unchanged between Gaussian/uniform errors. Independently form B (child by parent), covariance $`(I-B)^{-1}\mathrm{diag}(v)(I-B)^{-\mathsf T}`$, residualize instruments and A/Y on X_C, and check the conditional-IV moment at the total effect. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
 
 ## Benchmark comparison
 

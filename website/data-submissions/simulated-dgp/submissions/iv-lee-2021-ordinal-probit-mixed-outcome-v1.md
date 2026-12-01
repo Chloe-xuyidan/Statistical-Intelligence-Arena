@@ -11,7 +11,7 @@
 
 - **Motivation and references.** Myoung-jae Lee (2021). Instrument Residual Estimator for Any Response Variable with Endogenous Binary Treatment. JRSS-B. DOI: 10.1111/rssb.12442. [Journal record](https://doi.org/10.1111/rssb.12442); [version actually read](https://oup.silverchair-cdn.com/article-minimal/7056018), Publisher full HTML, retrieved 2026-11-26; Section5 Simulation Study, displayed DGP and following true-effect formulas; publisher HTML lines324–336 (retrieval snapshot). Source snapshot SHA-256: `d7b48518e9f6a051628d27e3a565001f3ad479b7535c3b4cb31362acbb9add35`.
 
-**Status and provenance.** Candidate for scientific review (`awaiting_scientific_review`), not accepted evaluation data. Config scenario: `explicit_adaptation`. Source says U=kappa+epsilon (standardized) without spelling out population versus sample operation. This explicit adaptation sets U=(kappa+epsilon)/sqrt(2), never sample-centers or sample-scales. Source mixed-outcome case and psi3=.5,beta3=.25 selected. No raw Y* or latent epsilon is exported. Source author GAUSS code or clarification is still needed to settle population versus sample standardization. This scenario remains an explicit adaptation. Benchmark estimators are proposed, not implemented or run.
+**Status and provenance.** Candidate for scientific review (`awaiting_scientific_review`), not accepted evaluation data. Config scenario: `explicit_adaptation`. Source says $`U=\kappa+\epsilon`$ (standardized) without spelling out population versus sample operation. This explicit adaptation sets $`U=(\kappa+\epsilon)/\sqrt{2}`$, never sample-centers or sample-scales. Source mixed-outcome case and $`\psi_3=0.5,\ \beta_3=0.25`$ selected. No raw Y* or latent epsilon is exported. Source author GAUSS code or clarification is still needed to settle population versus sample standardization. This scenario remains an explicit adaptation. Benchmark estimators are proposed, not implemented or run.
 
 **Family scope.** This is one proposed family, not a count of its seeds, sample sizes or parameter settings. Same-paper and project-wide deduplication must be confirmed by the maintainer; no global novelty guarantee is made.
 
@@ -40,12 +40,12 @@ flowchart LR
     Y_star --> Y
 ```
 
-- **Assumptions.** Consistency, no interference, conditional instrument randomization given X, exclusion, and monotonicity under the common treatment error. At X=x, compliers have 1-x< X_latent<3-x. Instrument probabilities are strictly interior at each ordinal level. The standardized shared latent propensity creates treatment-outcome confounding; censoring creates a nonlinear observed effect.
+- **Assumptions.** Consistency, no interference, conditional instrument randomization given X, exclusion, and monotonicity under the common treatment error. At $`X=x`$, compliers have $`1-x\lt X_{\mathrm{latent}}\lt3-x`$. Instrument probabilities are strictly interior at each ordinal level. The standardized shared latent propensity creates treatment-outcome confounding; censoring creates a nonlinear observed effect.
 
 ## Variables and data-generating process
 
 - **Variables and observed input.** Observed columns X2,Z,A,Y only; latent Y_star and shared propensity are not returned. Dimension/effective dimension 1/1, no high-dimensional claim. Nonlinearity is the squared covariate, threshold assignment and censoring. No extra covariate interaction is introduced. Actual available columns: `X2`, `Z`, `A`, `Y`. All methods receive the same observed table; no oracle nuisance values or potential outcomes.
-- **Draw order and scenarios.** Draw ordinal X and independent normal roots, then Z,A,Y_star,Y. Sole `explicit_adaptation`: probabilities=[.2,.3,.3,.2], psi3=.5, beta3=.25, effect=1, u_sd_scale=sqrt(2). This implements population variance-one U, not the unconfirmed author finite-sample scaling. All roots declared independent above are mutually independent; dependence within a row arises exactly through the parent equations. Unless a conditional law is stated, root draws are independent. No interference, cluster dependence or unreported repeated measurements are added.
+- **Draw order and scenarios.** Draw ordinal X and independent normal roots, then Z,A,Y_star,Y. Sole `explicit_adaptation`: probabilities=[.2,.3,.3,.2], psi3=.5, beta3=.25, effect=1, u_sd_scale=$`\sqrt{2}`$. This implements population variance-one U, not the unconfirmed author finite-sample scaling. All roots declared independent above are mutually independent; dependence within a row arises exactly through the parent equations. Unless a conditional law is stated, root draws are independent. No interference, cluster dependence or unreported repeated measurements are added.
 
 ### Structural equations
 
@@ -69,21 +69,21 @@ Y&=\min(0,Y_{\mathrm{star}}).
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $X$ | Observed ordinal covariate | Column `X2`, numeric codes 0,1,2,3 with probabilities .2,.3,.3,.2; total/effective dimension 1/1. |
-| $X_{\mathrm{latent}}$ | Shared latent treatment propensity | Source treatment error; independent N(0,1), affects treatment and uncensored outcome, not exported. |
-| $\epsilon_Z,\epsilon_Y$ | Unit disturbances | Source xi and kappa; independent standard normals, independent of X and the shared latent propensity and between rows. |
-| $Z,A$ | Observed instrument and treatment | Columns `Z,A`; binary probit-threshold variables. The source calls treatment D. |
-| $Y_{\mathrm{star}},Y$ | Unobserved continuous outcome and observed mixed outcome | Y_star is latent; column `Y` equals min(0,Y_star), with mass at zero and continuous negative values. |
-| $\sqrt2$ | Population standardization divisor | Explicit adaptation of source phrase standardized: sum of two independent N(0,1) terms divided by sqrt(2); no sample centering/scaling. |
+| $`X`$ | Observed ordinal covariate | Column `X2`, numeric codes 0,1,2,3 with probabilities .2,.3,.3,.2; total/effective dimension 1/1. |
+| $`X_{\mathrm{latent}}`$ | Shared latent treatment propensity | Source treatment error; independent $`N(0,1)`$, affects treatment and uncensored outcome, not exported. |
+| $`\epsilon_Z,\epsilon_Y`$ | Unit disturbances | Source xi and kappa; independent standard normals, independent of X and the shared latent propensity and between rows. |
+| $`Z,A`$ | Observed instrument and treatment | Columns `Z,A`; binary probit-threshold variables. The source calls treatment D. |
+| $`Y_{\mathrm{star}},Y`$ | Unobserved continuous outcome and observed mixed outcome | Y_star is latent; column `Y` equals $`\min(0,Y_{\mathrm{star}})`$, with mass at zero and continuous negative values. |
+| $`\sqrt2`$ | Population standardization divisor | Explicit adaptation of source phrase standardized: sum of two independent $`N(0,1)`$ terms divided by $`\sqrt{2}`$; no sample centering/scaling. |
 | Numeric coefficients | Fixed selected scenario | Probit quadratic coefficient .5; outcome quadratic coefficient .25; treatment coefficient 1; instrument treatment shift 2; intercepts -3. |
-| $\mathbf{1},\min$ | Indicator and censoring map | Standard event indicator and deterministic upper censoring at 0. |
-| $\beta_{cp}$ | Complier observed-outcome effect | Treatment 0-to-1 effect after censoring, conditional on the common-error complier interval; not the latent response coefficient 1. |
-| $\theta$ | Registered scalar target | $`\theta=\beta_{cp}=E\{\min(0,Y_{\mathrm{star}}(1))-\min(0,Y_{\mathrm{star}}(0))\mid A(1)>A(0)\}\approx .4293336071138788`$. The effect is for the observed outcome, treatment 0 to 1. |
+| $`\mathbf{1},\min`$ | Indicator and censoring map | Standard event indicator and deterministic upper censoring at 0. |
+| $`\beta_{cp}`$ | Complier observed-outcome effect | Treatment 0-to-1 effect after censoring, conditional on the common-error complier interval; not the latent response coefficient 1. |
+| $`\theta`$ | Registered scalar target | $`\theta=\beta_{cp}=E\{\min(0,Y_{\mathrm{star}}(1))-\min(0,Y_{\mathrm{star}}(0))\mid A(1)\gt A(0)\}\approx .4293336071138788`$. The effect is for the observed outcome, treatment 0 to 1. |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Complier average causal effect (CACE/LATE) on the observed censored outcome. $`\theta=\beta_{cp}=E\{\min(0,Y_{\mathrm{star}}(1))-\min(0,Y_{\mathrm{star}}(0))\mid A(1)>A(0)\}\approx .4293336071138788`$. The effect is for the observed outcome, treatment 0 to 1.
-- **Truth check.** For x and latent e in the complier interval, set m=-3+x+.25x^2+e/sqrt(2), s=1/sqrt(2). The normal negative-part mean F(m)=m*Phi(-m/s)-s*phi(m/s) gives conditional effect F(m+1)-F(m). Sum its integral against phi(e) over 1-x< e<3-x with the four source covariate masses and divide by the total complier probability. Adaptive quadrature error estimate is 4.77e-15, not a universal rigorous bound. Independent Gauss–Legendre integration of a Gaussian-CDF tail identity agrees to machine precision; common SciPy CDF routines remain shared. Zero treatment and uncensored-response special cases are checked.
+- **Estimand.** Complier average causal effect (CACE/LATE) on the observed censored outcome. $`\theta=\beta_{cp}=E\{\min(0,Y_{\mathrm{star}}(1))-\min(0,Y_{\mathrm{star}}(0))\mid A(1)\gt A(0)\}\approx .4293336071138788`$. The effect is for the observed outcome, treatment 0 to 1.
+- **Truth check.** For x and latent e in the complier interval, set $`m=-3+x+0.25x^2+e/\sqrt{2}`$, $`s=1/\sqrt{2}`$. The normal negative-part mean $`F(m)=m\Phi(-m/s)-s\phi(m/s)`$ gives conditional effect $`F(m+1)-F(m)`$. Sum its integral against $`\phi(e)`$ over $`1-x\lt e\lt3-x`$ with the four source covariate masses and divide by the total complier probability. Adaptive quadrature error estimate is 4.77e-15, not a universal rigorous bound. Independent Gauss–Legendre integration of a Gaussian-CDF tail identity agrees to machine precision; common SciPy CDF routines remain shared. Zero treatment and uncensored-response special cases are checked.
 
 ## Benchmark comparison
 

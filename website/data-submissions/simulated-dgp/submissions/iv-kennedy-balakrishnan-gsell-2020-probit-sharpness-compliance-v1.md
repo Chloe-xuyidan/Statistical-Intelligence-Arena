@@ -36,12 +36,12 @@ flowchart LR
     A --> Y
 ```
 
-- **Assumptions.** Consistency, no interference, conditional random instrument given X, exclusion, nonzero first stage, and monotonicity. For C=0 the same epsilon_A determines treatment under both Z values; for C=1 treatment follows Z. There is no direct X->Y or C->Y arrow because the two potential outcome risks are constant and independent of those variables.
+- **Assumptions.** Consistency, no interference, conditional random instrument given X, exclusion, nonzero first stage, and monotonicity. For $`C=0`$ the same epsilon_A determines treatment under both Z values; for $`C=1`$ treatment follows Z. There is no direct X->Y or C->Y arrow because the two potential outcome risks are constant and independent of those variables.
 
 ## Variables and data-generating process
 
 - **Variables and observed input.** Only X,Z,A,Y are observed. C, potential outcomes, calibrated compliance probabilities and individual effects are not returned. Dimension/effective dimension 1/1; probit/logit links are nonlinear. No covariate interaction is added. Actual available columns: `X`, `Z`, `A`, `Y`. All methods receive the same observed table; no oracle nuisance values or potential outcomes.
-- **Draw order and scenarios.** First calibrate fixed b0,b1 on the source log grid, then draw X and all unit disturbances, C, Z, A, Y. `source_fixed`: mu=.3, sharpness=.2, effect=.2, grid_size=10000, grid_log_min=-2.8, grid_log_max=5.5. The local monotone search checks the two bracketing grid points rather than changing the source grid. All roots declared independent above are mutually independent; dependence within a row arises exactly through the parent equations. Unless a conditional law is stated, root draws are independent. No interference, cluster dependence or unreported repeated measurements are added.
+- **Draw order and scenarios.** First calibrate fixed b0,b1 on the source log grid, then draw X and all unit disturbances, C, Z, A, Y. `source_fixed`: `mu=.3, sharpness=.2, effect=.2, grid_size=10000, grid_log_min=-2.8, grid_log_max=5.5`. The local monotone search checks the two bracketing grid points rather than changing the source grid. All roots declared independent above are mutually independent; dependence within a row arises exactly through the parent equations. Unless a conditional law is stated, root draws are independent. No interference, cluster dependence or unreported repeated measurements are added.
 
 ### Structural equations
 
@@ -68,16 +68,16 @@ Y&=(1-A)\mathbf{1}\{\epsilon_0<.4\}+A\mathbf{1}\{\epsilon_1<.6\}.
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $\mu,\psi$ | Source strength and sharpness settings | .3 and .2; fixed for the entire dataset; not the treatment effect. |
-| $\Phi,\phi,q$ | Standard-normal CDF, density and quantile | $q=\Phi^{-1}(.3)$, used in the analytic strength identity. |
-| $j,j^*,c_j,b$ | Calibration grid, minimizing index, grid slope and argument | 10,000 positive slopes exp(-2.8+8.3j/9999); choose closest sharpness, smaller index on a tie. No continuous-root replacement. |
-| $G,x$ | Sharpness functional and integration variable | Explicit integral above; x is a dummy covariate value. Numerical implementation integrates to 12; omitted normal tail is below 2e-33. |
-| $b_0,b_1$ | Frozen intercept and slope | Calibrated once by the displayed finite grid for (.3,.2); shared across all subjects/tables. |
-| $X,C,Z$ | Baseline, compliance and instrument | X and Z are columns `X,Z`; C is latent. Total/effective covariate dimension 1/1. |
-| $A,Y$ | Treatment and observed binary outcome | Columns `A,Y`; noncompliers have a randomized fixed treatment state, and all subjects have outcome risks .4/.6 under treatment 0/1. |
-| $\epsilon_C,\epsilon_Z,\epsilon_A,\epsilon_0,\epsilon_1$ | Unit disturbances | Mutually independent uniform(0,1), independent of X and across subjects. The shared noncomplier treatment draw is held fixed when intervening on Z. |
-| $\mathrm{expit},\mathbf{1}$ | Logistic link and indicator | Logistic link and event indicator. |
-| $\theta$ | Registered scalar target | $`\theta=E\{Y(1)-Y(0)\mid C=1\}=.6-.4=.2`$, an additive risk difference for treatment 0 to 1. |
+| $`\mu,\psi`$ | Source strength and sharpness settings | .3 and .2; fixed for the entire dataset; not the treatment effect. |
+| $`\Phi,\phi,q`$ | Standard-normal CDF, density and quantile | $`q=\Phi^{-1}(.3)`$, used in the analytic strength identity. |
+| $`j,j^*,c_j,b`$ | Calibration grid, minimizing index, grid slope and argument | 10,000 positive slopes $`\exp(-2.8+8.3j/9999)`$; choose closest sharpness, smaller index on a tie. No continuous-root replacement. |
+| $`G,x`$ | Sharpness functional and integration variable | Explicit integral above; x is a dummy covariate value. Numerical implementation integrates to 12; omitted normal tail is below 2e-33. |
+| $`b_0,b_1`$ | Frozen intercept and slope | Calibrated once by the displayed finite grid for (.3,.2); shared across all subjects/tables. |
+| $`X,C,Z`$ | Baseline, compliance and instrument | X and Z are columns `X,Z`; C is latent. Total/effective covariate dimension 1/1. |
+| $`A,Y`$ | Treatment and observed binary outcome | Columns `A,Y`; noncompliers have a randomized fixed treatment state, and all subjects have outcome risks .4/.6 under treatment 0/1. |
+| $`\epsilon_C,\epsilon_Z,\epsilon_A,\epsilon_0,\epsilon_1`$ | Unit disturbances | Mutually independent uniform(0,1), independent of X and across subjects. The shared noncomplier treatment draw is held fixed when intervening on Z. |
+| $`\mathrm{expit},\mathbf{1}`$ | Logistic link and indicator | Logistic link and event indicator. |
+| $`\theta`$ | Registered scalar target | $`\theta=E\{Y(1)-Y(0)\mid C=1\}=.6-.4=.2`$, an additive risk difference for treatment 0 to 1. |
 
 ## Data-generating process and estimand
 

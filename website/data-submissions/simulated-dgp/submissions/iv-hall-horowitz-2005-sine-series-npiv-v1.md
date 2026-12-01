@@ -31,7 +31,7 @@ flowchart LR
     Z --> Y
 ```
 
-- **Assumptions.** The identifying restriction is the source conditional moment E[Y-g(A)|Z]=0 together with the relevant injectivity/completeness and regularity conditions for the inverse problem. Those conditions and numerical regularization must be reviewed for the evaluation task. The displayed DAG is the observational sampling factorization Z->A and Z->Y. There is no A->Y arrow in this generator: adding one to suggest conventional causal exclusion would misrepresent the actual equation. A causal do-intervention interpretation is not established by a conditional moment alone.
+- **Assumptions.** The identifying restriction is the source conditional moment $`E[Y-g(A)\mid Z]=0`$ together with the relevant injectivity/completeness and regularity conditions for the inverse problem. Those conditions and numerical regularization must be reviewed for the evaluation task. The displayed DAG is the observational sampling factorization Z->A and Z->Y. There is no A->Y arrow in this generator: adding one to suggest conventional causal exclusion would misrepresent the actual equation. A causal do-intervention interpretation is not established by a conditional moment alone.
 
 ## Variables and data-generating process
 
@@ -64,19 +64,19 @@ E\{Y-g(A)\mid Z\}&=0.
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $A,Z,a,z$ | Endogenous regressor, instrument coordinates and arguments | Columns `X,W` in the code correspond to A,Z, respectively; both continuous on (0,1). No baseline covariates: dimension/effective dimension 0/0. |
-| $f_{AZ},f_Z,C_f$ | Joint density, instrument marginal density and normalization | Explicit infinite-law formulas above; log density has an integrable singularity on a+z=1. Conditional density divides joint by the positive marginal. |
-| $j,\pi,\zeta$ | Series index, circle constant and Riemann zeta function | j is positive integer; normalization uses zeta(3); constants are not table-level draws. |
-| $S,\mathrm{Li}_2,\mathrm{Im},i$ | Odd dilogarithmic sine sum, dilogarithm, imaginary part and imaginary unit | Complex dilogarithm on the unit circle, standard analytic branch; i squared=-1. |
-| $g,r$ | Structural moment solution and conditional response mean | Fully specified infinite sine series and rational/special-function expression above. These are not observed nuisance columns. |
-| $Y,\epsilon_Y$ | Observed response and equation-only noise | Column `Y`; independent normal noise with SD .1, independent of the joint (A,Z) draw and across rows. |
-| $a^*,G_{\rm Cat}$ | Query and Catalan constant | a*=.5; $`G_{\rm Cat}=\int_0^1\arctan(t)/t\,dt`$, with continuous integrand limit at t=0. |
-| $\theta$ | Registered scalar target | $`\theta=g(.5)=\sqrt2\,G_{\rm Cat}\approx1.2953709659525536`$. This is a function value in regressor units, not ATE, LATE or an effect of changing A from 0 to 1. |
+| $`A,Z,a,z`$ | Endogenous regressor, instrument coordinates and arguments | Columns `X,W` in the code correspond to A,Z, respectively; both continuous on (0,1). No baseline covariates: dimension/effective dimension 0/0. |
+| $`f_{AZ},f_Z,C_f`$ | Joint density, instrument marginal density and normalization | Explicit infinite-law formulas above; log density has an integrable singularity on $`a+z=1`$. Conditional density divides joint by the positive marginal. |
+| $`j,\pi,\zeta`$ | Series index, circle constant and Riemann zeta function | j is positive integer; normalization uses $`\zeta(3)`$; constants are not table-level draws. |
+| $`S,\mathrm{Li}_2,\mathrm{Im},i`$ | Odd dilogarithmic sine sum, dilogarithm, imaginary part and imaginary unit | Complex dilogarithm on the unit circle, standard analytic branch; $`i^2=-1`$. |
+| $`g,r`$ | Structural moment solution and conditional response mean | Fully specified infinite sine series and rational/special-function expression above. These are not observed nuisance columns. |
+| $`Y,\epsilon_Y`$ | Observed response and equation-only noise | Column `Y`; independent normal noise with SD .1, independent of the joint (A,Z) draw and across rows. |
+| $`a^*,G_{\rm Cat}`$ | Query and Catalan constant | $`a^*=0.5`$; $`G_{\rm Cat}=\int_0^1\arctan(t)/t\,dt`$, with continuous integrand limit at $`t=0`$. |
+| $`\theta`$ | Registered scalar target | $`\theta=g(.5)=\sqrt2\,G_{\rm Cat}\approx1.2953709659525536`$. This is a function value in regressor units, not ATE, LATE or an effect of changing A from 0 to 1. |
 
 ## Data-generating process and estimand
 
 - **Estimand.** Nonparametric instrumental variable (NPIV) structural-function value. $`\theta=g(.5)=\sqrt2\,G_{\rm Cat}\approx1.2953709659525536`$. This is a function value in regressor units, not ATE, LATE or an effect of changing A from 0 to 1.
-- **Truth check.** At .5 the even sine terms vanish and the odd terms yield sqrt(2) times Catalan's constant. Adaptive quadrature of atan(t)/t reports estimated error 1.44e-14. Independent complex dilogarithm and alternating odd-series calculation with a remainder bound verify the value; separate density/conditional-mean integrals verify the moment law and normalization. SciPy functions and the infinite model remain shared. A finite-100 grid diagnostic found minimum density about -.00490227 with 2618 negative grid values; these failures are preserved and never clipped.
+- **Truth check.** At .5 the even sine terms vanish and the odd terms yield $`\sqrt{2}`$ times Catalan's constant. Adaptive quadrature of $`\arctan(t)/t`$ reports estimated error 1.44e-14. Independent complex dilogarithm and alternating odd-series calculation with a remainder bound verify the value; separate density/conditional-mean integrals verify the moment law and normalization. SciPy functions and the infinite model remain shared. A finite-100 grid diagnostic found minimum density about -.00490227 with 2618 negative grid values; these failures are preserved and never clipped.
 
 ## Benchmark comparison
 

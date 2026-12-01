@@ -11,11 +11,11 @@
 
 - **Motivation and references.** [Cui, Y., Michael, H., Tanser, F. and Tchetgen Tchetgen, E. (2023). Instrumental variable estimation of the marginal structural Cox model for time-varying treatments. Biometrika 110(1),101-118. DOI:10.1093/biomet/asab062. Advance publication 2021.](https://doi.org/10.1093/biomet/asab062) Source locator recorded in the archive: Actual read: published full-text PMC9919489 HTML, Sections2-4; Section4.2 eq(8) [image Equation24.gif], unnumbered integral [image Equation25.gif], factorization [Equation26.gif]; Section4.3 ordered simulation list [ImEquation185-209.gif]. These GIF names are asset identifiers, NOT paper equation numbers. Source equations visually checked from the original assets.
 - **Source versus adaptation.** Preserve main-text psi=-1 and null settings with the exact piecewise accelerated-time inverse. The archived interface expands one subject into a wide row, masks visit 1 after event/censoring before 1 and supplies R1; zero fill is not a true measured zero. New NumPy RNG and caller-selected n replace original n=2000,4000,8000. No author code or supplementary sensitivity settings are claimed reproduced. The present migration checks the archived specification and implementation; prior source-audit statements remain archive evidence, not a new claim to have replicated the paper's experiments or independently verified every publication version.
-- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses n=1000 and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
+- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses $`n=1000`$ and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
 
 ## DAG and identification
 
-- **Variables and causal structure.** X0/X1 are source L0/L1, X_latent0/X_latent1 are U0/U1, and X_latentT is latent baseline failure time T00. Z0/Z1 instruments and A0/A1 treatments precede the corresponding interval. T is latent event time and C independent censoring. Y=(observed time,event) is the observed pair (graph Y represents the pair, not only its first component); R1 indicates observed follow-up through visit 1, O1=(masked L1,Z1,A1).
+- **Variables and causal structure.** X0/X1 are source L0/L1, X_latent0/X_latent1 are U0/U1, and X_latentT is latent baseline failure time T00. Z0/Z1 instruments and A0/A1 treatments precede the corresponding interval. T is latent event time and C independent censoring. $`Y=(\text{observed time},\text{event})`$ is the observed pair (graph Y represents the pair, not only its first component); R1 indicates observed follow-up through visit 1, $`O_1=(\text{masked }L_1,Z_1,A_1)`$.
 - **DAG edges.** `X_latentT -> X0, X_latentT -> X_latent0, X_latentT -> X1, X_latentT -> X_latent1, X_latentT -> T, X0 -> Z0, X0 -> A0, X_latent0 -> A0, Z0 -> A0, X0 -> X1, X_latent0 -> X1, A0 -> X1, X0 -> X_latent1, X_latent0 -> X_latent1, A0 -> X_latent1, X1 -> Z1, A0 -> Z1, Z0 -> Z1, X1 -> A1, X_latent1 -> A1, Z1 -> A1, A0 -> T, A1 -> T, T -> Y, C -> Y, Y -> R1, R1 -> O1, X1 -> O1, Z1 -> O1, A1 -> O1`
 - **Assumptions.** Consistency and fixed-regime interpretation; sequential exclusion and conditional instrument innovation independence; instrument-treatment contrast Delta does not depend on current latent U. Independent censoring and positive at-risk observation probability support survival identification. The DAG is the full latent pre-mask generative order; null psi removes A0/A1 -> T. It includes shared T00 rather than incorrectly treating U0/U1 as independent roots.
 
@@ -69,8 +69,8 @@ flowchart LR
 
 ## Variables and data-generating process
 
-- **Variables and observed input.** X0/X1 are source L0/L1, X_latent0/X_latent1 are U0/U1, and X_latentT is latent baseline failure time T00. Z0/Z1 instruments and A0/A1 treatments precede the corresponding interval. T is latent event time and C independent censoring. Y=(observed time,event) is the observed pair (graph Y represents the pair, not only its first component); R1 indicates observed follow-up through visit 1, O1=(masked L1,Z1,A1). Methods receive only the observed columns, roles and target query. Latent quantities, potential outcomes and reference values are excluded from estimator inputs.
-- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent Uniform(0,1) innovations given their displayed parents; Normal laws use variance as their second argument.
+- **Variables and observed input.** X0/X1 are source L0/L1, X_latent0/X_latent1 are U0/U1, and X_latentT is latent baseline failure time T00. Z0/Z1 instruments and A0/A1 treatments precede the corresponding interval. T is latent event time and C independent censoring. $`Y=(\text{observed time},\text{event})`$ is the observed pair (graph Y represents the pair, not only its first component); R1 indicates observed follow-up through visit 1, $`O_1=(\text{masked }L_1,Z_1,A_1)`$. Methods receive only the observed columns, roles and target query. Latent quantities, potential outcomes and reference values are excluded from estimator inputs.
+- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent $`\mathrm{Uniform}(0,1)`$ innovations given their displayed parents; Normal laws use variance as their second argument.
 
 ### Structural equations
 
@@ -95,27 +95,27 @@ R_1&=1\{Y_{\rm time}\geq1\},\quad O_1=(R_1X_1,R_1Z_1,R_1A_1).
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n,t$ | Independent subjects and visits | i=1,...,n; visits t=0,1; switch at time 1, administrative end 2. |
-| $X_{\rm latentT},X_{\rm latent0},X_{\rm latent1}$ | Baseline failure and unobserved confounders | Source T00,U0,U1; equations above; not exported. |
-| $\epsilon_1,\ldots,\epsilon_4,\widetilde C$ | Independent unit roots | Independent of T00 and all binary-draw innovations; laws above. |
-| $X_0,X_1,Z_0,Z_1,A_0,A_1$ | Covariates, instruments and treatments | X maps to L; baseline observed, visit 1 only through mask O1. |
-| $\Phi,\Delta_t,q_t,\psi$ | CDF, first-stage contrast, acceleration and effect | Phi standard Normal CDF; Delta=Phi(.2Xt); psi=-1 or 0. |
-| $T,C,Y_{\rm time},E,R_1,O_1$ | Event, censoring, observed outcome and history | Export L0,Z0,A0,R1,L1,Z1,A1,Y,event, with visit-1 columns zero-filled when R1=0. |
-| $a(s),T^a,\lambda_{T^a}(s)$ | Fixed treatment regime, failure and hazard | a(s)=a0 for s<=1 and a1 after 1; baseline hazard 1; lambda=exp(psi*a(s)). |
+| $`i,n,t`$ | Independent subjects and visits | $`i=1,\ldots,n`$; visits $`t=0`$,1; switch at time 1, administrative end 2. |
+| $`X_{\rm latentT},X_{\rm latent0},X_{\rm latent1}`$ | Baseline failure and unobserved confounders | Source T00,U0,U1; equations above; not exported. |
+| $`\epsilon_1,\ldots,\epsilon_4,\widetilde C`$ | Independent unit roots | Independent of T00 and all binary-draw innovations; laws above. |
+| $`X_0,X_1,Z_0,Z_1,A_0,A_1`$ | Covariates, instruments and treatments | X maps to L; baseline observed, visit 1 only through mask O1. |
+| $`\Phi,\Delta_t,q_t,\psi`$ | CDF, first-stage contrast, acceleration and effect | Phi standard Normal CDF; $`\Delta_t=\Phi(0.2X_t)`$; $`\psi\in\{-1,0\}`$. |
+| $`T,C,Y_{\rm time},E,R_1,O_1`$ | Event, censoring, observed outcome and history | Export L0,Z0,A0,R1,L1,Z1,A1,Y,event, with visit-1 columns zero-filled when $`R_1=0`$. |
+| $`a(s),T^a,\lambda_{T^a}(s)`$ | Fixed treatment regime, failure and hazard | $`a(s)=a_0\ \text{for }s\le 1\text{ and }a_1\text{ for }s\gt 1`$; baseline hazard 1; $`\lambda_{T^a}(s)=\exp\{\psi a(s)\}`$. |
 
 
 
 The two settings differ only in the treatment coefficient of the failure hazard. The baseline hazard, visit and censoring laws are shared. The coefficient also gives the target log hazard ratio.
 
-| Legacy record | Scenario | Hazard coefficient $\psi$ | Reference value |
+| Legacy record | Scenario | Hazard coefficient $`\psi`$ | Reference value |
 | --- | --- | --- | --- |
 | `iv-cui-2023-longitudinal-survival-v1` | `source_effect_minus1` | -1.0 | -1.0 |
 | `iv-cui-2023-longitudinal-survival-v1` | `source_null` | 0.0 | 0.0 |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Marginal structural Cox log hazard ratio: $`\theta=\psi=\log\{\lambda_{T^{a=1}}(s)/\lambda_{T^{a=0}}(s)\}`$ at common time away from the visit switch, under fixed intervention histories. The two scenarios have psi=-1 and 0; this is not a survival-probability difference or LATE.
-- **Truth check.** The exact inverse satisfies $`T00=\int_0^T\exp\{\psi a(s)\}ds`$. Under a fixed regime exponential T00 implies survival exp(-integral exp(psi*a)) and hazard exp(psi*a); hence log ratio psi. Verify both branches at the switch and censor/masking separately. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
+- **Estimand.** Marginal structural Cox log hazard ratio: $`\theta=\psi=\log\{\lambda_{T^{a=1}}(s)/\lambda_{T^{a=0}}(s)\}`$ at common time away from the visit switch, under fixed intervention histories. The two scenarios have $`\psi\in\{-1,0\}`$; this is not a survival-probability difference or LATE.
+- **Truth check.** The exact inverse satisfies $`T00=\int_0^T\exp\{\psi a(s)\}ds`$. Under a fixed regime exponential T00 implies survival $`\exp\!\left(-\int_0^s\exp\{\psi a(u)\}\,du\right)`$ and hazard $`\exp\{\psi a(s)\}`$; hence log ratio psi. Verify both branches at the switch and censor/masking separately. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
 
 ## Benchmark comparison
 

@@ -10,14 +10,14 @@
 ## Study design and data source
 
 - **Motivation and references.** [Wang, L., Zhang, Y., Richardson, T. S., and Robins, J. M. (2021). Estimation of local treatment effects under the binary instrumental variable model. Biometrika 108(4), 881-894. DOI 10.1093/biomet/asab003.](https://arxiv.org/abs/2007.14458v2) Source locator: See the linked legacy record for source-version and equation locations; the explicit operational settings and adaptations below define this proposal.
-- **Source versus adaptation.** Merge binary-late and binary-complier-odds records as two implementations of the same additive Section 5 law: the first uses categorical inverse CDF and closed-form f0, the second principal strata and bounded bisection. Preserve both IDs/provenance; they are not two independent scientific scenarios. Coefficients alpha=(0,-1), all beta_phi=(-.4,.8), eta=(-.4,1), gamma=(.1,-1) are identical. Only the additive branch is represented; fitting misspecification is not a new data law. The present migration checks the archived specification and implementation; prior source-audit statements remain archive evidence, not a new claim to have replicated the paper's experiments or independently verified every publication version.
-- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses n=1000 and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
+- **Source versus adaptation.** Merge binary-late and binary-complier-odds records as two implementations of the same additive Section 5 law: the first uses categorical inverse CDF and closed-form f0, the second principal strata and bounded bisection. Preserve both IDs/provenance; they are not two independent scientific scenarios. Coefficients $`\alpha=(0,-1)`$, all $`\beta_\phi=(-0.4,0.8)`$, $`\eta=(-0.4,1)`$, $`\gamma=(0.1,-1)`$ are identical. Only the additive branch is represented; fitting misspecification is not a new data law. The present migration checks the archived specification and implementation; prior source-audit statements remain archive evidence, not a new claim to have replicated the paper's experiments or independently verified every publication version.
+- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses $`n=1000`$ and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
 
 ## DAG and identification
 
 - **Variables and causal structure.** X is an observed scalar covariate (column X or x), Z the binary instrument, A source D, Y the binary outcome. S is latent compliance type CO/AT/NT. The categorical sampler integrates S out; the DAG describes a compatible principal-stratum model for the same observed law.
 - **DAG edges.** `X -> Z, X -> S, X -> Y, Z -> A, S -> A, S -> Y, A -> Y`
-- **Assumptions.** Conditional instrument independence, exclusion, consistency, monotonic compliance with no defiers and positive c(x). The categorical representation specifies an observed law compatible with the principal strata; it does not uniquely identify the complete joint potential-outcome distribution of AT and NT.
+- **Assumptions.** Conditional instrument independence, exclusion, consistency, monotonic compliance with no defiers and positive $`c(x)`$. The categorical representation specifies an observed law compatible with the principal strata; it does not uniquely identify the complete joint potential-outcome distribution of AT and NT.
 
 ```mermaid
 flowchart LR
@@ -38,7 +38,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** X is an observed scalar covariate (column X or x), Z the binary instrument, A source D, Y the binary outcome. S is latent compliance type CO/AT/NT. The categorical sampler integrates S out; the DAG describes a compatible principal-stratum model for the same observed law. Methods receive only the observed columns, roles and target query. Latent quantities, potential outcomes and reference values are excluded from estimator inputs.
-- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent Uniform(0,1) innovations given their displayed parents; Normal laws use variance as their second argument.
+- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent $`\mathrm{Uniform}(0,1)`$ innovations given their displayed parents; Normal laws use variance as their second argument.
 
 ### Structural equations
 
@@ -60,12 +60,12 @@ p_1&=(n_*(1-q),n_*q,a_*(1-q)+c(1-f_1),a_*q+cf_1),\\
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n,x,z$ | Rows, sample size and covariate/instrument levels | i=1,...,n; x in (-1,1); z in {0,1}. |
-| $X,Z,S,A,Y$ | Baseline, instrument, stratum, treatment, outcome | Only X/x,Z,D,Y observed; latent S not exported. A source D. |
-| $`q,c,a_*,n_*`$ | Common nuisance and stratum probabilities | Explicit functions above; c+a_*+n_*=1; all four source phi functions equal q. |
-| $\delta,r,f_0,f_1$ | Conditional complier contrast, odds product and risks | f1-f0=delta; f0*f1/[(1-f0)(1-f1)]=r; formulas above. |
-| $p_0,p_1$ | Conditional observed joint law | Four cells ordered (A,Y)=(0,0),(0,1),(1,0),(1,1); alternative sampler, not a second sequential draw after S. |
-| $\mathrm{expit},\alpha_0,\alpha_1$ | Logistic link and complier-curve coefficients | expit(v)=1/(1+exp(-v)); delta(x)=tanh(alpha0+alpha1*x); alpha0=0, alpha1=-1. |
+| $`i,n,x,z`$ | Rows, sample size and covariate/instrument levels | $`i=1,\ldots,n`$; $`x\in(-1,1)`$; $`z\in\{0,1\}`$. |
+| $`X,Z,S,A,Y`$ | Baseline, instrument, stratum, treatment, outcome | Only X/x,Z,D,Y observed; latent S not exported. A source D. |
+| $`q,c,a_*,n_*`$ | Common nuisance and stratum probabilities | Explicit functions above; $`c+a_*+n_*=1`$; all four source phi functions equal q. |
+| $`\delta,r,f_0,f_1`$ | Conditional complier contrast, odds product and risks | $`f_1-f_0=\delta`$; $`f_0f_1/[(1-f_0)(1-f_1)]=r`$; formulas above. |
+| $`p_0,p_1`$ | Conditional observed joint law | Four cells ordered $`(A,Y)=(0,0),(0,1),(1,0),(1,1)`$; alternative sampler, not a second sequential draw after S. |
+| $`\mathrm{expit},\alpha_0,\alpha_1`$ | Logistic link and complier-curve coefficients | $`\mathrm{expit}(v)=1/(1+e^{-v})`$; $`\delta(x)=\tanh(\alpha_0+\alpha_1x)`$; $`\alpha_0=0,\ \alpha_1=-1`$. |
 
 
 
@@ -78,8 +78,8 @@ Both archives implement the conditional law above. The `binary-late` archive sto
 
 ## Data-generating process and estimand
 
-- **Estimand.** Conditional LATE curve coefficient: $\theta=\alpha_1=-1$ in $E[Y(1)-Y(0)\mid S=\mathrm{CO},X=x]=\tanh(\alpha_0+\alpha_1x)$, with alpha0=0. This scalar is neither a risk difference itself nor the marginal LATE.
-- **Truth check.** First stage is c(x), reduced form c(x)*delta(x). Invert the conditional Wald ratio by atanh; its slope is -1. Verify the closed form by independently solving the odds-product equation on [max(0,-delta),min(1,1-delta)]. Expanding the strata mixture yields exactly p0,p1, proving the two archived implementations share this observed law and target. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
+- **Estimand.** Conditional LATE curve coefficient: $`\theta=\alpha_1=-1`$ in $`E[Y(1)-Y(0)\mid S=\mathrm{CO},X=x]=\tanh(\alpha_0+\alpha_1x)`$, with $`\alpha_0=0`$. This scalar is neither a risk difference itself nor the marginal LATE.
+- **Truth check.** First stage is $`c(x)`$, reduced form $`c(x)\delta(x)`$. Invert the conditional Wald ratio by atanh; its slope is -1. Verify the closed form by independently solving the odds-product equation on $`[\max(0,-\delta),\min(1,1-\delta)]`$. Expanding the strata mixture yields exactly p0,p1, proving the two archived implementations share this observed law and target. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
 
 ## Benchmark comparison
 

@@ -10,14 +10,14 @@
 ## Study design and data source
 
 - **Motivation and references.** [Hartford, J., Lewis, G., Leyton-Brown, K. and Taddy, M. (2017). Deep IV: A Flexible Approach for Counterfactual Prediction. ICML, PMLR 70:1414-1423.](https://proceedings.mlr.press/v70/hartford17a.html) Source locator recorded in the archive: Published PDF p. 6, Section 4.1, simulation equations; experiments/data_generator.py lines 80-140 for psi, uniform customer type, rho=0.8 and code normalization.
-- **Source versus adaptation.** Use main-paper raw-unit equations including +100. Author code omits +100 and scales the response before adding noise; this is not exact author-code reproduction. The uniform discrete S distribution and rho=.8 follow the archived code-based selection. Replace one-hot S by numeric category and select price 21 versus 20 as a scalar target; estimators should treat S as categorical. The present migration checks the archived specification and implementation; prior source-audit statements remain archive evidence, not a new claim to have replicated the paper's experiments or independently verified every publication version.
-- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses n=1000 and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
+- **Source versus adaptation.** Use main-paper raw-unit equations including +100. Author code omits +100 and scales the response before adding noise; this is not exact author-code reproduction. The uniform discrete S distribution and $`\rho=0.8`$ follow the archived code-based selection. Replace one-hot S by numeric category and select price 21 versus 20 as a scalar target; estimators should treat S as categorical. The present migration checks the archived specification and implementation; prior source-audit statements remain archive evidence, not a new claim to have replicated the paper's experiments or independently verified every publication version.
+- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses $`n=1000`$ and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
 
 ## DAG and identification
 
 - **Variables and causal structure.** X_T is observed time T, X_S is observed customer category S, Z is the observed cost instrument, A is source price P, and Y is demand. X_latent is the shared Gaussian V, not observed.
 - **DAG edges.** `X_T -> A, X_T -> Y, X_S -> Y, Z -> A, X_latent -> A, X_latent -> Y, A -> Y`
-- **Assumptions.** Consistency and no interference; Z independent of root confounder and outcome noise and excluded from Y conditional on treatment and X_T,X_S. Relevance depends on psi(t); its isolated zeros do not give a uniformly strong instrument. Nonparametric identification additionally requires injectivity/completeness in the fitted response class; relevance alone is insufficient.
+- **Assumptions.** Consistency and no interference; Z independent of root confounder and outcome noise and excluded from Y conditional on treatment and X_T,X_S. Relevance depends on $`\psi(t)`$; its isolated zeros do not give a uniformly strong instrument. Nonparametric identification additionally requires injectivity/completeness in the fitted response class; relevance alone is insufficient.
 
 ```mermaid
 flowchart LR
@@ -39,7 +39,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** X_T is observed time T, X_S is observed customer category S, Z is the observed cost instrument, A is source price P, and Y is demand. X_latent is the shared Gaussian V, not observed. Methods receive only the observed columns, roles and target query. Latent quantities, potential outcomes and reference values are excluded from estimator inputs.
-- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent Uniform(0,1) innovations given their displayed parents; Normal laws use variance as their second argument.
+- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent $`\mathrm{Uniform}(0,1)`$ innovations given their displayed parents; Normal laws use variance as their second argument.
 
 ### Structural equations
 
@@ -57,12 +57,12 @@ m(a,t,s)&=100+(10+a)s\psi(t)-2a.
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n$ | Individual row index and sample size | i=1,...,n. |
-| $X_T,X_S,Z$ | Observed time, customer type and instrument | Exported T,S,Z; all root draws mutually independent. |
-| $X_{\rm latent},\epsilon_Y$ | Shared and outcome-only Gaussian roots | Independent standard Normal; source names V,W; residual correlation with price noise .8. |
-| $A,a,Y,Y(a)$ | Price, intervention level and demand | Exported P,Y; Y(a) substitutes a in the outcome equation. |
-| $\psi,m$ | Time function and structural mean | Explicit formulas above; no sample centering/scaling. |
-| $a_L,a_H,\theta$ | Price query and mean contrast | a_L=20, a_H=21; theta=E[m(21,X_T,X_S)-m(20,X_T,X_S)]. |
+| $`i,n`$ | Individual row index and sample size | $`i=1,\ldots,n`$. |
+| $`X_T,X_S,Z`$ | Observed time, customer type and instrument | Exported T,S,Z; all root draws mutually independent. |
+| $`X_{\rm latent},\epsilon_Y`$ | Shared and outcome-only Gaussian roots | Independent standard Normal; source names V,W; residual correlation with price noise .8. |
+| $`A,a,Y,Y(a)`$ | Price, intervention level and demand | Exported P,Y; Y(a) substitutes a in the outcome equation. |
+| $`\psi,m`$ | Time function and structural mean | Explicit formulas above; no sample centering/scaling. |
+| $`a_L,a_H,\theta`$ | Price query and mean contrast | $`a_L=20,\ a_H=21`$; $`\theta=E[m(21,X_T,X_S)-m(20,X_T,X_S)]`$. |
 
 
 
@@ -74,8 +74,8 @@ The single scenario fixes the price and outcome disturbance correlation at 0.8 a
 
 ## Data-generating process and estimand
 
-- **Estimand.** Population structural mean contrast: $\theta=E[Y(21)-Y(20)]$ in raw demand units, averaging the stated time and customer distribution.
-- **Truth check.** The contrast is $E[X_S\psi(X_T)-2]=4\int_0^{10}\psi(t)dt/10-2=-11.624351792971128$. Independently integrate the two means using increasing Gauss–Legendre orders. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
+- **Estimand.** Population structural mean contrast: $`\theta=E[Y(21)-Y(20)]`$ in raw demand units, averaging the stated time and customer distribution.
+- **Truth check.** The contrast is $`E[X_S\psi(X_T)-2]=4\int_0^{10}\psi(t)dt/10-2=-11.624351792971128`$. Independently integrate the two means using increasing Gauss–Legendre orders. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
 
 ## Benchmark comparison
 

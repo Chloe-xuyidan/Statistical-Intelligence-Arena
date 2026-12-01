@@ -73,18 +73,18 @@ r_{a,h}&=r_{0,h}+a d_h,\qquad Y=\mathbf{1}\{\epsilon_Y< r_{A,H}\}.
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $X_1,X_2$ | Baseline covariates | Columns `X1,X2`; independent roots with the laws shown. Total/effective dimension 2/2. |
-| $Z,A,Y$ | Observed instrument, treatment and outcome | Columns `Z,A,Y`, all binary. Z randomized independently of X and noise. |
-| $H,h$ | Principal stratum and its index | AT always-taker, NT never-taker, DF defier, CP complier; deterministic covariate function, unexported. This is not an unknown random disturbance. |
-| $r_{0,h},r_{a,h},d_h,a$ | Untreated risk, treated/untreated risk function, risk difference and treatment argument | Explicit numeric pairs above; a=0 or 1. Values are fixed across subjects, indexed by stratum. |
-| $\epsilon_Y,\mathbf{1}$ | Outcome disturbance and indicator | Independent uniform(0,1) per row and event indicator. Only observed-outcome Bernoulli sampling is required; no source-specified joint potential-outcome coupling is asserted. |
+| $`X_1,X_2`$ | Baseline covariates | Columns `X1,X2`; independent roots with the laws shown. Total/effective dimension 2/2. |
+| $`Z,A,Y`$ | Observed instrument, treatment and outcome | Columns `Z,A,Y`, all binary. Z randomized independently of X and noise. |
+| $`H,h`$ | Principal stratum and its index | AT always-taker, NT never-taker, DF defier, CP complier; deterministic covariate function, unexported. This is not an unknown random disturbance. |
+| $`r_{0,h},r_{a,h},d_h,a`$ | Untreated risk, treated/untreated risk function, risk difference and treatment argument | Explicit numeric pairs above; $`a\in\{0,1\}`$. Values are fixed across subjects, indexed by stratum. |
+| $`\epsilon_Y,\mathbf{1}`$ | Outcome disturbance and indicator | Independent uniform(0,1) per row and event indicator. Only observed-outcome Bernoulli sampling is required; no source-specified joint potential-outcome coupling is asserted. |
 | Thresholds and root probabilities | Fixed source values | .99,-.99,-.5,.5 and probabilities .7,.5; boundaries have zero probability for continuous X2. |
-| $L(P),U(P)$ | Covariate-adjusted sharp ATE bound endpoints | Defined under the basic binary IV model conditional on X, without monotonicity or hidden counterfactual-risk restrictions. |
-| $\theta$ | Registered scalar target | $\theta=L(P)=.0835$, the sharp lower endpoint for $E[Y(1)-Y(0)]$ conditional-IV bounds averaged over X. The upper endpoint is .0935; the simulator ATE .09225 is auxiliary and must not replace the lower-bound target. |
+| $`L(P),U(P)`$ | Covariate-adjusted sharp ATE bound endpoints | Defined under the basic binary IV model conditional on X, without monotonicity or hidden counterfactual-risk restrictions. |
+| $`\theta`$ | Registered scalar target | $`\theta=L(P)=.0835`$, the sharp lower endpoint for $`E[Y(1)-Y(0)]`$ conditional-IV bounds averaged over X. The upper endpoint is .0935; the simulator ATE .09225 is auxiliary and must not replace the lower-bound target. |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Covariate-adjusted sharp lower bound on the average treatment effect (ATE). $\theta=L(P)=.0835$, the sharp lower endpoint for $E[Y(1)-Y(0)]$ conditional-IV bounds averaged over X. The upper endpoint is .0935; the simulator ATE .09225 is auxiliary and must not replace the lower-bound target.
+- **Estimand.** Covariate-adjusted sharp lower bound on the average treatment effect (ATE). $`\theta=L(P)=.0835`$, the sharp lower endpoint for $`E[Y(1)-Y(0)]`$ conditional-IV bounds averaged over X. The upper endpoint is .0935; the simulator ATE .09225 is auxiliary and must not replace the lower-bound target.
 - **Truth check.** AT,NT,DF,CP masses are .005,.005,.15,.84. Their sharp conditional lower endpoints are -.7,-.9,.05,.10; weighted averaging gives .0835. Independent linear programming over the 16 deterministic binary response types with observed cell constraints yields both endpoints. ATE inclusion and perfect-compliance/zero-effect special cases are checked. With zero effects the bounds need not collapse to zero.
 
 ## Benchmark comparison

@@ -11,11 +11,11 @@
 
 - **Motivation and references.** [Choi, B. Y., Fine, J. P., and Brookhart, M. A. (2017). On two-stage estimation of structural instrumental variable models. Biometrika 104(4), 881-899. DOI 10.1093/biomet/asx056.](https://pmc.ncbi.nlm.nih.gov/articles/PMC5793491/) Source locator recorded in the archive: PMC author manuscript Section 4 Case 1B, equations (12)-(13) (Equation35.gif/Equation36.gif) and simulation parameter/censoring paragraph; Section 3.2 observed outcome min/event indicator, Section 3.3 left censoring sign reversal. Original equation GIFs visually read and saved in local source audit. No author software used; commit not applicable.
 - **Source versus adaptation.** Preserve source Case 1B with equation 12/13 coefficients all one. Independent covariates are an explicit reading of source prose. The paper specifies target 20% censoring without endpoints; the numerical endpoints are the archived calibration, not published constants. Censor on the linear/log scale without exponentiation, clipping or deletion. The present migration checks the archived specification and implementation; prior source-audit statements remain archive evidence, not a new claim to have replicated the paper's experiments or independently verified every publication version.
-- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses n=1000 and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
+- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses $`n=1000`$ and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
 
 ## DAG and identification
 
-- **Variables and causal structure.** Z=(V1,V2) are observed instruments, X=(W1,W2) observed confounders, X_latent is source U. A and Y are latent true exposure/outcome on the linear or log-time scale. A_obs=(D_observed,D_exact) and Y_obs=(Y_observed,Y_event) are the observed value/indicator pairs. C_A and C_Y are unobserved censoring thresholds.
+- **Variables and causal structure.** $`Z`$ is the pair of observed instruments `V1` and `V2`, and $`X`$ is the pair of observed confounders `W1` and `W2`, X_latent is source U. A and Y are latent true exposure/outcome on the linear or log-time scale. The observed pair $`A_{\mathrm{obs}}`$ uses `D_observed` and `D_exact`. The observed pair $`Y_{\mathrm{obs}}`$ uses `Y_observed` and `Y_event`. C_A and C_Y are unobserved censoring thresholds.
 - **DAG edges.** `Z -> A, X -> A, X -> Y, X_latent -> A, X_latent -> Y, A -> Y, A -> A_obs, C_A -> A_obs, Y -> Y_obs, C_Y -> Y_obs`
 - **Assumptions.** Consistency, no interference, instruments independent of the latent cause given X, and exclusion in the true outcome equation. Both censoring thresholds are independently sampled; censoring-aware identification must use the observation model. Treating censored values as exact exposure/outcome violates that model.
 
@@ -44,8 +44,8 @@ flowchart LR
 
 ## Variables and data-generating process
 
-- **Variables and observed input.** Z=(V1,V2) are observed instruments, X=(W1,W2) observed confounders, X_latent is source U. A and Y are latent true exposure/outcome on the linear or log-time scale. A_obs=(D_observed,D_exact) and Y_obs=(Y_observed,Y_event) are the observed value/indicator pairs. C_A and C_Y are unobserved censoring thresholds. Methods receive only the observed columns, roles and target query. Latent quantities, potential outcomes and reference values are excluded from estimator inputs.
-- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent Uniform(0,1) innovations given their displayed parents; Normal laws use variance as their second argument.
+- **Variables and observed input.** $`Z`$ is the pair of observed instruments `V1` and `V2`, and $`X`$ is the pair of observed confounders `W1` and `W2`, X_latent is source U. A and Y are latent true exposure/outcome on the linear or log-time scale. The observed pair $`A_{\mathrm{obs}}`$ uses `D_observed` and `D_exact`. The observed pair $`Y_{\mathrm{obs}}`$ uses `Y_observed` and `Y_event`. C_A and C_Y are unobserved censoring thresholds. Methods receive only the observed columns, roles and target query. Latent quantities, potential outcomes and reference values are excluded from estimator inputs.
+- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent $`\mathrm{Uniform}(0,1)`$ innovations given their displayed parents; Normal laws use variance as their second argument.
 
 ### Structural equations
 
@@ -63,13 +63,13 @@ A_{\rm obs}&=(\max(A,C_A),1\{A\geq C_A\}),\quad Y_{\rm obs}=(\min(Y,C_Y),1\{Y\le
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n$ | Independent individual index and sample size | i=1,...,n. |
-| $Z_1,Z_2,X_1,X_2,X_{\rm latent}$ | Truncated baseline roots | Independent N(0,1) conditional on [-2,2], not clipped; observed mapping V1,V2,W1,W2, latent U. |
-| $\epsilon_A,\epsilon_Y$ | Independent disturbances | Independent standard Normal; independent of baseline and censoring roots. |
-| $A,Y,Y(a)$ | True exposure/outcome and intervention response | Source D maps to A; Y(a)=1+a+X1+X2+X_latent+epsilon_Y; true A/Y never exported. |
-| $C_A,C_Y$ | Independent censoring variables | Independent of each other and all other roots; uniform endpoints above, calibrated archive adaptation. |
-| $A_{\rm obs},Y_{\rm obs}$ | Observed pairs | Values and binary exact/event indicators; eight observed columns in total. |
-| $\theta$ | Structural coefficient | E[Y(a+1)-Y(a)]=1 on the source linear/log scale. |
+| $`i,n`$ | Independent individual index and sample size | $`i=1,\ldots,n`$. |
+| $`Z_1,Z_2,X_1,X_2,X_{\rm latent}`$ | Truncated baseline roots | Independent $`N(0,1)`$ conditional on $`[-2,2]`$, not clipped; observed columns `V1`, `V2`, `W1` and `W2`, with latent U. |
+| $`\epsilon_A,\epsilon_Y`$ | Independent disturbances | Independent standard Normal; independent of baseline and censoring roots. |
+| $`A,Y,Y(a)`$ | True exposure/outcome and intervention response | Source D maps to A; $`Y(a)=1+a+X_1+X_2+X_{\mathrm{latent}}+\epsilon_Y`$; true A/Y never exported. |
+| $`C_A,C_Y`$ | Independent censoring variables | Independent of each other and all other roots; uniform endpoints above, calibrated archive adaptation. |
+| $`A_{\rm obs},Y_{\rm obs}`$ | Observed pairs | Values and binary exact/event indicators; eight observed columns in total. |
+| $`\theta`$ | Structural coefficient | $`E[Y(a+1)-Y(a)]=1`$ on the source linear/log scale. |
 
 
 
@@ -81,7 +81,7 @@ The following table preserves all original scenario identifiers and their submit
 
 ## Data-generating process and estimand
 
-- **Estimand.** Population structural unit-change effect: $\theta=E[Y(a+1)-Y(a)]=1$ for the true exposure and linear/log-time outcome. This is not an effect on exp(Y) or on the censored observation.
+- **Estimand.** Population structural unit-change effect: $`\theta=E[Y(a+1)-Y(a)]=1`$ for the true exposure and linear/log-time outcome. This is not an effect on $`\exp(Y)`$ or on the censored observation.
 - **Truth check.** Cancel shared terms under intervention. Censoring endpoints were calibrated in the archive by 8192-bin midpoint-quadrature/FFT convolution and root finding for 20% censoring; reproduce that calibration separately from the exact causal slope. The small sample need not show exactly 20% censoring. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
 
 ## Benchmark comparison

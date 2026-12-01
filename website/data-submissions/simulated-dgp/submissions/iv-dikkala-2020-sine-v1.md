@@ -10,7 +10,7 @@
 ## Study design and data source
 
 - **Motivation and references.** Dikkala et al. (2020), [Minimax Estimation of Conditional Moment Models](https://proceedings.neurips.cc/paper/2020/hash/8fcd9e5482a62a5fa130468f4cf641ef-Abstract.html), with [supplement](https://proceedings.neurips.cc/paper/2020/file/8fcd9e5482a62a5fa130468f4cf641ef-Supplemental.pdf), Appendix J. The operational source is the [pinned author code](https://github.com/microsoft/AdversarialGMM/blob/691fbe0761ee5b40dbc4e38317946a7193186af2/mliv/dgps.py), sine function at lines 53–54 and Gaussian-location branch at lines 154–163. Preserve one instrument, one treatment, strength 0.6, and the code's standard deviations 2, 2, 0.1 and 0.1. The legacy submission omits the sample-dependent outcome centering/scaling at lines 89–95 and 163 and evaluates a scalar contrast rather than a full response surface. It is a code-based adaptation, not a literal reproduction of every paper setting.
-- **Population and sampling.** Independent individuals with one Gaussian instrument Z1, real-valued treatment A and real-valued outcome Y. The unobserved Gaussian common cause is independent of the instrument. The legacy generator accepts positive integer n. Proposed evaluation uses n=1000; a generation check uses n=128. Neither setting implies that estimator comparisons have already been run.
+- **Population and sampling.** Independent individuals with one Gaussian instrument Z1, real-valued treatment A and real-valued outcome Y. The unobserved Gaussian common cause is independent of the instrument. The legacy generator accepts positive integer n. Proposed evaluation uses $`n=1000`$; a generation check uses n=128. Neither setting implies that estimator comparisons have already been run.
 
 ## DAG and identification
 
@@ -49,20 +49,20 @@ All four exogenous draws are mutually independent and independent across individ
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n$ | Individual index and sample size | $i=1,\ldots,n$; n is a positive integer, with 1000 proposed for evaluation. |
-| $Z1_i$ | Observed instrument | Mean 0, standard deviation 2; column Z1. |
-| $X_{\mathrm{latent},i}$ | Unobserved common cause | Mean 0, standard deviation 2; named U in the archived generator; not exported. |
-| $\epsilon_{A,i},\epsilon_{Y,i}$ | Independent disturbances | Each has mean 0 and standard deviation 0.1; code names delta and zeta. |
-| $A_i,a$ | Observed treatment and intervention level | Real-valued source column P, denoted A in this proposal; first-stage coefficients 0.6 and 0.4. |
-| $h(a),m(a)$ | Structural response and marginal intervention mean | Both equal $\sin(a)$ for this centered additive-error model. |
-| $Y_i,Y_i(a)$ | Observed and potential outcomes | Explicit equations above; only observed Y is exported. |
-| $a_L,a_H$ | Contrast endpoints | $a_L=0$, $a_H=0.5$, inherited from the legacy config. |
-| $\theta$ | Target contrast | $m(a_H)-m(a_L)$ on the raw outcome scale. |
+| $`i,n`$ | Individual index and sample size | $`i=1,\ldots,n`$; n is a positive integer, with 1000 proposed for evaluation. |
+| $`Z1_i`$ | Observed instrument | Mean 0, standard deviation 2; column Z1. |
+| $`X_{\mathrm{latent},i}`$ | Unobserved common cause | Mean 0, standard deviation 2; named U in the archived generator; not exported. |
+| $`\epsilon_{A,i},\epsilon_{Y,i}`$ | Independent disturbances | Each has mean 0 and standard deviation 0.1; code names delta and zeta. |
+| $`A_i,a`$ | Observed treatment and intervention level | Real-valued source column P, denoted A in this proposal; first-stage coefficients 0.6 and 0.4. |
+| $`h(a),m(a)`$ | Structural response and marginal intervention mean | Both equal $`\sin(a)`$ for this centered additive-error model. |
+| $`Y_i,Y_i(a)`$ | Observed and potential outcomes | Explicit equations above; only observed Y is exported. |
+| $`a_L,a_H`$ | Contrast endpoints | $`a_L=0`$, $`a_H=0.5`$, inherited from the legacy config. |
+| $`\theta`$ | Target contrast | $`m(a_H)-m(a_L)`$ on the raw outcome scale. |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Structural mean contrast: $\theta=\mathbb{E}[Y(0.5)-Y(0)]=m(0.5)-m(0)$. It is a scalar intervention contrast on the unstandardized outcome scale, not an observed conditional-mean difference or a constant linear slope.
-- **Truth check.** The centered common cause and noise cancel in expectation, giving $\theta=\sin(0.5)-\sin(0)=0.479425538604203$. Check independently by integrating cosine over [0,0.5]. Also check the instrument moment: $Y-\sin(A)=X_{\mathrm{latent}}+\epsilon_Y$ has conditional mean zero given Z1. This public legacy contrast is a teaching reference, not a new protected test truth.
+- **Estimand.** Structural mean contrast: $`\theta=\mathbb{E}[Y(0.5)-Y(0)]=m(0.5)-m(0)`$. It is a scalar intervention contrast on the unstandardized outcome scale, not an observed conditional-mean difference or a constant linear slope.
+- **Truth check.** The centered common cause and noise cancel in expectation, giving $`\theta=\sin(0.5)-\sin(0)=0.479425538604203`$. Check independently by integrating cosine over [0,0.5]. Also check the instrument moment: $`Y-\sin(A)=X_{\mathrm{latent}}+\epsilon_Y`$ has conditional mean zero given Z1. This public legacy contrast is a teaching reference, not a new protected test truth.
 
 ## Benchmark comparison
 

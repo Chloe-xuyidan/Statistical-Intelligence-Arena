@@ -40,12 +40,12 @@ flowchart LR
     A --> Y
 ```
 
-- **Assumptions.** Consistency, no interference, conditional instrument independence and exclusion, monotonic selection A=1{Z>=H}, continuous instrument support and positive threshold density in the interior. These identify the LIV curve on the supported threshold interval. The curve is linear with slope psi. Nothing here identifies a general curve outside the observed instrument support.
+- **Assumptions.** Consistency, no interference, conditional instrument independence and exclusion, monotonic selection $`A=\mathbf{1}\{Z\ge H\}`$, continuous instrument support and positive threshold density in the interior. These identify the LIV curve on the supported threshold interval. The curve is linear with slope psi. Nothing here identifies a general curve outside the observed instrument support.
 
 ## Variables and data-generating process
 
-- **Variables and observed input.** Observed columns X1,...,X4,Z,A,Y. Alias X_latent=source Y0 and H=source latent T. Neither is returned. Dimension/effective dimension 4/4. Nonlinearity is due to sign, truncation and treatment threshold, not an invented treatment-by-baseline interaction. Actual available columns: `X1`, `X2`, `X3`, `X4`, `Z`, `A`, `Y`. All methods receive the same observed table; no oracle nuisance values or potential outcomes.
-- **Draw order and scenarios.** Draw baseline and latent roots, then Z conditionally on X, H, A, Y. `source_fixed`: psi=1, alpha=[1,1,-1,-1], beta=[1,-1,-1,1], z_sd=2 and bounds[-2,2]. All draws are at subject level and independent between rows. All roots declared independent above are mutually independent; dependence within a row arises exactly through the parent equations. Unless a conditional law is stated, root draws are independent. No interference, cluster dependence or unreported repeated measurements are added.
+- **Variables and observed input.** Observed columns X1,...,X4,Z,A,Y. Alias $`X_{\mathrm{latent}}=Y_0,\ H=T`$. Neither is returned. Dimension/effective dimension 4/4. Nonlinearity is due to sign, truncation and treatment threshold, not an invented treatment-by-baseline interaction. Actual available columns: `X1`, `X2`, `X3`, `X4`, `Z`, `A`, `Y`. All methods receive the same observed table; no oracle nuisance values or potential outcomes.
+- **Draw order and scenarios.** Draw baseline and latent roots, then Z conditionally on X, H, A, Y. `source_fixed`: `psi=1, alpha=[1,1,-1,-1], beta=[1,-1,-1,1], z_sd=2 and bounds[-2,2]`. All draws are at subject level and independent between rows. All roots declared independent above are mutually independent; dependence within a row arises exactly through the parent equations. Unless a conditional law is stated, root draws are independent. No interference, cluster dependence or unreported repeated measurements are added.
 
 ### Structural equations
 
@@ -68,22 +68,22 @@ f_Z(z\mid x)=\frac{\phi((z-m_Z(x))/2)}{2\{\Phi((2-m_Z(x))/2)-\Phi((-2-m_Z(x))/2)
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $X,X_j,x,I_4$ | Baseline vector, coordinates, argument and identity matrix | Columns `X1` through `X4`; independent standard normals; total/effective dimension 4/4. |
-| $X_{\mathrm{latent}}$ | Untreated potential outcome | Source Y0; independent standard normal and unobserved, shared by threshold and outcome. |
-| $\alpha,\beta,\psi$ | Instrument-mean vector, threshold vector, effect-curve slope | Fixed values substituted above; beta is not the causal slope. |
-| $m_Z,\mathrm{sign}$ | Truncated-instrument location function and sign | $1.5\mathrm{sign}(\alpha^\top x)$; sign(0)=0, an event of probability zero. |
-| $Z,f_Z,\mathrm{TN}_{[-2,2]}$ | Instrument, conditional density and truncated normal | Column `Z`; location m_Z, pre-truncation SD 2; conditional support [-2,2]. |
-| $H,A,Y$ | Latent threshold, observed treatment and outcome | H is source threshold T, not a time index; columns `A,Y` observed; H never exported. |
-| $\epsilon_H$ | Threshold disturbance | N(0,1), independent of X and latent untreated outcome. The conditional TN instrument draw is independent of both latent roots given X. |
-| $\Phi,\phi,\mathbf{1}$ | Normal CDF, density and indicator | Standard normal functions and event indicator. |
-| $t$ | Threshold argument in the LIV curve | Within instrument support (-2,2); curve $\gamma(t)=\psi t$. |
-| $\gamma$ | LIV effect-curve function | $\gamma(t)=\psi t$, the conditional treatment contrast at threshold t, not an outcome-regression nuisance. |
-| $\theta$ | Registered scalar target | $`\gamma(t)=E\{Y(1)-Y(0)\mid H=t\}=\psi t`$, with registered scalar target $\theta=\psi=1$. This is a LIV-curve slope; the unconditional ATE in this simulator is zero and is a different target. |
+| $`X,X_j,x,I_4`$ | Baseline vector, coordinates, argument and identity matrix | Columns `X1` through `X4`; independent standard normals; total/effective dimension 4/4. |
+| $`X_{\mathrm{latent}}`$ | Untreated potential outcome | Source Y0; independent standard normal and unobserved, shared by threshold and outcome. |
+| $`\alpha,\beta,\psi`$ | Instrument-mean vector, threshold vector, effect-curve slope | Fixed values substituted above; beta is not the causal slope. |
+| $`m_Z,\mathrm{sign}`$ | Truncated-instrument location function and sign | $`1.5\mathrm{sign}(\alpha^\top x)`$; $`\mathrm{sign}(0)=0`$, an event of probability zero. |
+| $`Z,f_Z,\mathrm{TN}_{[-2,2]}`$ | Instrument, conditional density and truncated normal | Column `Z`; location m_Z, pre-truncation SD 2; conditional support [-2,2]. |
+| $`H,A,Y`$ | Latent threshold, observed treatment and outcome | H is source threshold T, not a time index; columns `A,Y` observed; H never exported. |
+| $`\epsilon_H`$ | Threshold disturbance | $`N(0,1)`$, independent of X and latent untreated outcome. The conditional TN instrument draw is independent of both latent roots given X. |
+| $`\Phi,\phi,\mathbf{1}`$ | Normal CDF, density and indicator | Standard normal functions and event indicator. |
+| $`t`$ | Threshold argument in the LIV curve | Within instrument support (-2,2); curve $`\gamma(t)=\psi t`$. |
+| $`\gamma`$ | LIV effect-curve function | $`\gamma(t)=\psi t`$, the conditional treatment contrast at threshold t, not an outcome-regression nuisance. |
+| $`\theta`$ | Registered scalar target | $`\gamma(t)=E\{Y(1)-Y(0)\mid H=t\}=\psi t`$, with registered scalar target $`\theta=\psi=1`$. This is a LIV-curve slope; the unconditional ATE in this simulator is zero and is a different target. |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Local instrumental variable (LIV) effect-curve slope. $`\gamma(t)=E\{Y(1)-Y(0)\mid H=t\}=\psi t`$, with registered scalar target $\theta=\psi=1$. This is a LIV-curve slope; the unconditional ATE in this simulator is zero and is a different target.
-- **Truth check.** Conditional on X=x, H is normal with mean beta-transpose-x and variance 2. The derivative in z of E[Y|Z=z,X=x] divided by the derivative of E[A|Z=z,X=x] equals psi*z. Independent finite-difference and quadrature checks recover this curve and its slope at nonzero interior instrument points, plus a zero-effect special case. Standard normal functions and coefficients are shared, but not generator/truth code.
+- **Estimand.** Local instrumental variable (LIV) effect-curve slope. $`\gamma(t)=E\{Y(1)-Y(0)\mid H=t\}=\psi t`$, with registered scalar target $`\theta=\psi=1`$. This is a LIV-curve slope; the unconditional ATE in this simulator is zero and is a different target.
+- **Truth check.** Conditional on $`X=x`$, H is normal with mean $`\beta^{\mathsf T}x`$ and variance 2. The derivative in z of $`E[Y\mid Z=z,X=x]`$ divided by the derivative of $`E[A\mid Z=z,X=x]`$ equals $`\psi z`$. Independent finite-difference and quadrature checks recover this curve and its slope at nonzero interior instrument points, plus a zero-effect special case. Standard normal functions and coefficients are shared, but not generator/truth code.
 
 ## Benchmark comparison
 

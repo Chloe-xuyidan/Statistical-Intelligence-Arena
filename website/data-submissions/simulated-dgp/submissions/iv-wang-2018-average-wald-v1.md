@@ -11,13 +11,13 @@
 
 - **Motivation and references.** [Wang, L. and Tchetgen Tchetgen, E. J. (2018). Bounded, efficient and multiply robust estimation of average treatment effects using instrumental variables. Journal of the Royal Statistical Society Series B, 80(3), 531-550. DOI: 10.1111/rssb.12262.](https://pmc.ncbi.nlm.nih.gov/articles/PMC6051728/) Source locator recorded in the archive: PMC author manuscript, PMCID PMC6051728 / NIHMS927773; Section 4.1 Proposition 2 Eqs.(6),(7); Section 5 opening paragraph and seven unnumbered simulation displays, following parameter paragraph and Table 2 caption. Section 3 Theorem 1 for causal conditions. HTML section/eq anchors, not inferred PDF page numbers.
 - **Source versus adaptation.** Preserve Section 5 parameters and source conditional Bernoulli marginals, but explicitly add U independent of X and shared independent treatment/outcome threshold coupling. This algebraic completion is not author-specified and need not reproduce the source unreported joint potential-outcome law. Rationalized F retains the q=1 limit. The target is causal ATE of this completion, not an attribution that the paper specified the same SCM. The present migration checks the archived specification and implementation; prior source-audit statements remain archive evidence, not a new claim to have replicated the paper's experiments or independently verified every publication version.
-- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses n=1000 and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
+- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses $`n=1000`$ and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
 
 ## DAG and identification
 
 - **Variables and causal structure.** X is scalar source X2 (the intercept is implicit), Z the observed instrument, A source D and Y the binary outcome. X_latent is binary source U. All three threshold innovations remain internal.
 - **DAG edges.** `X -> Z, X -> A, X -> Y, X_latent -> A, X_latent -> Y, Z -> A, A -> Y`
-- **Assumptions.** Consistency, iid rows, exclusion and instrument independence conditional on X. The first stage d(X) is nonzero on the two support intervals. The constructed outcome effect is t(X) independent of U, supporting the average-Wald ATE interpretation. Probability support must be checked for this completion; no silent clipping is allowed.
+- **Assumptions.** Consistency, iid rows, exclusion and instrument independence conditional on X. The first stage $`d(X)`$ is nonzero on the two support intervals. The constructed outcome effect is $`t(X)`$ independent of U, supporting the average-Wald ATE interpretation. Probability support must be checked for this completion; no silent clipping is allowed.
 
 ```mermaid
 flowchart LR
@@ -38,7 +38,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** X is scalar source X2 (the intercept is implicit), Z the observed instrument, A source D and Y the binary outcome. X_latent is binary source U. All three threshold innovations remain internal. Methods receive only the observed columns, roles and target query. Latent quantities, potential outcomes and reference values are excluded from estimator inputs.
-- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent Uniform(0,1) innovations given their displayed parents; Normal laws use variance as their second argument.
+- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent $`\mathrm{Uniform}(0,1)`$ innovations given their displayed parents; Normal laws use variance as their second argument.
 
 ### Structural equations
 
@@ -58,12 +58,12 @@ g_a&=r_Y-t(X)r_D+at(X),\quad Y(a)=1\{\epsilon_Y\lt g_a\},\quad A=A(Z),\quad Y=Y(
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n,x,z,a$ | Unit indices and intervention levels | i=1,...,n; x on two intervals, combined density 1; z,a binary. |
-| $X,X_{\rm latent},\epsilon_Z,\epsilon_A,\epsilon_Y$ | Independent root variables | X and X_latent independent; thresholds iid Uniform(0,1), independent of both. |
-| $t,d,q_D,q_Y$ | Effect, first-stage contrast, odds products | Explicit functions above; source alpha=(.1,.5), beta=(0,-.5), eta=(-.5,1), zeta=(0,-1). |
-| $B,F,r_D,r_Y,g_a$ | Stable inverse and conditional risks | Explicit formulas above; kappa=.1; F(d,1) is the continuous limit. |
-| $Z,A(z),A,Y(a),Y$ | Instrument, potentials and observations | Z propensity expit(.1-.5X), expit(v)=1/(1+exp(-v)); source columns X2,Z,D,Y. |
-| $\theta$ | Average conditional Wald/causal completion ATE | E[t(X)] over density-one support. |
+| $`i,n,x,z,a`$ | Unit indices and intervention levels | $`i=1,\ldots,n`$; x on two intervals, combined density 1; z,a binary. |
+| $`X,X_{\rm latent},\epsilon_Z,\epsilon_A,\epsilon_Y`$ | Independent root variables | X and X_latent independent; thresholds iid $`\mathrm{Uniform}(0,1)`$, independent of both. |
+| $`t,d,q_D,q_Y`$ | Effect, first-stage contrast, odds products | Explicit functions above; source $`\alpha=(0.1,0.5)`$, $`\beta=(0,-0.5)`$, $`\eta=(-0.5,1)`$, $`\zeta=(0,-1)`$. |
+| $`B,F,r_D,r_Y,g_a`$ | Stable inverse and conditional risks | Explicit formulas above; $`\kappa=0.1`$; $`F(d,1)`$ is the continuous limit. |
+| $`Z,A(z),A,Y(a),Y`$ | Instrument, potentials and observations | Z propensity $`\mathrm{expit}(0.1-0.5X)`$, $`\mathrm{expit}(v)=1/(1+e^{-v})`$; source columns X2,Z,D,Y. |
+| $`\theta`$ | Average conditional Wald/causal completion ATE | $`E[t(X)]`$ over density-one support. |
 
 
 
@@ -75,8 +75,8 @@ The following table preserves all original scenario identifiers and their submit
 
 ## Data-generating process and estimand
 
-- **Estimand.** ATE in the declared causal completion: $\theta=E[Y(1)-Y(0)]=E[t(X)]$. It also equals the average conditional Wald ratio. Because d(x) changes sign over X, a single global monotone-complier LATE interpretation is inappropriate.
-- **Truth check.** Integrate tanh(.1+.5x) on both intervals, using antiderivative 2 log cosh(.1+.5x), giving .08670199394664552. The completion gives E[Y given Z,X,U]=rY+Z*d*t and E[Y(1)-Y(0) given X,U]=t. Independent numerical support diagnostics check treatment, outcome and g0/g1 probabilities throughout the intervals; they are numerical diagnostics rather than a formal interval proof. Never clip an invalid probability. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
+- **Estimand.** ATE in the declared causal completion: $`\theta=E[Y(1)-Y(0)]=E[t(X)]`$. It also equals the average conditional Wald ratio. Because $`d(x)`$ changes sign over X, a single global monotone-complier LATE interpretation is inappropriate.
+- **Truth check.** Integrate $`\tanh(0.1+0.5x)`$ on both intervals, using antiderivative $`2\log\cosh(0.1+0.5x)`$, giving .08670199394664552. The completion gives $`E[Y\mid Z,X,U]=r_Y+Zdt`$ and $`E[Y(1)-Y(0)\mid X,U]=t`$. Independent numerical support diagnostics check treatment, outcome and g0/g1 probabilities throughout the intervals; they are numerical diagnostics rather than a formal interval proof. Never clip an invalid probability. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
 
 ## Benchmark comparison
 

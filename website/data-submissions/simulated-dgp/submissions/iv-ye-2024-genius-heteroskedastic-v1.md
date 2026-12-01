@@ -10,12 +10,12 @@
 ## Study design and data source
 
 - **Motivation and references.** Ye, Liu, Sun and Tchetgen Tchetgen (2024), [GENIUS-MAWII: for robust Mendelian randomization with many weak invalid instruments](https://doi.org/10.1093/jrsssb/qkae024), JRSS-B 86(4), 1045–1067; [arXiv v3](https://arxiv.org/pdf/2107.06238v3), Section 6.1 (PDF pages 22–23). The base archive records a v3 reading with journal-version comparison pending; the conflict-suffixed record records the published Section 6.1 law. Both archived generators implement the equations below. Historical source audits are provenance evidence, not a new published-results reproduction.
-- **Source versus adaptation.** Preserve m=100, h²=.2, kappa=1, beta=.4, noise variances .48/.32/.32 and the four SNP type proportions. Freeze independent new numerical vectors using Python random.Random(104729) for the base record and NumPy PCG64(1729) for the conflict-suffixed record. Do not discard either vector set or call the distributions identical after conditioning on these draws. Source author code mr.genius differs from the published simulation; it is not substituted here. The source's n=10000/100000 estimator experiments are outside this migration.
+- **Source versus adaptation.** Preserve $`m=100`$, $`h^2=0.2`$, $`\kappa=1`$, $`\beta=0.4`$, noise variances .48/.32/.32 and the four SNP type proportions. Freeze independent new numerical vectors using Python random.Random(104729) for the base record and NumPy PCG64(1729) for the conflict-suffixed record. Do not discard either vector set or call the distributions identical after conditioning on these draws. Source author code mr.genius differs from the published simulation; it is not substituted here. The source's $`n\in\{10000,100000\}`$ estimator experiments are outside this migration.
 - **Population and sampling.** Independent individuals conditional on one fixed coefficient set. The 100 instrument coordinates are independent SNP counts, without linkage disequilibrium. No real genetic data or UK Biobank calibration is included.
 
 ## DAG and identification
 
-- **Variables and causal structure.** Z=(Z1,...,Z100) is the observed genotype vector, A observed continuous exposure, Y observed outcome and X_latent the shared Gaussian source U. The vector Z -> Y edge represents only coordinates with nonzero alpha; it disappears in all-valid setting 1. Z also affects the scale of the exposure disturbance.
+- **Variables and causal structure.** $`Z=(Z_1,\ldots,Z_{100})`$ is the observed genotype vector, A observed continuous exposure, Y observed outcome and X_latent the shared Gaussian source U. The vector Z -> Y edge represents only coordinates with nonzero alpha; it disappears in all-valid setting 1. Z also affects the scale of the exposure disturbance.
 - **DAG edges.** `Z -> A, Z -> Y, X_latent -> A, X_latent -> Y, A -> Y`
 - **Assumptions.** Consistency/no interference, iid individuals, independent instruments and root disturbances, additive constant causal slope, and the GENIUS residual-moment restrictions satisfied by the stated model. Conventional exclusion fails for alpha_j nonzero. Identification requires instrument-dependent residual exposure variance and a nonzero corresponding moment; it does not follow from a DAG arrow or instrument count alone. No majority-valid assumption is made for settings with 90 invalid SNPs.
 
@@ -52,12 +52,12 @@ Normal second arguments are variances. All root noises and SNPs are mutually ind
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n,j,m$ | Individual and SNP indices | i=1,...,n; j=1,...,100; m=100. |
-| $h^2,\kappa,s,\phi_{\gamma j},\phi_{\delta j}$ | Source coefficient scaling and initial draws | h²=.2, kappa=1, s=sqrt(.2/150); independent untruncated standard Normal draws once per frozen realization. |
-| $\gamma_j,\delta_j,\alpha_j$ | Mean first-stage, variance-scale and direct-outcome coefficients | Explicit draw rules above and all frozen numbers in the linked JSON parameter objects; no redrawing between tables. |
-| $Z,X_{\rm latent},\epsilon_A,\epsilon_Y$ | Genotypes and independent unit roots | Z_j~Binomial(2,.5); source U maps to X_latent; variances .48,.32,.32. |
-| $A,Y,\beta,Y(a)$ | Observed exposure/outcome, slope and potential response | beta=.4; Y(a)=.4a+sum alpha_j Z_j+X_latent+epsilon_Y. |
-| $R_A,R_Y,v(Z),\theta$ | Centered residuals, conditional variance and target | R_A=A-E[A given Z]; R_Y=Y-E[Y given Z]; v(Z)=.48+.32(1+delta'Z)²; theta=.4. |
+| $`i,n,j,m`$ | Individual and SNP indices | $`i=1,\ldots,n`$; $`j=1,\ldots,100`$; $`m=100`$. |
+| $`h^2,\kappa,s,\phi_{\gamma j},\phi_{\delta j}`$ | Source coefficient scaling and initial draws | $`h^2=0.2`$, $`\kappa=1`$, $`s=\sqrt{0.2/150}`$; independent untruncated standard Normal draws once per frozen realization. |
+| $`\gamma_j,\delta_j,\alpha_j`$ | Mean first-stage, variance-scale and direct-outcome coefficients | Explicit draw rules above and all frozen numbers in the linked JSON parameter objects; no redrawing between tables. |
+| $`Z,X_{\rm latent},\epsilon_A,\epsilon_Y`$ | Genotypes and independent unit roots | $`Z_j\sim\mathrm{Binomial}(2,0.5)`$; source U maps to X_latent; variances .48,.32,.32. |
+| $`A,Y,\beta,Y(a)`$ | Observed exposure/outcome, slope and potential response | $`\beta=0.4`$; $`Y(a)=0.4a+\sum_j\alpha_jZ_j+X_{\mathrm{latent}}+\epsilon_Y`$. |
+| $`R_A,R_Y,v(Z),\theta`$ | Centered residuals, conditional variance and target | $`R_A=A-E[A\mid Z]`$; $`R_Y=Y-E[Y\mid Z]`$; $`v(Z)=0.48+0.32(1+\delta^{\mathsf T}Z)^2`$; $`\theta=0.4`$. |
 
 | Source setting | Type I count | Type II count | Type III count |
 | --- | --- | --- | --- |
@@ -81,8 +81,8 @@ Each row selects the coefficient vectors from its linked legacy record and the t
 
 ## Data-generating process and estimand
 
-- **Estimand.** Population structural unit-change effect: theta=E[Y(a+1)-Y(a)]=beta=.4 for every a, conditional on the selected frozen coefficient population. This is not a binary-treatment LATE.
-- **Truth check.** Holding Z and disturbances fixed under the two interventions cancels all terms except .4. Independently, E[R_A R_Y given Z]=.4v(Z)+.48, so Cov(Z_j,R_A R_Y)/Cov(Z_j,R_A²)=.4 whenever the denominator is nonzero. Check the denominator for the actual frozen vectors; alpha disappears only after the correctly specified conditional means are removed. This is an exact population moment, not a claim that a small sample reproduces the ratio accurately.
+- **Estimand.** Population structural unit-change effect: $`\theta=E[Y(a+1)-Y(a)]=\beta=0.4`$ for every a, conditional on the selected frozen coefficient population. This is not a binary-treatment LATE.
+- **Truth check.** Holding Z and disturbances fixed under the two interventions cancels all terms except .4. Independently, $`E[R_AR_Y\mid Z]=0.4v(Z)+0.48`$, so $`\mathrm{Cov}(Z_j,R_AR_Y)/\mathrm{Cov}(Z_j,R_A^2)=0.4`$ whenever the denominator is nonzero. Check the denominator for the actual frozen vectors; alpha disappears only after the correctly specified conditional means are removed. This is an exact population moment, not a claim that a small sample reproduces the ratio accurately.
 
 ## Benchmark comparison
 
@@ -120,7 +120,7 @@ for record in records:
         print(scenario["id"], scenario["parameters"])
 ```
 
-`gamma`, `delta` and `alpha` each contain 100 coefficients ordered by j=1,...,100. Gamma/delta are shared across four scenarios within each record, while alpha retains its exact cross-setting sharing. The conflict suffix identifies a different frozen vector set, not a discarded conflict.
+`gamma`, `delta` and `alpha` each contain 100 coefficients ordered by $`j=1,\ldots,100`$. Gamma/delta are shared across four scenarios within each record, while alpha retains its exact cross-setting sharing. The conflict suffix identifies a different frozen vector set, not a discarded conflict.
 
 
 **Migration reproduction check (2026-12-01).** All 8 archived scenario entries mapped to this proposal were rerun at n=128, seeds 1729 and 1730, using reviewed generator/truth code in separate temporary directories with a cleared environment and no credentials. Checks passed for observed-only schema, finite values, row counts, same-seed reproduction, different-seed change, unchanged configurations and agreement with the archived target values. Python 3.12.5, NumPy 2.5.5 and SciPy 1.18.1 were available; exact runtime versions and file hashes are retained in the migration evidence. No archived verify.py, author estimator or coverage experiment was executed. These checks are not independent-person scientific acceptance.

@@ -11,7 +11,7 @@
 
 - **Motivation and references.** Hoshino and Yanagi (2024), [Causal Inference with Noncompliance and Unknown Interference](https://arxiv.org/pdf/2108.07455v5), JASA 119(548), 2869–2880, DOI 10.1080/01621459.2023.2284413. The archived source locator is arXiv v5, Appendix G.1, PDF pages 73–75 (supplement S37–S39): DGP1/DGP2, coefficient distributions, N=500 and L=2/3. Source-audit statements are inherited archive evidence, not a new claim to reproduce published experiments.
 - **Source versus adaptation.** Preserve the two source mechanisms and four scenarios; freeze new coefficient draws using Python seeds 314159 (DGP1) and 271828 (DGP2) because author vectors are unavailable. The target deliberately averages other encouragements unconditionally, unlike the paper's selected exposure-conditioned targets. One row is an entire network, an explicit interface adaptation. These changes are not additional mechanism families.
-- **Population and sampling.** The finite population is one fixed ring of N=500 nodes. Each row is a new independent encouragement experiment on that same network and coefficient realization. n=128 means 128 full-network experiments, not 128 nodes; within-row outcomes are dependent. Replicate evaluation tables repeat this experiment design, conditional on the frozen network.
+- **Population and sampling.** The finite population is one fixed ring of $`N=500`$ nodes. Each row is a new independent encouragement experiment on that same network and coefficient realization. $`n=128`$ means 128 full-network experiments, not 128 nodes; within-row outcomes are dependent. Replicate evaluation tables repeat this experiment design, conditional on the frozen network.
 
 ## DAG and identification
 
@@ -68,12 +68,12 @@ All coefficient draws are independent across nodes and coefficient types before 
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $r,n,i,j,N$ | Experiment and node indices | r=1,...,n independent full-network rows; i,j=0,...,499; N=500. |
-| $L,\mathcal N_i$ | Neighborhood half-width and set | L=2 or 3, modulo ring as above; 2L neighbors. |
-| $Z_i,A_i,Y_i$ | Encouragement, treatment and outcome | Binary Z/A, real Y; source D_i maps to A_i. |
-| $\gamma_{0i},\beta_{0i},\beta_{1i},\beta_{2i}$ | Fixed node coefficients | Source distributions above; full frozen values in the linked JSON parameter objects, shared across both L values within each DGP; beta2 is unused in DGP1. |
-| $w_i,K,p_k$ | Own-compliance weight, neighbor count and its mass | DGP1: K~Binomial(2L,.4), p_k=binom(2L,k)(.4)^k(.6)^(2L-k), w_i=sum from k=0 to 2L of p_k*1{gamma0i+k<0<=gamma0i+k+1}. DGP2: w_i=1{gamma0i<0<=gamma0i+1}. |
-| $Y_i(z,Z_{-i}),A_i(z,Z_{-i}),\theta$ | Encouragement interventions and ratio | Toggle only node i encouragement to z, hold other assignments fixed, average over independent Bernoulli(.4) Z_-i. Formula below. |
+| $`r,n,i,j,N`$ | Experiment and node indices | $`r=1,\ldots,n`$ independent full-network rows; $`i,j=0,\ldots,499`$; $`N=500`$. |
+| $`L,\mathcal N_i`$ | Neighborhood half-width and set | $`L\in\{2,3\}`$, modulo ring as above; 2L neighbors. |
+| $`Z_i,A_i,Y_i`$ | Encouragement, treatment and outcome | Binary Z/A, real Y; source D_i maps to A_i. |
+| $`\gamma_{0i},\beta_{0i},\beta_{1i},\beta_{2i}`$ | Fixed node coefficients | Source distributions above; full frozen values in the linked JSON parameter objects, shared across both L values within each DGP; beta2 is unused in DGP1. |
+| $`w_i,K,p_k`$ | Own-compliance weight, neighbor count and its mass | DGP1: $`K\sim\mathrm{Binomial}(2L,0.4),\ p_k=\binom{2L}{k}(0.4)^k(0.6)^{2L-k},\ w_i=\sum_{k=0}^{2L} p_k\,\mathbf{1}\{\gamma_{0i}+k\lt0\le\gamma_{0i}+k+1\}`$. DGP2: $`w_i=\mathbf{1}\{\gamma_{0i}\lt0\le\gamma_{0i}+1\}`$. |
+| $`Y_i(z,Z_{-i}),A_i(z,Z_{-i}),\theta`$ | Encouragement interventions and ratio | Toggle only node i encouragement to z, hold other assignments fixed, average over independent $`\mathrm{Bernoulli}(0.4)`$ $`Z_{-i}`$. Formula below. |
 
 Increasing L from 2 to 3 adds two neighbors per node. In DGP1 this changes the first-stage exposure to neighbors’ encouragements. In DGP2 it changes the outcome’s exposure to neighbors’ treatments, while the direct ratio is shared by both L values.
 
@@ -94,7 +94,7 @@ Increasing L from 2 to 3 adds two neighbors per node. In DGP1 this changes the f
 
 The ratio concerns changes in each toggled node's own outcome, not the sum of all outcomes affected by that node. It is conditional on the frozen finite population and averages other assignments under the specified design.
 
-- **Truth check.** DGP1 uses the finite binomial sum for w_i; DGP2 uses the fixed own-complier indicator. Enumerating the 2^(2L) neighbor encouragement patterns independently verifies DGP1. Under DGP2, neighboring treatment contributions to Y_i cancel under the own-Z_i toggle. The denominator must remain nonzero. L=2/3 share the DGP2 truth because the own-compliance set is unchanged. No Monte Carlo approximation is needed for these reference values.
+- **Truth check.** DGP1 uses the finite binomial sum for w_i; DGP2 uses the fixed own-complier indicator. Enumerating the $`2^{2L}`$ neighbor encouragement patterns independently verifies DGP1. Under DGP2, neighboring treatment contributions to Y_i cancel under the own-Z_i toggle. The denominator must remain nonzero. $`L\in\{2,3\}`$ share the DGP2 truth because the own-compliance set is unchanged. No Monte Carlo approximation is needed for these reference values.
 
 ## Benchmark comparison
 
@@ -130,7 +130,7 @@ for record in records:
         print(scenario["id"], scenario["parameters"])
 ```
 
-`beta0`, `beta1`, `beta2` and `gamma0` each contain 500 coefficients ordered by node i=0,...,499. DGP1 beta2 is stored but unused. Select model=1/2 and L=2/3; both L choices reuse the corresponding vectors.
+`beta0`, `beta1`, `beta2` and `gamma0` each contain 500 coefficients ordered by node $`i=0,\ldots,499`$. DGP1 beta2 is stored but unused. Select model=1/2 and $`L\in\{2,3\}`$; both L choices reuse the corresponding vectors.
 
 
 **Migration reproduction check (2026-12-01).** All 4 archived scenario entries mapped to this proposal were rerun at n=128, seeds 1729 and 1730, using reviewed generator/truth code in separate temporary directories with a cleared environment and no credentials. Checks passed for observed-only schema, finite values, row counts, same-seed reproduction, different-seed change, unchanged configurations and agreement with the archived target values. Python 3.12.5, NumPy 2.5.5 and SciPy 1.18.1 were available; exact runtime versions and file hashes are retained in the migration evidence. No archived verify.py, author estimator or coverage experiment was executed. These checks are not independent-person scientific acceptance.

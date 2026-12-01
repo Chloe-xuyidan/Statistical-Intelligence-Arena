@@ -10,12 +10,12 @@
 ## Study design and data source
 
 - **Motivation and references.** [Qiu, Y., Tao, J., and Zhou, X.-H. (2021). Inference of Heterogeneous Treatment Effects using Observational Data with High-Dimensional Covariates. Journal of the Royal Statistical Society Series B 83(5), 1016-1043. DOI 10.1111/rssb.12469.](https://academic.oup.com/jrsssb/article/83/5/1016/7056069) Source locator recorded in the archive: Publisher full-text HTML Section 2 Eq. (1) LCSTE and Assumption 1; Section 6 DGP2 Eq. (38), preceding X,Z,D generation and following fixed constants and p grid. Equation (38) MathML inspected to confirm identical Poisson subgroup additions to both potential outcomes. No author code used; fixed commit not applicable.
-- **Source versus adaptation.** Select Section 6 DGP2 without interactions and p=200 from the source dimension grid; retain all four lambda11 settings. Explicitly use independent Poisson, threshold, outcome and instrument innovations because the article does not give an author seed/coupling implementation. This retains the registered alpha0 target, with independently written NumPy sampling. The existing Gaussian principal-stratum submission is a related mechanism with a different outcome law and is not merged into this Poisson variant. The present migration checks the archived specification and implementation; prior source-audit statements remain archive evidence, not a new claim to have replicated the paper's experiments or independently verified every publication version.
-- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses n=1000 and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
+- **Source versus adaptation.** Select Section 6 DGP2 without interactions and $`p=200`$ from the source dimension grid; retain all four lambda11 settings. Explicitly use independent Poisson, threshold, outcome and instrument innovations because the article does not give an author seed/coupling implementation. This retains the registered alpha0 target, with independently written NumPy sampling. The existing Gaussian principal-stratum submission is a related mechanism with a different outcome law and is not merged into this Poisson variant. The present migration checks the archived specification and implementation; prior source-audit statements remain archive evidence, not a new claim to have replicated the paper's experiments or independently verified every publication version.
+- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses $`n=1000`$ and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
 
 ## DAG and identification
 
-- **Variables and causal structure.** X is observed X1–X200, Z is binary encouragement, A is source D, and Y is continuous. S=(A(0),A(1)) is the latent principal stratum; its components are jointly generated before encouragement uptake. The Poisson innovations affect Y only and stay out of the DAG.
+- **Variables and causal structure.** X is observed X1–X200, Z is binary encouragement, A is source D, and Y is continuous. $`S=(A(0),A(1))`$ is the latent principal stratum; its components are jointly generated before encouragement uptake. The Poisson innovations affect Y only and stay out of the DAG.
 - **DAG edges.** `X -> Z, X -> S, X -> Y, S -> A, S -> Y, Z -> A, A -> Y`
 - **Assumptions.** Consistency/no interference, Z independent of potential treatments and outcomes given X, exclusion, monotonicity by max coupling and positive conditional first stage. Marginal Z is confounded by X, so an unadjusted Wald ratio is not generally justified.
 
@@ -37,8 +37,8 @@ flowchart LR
 
 ## Variables and data-generating process
 
-- **Variables and observed input.** X is observed X1–X200, Z is binary encouragement, A is source D, and Y is continuous. S=(A(0),A(1)) is the latent principal stratum; its components are jointly generated before encouragement uptake. The Poisson innovations affect Y only and stay out of the DAG. Methods receive only the observed columns, roles and target query. Latent quantities, potential outcomes and reference values are excluded from estimator inputs.
-- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent Uniform(0,1) innovations given their displayed parents; Normal laws use variance as their second argument.
+- **Variables and observed input.** X is observed X1–X200, Z is binary encouragement, A is source D, and Y is continuous. $`S=(A(0),A(1))`$ is the latent principal stratum; its components are jointly generated before encouragement uptake. The Poisson innovations affect Y only and stay out of the DAG. Methods receive only the observed columns, roles and target query. Latent quantities, potential outcomes and reference values are excluded from estimator inputs.
+- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent $`\mathrm{Uniform}(0,1)`$ innovations given their displayed parents; Normal laws use variance as their second argument.
 
 ### Structural equations
 
@@ -58,19 +58,19 @@ Y(0)&=B,\quad Y(1)=1+B,\quad Y=Y(A),\qquad\lambda_{11}\in\{0.5,0.75,1,1.25\}.
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n,j,k,p,\Sigma$ | Row/coordinate indices and covariance | p=200; j,k=1,...,200; Gaussian AR(1) covariance above. |
-| $X,Z,A,Y$ | Observed baseline, instrument, exposure, outcome | Export X1–X200,Z,D,Y; D maps to A. |
-| $\gamma,\beta,\mathrm{expit}$ | Coefficients and link | gamma_j=1/j², beta_j=2/j²; expit(v)=1/(1+exp(-v)). |
-| $\epsilon_0,\epsilon_1,\epsilon_Y,K_{11},K_{00}$ | Unit innovations | Mutually independent, independent of X and instrument innovation; Normal and Poisson laws above. |
-| $A(0),A^*(1),A(1),S$ | Potential treatment and latent stratum | Max coupling enforces no defiers; S not exported. |
-| $B,Y(a),\lambda_{11}$ | Baseline potential outcome, potential responses and scenario parameter | B shared by both responses; lambda00=.5; all four lambda11 values retained. |
-| $\theta$ | LATE | E[Y(1)-Y(0) given A(1)\gt A(0)]=1. |
+| $`i,n,j,k,p,\Sigma`$ | Row/coordinate indices and covariance | $`p=200`$; $`j,k=1,\ldots,200`$; Gaussian AR(1) covariance above. |
+| $`X,Z,A,Y`$ | Observed baseline, instrument, exposure, outcome | Export X1–X200,Z,D,Y; D maps to A. |
+| $`\gamma,\beta,\mathrm{expit}`$ | Coefficients and link | $`\gamma_j=1/j^2`$, $`\beta_j=2/j^2`$; $`\mathrm{expit}(v)=1/(1+e^{-v})`$. |
+| $`\epsilon_0,\epsilon_1,\epsilon_Y,K_{11},K_{00}`$ | Unit innovations | Mutually independent, independent of X and instrument innovation; Normal and Poisson laws above. |
+| $`A(0),A^*(1),A(1),S`$ | Potential treatment and latent stratum | Max coupling enforces no defiers; S not exported. |
+| $`B,Y(a),\lambda_{11}`$ | Baseline potential outcome, potential responses and scenario parameter | B shared by both responses; $`\lambda_{00}=0.5`$; all four lambda11 values retained. |
+| $`\theta`$ | LATE | $`E[Y(1)-Y(0)\mid A(1)\gt A(0)]=1`$. |
 
 
 
-These four values set the Poisson shift in the baseline outcome of always-takers, for whom A(0)=1. The treatment contrast adds the same unit shift in all four scenarios.
+These four values set the Poisson shift in the baseline outcome of always-takers, for whom $`A(0)=1`$. The treatment contrast adds the same unit shift in all four scenarios.
 
-| Legacy record | Scenario | Always-taker Poisson parameter $\lambda_{11}$ | Reference value |
+| Legacy record | Scenario | Always-taker Poisson parameter $`\lambda_{11}`$ | Reference value |
 | --- | --- | --- | --- |
 | `iv-qiu-2021-principal-stratum-poisson-v1` | `source_lambda11_0p5` | 0.5 | 1.0 |
 | `iv-qiu-2021-principal-stratum-poisson-v1` | `source_lambda11_0p75` | 0.75 | 1.0 |
@@ -79,8 +79,8 @@ These four values set the Poisson shift in the baseline outcome of always-takers
 
 ## Data-generating process and estimand
 
-- **Estimand.** LATE: $\theta=E[Y(1)-Y(0)\mid A(1)\gt A(0)]=1$. The conditional complier effect is also 1 at every X in this selected no-interaction design.
-- **Truth check.** The Gaussian and stratum-specific Poisson terms are exactly shared across potentials and cancel, leaving Y(1)-Y(0)=1. Conditional instrument independence and positive complier probability yield conditional Wald ratio 1. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
+- **Estimand.** LATE: $`\theta=E[Y(1)-Y(0)\mid A(1)\gt A(0)]=1`$. The conditional complier effect is also 1 at every X in this selected no-interaction design.
+- **Truth check.** The Gaussian and stratum-specific Poisson terms are exactly shared across potentials and cancel, leaving $`Y(1)-Y(0)=1`$. Conditional instrument independence and positive complier probability yield conditional Wald ratio 1. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
 
 ## Benchmark comparison
 

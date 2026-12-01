@@ -10,8 +10,8 @@
 ## Study design and data source
 
 - **Motivation and references.** [Lin, Y., Windmeijer, F., Song, X., and Fan, Q. (2024). On the instrumental variable estimation with many weak and invalid instruments. JRSS-B 86(4), 1068-1088. DOI: 10.1093/jrsssb/qkae025.](https://github.com/QoifoQ/WIT/blob/b0d078533650f0d0766b8c73aaaa99ddc97fe8a2/Numerical%20Demonstrations/Simulation.R) Source locator recorded in the archive: Commit b0d078533650f0d0766b8c73aaaa99ddc97fe8a2; blob 179178ad1f19ac946bc470e61b6e17e7bec63b59; Simulation.R one-based lines 40-49 and 101-136. Paper Section 2.1 Eq.(1), Section 4. Handoff PDF p.17/journal p.1084; typesetting unresolved.
-- **Source versus adaptation.** The pinned code defines covariance .8*.3^lag and both error variances 1, correlation .6. Publication covariance typesetting remains unresolved and publication text describes outcome-error SD .5; retain this explicitly named code variant rather than silently reconciling the conflict. Active script Case 2 (.15) and commented Case 1 (.4) are both retained despite README labeling. Python Cholesky sampling is distributional reconstruction, not R/MASS seed matching. The present migration checks the archived specification and implementation; prior source-audit statements remain archive evidence, not a new claim to have replicated the paper's experiments or independently verified every publication version.
-- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses n=1000 and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
+- **Source versus adaptation.** The pinned code defines covariance $`0.8\cdot0.3^\ell`$ at lag $`\ell`$ and both error variances 1, correlation .6. Publication covariance typesetting remains unresolved and publication text describes outcome-error SD .5; retain this explicitly named code variant rather than silently reconciling the conflict. Active script Case 2 (.15) and commented Case 1 (.4) are both retained despite README labeling. Python Cholesky sampling is distributional reconstruction, not R/MASS seed matching. The present migration checks the archived specification and implementation; prior source-audit statements remain archive evidence, not a new claim to have replicated the paper's experiments or independently verified every publication version.
+- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses $`n=1000`$ and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
 
 ## DAG and identification
 
@@ -35,7 +35,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Z is the observed 21-vector (Z1–Z21), A denotes source D, and Y is the outcome. X_latent is a common Gaussian error component. Z has jointly distributed coordinates, not 21 mutually independent instruments. The vector outcome arrow is restricted to Z10–Z21. Methods receive only the observed columns, roles and target query. Latent quantities, potential outcomes and reference values are excluded from estimator inputs.
-- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent Uniform(0,1) innovations given their displayed parents; Normal laws use variance as their second argument.
+- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent $`\mathrm{Uniform}(0,1)`$ innovations given their displayed parents; Normal laws use variance as their second argument.
 
 ### Structural equations
 
@@ -53,25 +53,25 @@ A&=Z^\top\gamma+X_{\rm latent},\quad Y=A+Z^\top\alpha+0.6X_{\rm latent}+0.8\epsi
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n,j,k,p$ | Row/coordinate indices and dimension | i=1,...,n; j,k=1,...,21; p=21. |
-| $Z,\Sigma_Z,\mathbf1_r$ | Instrument vector, covariance, r-vector of ones | Diagonal variance .8; lag correlation .3; not unit diagonal. |
-| $X_{\rm latent},\epsilon_Y$ | Independent unit Gaussian roots | Treatment/outcome residual variances 1, correlation .6; equivalent decomposition of archived correlated errors. |
-| $A,Y,\gamma,\alpha$ | Observed exposure/outcome and fixed slopes | All equations above; source column D is A; default code_case_2 .15, alternative code_case_1 .4. |
-| $\beta,Y(a),\theta$ | Causal coefficient and intervention contrast | beta=1; Y(a) substitutes a for A; theta=E[Y(a+1)-Y(a)]. |
+| $`i,n,j,k,p`$ | Row/coordinate indices and dimension | $`i=1,\ldots,n`$; $`j,k=1,\ldots,21`$; $`p=21`$. |
+| $`Z,\Sigma_Z,\mathbf1_r`$ | Instrument vector, covariance, r-vector of ones | Diagonal variance .8; lag correlation .3; not unit diagonal. |
+| $`X_{\rm latent},\epsilon_Y`$ | Independent unit Gaussian roots | Treatment/outcome residual variances 1, correlation .6; equivalent decomposition of archived correlated errors. |
+| $`A,Y,\gamma,\alpha`$ | Observed exposure/outcome and fixed slopes | All equations above; source column D is A; default code_case_2 .15, alternative code_case_1 .4. |
+| $`\beta,Y(a),\theta`$ | Causal coefficient and intervention contrast | $`\beta=1`$; Y(a) substitutes a for A; $`\theta=E[Y(a+1)-Y(a)]`$. |
 
 
 
 The scenarios change the first-stage coefficient on every instrument. They share the same direct-effect coefficients, covariance structure and target slope.
 
-| Legacy record | Scenario | Common first-stage coefficient $\gamma_j$ | Reference value |
+| Legacy record | Scenario | Common first-stage coefficient $`\gamma_j`$ | Reference value |
 | --- | --- | --- | --- |
 | `iv-lin-2024-wit-code-v1` | `code_case_2` | 0.15 | 1.0 |
 | `iv-lin-2024-wit-code-v1` | `code_case_1` | 0.4 | 1.0 |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Population structural unit-change effect: $\theta=E[Y(a+1)-Y(a)]=1$; this is a homogeneous continuous-exposure coefficient, not LATE.
-- **Truth check.** Changing A by one while holding Z and errors fixed changes Y by one. Independently regress population reduced forms jointly on Z: outcome coefficient is gamma+alpha and first stage gamma; the largest common ratio cluster is the nine valid coordinates. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
+- **Estimand.** Population structural unit-change effect: $`\theta=E[Y(a+1)-Y(a)]=1`$; this is a homogeneous continuous-exposure coefficient, not LATE.
+- **Truth check.** Changing A by one while holding Z and errors fixed changes Y by one. Independently regress population reduced forms jointly on Z: outcome coefficient is $`\gamma+\alpha`$ and first stage gamma; the largest common ratio cluster is the nine valid coordinates. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
 
 ## Benchmark comparison
 

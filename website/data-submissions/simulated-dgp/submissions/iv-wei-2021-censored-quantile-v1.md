@@ -11,11 +11,11 @@
 
 - **Motivation and references.** [Wei B, Peng L, Zhang MJ, Fine JP (2021). Estimation of causal quantile effects with a binary instrumental variable and censored data. JRSS-B 83(3):559–578. DOI:10.1111/rssb.12431.](https://academic.oup.com/jrsssb/article/83/3/559/7056039) Source locator: See the linked legacy record for source-version and equation locations; the explicit operational settings and adaptations below define this proposal.
 - **Source versus adaptation.** Keep original G/H scenarios because their censoring endpoints are specified; A/B only state approximate censoring and are outside this record. The scalar interface selects the original quantile target at .5. New RNG, no claim to reproduce quantile regression or bootstrap coverage. The present migration checks the archived specification and implementation; prior source-audit statements remain archive evidence, not a new claim to have replicated the paper's experiments or independently verified every publication version.
-- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses n=1000 and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
+- **Population and sampling.** Independent individuals; one row per person. Unless explicitly stated below, all draws are independent across rows. Proposed evaluation uses $`n=1000`$ and the reproduction smoke check uses n=128. These are evaluation/interface choices, not newly attributed source settings.
 
 ## DAG and identification
 
-- **Variables and causal structure.** X=(X1,X2) observed covariates, Z source V, A source D, latent stratum S, latent event time T and censoring time C. Y=(W,E) is the observed follow-up/event pair. The requested effect is on log T, not on observed W.
+- **Variables and causal structure.** $`X`$ contains observed covariates `X1` and `X2`, Z source V, A source D, latent stratum S, latent event time T and censoring time C. $`Y=(W,E)`$ is the observed follow-up/event pair. The requested effect is on log T, not on observed W.
 - **DAG edges.** `X -> Z, X -> T, X -> C, Z -> A, S -> A, S -> T, A -> T, T -> Y, C -> Y`
 - **Assumptions.** Conditional random encouragement independent of potential event times and stratum given X; monotonicity and exclusion. Censoring is independent of event time given X. Quantile identification must account for censoring and isolate compliers; marginal uncensored quantile regression does neither.
 
@@ -41,8 +41,8 @@ flowchart LR
 
 ## Variables and data-generating process
 
-- **Variables and observed input.** X=(X1,X2) observed covariates, Z source V, A source D, latent stratum S, latent event time T and censoring time C. Y=(W,E) is the observed follow-up/event pair. The requested effect is on log T, not on observed W. Methods receive only the observed columns, roles and target query. Latent quantities, potential outcomes and reference values are excluded from estimator inputs.
-- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent Uniform(0,1) innovations given their displayed parents; Normal laws use variance as their second argument.
+- **Variables and observed input.** $`X`$ contains observed covariates `X1` and `X2`, Z source V, A source D, latent stratum S, latent event time T and censoring time C. $`Y=(W,E)`$ is the observed follow-up/event pair. The requested effect is on log T, not on observed W. Methods receive only the observed columns, roles and target query. Latent quantities, potential outcomes and reference values are excluded from estimator inputs.
+- **Draw order and scenarios.** Follow the equations in their displayed order. Every scenario below is retained; coefficients are fixed across replicated tables unless a draw level is explicitly given. Conditional Bernoulli draws use separate independent $`\mathrm{Uniform}(0,1)`$ innovations given their displayed parents; Normal laws use variance as their second argument.
 
 ### Structural equations
 
@@ -63,25 +63,25 @@ Y&=(W,E)=(\min(T,C),1\{T\leq C\}).
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n,X_1,X_2,S$ | Units, observed covariates and latent strata | Independent root draws; stratum proportions fixed above. |
-| $\epsilon_Z,\epsilon_T,u,\epsilon_C$ | Independent unit disturbances | Mutually independent and independent of X,S; laws above; expit(v)=1/(1+exp(-v)). |
-| $Z,A,T,C,W,E$ | Encouragement, treatment, event/censor times and observations | Export X1,X2,V,D,W,E only; T is exponentiated from the selected log-time equation. |
-| $G,H,b$ | Fixed source scenarios | G b=2.2, H b=1.4; only one complier response per scenario; noncomplier equation shared. |
-| $\tau,\theta,Q_\tau$ | Quantile index, effect and quantile operator | tau=.5; theta=Q_tau(log T(1) given CO,X)-Q_tau(log T(0) given CO,X). |
+| $`i,n,X_1,X_2,S`$ | Units, observed covariates and latent strata | Independent root draws; stratum proportions fixed above. |
+| $`\epsilon_Z,\epsilon_T,u,\epsilon_C`$ | Independent unit disturbances | Mutually independent and independent of X,S; laws above; $`\mathrm{expit}(v)=1/(1+e^{-v})`$. |
+| $`Z,A,T,C,W,E`$ | Encouragement, treatment, event/censor times and observations | Export X1,X2,V,D,W,E only; T is exponentiated from the selected log-time equation. |
+| $`G,H,b`$ | Fixed source scenarios | G $`b=2.2`$, H $`b=1.4`$; only one complier response per scenario; noncomplier equation shared. |
+| $`\tau,\theta,Q_\tau`$ | Quantile index, effect and quantile operator | $`\tau=0.5`$; $`\theta=Q_\tau(\log T(1)\mid \mathrm{CO},X)-Q_\tau(\log T(0)\mid \mathrm{CO},X)`$. |
 
 
 
 The two settings change both the complier log-time equation and the censoring distribution. The shared quantile index 0.5 is the scoring query for both settings.
 
-| Legacy record | Scenario | Complier log-time model | Censoring noise upper endpoint $b$ | Reference value |
+| Legacy record | Scenario | Complier log-time model | Censoring noise upper endpoint $`b`$ | Reference value |
 | --- | --- | --- | --- | --- |
 | `iv-wei-2021-censored-quantile-v1` | `source_G` | G | 2.2 | 0.5 |
 | `iv-wei-2021-censored-quantile-v1` | `source_H` | H | 1.4 | 0.5809171213641415 |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Conditional complier quantile causal effect (CQCE): the median contrast on the log-survival scale. $\theta=Q_{.5}(\log T(1)\mid S=CO,X)-Q_{.5}(\log T(0)\mid S=CO,X)$. It is constant in X but differs across G/H.
-- **Truth check.** Monotonicity in u lets quantiles be obtained by substitution u=tau. G gives .5; H gives .5 exp(.15)=.5809171213641415. Independent numerical CDF inversion can verify both; the population ATE is not this quantile contrast. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
+- **Estimand.** Conditional complier quantile causal effect (CQCE): the median contrast on the log-survival scale. $`\theta=Q_{.5}(\log T(1)\mid S=CO,X)-Q_{.5}(\log T(0)\mid S=CO,X)`$. It is constant in X but differs across G/H.
+- **Truth check.** Monotonicity in u lets quantiles be obtained by substitution $`u=\tau`$. G gives .5; H gives $`0.5\exp(0.15)\approx0.5809171213641415`$. Independent numerical CDF inversion can verify both; the population ATE is not this quantile contrast. Exact algebraic values have no Monte Carlo error; floating-point rounding remains. Historical `report.json`/`verify.py` claims are not substituted for a fresh estimator evaluation.
 
 ## Benchmark comparison
 
