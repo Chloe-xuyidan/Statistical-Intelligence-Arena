@@ -110,7 +110,7 @@ Y&=-1.3+A_1+1.14A_0+0.5X_1-0.7X_{L1}+0.2X_0-0.7X_{L0}+\epsilon_Y.
 ## Benchmark comparison
 
 - **Output and comparator.** Report both scalar targets and optional intervals. Compare longitudinal proximal bridge estimation with sequential regression over the measured covariate and treatment histories. A method reporting regime means can form both contrasts from them.
-- **Scoring and replication.** For independently generated replicate tables, report bias, RMSE and the fraction of attempted fits that fail. For submitted intervals, report nominal 95% coverage and mean length among valid intervals and include the valid interval count. Use the same replicate tables for all methods and report each sampling size and scenario separately.
+- **Scoring and replication.** The proposed comparison attempts 1,000 independently seeded tables per fixed scenario at each listed sample size (1,000 individuals). Use the same table for each method within a replicate. Report bias and RMSE among finite point estimates and the fraction of missing or invalid estimates over all attempts. For 95% intervals, report coverage and mean length among valid intervals along with the interval failure fraction.
 
 ## Materials and access
 

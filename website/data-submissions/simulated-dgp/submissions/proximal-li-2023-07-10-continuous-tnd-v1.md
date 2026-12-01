@@ -86,7 +86,7 @@ S\mid Y,D,X,X_L &\sim\mathrm{Bernoulli}\{\max(Y,D)\sigma(-1.4+0.5X+2X_L+XX_L)\}.
 ## Benchmark comparison
 
 - **Output and comparator.** Report the source-population log risk ratio and an optional interval. Compare the double negative-control bridge estimator with selected-sample logistic regression on treatment and available baseline covariates as a diagnostic for selection and unmeasured confounding.
-- **Scoring and replication.** For independently generated replicate tables, report bias, RMSE and the fraction of attempted fits that fail. For submitted intervals, report nominal 95% coverage and mean length among valid intervals and include the valid interval count. Use the same replicate tables for all methods and report each sampling size and scenario separately.
+- **Scoring and replication.** The proposed comparison attempts 1,000 independently seeded tables per fixed scenario at each listed sample size (1,000 selected individuals). Use the same table for each method within a replicate. Report bias and RMSE among finite point estimates and the fraction of missing or invalid estimates over all attempts. For 95% intervals, report coverage and mean length among valid intervals along with the interval failure fraction.
 
 ## Materials and access
 

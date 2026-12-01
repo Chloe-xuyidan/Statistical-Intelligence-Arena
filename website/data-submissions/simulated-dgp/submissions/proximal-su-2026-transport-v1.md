@@ -92,7 +92,7 @@ Y&=0.5+s_L+s_X+s_W+A(-1+s_L+s_W)+\epsilon_Y,\\
 ## Benchmark comparison
 
 - **Output and comparator.** Return the target-trial contrast and an optional interval. Compare the source’s outcome-bridge, participation-odds-bridge and doubly robust estimators. Use measured-baseline standardization as a comparison. All estimators receive the same masked table.
-- **Scoring and replication.** For independently generated replicate tables, report bias, RMSE and the fraction of attempted fits that fail. For submitted intervals, report nominal 95% coverage and mean length among valid intervals and include the valid interval count. Use the same replicate tables for all methods and report each sampling size and scenario separately. The source compares the correctly specified and misspecified bridge fits on 1,000 replicate tables at each sample size of 1,000 and 2,000. These are choices for the estimation analysis.
+- **Scoring and replication.** The proposed comparison attempts 1,000 independently seeded tables per fixed scenario at each listed sample size (1,000 and 2,000 individuals). Use the same table for each method within a replicate. Report bias and RMSE among finite point estimates and the fraction of missing or invalid estimates over all attempts. For 95% intervals, report coverage and mean length among valid intervals along with the interval failure fraction.
 
 ## Materials and access
 

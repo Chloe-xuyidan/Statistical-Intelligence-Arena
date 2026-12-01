@@ -87,7 +87,7 @@ The covariance gives $`g(X_L,X)=E[W\mid A,Z,X_L,X]`$. In the forward factorizati
 ## Benchmark comparison
 
 - **Output and comparator.** Return a scalar ATE and an optional interval. Compare a fitted proximal outcome bridge that can model the scenario's effect modifiers with measured-baseline regression standardization.
-- **Scoring and replication.** For independently generated replicate tables, report bias, RMSE and the fraction of attempted fits that fail. For submitted intervals, report nominal 95% coverage and mean length among valid intervals and include the valid interval count. Use the same replicate tables for all methods and report each sampling size and scenario separately.
+- **Scoring and replication.** The proposed comparison attempts 1,000 independently seeded tables per fixed scenario at each listed sample size (1,000 individuals). Use the same table for each method within a replicate. Report bias and RMSE among finite point estimates and the fraction of missing or invalid estimates over all attempts. For 95% intervals, report coverage and mean length among valid intervals along with the interval failure fraction.
 
 ## Materials and access
 

@@ -145,7 +145,7 @@ C_3=\begin{pmatrix}0.287425774757792 & 0.07907036944268181 & 0.08098320656944324
 ## Benchmark comparison
 
 - **Output and comparator.** Return the long-term ATE and an optional interval. Compare the paper’s doubly robust estimator using minimax and parametric bridge fits. Use an observational outcome regression standardized to the measured experimental baseline as a diagnostic. Each method receives the same masked two-source table.
-- **Scoring and replication.** For independently generated replicate tables, report bias, RMSE and the fraction of attempted fits that fail. For submitted intervals, report nominal 95% coverage and mean length among valid intervals and include the valid interval count. Use the same replicate tables for all methods and report each sampling size and scenario separately.
+- **Scoring and replication.** The proposed comparison attempts 1,000 independently seeded tables per fixed scenario at each listed sample size (1,000 individuals). Use the same table for each method within a replicate. Report bias and RMSE among finite point estimates and the fraction of missing or invalid estimates over all attempts. For 95% intervals, report coverage and mean length among valid intervals along with the interval failure fraction.
 
 ## Materials and access
 

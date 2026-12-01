@@ -69,7 +69,7 @@ h(W_t)&=\frac{W_{t1}}{3}+\frac{W_{t2}+W_{t3}+W_{t4}+W_{t5}}{6}.
 ## Benchmark comparison
 
 - **Output and comparator.** Return the post-treatment average effect and an optional interval. Compare a proximal synthetic control that uses the two control groups with a conventional synthetic control using the designated donors.
-- **Scoring and replication.** Generate independent panels at each time horizon, using the same panels for comparators. Report bias, RMSE and the fraction of failed fits. For intervals report nominal 95% coverage, mean length among valid intervals and the number of valid intervals. Treat each entire panel as one replicate.
+- **Scoring and replication.** The proposed comparison uses 1,000 replicate panels at each total horizon of 160, 280 and 400 periods. Use the same table for each method within a replicate. Report bias and RMSE among finite point estimates and the fraction of missing or invalid estimates over all attempts. For 95% intervals, report coverage and mean length among valid intervals along with the interval failure fraction.
 
 ## Materials and access
 

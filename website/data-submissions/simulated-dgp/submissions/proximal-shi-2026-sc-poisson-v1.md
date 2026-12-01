@@ -67,7 +67,7 @@ h(W_t)&=\exp(W_t).
 ## Benchmark comparison
 
 - **Output and comparator.** Return a log mean ratio and an optional interval. Compare a fitted proximal count bridge with a pre/post log mean ratio for the treated unit as a diagnostic. Record a failed fit when the proposed method cannot report a finite log ratio.
-- **Scoring and replication.** Generate independent panels at each time horizon, using the same panels for comparators. Report bias, RMSE and the fraction of failed fits. For intervals report nominal 95% coverage, mean length among valid intervals and the number of valid intervals. Treat each entire panel as one replicate.
+- **Scoring and replication.** The proposed comparison uses 1,000 replicate panels at each total horizon of 200, 300 and 400 periods. Use the same table for each method within a replicate. Report bias and RMSE among finite point estimates and the fraction of missing or invalid estimates over all attempts. For 95% intervals, report coverage and mean length among valid intervals along with the interval failure fraction.
 
 ## Materials and access
 
