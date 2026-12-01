@@ -30,7 +30,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Observed columns are `Z1`, `Z2`, `Z3` (vector Z), `X` (binary) and `Y` (continuous). Row parity fixes X. Supply the query coordinates separately to every estimator. Methods receive the observed table and query. Use the generating functions and reference values to score their estimates.
-- **Draw order and scenarios.** Assign odd rows X=0 and even rows X=1 using one-based indexing. Draw three independent unit uniforms and an independent Gaussian innovation for each row. All four queries use this same law. The first two hold Z fixed and switch the binary predictor at the query.
+- **Draw order and scenarios.** Assign odd rows $`X=0`$ and even rows $`X=1`$ using one-based indexing. Draw three independent unit uniforms and an independent Gaussian innovation for each row. All four queries use this same law. The first two hold Z fixed and switch the binary predictor at the query.
 
 ### Structural equations
 
@@ -48,7 +48,7 @@ Y_i&=h(t_i)+0.3X_i+\epsilon_i, &\epsilon_i&\sim N(0,0.1^2).
 | --- | --- | --- |
 | $`i,j`$ | Indices | Row and continuous coordinate. |
 | $`Z_{ij},X_i`$ | Continuous and binary inputs | Unit uniform coordinates and alternating allocation. |
-| $`t_i,h`$ | Index and link | Unit index weights $`1/\sqrt3`$ on each coordinate; apply the sine on the full index support, including outside [0.3912,1.3409]. |
+| $`t_i,h`$ | Index and link | Unit index weights $`1/\sqrt3`$ on each coordinate; apply the sine on the full index support, including outside $`[0.3912,1.3409]`$. |
 | $`Y_i,\epsilon_i`$ | Response and disturbance | Binary increment 0.3 and independent noise SD 0.1. |
 
 ## Data-generating process and estimand

@@ -9,7 +9,7 @@
 
 ## Study design and data source
 
-- **Motivation and references.** Calonico, Cattaneo and Farrell (CCF) compare local polynomial inference in Section 4 and Supplement S.II.7. Their Models 4–6 use the three Hall–Horowitz means from Section 3.1. The CCF study uses n=500 and 5,000 repetitions; Hall and Horowitz use n=100, 200 and 400 and 1,000 repetitions. This evaluation uses scalar queries. [On the Effect of Bias Estimation on Coverage Accuracy in Nonparametric Inference](https://doi.org/10.1080/01621459.2017.1285776) · [A simple bootstrap method for constructing nonparametric confidence bands for functions](https://doi.org/10.1214/13-AOS1137)
+- **Motivation and references.** Calonico, Cattaneo and Farrell (CCF) compare local polynomial inference in Section 4 and Supplement S.II.7. Their Models 4–6 use the three Hall–Horowitz means from Section 3.1. The CCF study uses $`n=500`$ and 5,000 repetitions; Hall and Horowitz use $`n=100,200,400`$ and 1,000 repetitions. This evaluation uses scalar queries. [On the Effect of Bias Estimation on Coverage Accuracy in Nonparametric Inference](https://doi.org/10.1080/01621459.2017.1285776) · [A simple bootstrap method for constructing nonparametric confidence bands for functions](https://doi.org/10.1214/13-AOS1137)
 - **Population and sampling.** Independent pairs share a single mean curve and error SD within a table. The proposed comparison uses 500 rows per table.
 
 ## DAG and identification
@@ -28,7 +28,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** The observed input consists of one continuous predictor `X` and a real response `Y`. Supply the query coordinates separately to every estimator. Methods receive the observed table and query. Use the generating functions and reference values to score their estimates.
-- **Draw order and scenarios.** Draw each predictor from Uniform[−1,1], then generate its Gaussian response conditional on the predictor. Choose a curve, SD and query **only** from the following settings.
+- **Draw order and scenarios.** Draw each predictor from a uniform distribution on $`[-1,1]`$, then generate its Gaussian response conditional on the predictor. Choose a curve, SD and query **only** from the following settings.
 
 | Source setting | Mean | Error SD | Query locations |
 | --- | --- | --- | --- |

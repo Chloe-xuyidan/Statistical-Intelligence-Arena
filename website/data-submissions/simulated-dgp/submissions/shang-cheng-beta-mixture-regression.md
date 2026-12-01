@@ -44,7 +44,7 @@ g(z)&=0.6 b_{30,17}(z)+0.4 b_{3,11}(z), & Y_i&=g(Z_i)+\epsilon_i,\quad \epsilon_
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
 | $`Z_i,Y_i,\epsilon_i`$ | Row-level input, response and independent error | Unit-uniform design and Gaussian error with SD 0.05. |
-| $`g,b_{a,b},\mathrm B`$ | Regression curve, beta density and beta normalizer | Weights 0.6 and 0.4 apply to shape pairs (30,17) and (3,11), respectively. |
+| $`g,b_{a,b},\mathrm B`$ | Regression curve, beta density and beta normalizer | Weights 0.6 and 0.4 apply to shape pairs $`(30,17)`$ and $`(3,11)`$, respectively. |
 
 ## Data-generating process and estimand
 

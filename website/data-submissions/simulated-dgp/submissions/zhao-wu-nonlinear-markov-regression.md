@@ -48,8 +48,8 @@ Y_0=0,\qquad X_t=Y_{t-1},\qquad Y_t=0.9\sin(X_t)+0.4\epsilon_t,\qquad \epsilon_t
 
 ## Data-generating process and estimand
 
-- **Estimand.** Pointwise conditional mean. $`E[Y_t\mid X_t=x]`$ at x=0 and x=0.5 in state units.
-- **Truth check.** The zero-query mean is 0 and the positive-query mean is 0.9 sin(0.5) ≈ 0.4314829847.
+- **Estimand.** Pointwise conditional mean. $`E[Y_t\mid X_t=x]`$ at $`x=0`$ and $`x=0.5`$ in state units.
+- **Truth check.** The zero-query mean is 0 and the positive-query mean is $`0.9\sin(0.5)\approx0.4314829847`$.
 
 ## Benchmark comparison
 
