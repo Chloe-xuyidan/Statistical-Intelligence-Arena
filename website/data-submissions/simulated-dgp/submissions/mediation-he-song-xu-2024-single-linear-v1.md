@@ -34,7 +34,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Each row contains one continuous covariate X1, one binary covariate X2, binary A, continuous M and continuous Y. The complete-data package uses M1 for M.
-- **Draw order and scenarios.** Draw X1, X2 and A independently. Then draw M and Y. The DAG shows the alternative. If the corresponding coefficient is zero, remove the A-to-M or M-to-Y arrow.
+- **Draw order and scenarios.** Draw X1, X2 and A independently. Then draw M and Y. The DAG shows the alternative. If the corresponding coefficient is zero, remove the A-to-M or M-to-Y arrow. Only the treatment-to-mediator and mediator-to-outcome slopes vary. The table maps each configuration to those slopes.
 
 ### Structural equations
 
@@ -60,10 +60,10 @@ Y&=1+A+\beta_M M+X_1+X_2+\epsilon_Y,\quad \epsilon_Y\sim\mathcal N(0,0.5^2).
 
 | Scenario | Treatment-to-mediator slope | Mediator-to-outcome slope | NIE |
 | --- | ---: | ---: | ---: |
-| Fixed product 0.04, ratio 1 | 0.2 | 0.2 | 0.04 |
-| Fixed null H01 | 0 | 0.5 | 0 |
-| Fixed null H02 | 0.5 | 0 | 0 |
-| Fixed null H03 | 0 | 0 | 0 |
+| `fixed_product_004_ratio_1` (Fixed product 0.04, ratio 1) | 0.2 | 0.2 | 0.04 |
+| `fixed_null_h01` (Fixed null H01) | 0 | 0.5 | 0 |
+| `fixed_null_h02` (Fixed null H02) | 0.5 | 0 | 0 |
+| `fixed_null_h03` (Fixed null H03) | 0 | 0 | 0 |
 
 ## Data-generating process and estimand
 

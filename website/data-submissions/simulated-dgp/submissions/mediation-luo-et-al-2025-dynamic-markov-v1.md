@@ -50,7 +50,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** One wide row per subject. Stage 1 contributes A01, M01_1, M01_2, M01_3 and R01. Advance the two-digit time index through 10. M_lag and R_lag denote the mediator vector and reward from the preceding stage. They start at zero.
-- **Draw order and scenarios.** At each stage draw an independent treatment, compute the mediator centers from the previous state, then draw M1, M2, M3 and R in order. The diagram shows one stage. Its lag inputs come from the previous stage. Reset the initial state for each subject.
+- **Draw order and scenarios.** At each stage draw an independent treatment, compute the mediator centers from the previous state, then draw M1, M2, M3 and R in order. The diagram shows one stage. Its lag inputs come from the previous stage. Reset the initial state for each subject. The single `finite_T10_seeded_coefficients` scenario uses ten stages and one fixed draw of time-specific coefficients across all subjects and replicates.
 
 ### Structural equations
 

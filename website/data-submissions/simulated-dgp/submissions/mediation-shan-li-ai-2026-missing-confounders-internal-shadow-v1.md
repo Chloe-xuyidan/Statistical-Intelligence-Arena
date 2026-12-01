@@ -41,7 +41,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** One row per individual. The columns are R1, R2, X1_obs0, X2_obs0, X3, T, M and Y. T is A in the equations. The mask preserves whether a filled value was observed.
-- **Draw order and scenarios.** Draw baseline and treatment, then M and Y. Form the response index and draw the response pattern. M and Y are observed for all response patterns.
+- **Draw order and scenarios.** Draw baseline and treatment, then M and Y. Form the response index and draw the response pattern. M and Y are observed for all response patterns. The single `dgp2_internal_shadow` scenario uses a response index that depends on the baseline and treatment, with M and Y as internal shadows. Both evaluation sample sizes use this same law.
 
 ### Structural equations
 
@@ -73,7 +73,7 @@ X_{j,\mathrm{obs0}}&=R_jX_j,\quad j=1,2.
 | $`X_1,X_2,X_3`$ | Baseline coordinates | The first two are continuous. X3 is binary and independent of the other baseline draws. |
 | $`\epsilon_M,\epsilon_Y`$ | Independent structural disturbances | Their distributions appear in the equations. Draw independently of the baseline and assignment draw. |
 | $`\Phi`$ | Standard normal CDF | Transforms independent standard normals to the two uniform baselines. |
-| $`X_{\mathrm{shadow},j}`$ | Latent baseline driver | For each j=1,2 draw one independent standard normal. It contributes to the external shadow variable only in the residual-dependent scenario. |
+| $`X_{\mathrm{shadow},j}`$ | Latent baseline driver | For each j=1,2 draw one independent standard normal and transform it to the corresponding baseline coordinate. The observed mediator and outcome are the internal shadows. |
 | $`V,R,r`$ | Response index, joint indicator and its realization | Draw a single four-category response pattern per individual. Each incomplete pattern has the same probability and three is fixed by the number of those patterns. |
 | $`R_j,X_{j,\mathrm{obs0}}`$ | Mask and transported covariate | A zero response flag selects a zero transport fill. |
 

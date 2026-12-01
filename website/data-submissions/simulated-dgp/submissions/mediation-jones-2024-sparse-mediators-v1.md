@@ -35,7 +35,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** One individual per row with X1, X2, X3, binary treatment D, ten continuous M columns and continuous Y. The equations write D as A. The complete-data package exports treatment as A.
-- **Draw order and scenarios.** Draw X, A, all mediator coordinates and Y. All three scenarios share the grouped graph. Only M1–M3 have nonzero A-to-M and M-to-Y coefficients. All ten mediators depend on X.
+- **Draw order and scenarios.** Draw X, A, all mediator coordinates and Y. The scenario changes the treatment logit and the baseline term in the outcome equation. All three scenarios use the same mediator equations, path coefficients and noise distributions. Only M1–M3 have nonzero A-to-M and M-to-Y coefficients. All ten mediators depend on X.
 
 ### Structural equations
 
@@ -46,10 +46,7 @@ flowchart LR
 X&\sim\mathcal N_3(0,0.25I_3),\qquad A\mid X\sim\mathrm{Bern}\{\sigma(h_s(X))\},\\
 g(X)&=X_1^2+X_2-X_3,\\
 M_j&=\alpha_j A+g(X)+\epsilon_j,\quad j=1,\ldots,10,\\
-Y&=2A+\sum_{j=1}^{10}\beta_jM_j+f_s(X)+\epsilon_Y,\\
-h_L(X)&=0.8(X_1+X_2),\qquad h_N(X)=0.8(X_1 X_2+X_2),\\
-f_L(X)&=2(X_1-0.5)+X_2+2X_3,\qquad
-f_N(X)=2(X_1-0.5)^2+X_2+2X_3.
+Y&=2A+\sum_{j=1}^{10}\beta_jM_j+f_s(X)+\epsilon_Y.
 \end{aligned}
 ```
 
@@ -64,13 +61,15 @@ f_N(X)=2(X_1-0.5)^2+X_2+2X_3.
 | $`j,I_3`$ | Mediator index and identity matrix | Indices 1 through 10; three independent baseline coordinates. |
 | $`\alpha,\beta`$ | Mediator path coefficients | The first three entries are $`(1,2,2)`$ and $`(0.8,0.4,0.4)`$, respectively. All later entries are zero. |
 | $`\epsilon_j,\epsilon_Y`$ | Structural disturbances | Independent standard normals, independent of X and the assignment noise. |
-| $`g,h_s,f_s`$ | Baseline predictor functions | The equation block gives their formulas. The scenario fixes the subscript on the assignment and outcome predictors. |
+| $`g,h_s,f_s`$ | Baseline predictor functions | The shared term $`g(X)`$ enters every mediator equation. The scenario table gives $`h_s(X)`$ and $`f_s(X)`$. |
 
-| Scenario | Assignment predictor | Mediator confounding | Outcome predictor |
-| --- | --- | --- | --- |
-| LNL | Linear | Quadratic in X1 | Linear |
-| LNN | Linear | Quadratic in X1 | Quadratic in X1 |
-| NNN | Bilinear in X1 and X2 | Quadratic in X1 | Quadratic in X1 |
+The three letters in the scenario name give the form of the baseline covariate terms in the treatment, mediator and outcome equations, in that order. L denotes linear and N denotes nonlinear. In every scenario, the mediator term is $`g(X)=X_1^2+X_2-X_3`$.
+
+| Scenario | Treatment logit $`h_s(X)`$ | Baseline term in the outcome $`f_s(X)`$ |
+| --- | --- | --- |
+| LNL | $`0.8(X_1+X_2)`$ | $`2(X_1-0.5)+X_2+2X_3`$ |
+| LNN | $`0.8(X_1+X_2)`$ | $`2(X_1-0.5)^2+X_2+2X_3`$ |
+| NNN | $`0.8(X_1X_2+X_2)`$ | $`2(X_1-0.5)^2+X_2+2X_3`$ |
 
 ## Data-generating process and estimand
 

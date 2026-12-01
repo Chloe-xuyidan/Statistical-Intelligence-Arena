@@ -31,7 +31,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Each row contains A, M001 through M100, and Y. The complete-data package labels the same ordered mediator coordinates M1 through M100.
-- **Draw order and scenarios.** Draw random assignment, then the joint mediator error and the outcome error. The diagram groups all mediator coordinates in one node. Only the coordinate paths shown by the indicator sets in the equations carry nonzero coefficients.
+- **Draw order and scenarios.** Draw random assignment, then the joint mediator error and the outcome error. The diagram groups all mediator coordinates in one node. Only the coordinate paths shown by the indicator sets in the equations carry nonzero coefficients. The single `simulation_b_n200_p100_rho05` scenario uses 200 individuals, 100 mediator coordinates and the within-block and cross-block error correlations specified below.
 
 ### Structural equations
 

@@ -51,7 +51,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** One row per individual. The columns are R1, R2, X1_obs0, X2_obs0, X3, T, M and Y, plus Z1 and Z2. T is A in the equations. The mask preserves whether a filled value was observed.
-- **Draw order and scenarios.** Draw baseline and treatment, then M and Y. Form the response index and draw the response pattern. Generate external shadows from the baseline normals and their independent errors.
+- **Draw order and scenarios.** Draw baseline and treatment, then M and Y. Form the response index and draw the response pattern. Generate external shadows from the baseline normals and their independent errors. The single `dgp1_auxiliary_shadow` scenario uses a response index that includes the mediator and outcome disturbances, with two observed external shadows. Both evaluation sample sizes use this same law.
 
 ### Structural equations
 
@@ -85,7 +85,7 @@ Z_j&=\Phi(0.6X_{\mathrm{shadow},j}+0.8\epsilon_{Z,j}),\quad
 | $`X_1,X_2,X_3`$ | Baseline coordinates | The first two are continuous. X3 is binary and independent of the other baseline draws. |
 | $`\epsilon_M,\epsilon_Y`$ | Shared structural disturbances | Independent standard normal draws. DAG nodes X_M and X_Y map to these two terms, which also enter the response index. |
 | $`\Phi`$ | Standard normal CDF | Transforms independent standard normals to the two uniform baselines. |
-| $`X_{\mathrm{shadow},j}`$ | Latent baseline driver | For each j=1,2 draw one independent standard normal. It contributes to the external shadow variable only in the residual-dependent scenario. |
+| $`X_{\mathrm{shadow},j}`$ | Latent baseline driver | For each j=1,2 draw one independent standard normal. The draw enters both the corresponding baseline coordinate and the external shadow variable. |
 | $`V,R,r`$ | Response index, joint indicator and its realization | Draw a single four-category response pattern per individual. Each incomplete pattern has the same probability and three is fixed by the number of those patterns. |
 | $`R_j,X_{j,\mathrm{obs0}}`$ | Mask and transported covariate | A zero response flag selects a zero transport fill. |
 | $`Z_j,\epsilon_{Z,j}`$ | External shadow and its disturbance | Independent residual normal added on the probit scale. The correlation of the two Gaussian arguments is 0.6 for each j. The two shadow draws use separate errors. |
