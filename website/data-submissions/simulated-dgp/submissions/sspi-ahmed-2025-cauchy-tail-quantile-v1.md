@@ -66,7 +66,7 @@ R_i&=\mathbf 1\{i\le n_{\mathrm L}\},\qquad Y_{\mathrm{obs},i}=R_iY_i.
 ## Data-generating process and estimand
 
 - **Estimand.** Marginal population quantile. $`Q_Y(0.998)=\inf\{y:\Pr(Y\le y)\ge0.998\}`$ in the common population, on the response scale.
-- **Truth check.** The half-Cauchy CDF is continuous, so $`F_0(V)`$ is uniform on (0,1) and $`Y\sim\mathrm{Exponential}(1)`$. Inverting the survival function gives $`Q_Y(0.998)=-\log(0.002)\approx6.2146080984`$. For stable generation compute the survival of V as $`2\arctan(X_{\mathrm{latent}}/\lvert\epsilon_1\rvert)/\pi`$.
+- **Truth check.** The half-Cauchy CDF is continuous, so $`F_0(V)`$ is uniform on $`(0,1)`$ and $`Y\sim\mathrm{Exponential}(1)`$. Inverting the survival function gives $`Q_Y(0.998)=-\log(0.002)\approx6.2146080984`$. For stable generation compute the survival of V as $`2\arctan(X_{\mathrm{latent}}/\lvert\epsilon_1\rvert)/\pi`$.
 
 ## Benchmark comparison
 
