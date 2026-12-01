@@ -2,12 +2,14 @@
 
 ## Research question
 
+- **Primary domain.** `missing_data`
+- **Keywords.** Missing at random; Distribution function; Exponential covariate; Logistic observation
 - **Question and intended use.** Estimate the full-data marginal distribution functional $`\eta_2 = \Pr(Y < 0.15) \approx 0.528267`$ and construct a nominal 95% confidence interval when continuous outcomes are missing at random with steeply declining response propensity in the right tail of an exponential predictor. This case is proposed as an evaluation benchmark candidate for missing-data inference beyond mean functionals.
 - **Behavior under test.** Because response probability $\pi(x) = \mathrm{expit}(3 - 3x)$ drops sharply as $X$ increases (yielding $42.04\%$ expected missingness), the complete-case empirical CDF converges to $0.557693$ (an upward bias of $`+0.029426`$), while inverse probability weighting suffers from severe weak-overlap tail instability ($`\mathbb{E}[1/\pi(X)] = \infty`$). Moreover, indicator-based method-of-moments targets expose standard Rubin variance bias under uncongenial or parametric multiple imputation.
 
 ## Study design and data source
 
-- **Motivation and references.** Yang and Kim (2016), *A note on multiple imputation for method of moments estimation*, *Biometrika* 103(1), 244–251, [DOI](https://doi.org/10.1093/biomet/asv073), verified from the [author-hosted version of record](https://shuyang.wordpress.ncsu.edu/files/2022/11/Yang-Kim-2016-Biometrika-A-note-on-multiple-imputation-for-method-of-moments-estimation.pdf), Section 5, Setting 1, Scenario (ii) and Table 1. The unit-rate exponential covariate, linear Gaussian response with error variance $0.5$, logistic response probability $\Pr(R = 1 \mid X = x) = \mathrm{expit}(3 - 3x)$ (equivalently missingness probability $`\Pr(R = 0 \mid X = x) = \mathrm{expit}(3x - 3)`$), sample size $n = 2000$, and second estimand $`\eta_2 = \Pr(Y < 0.15)`$ are taken verbatim from the source. Adaptations select the paper's second estimand and 1,000 benchmark replicates (versus 5,000 replicates with 500 imputations in source Table 1) and represent unavailable responses via finite placeholder `0` (serialized as float `0.0`) in `Y_obs` paired with `R`.
+- **Motivation and references.** Yang and Kim (2016), [A note on multiple imputation for method of moments estimation](https://doi.org/10.1093/biomet/asv073), *Biometrika* 103(1), 244–251, verified from the [author-hosted version of record](https://shuyang.wordpress.ncsu.edu/files/2022/11/Yang-Kim-2016-Biometrika-A-note-on-multiple-imputation-for-method-of-moments-estimation.pdf), Section 5, Setting 1, Scenario (ii) and Table 1. The unit-rate exponential covariate, linear Gaussian response with error variance $0.5$, logistic response probability $\Pr(R = 1 \mid X = x) = \mathrm{expit}(3 - 3x)$ (equivalently missingness probability $`\Pr(R = 0 \mid X = x) = \mathrm{expit}(3x - 3)`$), sample size $n = 2000$, and second estimand $`\eta_2 = \Pr(Y < 0.15)`$ are taken verbatim from the source. Adaptations select the paper's second estimand and 1,000 benchmark replicates (versus 5,000 replicates with 500 imputations in source Table 1) and represent unavailable responses via finite placeholder `0` (serialized as float `0.0`) in `Y_obs` paired with `R`.
 - **Population and sampling.** Units are $n = 2000$ independent and identically distributed draws from the continuous superpopulation $(X, Y, R)$. The observed respondent count is random with theoretical response probability $57.9573\%$ (missingness $`42.0427\%`$).
 
 ## DAG and identification
@@ -58,7 +60,7 @@ All rows are drawn independently across units and replicate tables; $\mathrm{exp
 
 ## Data-generating process and estimand
 
-- **Estimand.** The scalar target is the full-data marginal distribution probability $`\eta_2 = \Pr(Y < 0.15) \approx 0.5282671016 \in [0, 1]`$.
+- **Estimand.** Marginal population cumulative distribution function (CDF). Full-data distribution probability $`\eta_2 = \Pr(Y < 0.15) \approx 0.5282671016 \in [0, 1]`$.
 - **Truth check.** Since $Y = 0.1 X + \epsilon$ is the continuous exponentially modified Gaussian convolution of $\mathrm{Exp}(\text{rate}=10)$ and $\mathcal{N}(0, 0.5)$, its exact CDF admits the closed form $`\eta_2 = \Phi(y_0/\sigma) - \exp(-\lambda y_0 + \tfrac{1}{2}\lambda^2\sigma^2)\,\Phi(y_0/\sigma - \lambda\sigma)`$ with $`y_0 = 0.15`$, $\lambda = 10$, and $\sigma = \sqrt{0.5}$, yielding $`\eta_2 = 0.5282671015927344`$. Independent adaptive quadrature of $`\int_0^\infty \Phi((0.15 - 0.1x)/\sqrt{0.5}) e^{-x}\,dx`$ in `verify.py` matches to within $10^{-12}$, alongside adaptive-quadrature checks of the exact nonresponse probability ($`0.42042699`$) and complete-case CDF limit ($`0.55769275`$) and generated respondent conditional-outcome and strict-threshold indicator moment checks.
 
 ## Benchmark comparison
