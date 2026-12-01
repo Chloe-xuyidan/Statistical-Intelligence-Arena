@@ -1,4 +1,4 @@
-# 相关高维正态特征与稀疏线性结果
+# ATE with correlated high-dimensional Gaussian covariates and linear arm means
 
 ## Research question
 
@@ -8,6 +8,8 @@
 - **Behavior under test.** Recover the population intervention contrast under the covariate, assignment and outcome structure below. Source versions with distinct mechanisms are retained separately.
 
 ## Study design and data source
+
+Additional accessible source: [author-hosted published paper](https://imai.fas.harvard.edu/research/files/hdCBPS.pdf).
 
 - **Motivation and references.** [Yang Ning, Sida Peng and Kosuke Imai (2020). Robust estimation of causal effects via a high-dimensional covariate balancing propensity score. Biometrika, 107(3):533–554. DOI 10.1093/biomet/asaa020](https://doi.org/10.1093/biomet/asaa020). Inherited locator: Section 5, PDF pp.17–18; journal pp.549–550; unnumbered covariate, propensity and two linear potential-outcome equations; scenario (A), Table 1. These are legacy source claims, not new verification of the original paper.
 - **Population and sampling.** independent individual; d=1000 or 2000 against source n=500 is high-dimensional. The conditional laws directly use X1–X10 only; other coordinates are correlated, not independent noise padding. AR(1) dependence is within each person; people are independent. Logistic assignment is nonlinear; combining arm-specific means gives A*X5–X10 interactions. Independent treatment/noise random draws conditional on covariates; no clusters or panel structure.. Scenario settings are preserved below. A proposed n=128 smoke check is distinct from the cited paper sample sizes and estimator experiments.
@@ -113,10 +115,12 @@ Scenario dictionaries (inherited public settings, not newly chosen parameters):
 
 ## Benchmark comparison
 
+A concrete regularized standardization comparator fits a separate ridge regression of Y on all observed X coordinates in each arm: minimize mean squared error plus the sum of squared slope coefficients (penalty coefficient 1, unpenalized intercept). Standardize each coordinate using the training-arm mean and population-standard-deviation formula; replace a zero standard deviation by 1. Predict both arms for every row and average their difference. This intentionally simple linear model can be misspecified; it is a reproducible comparator, not an oracle. The baseline definitions and penalty are editorial proposals, not methods reported in the source.
+
 - **Output and comparator.** Proposed scalar ATE with optional 95% interval. Compare outcome-regression standardization, IPW and cross-fitted AIPW using identical observed inputs; freeze nuisance learners before evaluation. For missing covariates use a method justified by the documented missingness model and label complete-case estimates as diagnostics. Randomized designs may use difference in means. No performance is asserted.
 - **Scoring and replication.** Unexecuted editorial proposal: 1000 independent tables per inherited scenario at its source reference n when supplied, otherwise n=500. Report bias, RMSE, valid-interval coverage and length with Monte Carlo uncertainty separately by scenario. Count all missing, nonfinite and errored estimates as failures out of all attempts; give valid-result denominators.  Do not pool scenarios or equate a generator smoke check with a method benchmark.
 
 ## Materials and access
 
 - **Public materials.** [record](../../../../dgp-submissions/registry/drafts/ate-ning-peng-imai-2020-06-03-ar1-linear-v1.json); [draft](../../../../dgp-submissions/registry/drafts/ate-ning-peng-imai-2020-06-03-ar1-linear-v1.md); [generator](../../../../dgp-submissions/registry/generators/ate-ning-peng-imai-2020-06-03-ar1-linear-v1.py); [archive](../../../../dgp-submissions/incoming/ate-ning-peng-imai-2020-06-03-ar1-linear-v1.zip). Preserve existing attribution and sharing terms; no new license is asserted.
-- **Reproduction and protected materials.** In an isolated Python/NumPy environment without credentials, select each named parameter dictionary from archive config.json, call `generator.generate(config,n=128,seed=1729)` and the archive truth function, and verify observed schema, binary assignment, missingness mask where applicable, finite nonmissing values and the reference derivation. Record software versions. Keep shared-centre draw levels and n-dependent shift scaling intact. This is a proposed check recipe, not a claim that it was executed in this migration. Future held-out seeds, evaluation tables and truths require separate private review.
+- **Reproduction and protected materials.** In an isolated Python/NumPy environment without credentials, select each named parameter dictionary from archive config.json, call `generator.generate(config,n=128,seed=1729)` and the archive truth function, and verify observed schema, binary assignment, missingness mask where applicable, finite nonmissing values and the reference derivation. Record software versions. Keep shared-centre draw levels and n-dependent shift scaling intact. The archived generator and truth function were checked at n=128 and seed=1729 during migration; this is a generator/truth check, not an estimator benchmark. Future held-out seeds, evaluation tables and truths require separate private review.

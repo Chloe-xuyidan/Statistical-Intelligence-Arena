@@ -1,4 +1,4 @@
-# 随机处理与稀有个体响应
+# ATE with randomized treatment and rare individual responses
 
 ## Research question
 
@@ -8,6 +8,8 @@
 - **Behavior under test.** Recover the population intervention contrast under the covariate, assignment and outcome structure below. Source versions with distinct mechanisms are retained separately.
 
 ## Study design and data source
+
+Additional accessible source: [source full text](https://arxiv.org/html/1510.04342v4).
 
 - **Motivation and references.** [Stefan Wager and Susan Athey (2018). Estimation and Inference of Heterogeneous Treatment Effects using Random Forests. Journal of the American Statistical Association, 113(523):1228–1242. DOI 10.1080/01621459.2017.1319839](https://doi.org/10.1080/01621459.2017.1319839). Inherited locator: arXiv:1510.04342v4 Appendix B, PDF p.31, unnumbered paragraph beginning “We are in a randomized controlled trial”, equation Yi=2WiAi+epsilon_i and noise/Bernoulli definitions. These are legacy source claims, not new verification of the original paper.
 - **Population and sampling.** independent individual; All ten observed covariates are irrelevant; effective_dimension=0 and high_dimensional=false. Latent B is never returned. No observed covariate interaction/nonlinear mean is claimed; mixture non-Gaussianity is described separately. Independent treatment/noise random draws conditional on covariates; no clusters or panel structure.. Scenario settings are preserved below. A proposed n=128 smoke check is distinct from the cited paper sample sizes and estimator experiments.
@@ -100,10 +102,12 @@ Scenario dictionaries (inherited public settings, not newly chosen parameters):
 
 ## Benchmark comparison
 
+Use the difference of arm means as the primary baseline; assignment probability 0.5 is known by design, and empty arms count as failures. A concrete regularized standardization comparator fits a separate ridge regression of Y on all observed X coordinates in each arm: minimize mean squared error plus the sum of squared slope coefficients (penalty coefficient 1, unpenalized intercept). Standardize each coordinate using the training-arm mean and population-standard-deviation formula; replace a zero standard deviation by 1. Predict both arms for every row and average their difference. This intentionally simple linear model can be misspecified; it is a reproducible comparator, not an oracle. The baseline definitions and penalty are editorial proposals, not methods reported in the source.
+
 - **Output and comparator.** Proposed scalar ATE with optional 95% interval. Compare outcome-regression standardization, IPW and cross-fitted AIPW using identical observed inputs; freeze nuisance learners before evaluation. For missing covariates use a method justified by the documented missingness model and label complete-case estimates as diagnostics. Randomized designs may use difference in means. No performance is asserted.
 - **Scoring and replication.** Unexecuted editorial proposal: 1000 independent tables per inherited scenario at its source reference n when supplied, otherwise n=500. Report bias, RMSE, valid-interval coverage and length with Monte Carlo uncertainty separately by scenario. Count all missing, nonfinite and errored estimates as failures out of all attempts; give valid-result denominators.  Do not pool scenarios or equate a generator smoke check with a method benchmark.
 
 ## Materials and access
 
 - **Public materials.** [record](../../../../dgp-submissions/registry/drafts/ate-wager-athey-2018-06-06-rare-response-v1.json); [draft](../../../../dgp-submissions/registry/drafts/ate-wager-athey-2018-06-06-rare-response-v1.md); [generator](../../../../dgp-submissions/registry/generators/ate-wager-athey-2018-06-06-rare-response-v1.py); [archive](../../../../dgp-submissions/incoming/ate-wager-athey-2018-06-06-rare-response-v1.zip). Preserve existing attribution and sharing terms; no new license is asserted.
-- **Reproduction and protected materials.** In an isolated Python/NumPy environment without credentials, select each named parameter dictionary from archive config.json, call `generator.generate(config,n=128,seed=1729)` and the archive truth function, and verify observed schema, binary assignment, missingness mask where applicable, finite nonmissing values and the reference derivation. Record software versions. Keep shared-centre draw levels and n-dependent shift scaling intact. This is a proposed check recipe, not a claim that it was executed in this migration. Future held-out seeds, evaluation tables and truths require separate private review.
+- **Reproduction and protected materials.** In an isolated Python/NumPy environment without credentials, select each named parameter dictionary from archive config.json, call `generator.generate(config,n=128,seed=1729)` and the archive truth function, and verify observed schema, binary assignment, missingness mask where applicable, finite nonmissing values and the reference derivation. Record software versions. Keep shared-centre draw levels and n-dependent shift scaling intact. The archived generator and truth function were checked at n=128 and seed=1729 during migration; this is a generator/truth check, not an estimator benchmark. Future held-out seeds, evaluation tables and truths require separate private review.

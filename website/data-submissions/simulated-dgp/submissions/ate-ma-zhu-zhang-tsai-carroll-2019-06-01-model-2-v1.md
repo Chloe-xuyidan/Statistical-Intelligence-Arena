@@ -1,4 +1,4 @@
-# 线性处理评分与交叉乘积结果
+# ATE with a Linear Propensity Index and Product Outcome Regression
 
 ## Research question
 
@@ -9,8 +9,8 @@
 
 ## Study design and data source
 
-- **Motivation and references.** [Shujie Ma, Liping Zhu, Zhiwei Zhang, Chih-Ling Tsai and Raymond J. Carroll (2019). A robust and efficient approach to causal inference based on sparse sufficient dimension reduction. The Annals of Statistics 47(3):1505–1535. DOI 10.1214/18-AOS1722](https://doi.org/10.1214/18-AOS1722). Inherited locator: Section 7.2, PDF p.14 / journal p.1518, unnumbered Models 1 and 2 and shared X/noise paragraph; Section 7.3 PDF p.17 / journal p.1521 confirms ATE=1; collected Model 2. These are legacy source claims, not new verification of the original paper.
-- **Population and sampling.** independent individual; Independent individuals; AR(1) Gaussian covariance within each individual. Outcome errors and treatment randomization use independent local draws.. Scenario settings are preserved below. A proposed n=128 smoke check is distinct from the cited paper sample sizes and estimator experiments.
+- **Motivation and references.** [Shujie Ma, Liping Zhu, Zhiwei Zhang, Chih-Ling Tsai and Raymond J. Carroll (2019). A robust and efficient approach to causal inference based on sparse sufficient dimension reduction. The Annals of Statistics 47(3):1505–1535. DOI 10.1214/18-AOS1722](https://doi.org/10.1214/18-AOS1722). Inherited locator: Section 7.2, PDF p.14 / journal p.1518, unnumbered Models 1 and 2 and shared X/noise paragraph; Section 7.3 PDF p.17 / journal p.1521 confirms ATE=1; collected Model 2. The selected configuration is retained from the archived implementation; deviations are described below.
+- **Population and sampling.** independent individual; Independent individuals; AR(1) Gaussian covariance within each individual. Outcome errors and treatment randomization use independent local draws. Scenario settings are preserved below. A proposed n=128 smoke check is distinct from the cited paper sample sizes and estimator experiments.
 - **Source adaptations.** Rename source treatment D or W to A; observed conditional law unchanged. Independent Python/NumPy implementation; no source estimator fitting or reported performance tables are reproduced.
 
 ## DAG and identification
@@ -72,28 +72,6 @@ The following inherited equations and conditions are retained explicitly, includ
 | X_j,j,Sigma | Observed Gaussian coordinates and covariance | j=1,...,20; X~N_20(0,Sigma); Sigma_jk=0.5^\|j-k\|. |
 | p(X),mu_a(X) | Propensity and arm mean | p=expit((X1+X2+X3)/2); mu_a=a+(X1+2)(X2+X3+2). |
 | epsilon | Outcome noise | Independent N(0,1); Y=mu_A(X)+epsilon. |
-| `X1` | covariate | {'dtype': 'float', 'min': '', 'max': '', 'observed': 'true'}; law below. |
-| `X2` | covariate | {'dtype': 'float', 'min': '', 'max': '', 'observed': 'true'}; law below. |
-| `X3` | covariate | {'dtype': 'float', 'min': '', 'max': '', 'observed': 'true'}; law below. |
-| `X4` | covariate | {'dtype': 'float', 'min': '', 'max': '', 'observed': 'true'}; law below. |
-| `X5` | covariate | {'dtype': 'float', 'min': '', 'max': '', 'observed': 'true'}; law below. |
-| `X6` | covariate | {'dtype': 'float', 'min': '', 'max': '', 'observed': 'true'}; law below. |
-| `X7` | covariate | {'dtype': 'float', 'min': '', 'max': '', 'observed': 'true'}; law below. |
-| `X8` | covariate | {'dtype': 'float', 'min': '', 'max': '', 'observed': 'true'}; law below. |
-| `X9` | covariate | {'dtype': 'float', 'min': '', 'max': '', 'observed': 'true'}; law below. |
-| `X10` | covariate | {'dtype': 'float', 'min': '', 'max': '', 'observed': 'true'}; law below. |
-| `X11` | covariate | {'dtype': 'float', 'min': '', 'max': '', 'observed': 'true'}; law below. |
-| `X12` | covariate | {'dtype': 'float', 'min': '', 'max': '', 'observed': 'true'}; law below. |
-| `X13` | covariate | {'dtype': 'float', 'min': '', 'max': '', 'observed': 'true'}; law below. |
-| `X14` | covariate | {'dtype': 'float', 'min': '', 'max': '', 'observed': 'true'}; law below. |
-| `X15` | covariate | {'dtype': 'float', 'min': '', 'max': '', 'observed': 'true'}; law below. |
-| `X16` | covariate | {'dtype': 'float', 'min': '', 'max': '', 'observed': 'true'}; law below. |
-| `X17` | covariate | {'dtype': 'float', 'min': '', 'max': '', 'observed': 'true'}; law below. |
-| `X18` | covariate | {'dtype': 'float', 'min': '', 'max': '', 'observed': 'true'}; law below. |
-| `X19` | covariate | {'dtype': 'float', 'min': '', 'max': '', 'observed': 'true'}; law below. |
-| `X20` | covariate | {'dtype': 'float', 'min': '', 'max': '', 'observed': 'true'}; law below. |
-| `A` | treatment | {'dtype': 'binary', 'min': '0', 'max': '1', 'observed': 'true'}; law below. |
-| `Y` | outcome | {'dtype': 'float', 'min': '', 'max': '', 'observed': 'true'}; law below. |
 | `dimension` | Fixed scenario parameter | 20 |
 | `rho` | Fixed scenario parameter | 0.5 |
 | `noise_sd` | Fixed scenario parameter | 1.0 |
@@ -112,10 +90,10 @@ Scenario dictionaries (inherited public settings, not newly chosen parameters):
 
 ## Benchmark comparison
 
-- **Output and comparator.** Proposed scalar ATE with optional 95% interval. Compare outcome-regression standardization, IPW and cross-fitted AIPW using identical observed inputs; freeze nuisance learners before evaluation. For missing covariates use a method justified by the documented missingness model and label complete-case estimates as diagnostics. Randomized designs may use difference in means. No performance is asserted.
-- **Scoring and replication.** Unexecuted editorial proposal: 1000 independent tables per inherited scenario at its source reference n when supplied, otherwise n=500. Report bias, RMSE, valid-interval coverage and length with Monte Carlo uncertainty separately by scenario. Count all missing, nonfinite and errored estimates as failures out of all attempts; give valid-result denominators.  Do not pool scenarios or equate a generator smoke check with a method benchmark.
+- **Output and comparator.** Return a scalar population ATE. Use the same observed table for all methods. Assign row i (starting at zero) to fold i modulo 5; fit nuisances on the other four folds and predict only held-out rows. Standardize covariates using training-fold means and standard deviations; leave zero-variance columns at zero. Fit ridge logistic propensity regression (unpenalized intercept, penalty (1/2) times the squared coefficient norm added to the mean negative log likelihood) and clip fitted probabilities to [0.01,0.99]. Fit separate ridge least-squares outcome regressions by treatment arm (unpenalized intercept; mean squared loss divided by 2 plus squared coefficient norm divided by 2). Compute standardization as the mean predicted arm difference, IPW as the mean of A*Y/e-(1-A)*Y/(1-e), and AIPW as the mean of the predicted arm difference plus A*(Y-mu1)/e-(1-A)*(Y-mu0)/(1-e). The penalty, folds and clipping are explicit editorial comparator choices, not oracle inputs or claims of correctly specified nuisances. In particular, linear nuisance regressions may be misspecified here. Fail a method if a training fold lacks either arm, optimization does not converge, or predictions are nonfinite; do not silently retry. Optional AIPW intervals use the held-out score standard deviation divided by sqrt(n), with normal critical value 1.96; their coverage is an empirical question. No estimator experiment has been executed.
+- **Scoring and replication.** Unexecuted editorial proposal: 1000 independent tables per inherited scenario at its source reference n when supplied, otherwise n=500. Report bias, RMSE, valid-interval coverage and length with Monte Carlo uncertainty separately by scenario. Report point metrics over finite estimates with their denominator. Count missing, nonfinite or errored estimates out of all 1000 attempts as failures. Report interval coverage and mean length over valid intervals with their denominator, and separately report all-attempt coverage counting invalid or missing intervals as noncoverage. Do not count invalid intervals as successful outputs.  Do not pool scenarios or equate a generator smoke check with a method benchmark.
 
 ## Materials and access
 
 - **Public materials.** [record](../../../../dgp-submissions/registry/drafts/ate-ma-zhu-zhang-tsai-carroll-2019-06-01-model-2-v1.json); [draft](../../../../dgp-submissions/registry/drafts/ate-ma-zhu-zhang-tsai-carroll-2019-06-01-model-2-v1.md); [generator](../../../../dgp-submissions/registry/generators/ate-ma-zhu-zhang-tsai-carroll-2019-06-01-model-2-v1.py); [archive](../../../../dgp-submissions/incoming/ate-ma-zhu-zhang-tsai-carroll-2019-06-01-model-2-v1.zip). Preserve existing attribution and sharing terms; no new license is asserted.
-- **Reproduction and protected materials.** In an isolated Python/NumPy environment without credentials, select each named parameter dictionary from archive config.json, call `generator.generate(config,n=128,seed=1729)` and the archive truth function, and verify observed schema, binary assignment, missingness mask where applicable, finite nonmissing values and the reference derivation. Record software versions. Keep shared-centre draw levels and n-dependent shift scaling intact. This is a proposed check recipe, not a claim that it was executed in this migration. Future held-out seeds, evaluation tables and truths require separate private review.
+- **Reproduction and protected materials.** In an isolated Python/NumPy environment without credentials, select each named parameter dictionary from archive config.json, call `generator.generate(config,n=128,seed=1729)` and the archive truth function, and verify observed schema, binary assignment, missingness mask where applicable, finite nonmissing values and the reference derivation. Record software versions. Preserve all declared draw levels and sample-size-dependent parameters. This is a proposed check recipe, not a claim that it was executed in this migration. Future held-out seeds, evaluation tables and truths require separate private review.

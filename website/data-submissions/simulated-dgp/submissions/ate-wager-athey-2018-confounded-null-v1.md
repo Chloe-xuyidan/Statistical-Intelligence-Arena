@@ -1,4 +1,4 @@
-# ATE：非线性倾向分数下的零因果效应与观测混杂
+# ATE under nonlinear assignment and a zero treatment effect
 
 ## Research question
 
@@ -8,6 +8,8 @@
 - **Behavior under test.** Recover the population average of the specified effect function despite the nonlinear outcome response and, where applicable, covariate-dependent treatment assignment. Retain the source family rather than treating a changed target as a new mechanism.
 
 ## Study design and data source
+
+Additional accessible source: [source full text](https://arxiv.org/html/1510.04342v4).
 
 - **Motivation and references.** [Wager, S. and Athey, S. (2018). Estimation and Inference of Heterogeneous Treatment Effects using Random Forests. Journal of the American Statistical Association 113(523), 1228-1242. DOI: 10.1080/01621459.2017.1319839.](https://arxiv.org/abs/1510.04342v4). Legacy source locator: arXiv:1510.04342v4 PDF p.20, Section 5.1, common model and equation (27); p.21 Table 1 for d=5.. The citation and locator are inherited provenance, not a claim that this migration independently revalidated the original paper.
 - **Population and sampling.** Independent individuals, with 5 baseline covariates and the distribution below. Parameters are fixed across tables. Proposed public smoke-check size n=128 and benchmark size n=500 are editorial choices, not source experiment reproductions.
@@ -49,13 +51,14 @@ Y(a)=b(X)+(a-1/2)\tau(X)+\epsilon,\quad Y=Y(A).
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
+| $\theta$ | Population ATE | $E[Y(1)-Y(0)]$; numerical value and derivation below. |
 | $X,X_j,j$ | Baseline vector, coordinate and index | Distribution above; j=1,...,5; exported as X1,...,X5. |
 | $I_d,d$ | Identity covariance and dimension | d=5; Gaussian coordinates, where used, have unit variance and zero covariance. |
 | $A,a,Y,Y(a)$ | Assignment, intervention value, observed and potential outcome | a in {0,1}; Y=Y(A); only A,Y observed. |
 | $e(X)$ | Assignment probability | $[1+20X_1(1-X_1)^3]/4$. |
 | $b(X)$ | Centered baseline | $2X_1-1$. |
 | $\tau(X)$ | Conditional treatment contrast | $0$. |
-| $\mu_0,\mu_1$ | Conditional arm means | Respectively b(X)-tau(X)/2 and b(X)+tau(X)/2, with all component formulas given above. |
+| $\mu_0,\mu_1$ | Conditional arm means | $\mu_a(X)=2X_1-1+(a-1/2)(0)$, for a=0,1. |
 | $\epsilon$ | Outcome disturbance | Independent standard normal per row and independent of covariates and assignment randomness. |
 | $n,i$ | Table size and row index | i=1,...,n; public check n=128; proposed benchmark n=500. |
 | $\exp,\log,\max,\min,\sin,\pi,\mathbf1$ | Mathematical functions and constants | Natural exponential/logarithm, maximum/minimum, sine in radians, circle constant, and indicator; only functions appearing above are used. |
@@ -69,6 +72,8 @@ Y(a)=b(X)+(a-1/2)\tau(X)+\epsilon,\quad Y=Y(A).
 - **Truth check.** Analytic ATE: tau(x)=0 everywhere. Independent verification integrates observed-arm IPW moments with Gauss-Legendre and normal Gauss-Hermite; naive population group difference is -1/3. Legacy reference: 0.0. This records a derivation/reference, not a new estimator benchmark result.
 
 ## Benchmark comparison
+
+A concrete regularized standardization comparator fits a separate ridge regression of Y on all observed X coordinates in each arm: minimize mean squared error plus the sum of squared slope coefficients (penalty coefficient 1, unpenalized intercept). Standardize each coordinate using the training-arm mean and population-standard-deviation formula; replace a zero standard deviation by 1. Predict both arms for every row and average their difference. This intentionally simple linear model can be misspecified; it is a reproducible comparator, not an oracle. The baseline definitions and penalty are editorial proposals, not methods reported in the source.
 
 - **Output and comparator.** Proposed comparison: scalar ATE and optional 95% interval from outcome-regression standardization, propensity-score IPW and cross-fitted AIPW with identical observed inputs. Include the unadjusted difference of means as a diagnostic; it need not identify the target under confounding. Choose and freeze nuisance learners before running comparisons.
 - **Scoring and replication.** Unexecuted editorial proposal: attempt 1000 independent tables at n=500, using the same tables across methods. Report bias, RMSE, valid-interval coverage and average length, with Monte Carlo uncertainty. Report every missing, invalid or errored estimate as a failure out of all attempts, and give valid-result denominators for each metric. Do not pool distinct mechanisms. No performance or scientific acceptance is asserted.
