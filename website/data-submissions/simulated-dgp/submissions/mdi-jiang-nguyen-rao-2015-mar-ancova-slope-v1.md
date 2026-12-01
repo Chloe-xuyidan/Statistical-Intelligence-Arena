@@ -2,12 +2,14 @@
 
 ## Research question
 
+- **Primary domain.** `missing_data`
+- **Keywords.** Missing at random; Small sample; ANCOVA; Logistic observation
 - **Question and intended use.** Estimate the fixed-model common ANCOVA regression slope $\beta = 1$ and construct a nominal 95% confidence interval in a small balanced two-group study ($`n = 50`$) where $62.13\%$ of outcomes are missing at random as a logistic function of the continuous covariate $X$. This case is proposed as a small-sample stress-test candidate for missing-data regression inference.
 - **Behavior under test.** With an expected $18.93$ observed outcomes per table split across two group intercepts ($`\mu_1 = 1`$, $`\mu_2 = -1`$) and a common slope (the probability that either 25-row group has $\le 1$ respondent is only $`0.0221\%`$), small residual degrees of freedom ($`m - 3`$), variable response counts, and Gaussian-tail inverse-probability weights challenge asymptotic Wald intervals and propensity-weighted estimators relative to exact small-sample conditional $t$-inference.
 
 ## Study design and data source
 
-- **Motivation and references.** Jiang, Nguyen and Rao (2015), *The E-MS Algorithm: Model Selection With Incomplete Data*, *Journal of the American Statistical Association* 110(511), 1136–1147, [DOI](https://doi.org/10.1080/01621459.2014.948545), verified from the [PMC author manuscript (PMC4714800)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4714800/), Section 6.1 (equation (14), Model IV, Mechanism B, Table 3, $`n = 50`$). The balanced two-group layout ($`25 + 25`$), group intercepts $(1, -1)$, unit common slope, standard normal covariate and error, and logistic missingness $\Pr(R = 0 \mid X) = \mathrm{expit}(0.5 + 0.2X)$ (i.e., response $`\mathrm{expit}(-0.5 - 0.2X)`$) follow the source verbatim. Adaptations designate the fixed full-model common ANCOVA slope $\beta = 1$ as the scalar benchmark target (separating fixed-model estimation from the source's post-selection E-MS Table 3 accuracy experiment), represent missing outcomes as finite placeholder `0` (serialized as float `0.0`) in `Y_obs` paired with `R`, and assign $\lceil n/2 \rceil$ rows to group 1 and $\lfloor n/2 \rfloor$ rows to group 2 for off-design CLI sizes (requiring $n \ge 2$ so both groups are present).
+- **Motivation and references.** Jiang, Nguyen and Rao (2015), [The E-MS Algorithm: Model Selection With Incomplete Data](https://doi.org/10.1080/01621459.2014.948545), *Journal of the American Statistical Association* 110(511), 1136–1147, verified from the [PMC author manuscript (PMC4714800)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4714800/), Section 6.1 (equation (14), Model IV, Mechanism B, Table 3, $`n = 50`$). The balanced two-group layout ($`25 + 25`$), group intercepts $(1, -1)$, unit common slope, standard normal covariate and error, and logistic missingness $\Pr(R = 0 \mid X) = \mathrm{expit}(0.5 + 0.2X)$ (i.e., response $`\mathrm{expit}(-0.5 - 0.2X)`$) follow the source verbatim. Adaptations designate the fixed full-model common ANCOVA slope $\beta = 1$ as the scalar benchmark target (separating fixed-model estimation from the source's post-selection E-MS Table 3 accuracy experiment), represent missing outcomes as finite placeholder `0` (serialized as float `0.0`) in `Y_obs` paired with `R`, and assign $\lceil n/2 \rceil$ rows to group 1 and $\lfloor n/2 \rfloor$ rows to group 2 for off-design CLI sizes (requiring $n \ge 2$ so both groups are present).
 - **Population and sampling.** Each table fixes 25 units in group 1 and 25 units in group 2 ($`n = 50`$); rows are mutually independent under the fixed group layout with group-specific outcome distributions. The population response rate is $37.8671\%$ (expected missingness $62.1329\%$, expected observed count $`18.9336`$).
 
 ## DAG and identification
@@ -61,7 +63,7 @@ Under the fixed balanced group layout ($`25`$ rows in each group), rows are inde
 
 ## Data-generating process and estimand
 
-- **Estimand.** The scalar target is the full-data common ANCOVA regression slope $\beta = 1$ (outcome units per covariate unit).
+- **Estimand.** Full-data ANCOVA regression slope. Full-data common ANCOVA slope $\beta = 1$ (outcome units per covariate unit).
 - **Truth check.** The structural conditional mean $`\mathbb{E}[Y \mid G = g, X = x] = \mu_g + x`$ gives $\beta = 1$ analytically. Independent verification in `verify.py` solves the response-weighted complete-case population normal equations separately within groups $g = 1$ and $g = 2$ (recovering $\beta = 1$, $`\mu_1 = 1`$, and $`\mu_2 = -1`$ within $`10^{-12}`$), confirms the expected response rate $0.37867136$ via Gaussian quadrature, verifies group counts ($`\lceil n/2 \rceil`$, $`\lfloor n/2 \rfloor`$), and validates the generated conditional ANCOVA slope on respondents.
 
 ## Benchmark comparison
