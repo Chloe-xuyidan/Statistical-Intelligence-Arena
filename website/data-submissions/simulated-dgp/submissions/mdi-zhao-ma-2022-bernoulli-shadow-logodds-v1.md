@@ -2,12 +2,14 @@
 
 ## Research question
 
+- **Primary domain.** `missing_data`
+- **Keywords.** Missing not at random; Shadow variable; Binary outcome; Logistic regression
 - **Question and intended use.** Estimate the full-data logistic regression log-odds slope $`\beta_Z = -0.3`$ and construct a nominal 95% confidence interval for a binary outcome whose missingness depends jointly on the unobserved binary outcome $Y$ and a correlated covariate $U$, while excluding the partial shadow covariate $Z$ conditional on $(U, Y)$. This case is proposed as an evaluation benchmark candidate for discrete-outcome MNAR inference.
 - **Behavior under test.** Letting $`r_y(u) = \Pr(R = 1 \mid U = u, Y = y)`$, exact conditional exclusion $R \perp Z \mid (U, Y)$ yields the complete-case log-odds $`\mathrm{logit}\Pr(Y = 1 \mid U = u, Z = z, R = 1) = 0.3 u - 0.3 z + \log\{r_1(u)/r_0(u)\}`$, which preserves the fixed-$`U`$ slope $`\beta_Z = -0.3`$ under a flexible partially linear nuisance term $`h(U) + \beta_Z Z`$ (whereas an ordinary complete-case logistic regression linear in $U$ is misspecified because $`\log\{r_1(u)/r_0(u)\}`$ is nonlinear in $`u`$). Meanwhile, MAR estimators have limits depending on their nuisance specifications and ignore the MNAR selection bias, whereas partial-shadow estimators recover the full parameter vector and leverage unlabeled covariates.
 
 ## Study design and data source
 
-- **Motivation and references.** Zhao and Ma (2022), *A Versatile Estimation Procedure Without Estimating the Nonignorable Missingness Mechanism*, *Journal of the American Statistical Association* 117(540), 1916–1930, [DOI](https://doi.org/10.1080/01621459.2021.1893176), verified from the [NSF PAR advance PDF](https://par.nsf.gov/servlets/purl/10282419), Sections 2, 4, and 6.2 (first study under assumption (1), Table 3, pp. 10–12). The bivariate normal covariate correlation $0.5$, logistic outcome parameters $(0.3, -0.3)$, response propensity $\mathrm{expit}(1 + Y + U)$, and sample size $n = 1000$ follow the source verbatim. Adaptations extract the scalar $Z$-slope $`\beta_Z = -0.3`$ from the two-element source coefficient vector, store masked binary outcomes as finite placeholder `0` in `Y_obs` paired with `R`, and permit off-design sizes via the CLI.
+- **Motivation and references.** Zhao and Ma (2022), [A Versatile Estimation Procedure Without Estimating the Nonignorable Missingness Mechanism](https://doi.org/10.1080/01621459.2021.1893176), *Journal of the American Statistical Association* 117(540), 1916–1930, verified from the [NSF PAR advance PDF](https://par.nsf.gov/servlets/purl/10282419), Sections 2, 4, and 6.2 (first study under assumption (1), Table 3, pp. 10–12). The bivariate normal covariate correlation $0.5$, logistic outcome parameters $(0.3, -0.3)$, response propensity $\mathrm{expit}(1 + Y + U)$, and sample size $n = 1000$ follow the source verbatim. Adaptations extract the scalar $Z$-slope $`\beta_Z = -0.3`$ from the two-element source coefficient vector, store masked binary outcomes as finite placeholder `0` in `Y_obs` paired with `R`, and permit off-design sizes via the CLI.
 - **Population and sampling.** Units are $n = 1000$ i.i.d. draws from $(U, Z, Y, R)$. The theoretical response rate is $76.8352\%$ (expected missingness $`23.1648\%`$).
 
 ## DAG and identification
@@ -60,7 +62,7 @@ Rows are i.i.d. across units and tables; equivalently $`U_i \sim \mathcal{N}(0, 
 
 ## Data-generating process and estimand
 
-- **Estimand.** The scalar target is the conditional log-odds slope $`\beta_Z = \frac{\partial}{\partial z}\mathrm{logit}\Pr(Y = 1 \mid U = u, Z = z) = -0.3`$ (log-odds per unit of $`Z`$).
+- **Estimand.** Conditional logistic regression slope. Conditional log-odds slope $`\beta_Z = \frac{\partial}{\partial z}\mathrm{logit}\Pr(Y = 1 \mid U = u, Z = z) = -0.3`$ (log-odds per unit of $`Z`$).
 - **Truth check.** The logistic model directly gives $`\beta_Z = -0.3`$. Independent verification in `verify.py` evaluates the fixed-$`U`$ complete-case log-odds contrast at $`u \in \{-1, 0, 1\}`$ (confirming $-0.3$ within $`10^{-12}`$), verifies rank-2 recovery of $`(r_0(u), r_1(u))`$ from the observable $2 \times 2$ subprobability system, checks the expected response rate $0.76835154$ by adaptive integration, checks binary outcome domain, and verifies generated respondent outcome calibration.
 
 ## Benchmark comparison
