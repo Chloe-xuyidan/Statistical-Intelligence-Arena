@@ -30,7 +30,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Observed columns are `Z1`, `Z2`, `Z3` (vector Z), `X` (binary) and `Y` (continuous). Row parity fixes X. Supply the query coordinates separately to every estimator. Methods receive the observed table and query. Use the generating functions and reference values to score their estimates.
-- **Draw order and scenarios.** Assign odd rows X=0 and even rows X=1 using one-based indexing. Draw three independent unit uniforms and an independent Gaussian innovation for each row.
+- **Draw order and scenarios.** Assign odd rows X=0 and even rows X=1 using one-based indexing. Draw three independent unit uniforms and an independent Gaussian innovation for each row. All four queries use this same law. The first two hold Z fixed and switch the binary predictor at the query.
 
 ### Structural equations
 

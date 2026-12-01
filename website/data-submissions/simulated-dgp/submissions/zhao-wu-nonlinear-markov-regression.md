@@ -30,7 +30,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** The columns `X` and `Y` record consecutive states. Yprev is the previous outcome, X its deterministic copy, and Y the current state. Supply the query coordinates separately to every estimator. Methods receive the observed table and query. Use the generating functions and reference values to score their estimates.
-- **Draw order and scenarios.** Start the chain at zero, discard 1,000 transitions and retain the next n adjacent pairs in order.
+- **Draw order and scenarios.** Start the chain at zero, discard 1,000 transitions and retain the next n adjacent pairs in order. The scenarios differ only in the point where the transition mean is evaluated.
 
 ### Structural equations
 

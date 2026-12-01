@@ -30,7 +30,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** The stream Z supplies the observed lag vector X, stored as `X1` through `X30` from newest to oldest. `Y` is the current response. Supply the query coordinates separately to every estimator. Methods receive the observed table and query. Use the generating functions and reference values to score their estimates.
-- **Draw order and scenarios.** Generate n+29 iid standard normal draws conditioned to lie in [−2.5,2.5] by rejection sampling. Form consecutive windows in lag order and generate independent standard-normal response innovations.
+- **Draw order and scenarios.** Generate n+29 iid standard normal draws conditioned to lie in [−2.5,2.5] by rejection sampling. Form consecutive windows in lag order and generate independent standard-normal response innovations. The zero vector and the first-coordinate query are two evaluations of this same time-series law.
 
 ### Structural equations
 

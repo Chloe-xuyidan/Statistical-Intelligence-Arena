@@ -28,7 +28,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** Z is the observed unit-interval covariate and Y the real outcome. The columns are `Z` and `Y`. Supply the query coordinates separately to every estimator. Methods receive the observed table and query. Use the generating functions and reference values to score their estimates.
-- **Draw order and scenarios.** Draw each predictor and then its response independently across rows. Evaluate at 0.50 and 0.64.
+- **Draw order and scenarios.** Draw each predictor and then its response independently across rows. Both query settings use the same beta-mixture response function and the same noise distribution. Evaluate that function at 0.50 and 0.64.
 
 ### Structural equations
 

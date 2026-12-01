@@ -52,7 +52,12 @@ Y_i\mid X_i=x&\sim\mathrm{Bernoulli}\!\left((1+e^{-\eta(x)})^{-1}\right)
 ## Data-generating process and estimand
 
 - **Estimand.** Pointwise conditional mean. $`E[Y\mid X=(0.5,0.5)]`$ as a probability or expected count.
-- **Truth check.** The common predictor equals 1.75. Transform it with the logistic or exponential function to obtain 0.8519528020 or 5.7546026760.
+- **Truth check.** The shared additive predictor is 1.75 at the query. The scenario determines the response law and the scale of the target.
+
+| Scenario | Conditional response law | Mean at the query |
+| --- | --- | ---: |
+| Binary event | $`\mathrm{Bernoulli}\{1/(1+e^{-\eta(x)})\}`$ | 0.8519528020 |
+| Count | $`\mathrm{Poisson}\{e^{\eta(x)}\}`$ | 5.7546026760 |
 
 ## Benchmark comparison
 

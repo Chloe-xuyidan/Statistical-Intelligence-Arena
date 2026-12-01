@@ -30,7 +30,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** The observed `X1`, `X2` are continuous design coordinates and `Y` is a real response. Supply the query coordinates separately to every estimator. Methods receive the observed table and query. Use the generating functions and reference values to score their estimates.
-- **Draw order and scenarios.** Draw the two independent uniform coordinates, then one independent Gaussian error. Select one of five surfaces for each entire table.
+- **Draw order and scenarios.** Draw the two independent uniform coordinates, then one independent Gaussian error. Select one of five surfaces for each entire table. The predictor distribution, error variance and query at (0.5, 0.5) are shared.
 
 ### Structural equations
 
@@ -51,7 +51,15 @@ X_{i1},X_{i2}&\stackrel{\mathrm{ind}}{\sim}\mathrm{Uniform}(0,1), & Y_i&=f_k(X_{
 ## Data-generating process and estimand
 
 - **Estimand.** Pointwise conditional mean. $`E[Y\mid X_1=0.5,X_2=0.5]`$ in response units.
-- **Truth check.** At the center the sum is 1 and the product is 1/4. In order the truths are $`1,1,1/4,e,e^{1/4}`$.
+- **Truth check.** At the center the sum is 1 and the product is 1/4.
+
+| Surface | Conditional mean function | Mean at (0.5, 0.5) |
+| --- | --- | ---: |
+| $`f_1`$ | $`(x_1+x_2)^2`$ | 1 |
+| $`f_2`$ | $`\sqrt{x_1+x_2}`$ | 1 |
+| $`f_3`$ | $`x_1x_2`$ | 1/4 |
+| $`f_4`$ | $`e^{x_1+x_2}`$ | $`e`$ |
+| $`f_5`$ | $`e^{x_1x_2}`$ | $`e^{1/4}`$ |
 
 ## Benchmark comparison
 
