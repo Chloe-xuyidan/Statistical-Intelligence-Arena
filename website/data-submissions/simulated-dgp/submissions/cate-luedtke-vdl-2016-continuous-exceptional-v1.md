@@ -45,7 +45,7 @@ block-beta
 X_i &\sim \mathrm{Uniform}(-1,1), && i=1,\ldots,n,\\
 A_i\mid X_i &\sim \mathrm{Bernoulli}(0.5+0.1X_i),\\
 h(u) &= -u^3+u^2-\tfrac13u+\tfrac1{27},\\
-\bar Q(1,x) &= 0.3+h(x+\tfrac56)\,\mathbf 1\{x<-\tfrac12\}+h(x)\,\mathbf 1\{x>\tfrac13\},\\
+\bar Q(1,x) &= 0.3+h(x+\tfrac56)\,\mathbf 1\{x\lt -\tfrac12\}+h(x)\,\mathbf 1\{x\gt \tfrac13\},\\
 \bar Q(0,x) &= 0.3,\\
 Y_i\mid A_i,X_i &\sim \mathrm{Bernoulli}\{\bar Q(A_i,X_i)\}.
 \end{aligned}
@@ -59,9 +59,9 @@ Y_i\mid A_i,X_i &\sim \mathrm{Bernoulli}\{\bar Q(A_i,X_i)\}.
 | $h(u)$ | Cubic piece | $-u^3+u^2-u/3+1/27=(1/3-u)^3$; fixed source form. |
 | $\bar Q(a,x)$ | Outcome probability | As displayed; the shift $5/6$ and break points $-1/2$, $1/3$ are fixed source values. Values stay in $(0.004,0.43)$. |
 | $Y_i$ | Observed binary outcome | Column `Y`; Bernoulli with probability $\bar Q(A_i,X_i)$ (source writes Binomial for a single binary draw). |
-| $\tau(x)$ | CATE function | $-(x+1/2)^3$ for $x<-1/2$; $0$ on $[-1/2,1/3]$; $(1/3-x)^3$ for $x>1/3$. |
+| $\tau(x)$ | CATE function | $-(x+1/2)^3$ for $x\lt -1/2$; $0$ on $[-1/2,1/3]$; $(1/3-x)^3$ for $`x\gt 1/3`$. |
 | $x_\star$ | Fixed query | One prespecified point of $(-1,1)$, fixed across tables; given in the private `config.json`. |
-| $a,Y_i(a)$ | Intervention level and potential outcome | $a\in\{0,1\}$; set $A_i=a$ in the outcome law. |
+| $a,Y_i(a)$ | Intervention level and potential outcome | $`a\in\{0,1\}`$; set $A_i=a$ in the outcome law. |
 
 ## Data-generating process and estimand
 

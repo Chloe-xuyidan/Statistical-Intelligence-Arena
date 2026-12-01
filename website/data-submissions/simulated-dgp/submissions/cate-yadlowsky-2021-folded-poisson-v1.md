@@ -60,8 +60,8 @@ F_i&\sim U[0,0.75],\quad F_i\perp(X_i,A_i),\\
 | $e,\ \mathrm{expit}$ | Propensity and logistic function | $\mathrm{expit}(t)=1/(1+\exp(-t))$; logit signs follow the denominator in the source. |
 | $F_i$ | Observed follow-up exposure | Column `F` takes values in $[0,0.75]$, independently, with identical law under both interventions. |
 | $\ell_a,\ \mu_a$ | Log rate and rate | Explicit Setting 4 equations; these are rates, not count means. |
-| $a$ | Binary intervention index | $a\in\{0,1\}$; the count mean conditional on $X,F$ is $F\mu_a(X)$. |
-| $A_i,\ Y_i$ | Observed treatment and outcome | Treatment column `A` takes values in $\{0,1\}$; outcome column `Y` follows the law above. |
+| $a$ | Binary intervention index | $`a\in\{0,1\}`$; the count mean conditional on $X,F$ is $F\mu_a(X)$. |
+| $A_i,\ Y_i$ | Observed treatment and outcome | Treatment column `A` takes values in $`\{0,1\}`$; outcome column `Y` follows the law above. |
 | $\mathbb{E}[Y(a)\mid X=x]$ | Intervention-specific marginal count mean | $0.375\mu_a(x)$; $\mu_a(x)$ itself is a rate. Internal quantities are not exported. |
 | $x_\star$ | Prespecified scalar-target query | Exact coordinates in private config.json; common to all methods and held fixed across tables. |
 | $\tau$ | Additive conditional average treatment effect | $\mathbb{E}[Y(1)-Y(0)\mid\text{target conditioning variables at the fixed query}]$; the conditioning set is specified in the estimand section. No averaging over the fixed query. |
@@ -69,8 +69,8 @@ F_i&\sim U[0,0.75],\quad F_i\perp(X_i,A_i),\\
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE. $\tau(x_\star)=\mathbb{E}[Y(1)-Y(0)\mid X=x_\star]$. This is one prespecified scalar difference in outcome units; identify it by adjustment for $X$. Follow-up $F$ is integrated out, so units are expected counts over the source random follow-up. The query is fixed across repeated datasets. The pointwise coverage probability is $\Pr\{\tau(q_\star)\in C(D_n;q_\star)\}$, where $q_\star$ denotes the declared query and $C$ an interval computed from the observed dataset $D_n$. It is not a simultaneous band or a population-average effect.
-- **Truth check.** The paper targets the rate ratio $D(x)=\mu_1(x)/\mu_0(x)$. This contribution explicitly uses the additive count CATE instead. Since $\mathbb{E}[F(a)\mid X=x]=0.75/2$, $\mathbb{E}[Y(a)\mid X=x]=0.375\mu_a(x)$, and $\tau(x)=0.375\{\mu_1(x)-\mu_0(x)\}$. Observed follow-up $F$ is integrated out; this is neither a rate ratio nor an effect per unit exposure. A separately written scalar reconstruction and numerical integration in `verify.py` check multiple queries and structural controls. The fixed-query scalar reference stays in the private ZIP. These checks share the source specification and numerical library and do not replace independent human replication.
+- **Estimand.** CATE. $\tau(x_\star)=\mathbb{E}[Y(1)-Y(0)\mid X=x_\star]$. This is one prespecified scalar difference in outcome units; identify it by adjustment for $X$. Follow-up $F$ is integrated out, so units are expected counts over the source random follow-up. The query is fixed across repeated datasets. The pointwise coverage probability is $`\Pr\{\tau(q_\star)\in C(D_n;q_\star)\}`$, where $q_\star$ denotes the declared query and $C$ an interval computed from the observed dataset $D_n$. It is not a simultaneous band or a population-average effect.
+- **Truth check.** The paper targets the rate ratio $D(x)=\mu_1(x)/\mu_0(x)$. This contribution explicitly uses the additive count CATE instead. Since $\mathbb{E}[F(a)\mid X=x]=0.75/2$, $\mathbb{E}[Y(a)\mid X=x]=0.375\mu_a(x)$, and $`\tau(x)=0.375\{\mu_1(x)-\mu_0(x)\}`$. Observed follow-up $F$ is integrated out; this is neither a rate ratio nor an effect per unit exposure. A separately written scalar reconstruction and numerical integration in `verify.py` check multiple queries and structural controls. The fixed-query scalar reference stays in the private ZIP. These checks share the source specification and numerical library and do not replace independent human replication.
 
 ## Benchmark comparison
 

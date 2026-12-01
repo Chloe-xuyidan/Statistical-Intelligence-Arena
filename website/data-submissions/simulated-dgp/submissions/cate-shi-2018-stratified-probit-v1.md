@@ -15,9 +15,9 @@
 
 ## DAG and identification
 
-- **Variables and causal structure.** Each row contains $G$, $X_{1}$, $X_{2}$, A, $Y$. $X$ denotes the two Gaussian baseline covariates and $G$ is the observed fixed sampling stratum. All outcome disturbances are independent exogenous errors. No latent common cause of treatment and outcome is introduced. Latent pre-clipping draws and auxiliary noises, where used, are not supplied to methods.
+- **Variables and causal structure.** Each row contains $G$, $`X_{1}`$, $`X_{2}`$, A, $Y$. $X$ denotes the two Gaussian baseline covariates and $G$ is the observed fixed sampling stratum. All outcome disturbances are independent exogenous errors. No latent common cause of treatment and outcome is introduced. Latent pre-clipping draws and auxiliary noises, where used, are not supplied to methods.
 - **DAG edges.** `X -> Y, A -> Y, X -> A, G -> Y`
-- **Assumptions.** Consistency, well-defined treatment versions and no interference. Independent individuals within the declared sampling design; no latent common cause of treatment and outcome after adjustment. Conditional exchangeability given all observed baseline adjustment variables. Positive treatment probability at supported queries and finite conditional means; continuous conditional response version at continuous queries. Sampling is stratified with fixed equal stratum counts; it is not globally iid. Probit propensity has pointwise positivity but no uniform global positivity bound. Pointwise positivity only; no uniform lower propensity bound on Gaussian support. Adjustment set: $G$,$X_{1}$,$X_{2}$.
+- **Assumptions.** Consistency, well-defined treatment versions and no interference. Independent individuals within the declared sampling design; no latent common cause of treatment and outcome after adjustment. Conditional exchangeability given all observed baseline adjustment variables. Positive treatment probability at supported queries and finite conditional means; continuous conditional response version at continuous queries. Sampling is stratified with fixed equal stratum counts; it is not globally iid. Probit propensity has pointwise positivity but no uniform global positivity bound. Pointwise positivity only; no uniform lower propensity bound on Gaussian support. Adjustment set: $G$,$`X_{1}`$,$`X_{2}`$.
 
 ```mermaid
 flowchart LR
@@ -55,14 +55,14 @@ b(x)&=1+\sin\{\pi(x_1+x_2)/2\},\\
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
 | $(g,j)$ | Independent individual within a fixed stratum | $g$ indexes the fixed stratum and $j$ the individual within it. |
-| $g,\ G_{gj}$ | Fixed sampling stratum and observed stratum column | $g\in\{1,2,3,4\}$; column `G` has $m$ rows per stratum and is not an independent random group draw. |
+| $g,\ G_{gj}$ | Fixed sampling stratum and observed stratum column | $`g\in\{1,2,3,4\}`$; column `G` has $m$ rows per stratum and is not an independent random group draw. |
 | $j,\ m,\ n$ | Within-stratum index, group size and total | Source setting: $m=200$, $n=800$. The interface check uses $n=128$, $m=32$; $n=4m$. |
 | $X_{gj},\ x,\ I_2$ | Two observed covariates, argument and identity matrix | Columns `X1`, `X2` are independent standard normals within and across strata; $I_2$ is the $2\times2$ identity matrix. |
 | $e,\ \Phi$ | Probit treatment propensity and standard normal CDF | $e(x)=\Phi(x_1-x_2)$, where $\Phi$ is the standard normal CDF; no clipping is introduced. |
 | $b,\ \beta_g$ | Prognostic function and stratum-specific effect vector | Exact nonlinear-baseline, first-direction-scenario source parameters above. |
 | $\epsilon_{gj}$ | Unobserved independent Gaussian noise | Independent Gaussian error with mean $0$, variance $0.25$ and standard deviation $0.5$; not exported. |
-| $\mu_a,\ a$ | Conditional intervention mean and arm | $a\in\{0,1\}$; $\mu_a(g,x)$ is the intervention mean conditional on the fixed stratum $g$ and covariates $x$. |
-| $A_{gj},\ Y_{gj}$ | Observed treatment and outcome | Columns `A` and `Y` record $A_{gj}\in\{0,1\}$ and $Y_{gj}$ for stratum $g$ and individual $j$. |
+| $\mu_a,\ a$ | Conditional intervention mean and arm | $`a\in\{0,1\}`$; $\mu_a(g,x)$ is the intervention mean conditional on the fixed stratum $g$ and covariates $x$. |
+| $A_{gj},\ Y_{gj}$ | Observed treatment and outcome | Columns `A` and `Y` record $`A_{gj}\in\{0,1\}`$ and $Y_{gj}$ for stratum $g$ and individual $j$. |
 | $\mu_a$ | Intervention-specific conditional means | Defined explicitly above; internal simulator quantities are not exported. |
 | $(g_\star,x_\star)$ | Prespecified scalar-target query | Exact coordinates in private config.json; common to all methods and held fixed across tables. |
 | $\tau$ | Additive conditional average treatment effect | $\mathbb{E}[Y(1)-Y(0)\mid\text{target conditioning variables at the fixed query}]$; the conditioning set is specified in the estimand section. No averaging over the fixed query. |
@@ -70,7 +70,7 @@ b(x)&=1+\sin\{\pi(x_1+x_2)/2\},\\
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE. $\tau(g_\star,x_\star)=\mathbb{E}[Y(1)-Y(0)\mid G=g_\star,X=x_\star]$. This is one prespecified scalar difference in outcome units; identify it by adjustment for $(G,X_1,X_2)$. The query is fixed across repeated datasets. The pointwise coverage probability is $\Pr\{\tau(q_\star)\in C(D_n;q_\star)\}$, where $q_\star$ denotes the declared query and $C$ an interval computed from the observed dataset $D_n$. It is not a simultaneous band or a population-average effect.
+- **Estimand.** CATE. $\tau(g_\star,x_\star)=\mathbb{E}[Y(1)-Y(0)\mid G=g_\star,X=x_\star]$. This is one prespecified scalar difference in outcome units; identify it by adjustment for $(G,X_1,X_2)$. The query is fixed across repeated datasets. The pointwise coverage probability is $`\Pr\{\tau(q_\star)\in C(D_n;q_\star)\}`$, where $q_\star$ denotes the declared query and $C$ an interval computed from the observed dataset $D_n$. It is not a simultaneous band or a population-average effect.
 - **Truth check.** The stratum-specific intervention means differ by $x^{\mathsf T}\beta_g$, so $\tau(g,x)=x^{\mathsf T}\beta_g$. This target conditions on the observed stratum and covariates; it is not a maximin projection parameter or policy value. Individuals are independent within the fixed balanced sampling design. An independent random mixture of strata is not used. A separately written scalar reconstruction and numerical integration in `verify.py` check multiple queries and structural controls. The fixed-query scalar reference stays in the private ZIP. These checks share the source specification and numerical library and do not replace independent human replication.
 
 ## Benchmark comparison

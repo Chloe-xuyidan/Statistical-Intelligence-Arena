@@ -40,7 +40,7 @@ flowchart LR
 ```math
 \begin{aligned}
 X_{i1},X_{i2}&\overset{iid}{\sim}U[-2,2],\quad A_i\sim\mathrm{Bernoulli}(1/2),\quad A_i\perp X_i,\\
-b(x)&=1-(x_1-x_2)/2,\quad \phi(z)=\begin{cases}z&0\le z\le2,\\0&\delta-2\le z<0,\\2+z-\delta&-2\le z<\delta-2,\end{cases}\quad\delta=\sqrt{8\cdot0.04},\\
+b(x)&=1-(x_1-x_2)/2,\quad \phi(z)=\begin{cases}z&0\le z\le2,\\0&\delta-2\le z\lt 0,\\2+z-\delta&-2\le z\lt \delta-2,\end{cases}\quad\delta=\sqrt{8\cdot0.04},\\
 h(x)&=x_1\phi(x_2),\quad\mu_0(x)=b(x),\quad\mu_1(x)=b(x)+h(x),\\
 \epsilon_i&\sim N(0,0.25),\quad\epsilon_i\perp(X_i,A_i),\quad Y_i=b(X_i)+A_ih(X_i)+\epsilon_i.
 \end{aligned}
@@ -53,7 +53,7 @@ h(x)&=x_1\phi(x_2),\quad\mu_0(x)=b(x),\quad\mu_1(x)=b(x)+h(x),\\
 | $b,\ h,\ \phi,\ z$ | Baseline, contrast, modifier and its scalar argument | Explicit functions above; $\phi_1(x_1)=x_1$, and $z$ is the scalar modifier argument. Positive-part alternatives are not counted separately. |
 | $\delta$ | Source qualitative-heterogeneity strength | Source Scenario 2: $\mathrm{VD}=0.04$, $\mathrm{VD}=\delta^2/8$; hence $\delta=\sqrt{0.32}$. |
 | $\epsilon_i$ | Unobserved independent error | Independent Gaussian error with mean $0$, variance $0.25$ and standard deviation $0.5$; not exported. |
-| $A_i,\ Y_i$ | Observed treatment and outcome | Treatment column `A` takes values in $\{0,1\}$; outcome column `Y` follows the law above. |
+| $A_i,\ Y_i$ | Observed treatment and outcome | Treatment column `A` takes values in $`\{0,1\}`$; outcome column `Y` follows the law above. |
 | $\mu_a$ | Intervention-specific conditional means | Defined explicitly above; internal simulator quantities are not exported. |
 | $x_\star$ | Prespecified scalar-target query | Exact coordinates in private config.json; common to all methods and held fixed across tables. |
 | $\tau$ | Additive conditional average treatment effect | $\mathbb{E}[Y(1)-Y(0)\mid\text{target conditioning variables at the fixed query}]$; the conditioning set is specified in the estimand section. No averaging over the fixed query. |
@@ -61,8 +61,8 @@ h(x)&=x_1\phi(x_2),\quad\mu_0(x)=b(x),\quad\mu_1(x)=b(x)+h(x),\\
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE. $\tau(x_\star)=\mathbb{E}[Y(1)-Y(0)\mid X=x_\star]$. This is one prespecified scalar difference in outcome units; identify it by adjustment for $X$. The query is fixed across repeated datasets. The pointwise coverage probability is $\Pr\{\tau(q_\star)\in C(D_n;q_\star)\}$, where $q_\star$ denotes the declared query and $C$ an interval computed from the observed dataset $D_n$. It is not a simultaneous band or a population-average effect.
-- **Truth check.** Zero-mean independent noise gives $\tau(x)=x_1\phi(x_2)$. The paper studies conditional qualitative treatment effects, rather than fixed-query intervals. Independently integrating $\mathbb{E}[\tau(X)\{\mathbf{1}(\tau(X)>0)-\mathbf{1}(X_1>0)\}]$ yields $\mathrm{VD}=\delta^2/8=0.04$ at the selected source setting. A separately written scalar reconstruction and numerical integration in `verify.py` check multiple queries and structural controls. The fixed-query scalar reference stays in the private ZIP. These checks share the source specification and numerical library and do not replace independent human replication.
+- **Estimand.** CATE. $\tau(x_\star)=\mathbb{E}[Y(1)-Y(0)\mid X=x_\star]$. This is one prespecified scalar difference in outcome units; identify it by adjustment for $X$. The query is fixed across repeated datasets. The pointwise coverage probability is $`\Pr\{\tau(q_\star)\in C(D_n;q_\star)\}`$, where $q_\star$ denotes the declared query and $C$ an interval computed from the observed dataset $D_n$. It is not a simultaneous band or a population-average effect.
+- **Truth check.** Zero-mean independent noise gives $\tau(x)=x_1\phi(x_2)$. The paper studies conditional qualitative treatment effects, rather than fixed-query intervals. Independently integrating $`\mathbb{E}[\tau(X)\{\mathbf{1}(\tau(X)\gt 0)-\mathbf{1}(X_1\gt 0)\}]`$ yields $\mathrm{VD}=\delta^2/8=0.04$ at the selected source setting. A separately written scalar reconstruction and numerical integration in `verify.py` check multiple queries and structural controls. The fixed-query scalar reference stays in the private ZIP. These checks share the source specification and numerical library and do not replace independent human replication.
 
 ## Benchmark comparison
 

@@ -4,7 +4,7 @@
 
 - **Primary domain.** `cate`
 - **Keywords.** Confounding; Correlated covariates; Polynomial effect; Interactions; Heteroskedasticity
-- **Question and intended use.** Propose a source-grounded evaluation candidate for one scalar fixed-query CATE and an optional 95% pointwise interval. The estimand conditions on $V$ only while identification adjusts for $V$,$X_{1}$,$X_{2}$,$X_{3}$ and integrates out $X$. Its truth is a fifth-degree polynomial, not the full-covariate product.
+- **Question and intended use.** Propose a source-grounded evaluation candidate for one scalar fixed-query CATE and an optional 95% pointwise interval. The estimand conditions on $V$ only while identification adjusts for $V$,$`X_{1}`$,$`X_{2}`$,$`X_{3}`$ and integrates out $X$. Its truth is a fifth-degree polynomial, not the full-covariate product.
 - **Behavior under test.** Preserve the source joint observed law and explicitly define the additive intervention contrast. Family membership is based on structural form; seeds and parameter variants are not additional contributions.
 
 ## Study design and data source
@@ -15,9 +15,9 @@
 
 ## DAG and identification
 
-- **Variables and causal structure.** Each row contains $V$, $X_{1}$, $X_{2}$, $X_{3}$, A, $Y$. $V$ is the target conditioning variable and $X$ denotes the three additional adjustment covariates. All outcome disturbances are independent exogenous errors. No latent common cause of treatment and outcome is introduced. Latent pre-clipping draws and auxiliary noises, where used, are not supplied to methods.
+- **Variables and causal structure.** Each row contains $V$, $`X_{1}`$, $`X_{2}`$, $`X_{3}`$, A, $Y$. $V$ is the target conditioning variable and $X$ denotes the three additional adjustment covariates. All outcome disturbances are independent exogenous errors. No latent common cause of treatment and outcome is introduced. Latent pre-clipping draws and auxiliary noises, where used, are not supplied to methods.
 - **DAG edges.** `X -> Y, A -> Y, X -> A, V -> X, V -> A, V -> Y`
-- **Assumptions.** Consistency, well-defined treatment versions and no interference. Independent individuals within the declared sampling design; no latent common cause of treatment and outcome after adjustment. Conditional exchangeability given all observed baseline adjustment variables. Positive treatment probability at supported queries and finite conditional means; continuous conditional response version at continuous queries. Exchangeability conditions on $V$,$X_{1}$,$X_{2}$,$X_{3}$, then integrates $X$ given $V$; conditioning only on $V$ is insufficient. The source distribution and mechanism are fixed. Uniform overlap is supported by bounded predictors where used; randomization is exactly one half for the trial designs. Adjustment set: $V$,$X_{1}$,$X_{2}$,$X_{3}$.
+- **Assumptions.** Consistency, well-defined treatment versions and no interference. Independent individuals within the declared sampling design; no latent common cause of treatment and outcome after adjustment. Conditional exchangeability given all observed baseline adjustment variables. Positive treatment probability at supported queries and finite conditional means; continuous conditional response version at continuous queries. Exchangeability conditions on $V$,$`X_{1}`$,$`X_{2}`$,$`X_{3}`$, then integrates $X$ given $V$; conditioning only on $V$ is insufficient. The source distribution and mechanism are fixed. Uniform overlap is supported by bounded predictors where used; randomization is exactly one half for the trial designs. Adjustment set: $V$,$`X_{1}`$,$`X_{2}`$,$`X_{3}`$.
 
 ```mermaid
 flowchart LR
@@ -35,7 +35,7 @@ flowchart LR
 
 ## Variables and data-generating process
 
-- **Variables and observed input.** The schema lists only observed numeric columns. Potential outcomes, nuisance functions and true effects stay internal. All methods receive the same table, role definitions and fixed query, with no oracle features. The target conditions on $V$; adjustment additionally uses $X_{1}$, $X_{2}$ and $X_{3}$.
+- **Variables and observed input.** The schema lists only observed numeric columns. Potential outcomes, nuisance functions and true effects stay internal. All methods receive the same table, role definitions and fixed query, with no oracle features. The target conditions on $V$; adjustment additionally uses $`X_{1}`$, $`X_{2}`$ and $`X_{3}`$.
 - **Draw order and scenarios.** Baseline variables first, then treatment conditional on its stated parents, followed by independent outcome noise and observed outcome.  All source coefficients below are fixed across tables.
 
 ### Structural equations
@@ -61,7 +61,7 @@ m_0(v,x)&=0,\quad m_1(v,x)=vx_1x_2x_3,\quad Y_i=A_i(V_iX_{i1}X_{i2}X_{i3}+\nu_i)
 | $e,\ \mathrm{expit}$ | Propensity and logistic function | $\mathrm{expit}(t)=1/(1+\exp(-t))$; all four observed pretreatment variables enter. |
 | $\nu_i$ | Unobserved treated-outcome disturbance | Mean $0$, variance $1/16$, standard deviation $0.25$. |
 | $m_a$ | Arm mean given the entire adjustment set | $m_0(v,x)=0$ and $m_1(v,x)=vx_1x_2x_3$; these are not the partially conditioned response curves. |
-| $A_i,\ Y_i$ | Observed treatment and outcome | Treatment column `A` takes values in $\{0,1\}$; outcome column `Y` follows the law above. |
+| $A_i,\ Y_i$ | Observed treatment and outcome | Treatment column `A` takes values in $`\{0,1\}`$; outcome column `Y` follows the law above. |
 | $m_a$ | Intervention-specific conditional means | Defined explicitly above; internal simulator quantities are not exported. |
 | $v_\star$ | Prespecified scalar-target query | Exact coordinates in private config.json; common to all methods and held fixed across tables. |
 | $\tau$ | Additive conditional average treatment effect | $\mathbb{E}[Y(1)-Y(0)\mid\text{target conditioning variables at the fixed query}]$; the conditioning set is specified in the estimand section. No averaging over the fixed query. |
@@ -69,7 +69,7 @@ m_0(v,x)&=0,\quad m_1(v,x)=vx_1x_2x_3,\quad Y_i=A_i(V_iX_{i1}X_{i2}X_{i3}+\nu_i)
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE. $\tau(v_\star)=\mathbb{E}[Y(1)-Y(0)\mid V=v_\star]$. This is one prespecified scalar difference in outcome units; identify it by adjustment for $(V,X_1,X_2,X_3)$, then marginalize over $X\mid V$. The query is fixed across repeated datasets. The pointwise coverage probability is $\Pr\{\tau(q_\star)\in C(D_n;q_\star)\}$, where $q_\star$ denotes the declared query and $C$ an interval computed from the observed dataset $D_n$. It is not a simultaneous band or a population-average effect.
+- **Estimand.** CATE. $\tau(v_\star)=\mathbb{E}[Y(1)-Y(0)\mid V=v_\star]$. This is one prespecified scalar difference in outcome units; identify it by adjustment for $(V,X_1,X_2,X_3)$, then marginalize over $X\mid V$. The query is fixed across repeated datasets. The pointwise coverage probability is $`\Pr\{\tau(q_\star)\in C(D_n;q_\star)\}`$, where $q_\star$ denotes the declared query and $C$ an interval computed from the observed dataset $D_n$. It is not a simultaneous band or a population-average effect.
 - **Truth check.** Intervention sets $A$ while retaining the source distribution of $X$ conditional on $V$. Given $V=v$, the independent uniform disturbances have zero means, so $\mathbb{E}[X_1X_2X_3\mid V=v]=(1+2v)^2(v-1)^2$ and $\tau(v)=v(1+2v)^2(v-1)^2$. The oracle evaluates the expanded polynomial; the verifier integrates the unexpanded product over all three disturbances. Identification adjusts for $(V,X_1,X_2,X_3)$ before integrating over $X\mid V$; adjustment for $V$ alone is insufficient. A separately written scalar reconstruction and numerical integration in `verify.py` check multiple queries and structural controls. The fixed-query scalar reference stays in the private ZIP. These checks share the source specification and numerical library and do not replace independent human replication.
 
 ## Benchmark comparison

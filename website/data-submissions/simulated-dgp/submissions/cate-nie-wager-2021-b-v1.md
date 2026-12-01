@@ -79,7 +79,7 @@ Five of six covariates enter the outcome equation and two modify the effect. The
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE (conditional average treatment effect), $\tau(x^*)=E[Y(1)-Y(0)\mid X=x^*]$. This is the superpopulation treatment 1 minus control 0 contrast at the fixed profile, in outcome units, with no mediator or time horizon. Randomization and consistency identify the difference of observed arm-specific conditional means.
+- **Estimand.** CATE (conditional average treatment effect), $`\tau(x^*)=E[Y(1)-Y(0)\mid X=x^*]`$. This is the superpopulation treatment 1 minus control 0 contrast at the fixed profile, in outcome units, with no mediator or time horizon. Randomization and consistency identify the difference of observed arm-specific conditional means.
 - **Truth check.** The conditional means under the two interventions differ only in their centered treatment coefficient. Subtracting gives $\mu_1(x)-\mu_0(x)=x_1+\log(1+\exp(x_2))$. Evaluate at the private query using high-precision arithmetic, comparing 50 and 80 decimal digits and the float conversion difference. Independently subtract the two expanded arm means; check analytic special cases (zero, positive and negative effects), invariance to non-modifiers and a 32-row generator replay. The precision diagnostic is not a rigorous uniform error bound; both routes share the source equations, and replay shares the RNG and draw order. These are not independent human reproduction. No Monte Carlo approximation is needed for the target. Numeric case-specific truth and diagnostics are private.
 
 ## Benchmark comparison

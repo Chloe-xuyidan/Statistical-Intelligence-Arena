@@ -9,7 +9,7 @@
 
 ## Study design and data source
 
-- **Motivation and references.** [Athey, Tibshirani and Wager (2019), Generalized Random Forests](https://doi.org/10.1214/18-AOS1709), The Annals of Statistics 47(2), 1148–1178; [arXiv:1610.01271v4 (5 April 2018)](https://arxiv.org/pdf/1610.01271v4), Section 6.2, pp.22–23, third setting, Table 1 (confounding=yes, heterogeneity=yes). Preserve the third setting, which combines the effect function of the first setting with the propensity and midpoint of the second. This is related to Wager–Athey (2018) pure confounding and randomized product-logistic designs, but adds confounding to heterogeneous effects; family-level deduplication remains subject to review. Select p=20 with both n=800 and 1600 from Table 1 for a fixed schema; p=10 is not implemented. Rename W to A, use a fixed query instead of random test profiles and implement a local RNG. Original simulation code commit and separate publisher supplement are unverified.
+- **Motivation and references.** [Athey, Tibshirani and Wager (2019), Generalized Random Forests](https://doi.org/10.1214/18-AOS1709), The Annals of Statistics 47(2), 1148–1178; [arXiv:1610.01271v4 (5 April 2018)](https://arxiv.org/pdf/1610.01271v4), Section 6.2, pp.22–23, third setting, Table 1 (confounding=yes, heterogeneity=yes). Preserve the third setting, which combines the effect function of the first setting with the propensity and midpoint of the second. This is related to Wager–Athey (2018) pure confounding and randomized product-logistic designs, but adds confounding to heterogeneous effects; family-level deduplication remains subject to review. Select $`p=20`$ with both $`n=800`$ and 1600 from Table 1 for a fixed schema; $`p=10`$ is not implemented. Rename W to A, use a fixed query instead of random test profiles and implement a local RNG. Original simulation code commit and separate publisher supplement are unverified.
 - **Population and sampling.** Independent synthetic individuals, one row per unit, independent uniform coordinates, conditionally assigned binary treatment and Gaussian outcome noise. No clustering or interference. Source sample sizes are 800 and 1600; 128 rows per scenario are used for software checks only.
 
 ## DAG and identification
@@ -67,25 +67,25 @@ $$
 \mu_1(x)=2x_3-1+\zeta(x_1)\zeta(x_2)/2.
 $$
 
-Coordinates are mutually independent within and across rows. Treatment is drawn conditionally on X, and the normal outcome innovation is independent of X and A. The propensity is the source Beta(2,4) density transformation, expanded as a polynomial. No propensity clipping is used. The shared potential-outcome innovation is an implementation choice preserving the specified observed conditional law. Exact query coordinates and seeds remain private.
+Coordinates are mutually independent within and across rows. Treatment is drawn conditionally on X, and the normal outcome innovation is independent of X and A. The propensity is the source $`\mathrm{Beta}(2,4)`$ density transformation, expanded as a polynomial. No propensity clipping is used. The shared potential-outcome innovation is an implementation choice preserving the specified observed conditional law. Exact query coordinates and seeds remain private.
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
 | $i$, $j$ | Unit and coordinate indices | $i=1,\ldots,n$; $j=1,\ldots,p$. |
-| $n$, $p$ | Table size and baseline dimension | Source n=800 or 1600, p=10 or 20. Fixed schema p=20; both source sample sizes implemented. |
+| $n$, $p$ | Table size and baseline dimension | Source $`n=800`$ or 1600, $`p=10`$ or 20. Fixed schema $`p=20`$; both source sample sizes implemented. |
 | $U$, $N$, $B$ | Distribution notation | Uniform (lower, upper), normal (mean, variance), binomial (trials, probability). |
 | $X_i$, $X_{ij}$ | Baseline vector and component | Independent U(0,1); observed columns X1–X20. |
 | $x$, $x_j$, $t$ | Covariate argument, component, scalar argument | Unit cube or unit interval. |
-| $e(x)$ | Treatment propensity | $0.25+5x_3(1-x_3)^3$; source Beta(2,4) density scaled by 1/4 with offset 1/4. |
+| $e(x)$ | Treatment propensity | $0.25+5x_3(1-x_3)^3$; source $`\mathrm{Beta}(2,4)`$ density scaled by 1/4 with offset 1/4. |
 | $m(x)$ | Midpoint of the two arm means | $2x_3-1$; not the observed conditional mean under confounding. |
 | $A_i$, $a$ | Treatment and intervention level | Conditional B(1,e(X)); observed A, levels 0 and 1. |
 | $\zeta(t)$ | Shifted logistic function | $1+1/(1+\exp(-20(t-1/3)))$; source slope 20 and center 1/3. |
 | $\tau(x)$ | Conditional treatment effect | $\zeta(x_1)\zeta(x_2)$. |
-| $\epsilon_{Y,i}$ | Unobserved outcome innovation | Independent N(0,1); variance 1. |
+| $\epsilon_{Y,i}$ | Unobserved outcome innovation | Independent $`N(0,1)`$; variance 1. |
 | $Y_i$ | Observed continuous outcome | $2X_{i3}-1+(A_i-0.5)\zeta(X_{i1})\zeta(X_{i2})+\epsilon_{Y,i}$. |
 | $\mu_0(x)$ | Control conditional mean | $2x_3-1-\zeta(x_1)\zeta(x_2)/2$. |
 | $\mu_1(x)$ | Treated conditional mean | $2x_3-1+\zeta(x_1)\zeta(x_2)/2$. |
-| $Y(a)$ | Potential outcome | $m(X)+(a-0.5)\tau(X)+\epsilon_Y$ under intervention A=a. |
+| $Y(a)$ | Potential outcome | $m(X)+(a-0.5)\tau(X)+\epsilon_Y$ under intervention $`A=a`$. |
 | $x^*$ | Fixed query | Exact coordinates private; 20-dimensional unit cube. |
 | $E$ | Expectation | Under the synthetic population law. |
 

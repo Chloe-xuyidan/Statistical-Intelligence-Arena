@@ -53,16 +53,16 @@ Y_i\mid A_i,X_i &\sim \mathrm{Bernoulli}\{\bar Q(A_i,X_i)\}.
 | --- | --- | --- |
 | $i,n$ | Row index and table size | $n=1000$, one of the source sizes 1000 and 4000. |
 | $X_i$ | Observed discrete covariate | Column `X`; levels 0, 1, 2, 3 with probability 1/4 each (source $W$). |
-| $A_i$ | Observed binary treatment | Column `A`; $P(A_i=1\mid X_i)=0.5+0.1X_i\in\{0.5,0.6,0.7,0.8\}$. |
-| $\bar Q(a,x)$ | Outcome probability | $0.4+0.2\,\mathbf 1\{a=1,x=0\}$; fixed source values. |
+| $A_i$ | Observed binary treatment | Column `A`; $`P(A_i=1\mid X_i)=0.5+0.1X_i\in\{0.5,0.6,0.7,0.8\}`$. |
+| $\bar Q(a,x)$ | Outcome probability | $`0.4+0.2\,\mathbf 1\{a=1,x=0\}`$; fixed source values. |
 | $Y_i$ | Observed binary outcome | Column `Y`; Bernoulli with probability $\bar Q(A_i,X_i)$ (source writes Binomial for a single binary draw). |
-| $\tau(x)$ | CATE function | $\bar Q(1,x)-\bar Q(0,x)=0.2\,\mathbf 1\{x=0\}$. |
+| $\tau(x)$ | CATE function | $`\bar Q(1,x)-\bar Q(0,x)=0.2\,\mathbf 1\{x=0\}`$. |
 | $x_\star$ | Fixed query level | One prespecified level, fixed across tables; given in the private `config.json`. |
-| $a,Y_i(a)$ | Intervention level and potential outcome | $a\in\{0,1\}$; set $A_i=a$ in the outcome law. |
+| $a,Y_i(a)$ | Intervention level and potential outcome | $`a\in\{0,1\}`$; set $A_i=a$ in the outcome law. |
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE. $\tau(x)=0.2\,\mathbf 1\{x=0\}$ at the fixed query $x_\star$, on the probability scale: $P(Y(1)=1\mid X=x_\star)-P(Y(0)=1\mid X=x_\star)$. Pointwise, not an ATE or the optimal value.
+- **Estimand.** CATE. $`\tau(x)=0.2\,\mathbf 1\{x=0\}`$ at the fixed query $x_\star$, on the probability scale: $P(Y(1)=1\mid X=x_\star)-P(Y(0)=1\mid X=x_\star)$. Pointwise, not an ATE or the optimal value.
 - **Truth check.** `truth.py` evaluates the closed form. `verify.py` reproduces the source's optimal value 0.45 from the generator's outcome probabilities, checks the generator against the closed form, and confirms $\tau=0$ on levels 1, 2 and 3. The reference value stays private.
 
 ## Benchmark comparison
