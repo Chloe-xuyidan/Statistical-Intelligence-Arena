@@ -71,7 +71,7 @@ Y_{ij}=Y_{ij}(G_i\mathbf1\{j\gt K\}).
 | $`b,i,\ell,j`$ | Calibration, unit and grid indices | 10,000 calibration panels, 25 units per panel and 1,000 analysis grid points. The index j starts at 1. |
 | $`X_{bi}^{c},X_i,T_{bi}^{c},T_i,\lambda`$ | Covariates, latent adoption times and rate | Draw calibration and analysis panels independently before accepting. Conditional on covariates, all exponential draws are independent, with the second equation using rate. |
 | $`Q_{0.15},H,S`$ | Linear sample quantile, horizon and first adoption | Maximum of calibration quantiles, and minimum of analysis adoption times. The output records H and S. |
-| $`G_i,u_j,K`$ | First-adopter indicator, grid time and pre-period count | One row has G=1. The equally spaced time grid spans 0 to H, with 1 through 999 pre-period grid points on acceptance. |
+| $`G_i,u_j,K`$ | First-adopter indicator, grid time and pre-period count | One row has $`G=1`$. The equally spaced time grid spans 0 to H, with 1 through 999 pre-period grid points on acceptance. |
 | $`Y_{ij}(a),Y_{ij},\epsilon_{ij},a`$ | Potential and observed outcome and innovation | Assignment path a can vary after adoption. All paths have the same innovations; innovation draws are independent of accepted design and outcomes follow an index-time recursion. |
 
 ## Data-generating process and estimand

@@ -53,8 +53,8 @@ Y_{it}=\mu_{G_i,t}+A_{it}\delta_t+\epsilon_{it},\qquad
 
 | Setting and configuration | Untreated means, group a | Untreated means, group b | Untreated means, treated group |
 | --- | --- | --- | --- |
-| I, `case1_parallel` | (10, 11, 9, 8) | (4, 5, 3, 2) | (3, 4, 2, 1) |
-| II, `case2_partial` and author-code `baseline` | (10, 11, 10, 11) | (4, 6, 2, 3) | (3, 4, 0, 1) |
+| I, `case1_parallel` | $`(10, 11, 9, 8)`$ | $`(4, 5, 3, 2)`$ | $`(3, 4, 2, 1)`$ |
+| II, `case2_partial` and author-code `baseline` | $`(10, 11, 10, 11)`$ | $`(4, 6, 2, 3)`$ | $`(3, 4, 0, 1)`$ |
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |

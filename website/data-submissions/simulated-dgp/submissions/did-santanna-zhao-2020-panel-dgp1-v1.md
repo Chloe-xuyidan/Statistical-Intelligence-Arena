@@ -9,7 +9,7 @@
 
 ## Study design and data source
 
-- **Motivation and references.** Sant’Anna and Zhao (2020), [Doubly Robust Difference-in-Differences Estimators](https://psantanna.com/files/SantAnna_Zhao_DRDID.pdf), `4.1, DGP1. The simulation supplies one wide panel row per individual and uses population moments to standardize the covariates.
+- **Motivation and references.** Sant’Anna and Zhao (2020), [Doubly Robust Difference-in-Differences Estimators](https://psantanna.com/files/SantAnna_Zhao_DRDID.pdf), Section 4.1, DGP1. The simulation supplies one wide panel row per individual and uses population moments to standardize the covariates.
 - **Population and sampling.** Draw independent individuals with one pre-period and one post-period outcome each. The paper uses 1,000 individuals per replicate.
 
 ## DAG and identification
@@ -67,7 +67,7 @@ Y_1(a)=2f(Z)+V+\epsilon_{1a},\qquad Y_{\mathrm{post}}=Y_1(D).
 | $`X_{\mathrm{raw}},I_4,U`$ | Baseline covariates, identity matrix and assignment draw | Four independent standard normals and an independent uniform draw. |
 | $`\widetilde Z_j,Z_j,j`$ | Transformed and standardized coordinates | Index j from 1 to 4. Standardization uses the transformed population moments. |
 | $`m_j,s_j`$ | Population means and standard deviations | $`m=(e^{1/8},10,0.21888,402)`$ and $`s^2=(e^{1/2}-e^{1/4},0.29337903585809294,0.0019832832,3208)`$. The second variance is from 120-node Gauss–Hermite integration of the squared logistic factor. |
-| $`f,g,D`$ | Outcome function, assignment score and group | The score determines the probability of D=1. The outcome function enters both periods. |
+| $`f,g,D`$ | Outcome function, assignment score and group | The score determines the probability of $`D=1`$. The outcome function enters both periods. |
 | $`\epsilon_V,\epsilon_0,\epsilon_{1a},V`$ | Unit disturbance, period innovations and shared term | Independent standard normal disturbances also independent of the Gaussian covariates and assignment draw. The unit term is fixed when contrasting interventions. |
 | $`Y_{\mathrm{pre}},Y_1(a),Y_{\mathrm{post}},a`$ | Outcomes and post-period treatment state | Outcomes are continuous. The intervention state is 0 or 1 and observed post-period treatment equals D. |
 
@@ -78,7 +78,7 @@ Y_1(a)=2f(Z)+V+\epsilon_{1a},\qquad Y_{\mathrm{post}}=Y_1(D).
 
 ## Benchmark comparison
 
-- **Output and comparator.** Compare panel doubly robust DiD from `4.1 of the reference with unadjusted two-group DiD, using the same observed panel and the same target.
+- **Output and comparator.** Compare panel doubly robust DiD from Section 4.1 of the reference with unadjusted two-group DiD, using the same observed panel and the same target.
 - **Scoring and replication.** Use 1,000 proposed replicate tables per setting and identical inputs across methods. Report bias and RMSE among finite point estimates and the fraction of all attempts with a missing or invalid estimate. For 95% intervals, report coverage and length among valid intervals along with the interval failure fraction.
 
 ## Materials and access
