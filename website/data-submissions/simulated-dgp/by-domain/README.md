@@ -7,14 +7,14 @@ Browse the proposal lists below. Edit the original proposal to update its listin
 | --- | ---: |
 | [Average Treatment Effect](ate.md) | 30 |
 | [Conditional Average Treatment Effect](cate.md) | 38 |
-| [Causal Mediation Analysis](mediation.md) | 0 |
+| [Causal Mediation Analysis](mediation.md) | 22 |
 | [Instrumental Variables](iv.md) | 10 |
 | [Proximal Causal Inference](proximal.md) | 0 |
-| [Difference-in-Differences](did.md) | 0 |
+| [Difference-in-Differences](did.md) | 4 |
 | [Synthetic Control](synthetic_control.md) | 0 |
 | [Nonparametric Regression](nonparametric_regression.md) | 0 |
-| [Quantile Inference](quantile.md) | 0 |
-| [Semi-Supervised Inference](semi_supervised.md) | 0 |
+| [Quantile Inference](quantile.md) | 19 |
+| [Semi-Supervised Inference](semi_supervised.md) | 16 |
 | [Missing Data](missing_data.md) | 0 |
 | [Needs classification](unclassified.md) | 0 |
 
