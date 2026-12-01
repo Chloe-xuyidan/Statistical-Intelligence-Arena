@@ -21,7 +21,14 @@
 ## Variables and data-generating process
 
 - **Variables and observed input.** One individual per row. All 1000 real-valued X columns, binary A and continuous Y are observed (1002 columns). Common and coordinate Gaussian innovations, outcome noise, signed recoding T, baseline, arm means and reference effects are not exported. Inactive covariates may correlate with active covariates in Settings 2 and 4.
-- **Draw order and scenarios.** Independently for each row draw one common Gaussian innovation and 1000 independent coordinate innovations, combine to form X, draw randomized A, recode T, draw outcome noise, then evaluate the outcome. Four fixed settings are retained: (k,rho)=(6,0), (6,1/3), (3,0), (3,1/3). All other generation parameters are fixed. Each replicate receives a local RNG with its own seed. No random coefficient draws. The same query is used in every setting; exact query and seeds remain private.
+- **Draw order and scenarios.** Independently for each row draw one common Gaussian innovation and 1000 independent coordinate innovations, combine to form X, draw randomized A, recode T, draw outcome noise, then evaluate the outcome. Settings 1–4 vary the baseline denominator k and the common off-diagonal covariance rho. The table gives the setting pairs. All other generation parameters are fixed. Each replicate receives a local RNG with its own seed. No random coefficient draws. The same query is used in every setting; exact query and seeds remain private.
+
+| Source setting | Baseline denominator k | Off-diagonal covariance rho |
+| --- | ---: | ---: |
+| 1 | 6 | 0 |
+| 2 | 6 | 1/3 |
+| 3 | 3 | 0 |
+| 4 | 3 | 1/3 |
 
 ### Structural equations
 
@@ -89,7 +96,7 @@ All innovations are mutually independent across rows and indices, except that th
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE (conditional average treatment effect), $\tau(x^*)=E[Y(1)-Y(0)\mid X=x^*]$, treatment A=1 versus control A=0 in the synthetic population at the shared query profile, measured in outcome units. This corresponds to the source T=+1 versus T=-1 contrast. Randomization identifies it by the conditional arm mean difference.
+- **Estimand.** CATE (conditional average treatment effect), $`\tau(x^*)=E[Y(1)-Y(0)\mid X=x^*]`$, treatment A=1 versus control A=0 in the synthetic population at the shared query profile, measured in outcome units. This corresponds to the source T=+1 versus T=-1 contrast. Randomization identifies it by the conditional arm mean difference.
 - **Truth check.** Subtract the two arm means: the squared baseline cancels and the contrast is twice g(x). Equivalently, the source gives the same expression immediately before Figure 3. Exact rational evaluation at the private profile and a separate 60-digit Decimal arm-mean calculation agree; the private package also checks analytic zero and origin profiles, invariance to nonmodifiers, covariance factor algebra and a 32-row reconstruction. The routes share equations and config; replay also shares RNG and draw order. No independent human replication or Monte Carlo truth is claimed.
 
 ## Benchmark comparison

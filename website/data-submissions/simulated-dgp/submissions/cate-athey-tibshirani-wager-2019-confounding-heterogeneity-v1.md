@@ -21,7 +21,7 @@
 ## Variables and data-generating process
 
 - **Variables and observed input.** Observed columns X1–X20 (unit interval), A (0 or 1), Y (continuous simulated outcome units); one row per individual. All 22 columns and a separate common query are supplied to estimators. No oracle functions, disturbances, potential outcomes or effect labels appear in the observed table.
-- **Draw order and scenarios.** Draw independent baseline coordinates, evaluate propensity, draw treatment conditionally, evaluate deterministic midpoint and effect functions, draw independent normal noise, compute Y. Two declared scenarios use source sample sizes 800 and 1600 with p=20. Query is fixed across scenarios; no other scientific parameters change.
+- **Draw order and scenarios.** Draw independent baseline coordinates, evaluate propensity, draw treatment conditionally, evaluate deterministic midpoint and effect functions, draw independent normal noise, compute Y. The two scenarios use 800 and 1,600 rows, respectively, from the confounded and heterogeneous setting in Table 1. Both use 20 covariates and share the same propensity, effect and outcome-noise laws and fixed query.
 
 ### Structural equations
 
@@ -93,7 +93,7 @@ Total dimension 20, active dimension 3, confounding dimension 1, CATE dimension 
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE (conditional average treatment effect), $\tau(x^*)=E[Y(1)-Y(0)\mid X=x^*]$, treated minus control at a fixed profile in the synthetic population, in outcome units. Identified by the conditional arm mean contrast under the stated assumptions.
+- **Estimand.** CATE (conditional average treatment effect), $`\tau(x^*)=E[Y(1)-Y(0)\mid X=x^*]`$, treated minus control at a fixed profile in the synthetic population, in outcome units. Identified by the conditional arm mean contrast under the stated assumptions.
 - **Truth check.** Subtract the two arm means to recover the logistic product. Compare Decimal 50- and 80-digit evaluations and float conversion; independently compute the arm contrast with a hyperbolic tangent representation. Check the midpoint anchor, invariance to X3 and inactive coordinates, equal-intervention zero contrast, exact polynomial propensity integrals and replay 32 rows. The replay shares RNG and order; all routes share scientific equations and configuration. Numerical error is a diagnostic, not a rigorous bound. Exact query and numerical truth are private.
 
 ## Benchmark comparison
