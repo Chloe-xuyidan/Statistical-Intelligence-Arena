@@ -10,7 +10,7 @@
 ## Study design and data source
 
 - **Motivation and references.** Section 5 supplies the shared full-data structural equations. This design observes the baseline before masking and uses the natural indirect effect. [Shan, Li and Ai (2026), Efficient Nonparametric Inference for Mediation Analysis with Nonignorable Missing Confounders](https://doi.org/10.1080/01621459.2026.2654218)
-- **Population and sampling.** Independent individuals. Section 5 uses n=1,000 and n=2,000 for the missing-data experiments.
+- **Population and sampling.** Independent individuals. Section 5 uses $`n=1{,}000`$ and $`n=2{,}000`$ for the missing-data experiments.
 
 ## DAG and identification
 

@@ -70,7 +70,7 @@ R_t&=\alpha_{2t}+\delta_{2t}A_t+\gamma_{2t}^{\top}M_{t-1}
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $`t,j,k`$ | Stage and mediator indices | t=1–10, j,k=1–3, with k below j in the contemporaneous sum. |
+| $`t,j,k`$ | Stage and mediator indices | $`t=1,\ldots,10`$, $`j,k=1,\ldots,3`$, with k below j in the contemporaneous sum. |
 | $`M_t,M_{tj},M_0`$ | Mediator vector, coordinate and initial state | Three continuous coordinates with the within-stage order shown above. The initial vector has three zeros. |
 | $`R_t,R_0`$ | Reward and initial reward | Continuous reward. The initial state fixes R0 to zero. |
 | $`A_t,\mu_t,W`$ | Treatment, mediator centers and within-stage edge weights | Independent Bernoulli assignment at each stage. The centers depend on the prior state. The fixed triangular matrix gives weights on centered preceding mediators. |
@@ -93,7 +93,7 @@ Q_0(a)&=\mathbb E\left[\sum_{t=1}^{10}R_t\mid \mathrm{do}(A_{1:10}=a,M_{1:10,1}=
 \end{aligned}
 ```
 
-- **Truth check.** Evaluate the four mean recursions with disturbances set to zero. Replace the M1 equation by M1=0 in the two clamped trajectories and feed the resulting state to later equations. A separate treatment-derivative recursion checks the fixed-draw truth of −0.02804345470955405.
+- **Truth check.** Evaluate the four mean recursions with disturbances set to zero. Replace the $`M_{t1}`$ equation by $`M_{t1}=0`$ in the two clamped trajectories and feed the resulting state to later equations. A separate treatment-derivative recursion checks the fixed-draw truth of −0.02804345470955405.
 
 ## Benchmark comparison
 

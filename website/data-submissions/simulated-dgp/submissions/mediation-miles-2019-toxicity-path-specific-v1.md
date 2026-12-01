@@ -70,7 +70,7 @@ Y&=0.2+0.2X+0.6A+(1,0.7,0.3)C+(-0.9-0.8A)M+\epsilon_Y.
 
 ## Data-generating process and estimand
 
-- **Estimand.** Path-specific effect (PSE). A mean difference in the simulation population along the path A → M → Y. A=0 applies to the intermediate confounder and to the outcome in both terms.
+- **Estimand.** Path-specific effect (PSE). A mean difference in the simulation population along the path $`A\to M\to Y`$. $`A=0`$ applies to the intermediate confounder and to the outcome in both terms.
 
 ```math
 \psi=\mathbb E\{Y(0,C(0),M(1,C(0)))-Y(0,C(0),M(0,C(0)))\}.
