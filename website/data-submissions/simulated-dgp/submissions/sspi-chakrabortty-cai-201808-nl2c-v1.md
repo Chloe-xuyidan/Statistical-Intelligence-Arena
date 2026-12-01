@@ -28,7 +28,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** The table has one row per individual. Each method receives `X1` through `X10`, `R` and `Y_obs`. A zero with $`R_i=0`$ denotes a missing label. The ten covariates lie in $`[-5,5]^{10}`$ and the complete outcome is real-valued. Any fitted nuisance prediction uses labeled training rows and documents the training and validation split.
-- **Draw order and scenarios.** Sample the covariates and complete outcome as specified below, independently for each individual. The first block supplies labels, and the second block supplies covariates with masked labels. Implementation may draw outcomes only for the rows where labels are revealed, which yields the same observed-data law. Both scenarios use the reference sample sizes. The two fixed settings use b1 and b2, respectively, with the same sampling, noise and other coefficients.
+- **Draw order and scenarios.** Draw the ten covariates independently from the stated truncated normal law. In the labeled block, use the outcome equation below with the configuration-specific signal vector and independent outcome noise. Both configurations use 500 labeled rows and 10,000 covariate-only rows. Store the zero placeholder in the unlabeled block.
 
 ### Structural equations
 
@@ -60,7 +60,7 @@ R_i&=\mathbf 1\{i\le n_{\mathrm L}\},\qquad Y_{\mathrm{obs},i}=R_iY_i.
 | $`n_{\mathrm L},n_{\mathrm U},\mathbf 1`$ | Actual block sizes and indicator function | For floor allocation at other total sizes, use the displayed formula with both blocks nonempty. The indicator is one when its condition holds and zero otherwise. |
 | $`X_i,X_{ij}`$ | Observed vector and coordinate | $`X_{ij}`$ is a standard normal truncated symmetrically to $`[-5,5]`$; coordinates are independent. |
 | $`\epsilon_{Y,i}`$ | Outcome disturbance | Independent standard normal noise. |
-| $`b,b_1,b_2,\delta`$ | Fixed coefficient vectors | $`b=b_1=(1,1,1,1,1,0,0,0,0,0)^\top`$ in Scenario 1. $`b=b_2=(1,1,1,1,1,1,1,1,1,1)^\top`$ in Scenario 2. $`\delta=(0,0,0,0,0,1,1,1,1,1)^\top`$ in both. |
+| $`b,b_1,b_2,\delta`$ | Fixed coefficient vectors | $`b=b_1=(1,1,1,1,1,0,0,0,0,0)^\top`$ in the `source_b1_conditional_truncation` configuration. $`b=b_2=(1,1,1,1,1,1,1,1,1,1)^\top`$ in the `source_b2_conditional_truncation` configuration. $`\delta=(0,0,0,0,0,1,1,1,1,1)^\top`$ in both. |
 | $`Y_i`$ | Complete continuous outcome | Conditional mean $`(X_i^\top b)(1+X_i^\top\delta)`$ and conditional variance 1. |
 | $`R_i,Y_{\mathrm{obs},i}`$ | Label indicator and masked response | Columns R and Y_obs. For $`R_i=1`$, the table stores $`Y_i`$. For $`R_i=0`$, it stores the zero placeholder. |
 
@@ -69,10 +69,10 @@ R_i&=\mathbf 1\{i\le n_{\mathrm L}\},\qquad Y_{\mathrm{obs},i}=R_iY_i.
 - **Estimand.** Population least-squares projection intercept. The scalar target is $`\alpha^*`$ in $`(\alpha^*,\beta^*)=\arg\min_{\alpha,\beta}\mathbb E[(Y-\alpha-X^\top\beta)^2]`$ over the common population.
 - **Truth check.** Let $`\phi`$ and $`\Phi`$ be the standard normal density and CDF. The variance of a single truncated coordinate is $`v=1-10\phi(5)/(2\Phi(5)-1)`$. All coordinates have mean zero and are independent, which gives $`\alpha^*=\mathbb E[Y]=v(b^\top\delta)`$.
 
-| Scenario | Signal vector | Reference intercept |
-| --- | --- | ---: |
-| 1 | $`b_1`$ | 0 |
-| 2 | $`b_2`$ | 4.9999256640 |
+| Configuration | Signal vector | Labeled rows | Unlabeled rows | Reference intercept |
+| --- | --- | ---: | ---: | ---: |
+| `source_b1_conditional_truncation` | $`b_1`$ | 500 | 10,000 | 0 |
+| `source_b2_conditional_truncation` | $`b_2`$ | 500 | 10,000 | 4.9999256640 |
 
 ## Benchmark comparison
 
