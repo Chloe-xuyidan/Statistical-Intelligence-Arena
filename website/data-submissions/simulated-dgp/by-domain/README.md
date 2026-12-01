@@ -8,13 +8,13 @@ Browse the proposal lists below. Edit the original proposal to update its listin
 | [Average Treatment Effect](ate.md) | 30 |
 | [Conditional Average Treatment Effect](cate.md) | 38 |
 | [Causal Mediation Analysis](mediation.md) | 22 |
-| [Instrumental Variables](iv.md) | 28 |
+| [Instrumental Variables](iv.md) | 29 |
 | [Proximal Causal Inference](proximal.md) | 12 |
 | [Difference-in-Differences](did.md) | 4 |
 | [Synthetic Control](synthetic_control.md) | 0 |
 | [Nonparametric Regression](nonparametric_regression.md) | 10 |
 | [Quantile Inference](quantile.md) | 19 |
-| [Semi-Supervised Inference](semi_supervised.md) | 16 |
+| [Semi-Supervised Inference](semi_supervised.md) | 18 |
 | [Missing Data](missing_data.md) | 8 |
 | [Needs classification](unclassified.md) | 0 |
 
