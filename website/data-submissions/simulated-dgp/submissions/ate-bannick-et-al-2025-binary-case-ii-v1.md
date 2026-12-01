@@ -10,7 +10,7 @@
 ## Study design and data source
 
 - **Motivation and references.** Bannick, M. S., Shao, J., Liu, J., Du, Y., Yi, Y., and Ye, T. (2025). A general form of covariate adjustment in clinical trials under covariate-adaptive randomization. Biometrika, 112(3), asaf029. DOI 10.1093/biomet/asaf029. Section 6, Case II, author manuscript PDF pp. 12–13, using the simple-randomization option and the contrast from original arm 1 to arm 2. Select simple randomization from the source options. Recode source arm 1 as 0 and arm 2 as 1. Generate the observed Bernoulli outcome using the assigned arm's marginal risk. [A general form of covariate adjustment in clinical trials under covariate-adaptive randomization](https://doi.org/10.1093/biomet/asaf029) · [Simulation equations](https://arxiv.org/pdf/2306.10213#page=12)
-- **Population and sampling.** One person per row, with independent features and assignments under simple randomization. The source reports simulation results at n=1,000. Allocation probabilities are 2/3 for source arm 1 and 1/3 for source arm 2.
+- **Population and sampling.** One person per row, with independent features and assignments under simple randomization. The source reports simulation results at $`n=1,000`$. Allocation probabilities are 2/3 for source arm 1 and 1/3 for source arm 2.
 
 ## DAG and identification
 

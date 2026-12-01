@@ -30,7 +30,7 @@ flowchart LR
 ## Variables and data-generating process
 
 - **Variables and observed input.** One person per row. The estimator receives `X1` on the interval from −5 to 5, binary treatment and the nonnegative integer count `Y`. Potential outcomes and conditional rates are internal. The treatment drawn as $A$ is exported as the column `T`.
-- **Draw order and scenarios.** Draw pretreatment covariates and both Poisson outcomes per subject. Then choose a treated subset uniformly and observe the selected arm. Each call generates one table from a local seeded random-number stream. The review run uses 200 rows.
+- **Draw order and scenarios.** Draw pretreatment covariates and both Poisson outcomes per subject. Then choose a treated subset uniformly and observe the selected arm. Each call generates one table from a local seeded random-number stream. The review run uses 200 rows. The generator uses the same uniform covariate law and Poisson rates across source sample sizes, with the treated count recalculated as the ceiling of 0.8 times the table size. The population ATE is common to these sizes.
 
 ### Structural equations
 
@@ -54,7 +54,7 @@ A_i&=\mathbf{1}\{i\in S\},\qquad{} Y_i=Y_i(A_i).
 | $\lambda_0,\lambda_1$ | Conditional Poisson rates | $\lambda_0(x)=72-0.45\exp(x)$ and $\lambda_1(x)=\exp(x)$. Both rates are positive on the source interval. |
 | $Y_i(a)$ | Potential count under arm $a$ | Independent Poisson draws conditional on $X_i$. Independent across units. |
 | $s,S,k$ | Possible and realized treated index sets and their size | $k=\lceil0.8n\rceil$. Sample $S$ uniformly among the subsets of size $k$ after the potential outcomes are drawn. |
-| $A_i,Y_i$ | Observed assignment and count | $A_i=\mathbf{1}\{i\in S\}$ becomes T. $Y_i=Y_i(A_i)$ becomes Y. |
+| $A_i,Y_i$ | Observed assignment and count | $`A_i=\mathbf{1}\{i\in S\}`$ becomes T. $Y_i=Y_i(A_i)$ becomes Y. |
 
 ## Data-generating process and estimand
 
