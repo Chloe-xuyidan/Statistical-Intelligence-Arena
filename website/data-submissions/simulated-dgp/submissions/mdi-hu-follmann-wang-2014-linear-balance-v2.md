@@ -50,7 +50,7 @@ R\mid X\sim\mathrm{Bernoulli}(p(X)),\quad Y_{\mathrm{obs}}=RY.
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $`X,X_j,j`$, $`x`$ | Fully observed covariates and its value | Indices j=1 through 10. The first two mean coefficients are 3 and 5, and the others are zero. |
+| $`X,X_j,j`$, $`x`$ | Fully observed covariates and its value | Indices $`j=1,\ldots,10`$. The first two mean coefficients are 3 and 5, and the others are zero. |
 | $`m,p`$ | Outcome mean and observation probability | The two functions are given in the equations. |
 | $`\epsilon`$ | Outcome disturbance | Standard normal, independent of the covariates and the observation draw. |
 | $`Y,Y_{\mathrm{obs}}`$ | Full and recorded responses | Continuous response in outcome units. The recorded outcome is zero when unobserved. |

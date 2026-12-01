@@ -16,7 +16,7 @@
 
 - **Variables and causal structure.** `P` denotes the fully observed response score. `Y` is the full response. The recorded field `Y_observed` is a deterministic function of the full response and the observation indicator.
 - **DAG edges.** `P -> Y, P -> D, Y -> Y_obs, D -> Y_obs`
-- **Assumptions.** The outcome and observation indicator are independent given `P`. The score lies in (0,1) almost surely and has no positive lower bound. Average the respondents' conditional mean over the full distribution of `P` to identify the target.
+- **Assumptions.** The outcome and observation indicator are independent given `P`. The score lies in $`(0,1)`$ almost surely and has no positive lower bound. Average the respondents' conditional mean over the full distribution of `P` to identify the target.
 
 ```mermaid
 flowchart LR
