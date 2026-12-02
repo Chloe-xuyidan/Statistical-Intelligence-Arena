@@ -29,13 +29,13 @@
 
 ```math
 \begin{aligned}
-X_0&\sim\operatorname{Uniform}(0,1),\qquad
+X_0&\sim\mathrm{Uniform}(0,1),\qquad
 H,\epsilon_0,\epsilon_1,\epsilon_2,\epsilon_Z,\epsilon_X,\epsilon_{R1},\epsilon_{R2}
 \overset{\mathrm{iid}}{\sim}N(0,1),\\
 U_0&=(H+\epsilon_0)/\sqrt{2},\\
 Z&=\mathbf 1\{0.25X_0+\epsilon_Z>0\},\\
 A&=\mathbf 1\{0.68Z-0.25X_0+U_0>0.5\},\\
-C&=\mathbf 1\{-0.18<U_0-0.25X_0\le 0.5\}.
+C&=\mathbf 1\{-0.18\lt U_0-0.25X_0\le 0.5\}.
 \end{aligned}
 ```
 
