@@ -48,7 +48,7 @@ Y=-1+\beta M+X+A+\epsilon_Y,\quad\epsilon_Y\sim N(0,0.5^2).
 ## Data-generating process and estimand
 
 - **Estimand.** Conditional NIE. $E[Y(1,M(1))-Y(1,M(0))\mid X=0]$, mean difference at outcome arm 1.
-- **Truth check.** At X=0, E[M(1)]-E[M(0)]=expit(alpha-1)-expit(-1). Multiplying by beta gives the conditional NIE. This is not simply alpha*beta. See truth.py for the main calculation and verify.py for the separate structural calculation. Numerical validation is not independent-person reproduction or scientific approval.
+- **Truth check.** At $X=0$, $E[M(1)]-E[M(0)]=\mathrm{expit}(\alpha-1)-\mathrm{expit}(-1)$. Multiplying by $\beta$ gives the conditional NIE. This is not simply $\alpha\beta$. See truth.py for the main calculation and verify.py for the separate structural calculation. Numerical validation is not independent-person reproduction or scientific approval.
 
 ## Benchmark comparison
 
