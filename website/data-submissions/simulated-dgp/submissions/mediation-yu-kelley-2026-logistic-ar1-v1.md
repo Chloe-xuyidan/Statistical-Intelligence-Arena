@@ -31,7 +31,7 @@
 \begin{aligned}
 \tau=(0.1,0.2,0.3,0.4,0.5,\tau_6,\ldots,\tau_p),\quad\tau_j\sim N(0,s_\tau^2)\ (j>5),\\
 A\sim N(0,1),\quad M=c_1\tau A+\epsilon_M,\quad\epsilon_M\sim N_p(0,\Sigma),\quad\Sigma_{jk}=\rho^{|j-k|},\\
-Y\mid A,M\sim\mathrm{Bern}\{\operatorname{expit}(c_2 A+b^TM)\}.
+Y\mid A,M\sim\mathrm{Bern}\{\mathrm{expit}(c_2 A+b^TM)\}.
 \end{aligned}
 ```
 
