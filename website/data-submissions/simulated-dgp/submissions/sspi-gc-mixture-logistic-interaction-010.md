@@ -30,9 +30,9 @@
 
 ```math
 \begin{aligned}
-B_i\sim\operatorname{Binomial}(3,0.3),\quad G_i\sim N_p(0,3\rho\,\mathbf1\mathbf1^\top+3(1-\rho)I_p) ,\\
+B_i\sim\mathrm{Binomial}(3,0.3),\quad G_i\sim N_p(0,3\rho\,\mathbf1\mathbf1^\top+3(1-\rho)I_p) ,\\
 X_i=G_i+B_i\mathbf1,\quad z_i=-4+X_{i1}+X_{i2}+X_{i3}/2+X_{i4}/2 ,\\
-Y_i\mid X_i\sim\operatorname{Bernoulli}\left(\operatorname{expit}(z_i+X_{i3}X_{i4})\right) ,\\
+Y_i\mid X_i\sim\mathrm{Bernoulli}\left(\mathrm{expit}(z_i+X_{i3}X_{i4})\right) ,\\
 n_L=\max(1,\min(n-1,\lfloor n\lambda\rfloor)),\quad R_i=\mathbf{1}\{i\le n_L\} ,\\
 Y_{i,\mathrm{obs}}=R_i Y_i.
 \end{aligned}
@@ -43,7 +43,7 @@ Y_{i,\mathrm{obs}}=R_i Y_i.
 | $i,n$ | Row index and number of rows | One row per independent unit. n counts the two samples together. |
 | $G_i,B_i,\rho,p,\mathbf1$ | Gaussian component, shift and design parameters | The centered Gaussian and binomial shift are independent. The design has ten features. |
 | $X_i,z_i$ | Features and working index | The first four coordinates enter the working index. |
-| $Y_i,\operatorname{expit}$ | Binary outcome and inverse logit | A product term modifies the working index. |
+| $Y_i,\mathrm{expit}$ | Binary outcome and inverse logit | A product term modifies the working index. |
 | $\lambda,n_L,R_i$ | Label fraction, number of observed labels and label indicator | The private configuration fixes the fraction. R equals one for the first n_L rows and zero for the remainder. |
 | $O$ | Output node in the diagram | Collects the masked fields listed below. |
 | $Y_{i,\mathrm{obs}}$ | Masked measurement | Column `Y_obs` contains the measured value when R=1. The zero at R=0 is a placeholder. |
