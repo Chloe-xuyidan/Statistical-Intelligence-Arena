@@ -30,9 +30,9 @@
 
 ```math
 \begin{aligned}
-X_{i1}\sim\operatorname{Exp}(0.2),\quad X_{i2},e_i\overset{\mathrm{ind}}{\sim}N(0,1) ,\\
+X_{i1}\sim\mathrm{Exp}(0.2),\quad X_{i2},e_i\overset{\mathrm{ind}}{\sim}N(0,1) ,\\
 Y_i=1+X_{i1}+X_{i2}+(1+X_{i1})e_i ,\\
-R_i\mid X_{i1},Y_i\sim\operatorname{Bernoulli}(\operatorname{expit}(-2+0.5X_{i1}+0.25Y_i)) ,\\
+R_i\mid X_{i1},Y_i\sim\mathrm{Bernoulli}(\mathrm{expit}(-2+0.5X_{i1}+0.25Y_i)) ,\\
 X2_{i,\mathrm{obs}}=R_i X2_i.
 \end{aligned}
 ```
@@ -42,7 +42,7 @@ X2_{i,\mathrm{obs}}=R_i X2_i.
 | $i,n$ | Row index and number of rows | One row per independent unit. n counts all units. |
 | $X_{i1},X_{i2},Y_i,e_i$ | Covariates, observed response and noise | Exponential rate is 0.2. The two variables and the independent noise enter the response. |
 | $R_i$ | Observation flag | One means measured, zero means missing. |
-| $\operatorname{expit}$ | Inverse logit | Inverse of the log odds transformation. |
+| $\mathrm{expit}$ | Inverse logit | Inverse of the log odds transformation. |
 | $\tau$ | Regression quantile level | One source quantile level is recorded in the review configuration. |
 | $O$ | Output node in the diagram | Collects the masked fields listed below. |
 | $X2_{i,\mathrm{obs}}$ | Masked measurement | Column `X2_obs` contains the measured value when R=1. The zero at R=0 is a placeholder. |
