@@ -28,7 +28,7 @@
 - **Structural parents.** `T -> G, G -> A, G -> H, H -> Y`
 
 ```math
-T_j\sim N_3(m,C),\qquad S=\operatorname{diag}(s),\qquad G_j=S T_j,\qquad H_j=G_j^\top b.
+T_j\sim N_3(m,C),\qquad S=\mathrm{diag}(s),\qquad G_j=S T_j,\qquad H_j=G_j^\top b.
 ```
 
 ```math
