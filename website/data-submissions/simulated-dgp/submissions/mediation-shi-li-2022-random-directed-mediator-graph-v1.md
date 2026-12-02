@@ -29,10 +29,10 @@
 
 ```math
 \begin{aligned}
-W_{jk}=B_{jk}S_{jk}R_{jk}\ (k<j),\quad W_{jk}=0\ (k\ge j),\\
+W_{jk}=B_{jk}S_{jk}R_{jk}\ (k\lt j),\quad W_{jk}=0\ (k\ge j),\\
 B_{jk}\sim\mathrm{Bern}(p_1)\text{ if }k=0\text{ or }j=d+1;\quad B_{jk}\sim\mathrm{Bern}(p_2)\text{ otherwise},\\
 S_{jk}\sim\mathrm{Unif}\{-1,1\},\quad R_{jk}\sim U(0.5,2),\\
-V_j=1+\sum_{k<j}W_{jk}(V_k-1)+\epsilon_j,\quad\epsilon_j\sim N(0,1),\quad j=0,\ldots,d+1,\\
+V_j=1+\sum_{k\lt j}W_{jk}(V_k-1)+\epsilon_j,\quad\epsilon_j\sim N(0,1),\quad j=0,\ldots,d+1,\\
 V_0=A,\quad(V_1,\ldots,V_d)=M,\quad V_{d+1}=Y.
 \end{aligned}
 ```
