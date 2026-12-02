@@ -30,7 +30,8 @@
 
 ```math
 \begin{aligned}
-\Omega=\begin{pmatrix}1&0.955\\0.955&1\end{pmatrix},\quad \alpha=(4,1)^\top,\quad \delta=\Omega\alpha/\sqrt{1+\alpha^\top\Omega\alpha},\quad d=5 ,\\
+\Omega_{11}=\Omega_{22}=1,\quad \Omega_{12}=\Omega_{21}=0.955 ,\\
+\alpha=(4,1)^\top,\quad \delta=\Omega\alpha/\sqrt{1+\alpha^\top\Omega\alpha},\quad d=5 ,\\
 A_i=\{H_{0i},W_i,Q_i\},\quad H_{0i}\sim N(0,1),\quad W_i\sim N_2(0,\Omega-\delta\delta^\top),\quad Q_i\sim\chi_d^2 ,\\
 T_i=(\delta|H_{0i}|+W_i)\sqrt{d/Q_i},\quad c=\delta\sqrt{d/\pi}\,\Gamma((d-1)/2)/\Gamma(d/2),\quad (X_i,U_i)^\top=T_i-c ,\\
 Y_i=U_i-1.2\min(X_i,0),\quad R_i\mid X_i\sim\mathrm{Bernoulli}\left(\min\{1,0.3+0.175|X_i|\}\right) ,\\
