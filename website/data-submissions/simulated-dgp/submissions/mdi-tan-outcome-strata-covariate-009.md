@@ -29,16 +29,31 @@
 - **Structural parents.** `G -> X, G -> V, X -> Y, V -> Y, Y -> R, X -> O, R -> O`
 
 ```math
-\begin{aligned}
-G_i=(X_i,V_i)^\top\sim N_2(0,\Sigma) ,\\
-\Sigma_{11}=\Sigma_{22}=1,\quad\Sigma_{12}=\Sigma_{21}=0.3 ,\\
-e_i\sim0.9\,U(-\sqrt{3},\sqrt{3})+0.1\,N(0,1),\quad Y_i=1+X_i+0.5V_i+e_i ,\\
-a_{j}=F_Y^{-1}(j),\quad j\in\{0.05,0.95\} ,\\
-\pi_i=0.25\{\mathbf{1}\{Y_i\le a_{0.05}\}+\mathbf{1}\{Y_i>a_{0.95}\}\}\\
-\qquad {}+0.014\,\mathbf{1}\{a_{0.05}<Y_i\le a_{0.95}\} ,\\
-R_i\mid Y_i\sim\mathrm{Bernoulli}(\pi_i) ,\\
-X_{i,\mathrm{obs}}=R_i X_i.
-\end{aligned}
+G_i=(X_i,V_i)^\top\sim N_2(0,\Sigma)
+```
+
+```math
+\Sigma_{11}=\Sigma_{22}=1,\quad\Sigma_{12}=\Sigma_{21}=0.3
+```
+
+```math
+e_i\sim0.9\,U(-\sqrt{3},\sqrt{3})+0.1\,N(0,1),\quad Y_i=1+X_i+0.5V_i+e_i
+```
+
+```math
+a_{j}=F_Y^{-1}(j),\quad j\in\{0.05,0.95\}
+```
+
+```math
+\pi_i=0.25\{\mathbf{1}\{Y_i\le a_{0.05}\}+\mathbf{1}\{Y_i\gt a_{0.95}\}\}+0.014\,\mathbf{1}\{a_{0.05}\lt Y_i\le a_{0.95}\}
+```
+
+```math
+R_i\mid Y_i\sim\mathrm{Bernoulli}(\pi_i)
+```
+
+```math
+X_{i,\mathrm{obs}}=R_i X_i
 ```
 
 | Symbol | Meaning | Definition or setting |
