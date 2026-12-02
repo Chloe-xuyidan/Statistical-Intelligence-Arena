@@ -30,7 +30,8 @@
 
 ```math
 \begin{aligned}
-G_i=(X_i,V_i)^\top\sim N_2(0,\begin{pmatrix}1&0.3\\0.3&1\end{pmatrix}) ,\\
+G_i=(X_i,V_i)^\top\sim N_2(0,\Sigma) ,\\
+\Sigma_{11}=\Sigma_{22}=1,\quad\Sigma_{12}=\Sigma_{21}=0.3 ,\\
 e_i\sim0.9\,U(-\sqrt{3},\sqrt{3})+0.1\,N(0,1),\quad Y_i=1+X_i+0.5V_i+e_i ,\\
 a_{j}=F_Y^{-1}(j),\quad j\in\{0.05,0.95\} ,\\
 \pi_i=0.25\{\mathbf{1}\{Y_i\le a_{0.05}\}+\mathbf{1}\{Y_i>a_{0.95}\}\}\\
@@ -44,6 +45,7 @@ X_{i,\mathrm{obs}}=R_i X_i.
 | --- | --- | --- |
 | $i,n$ | Row index and number of rows | One row per independent unit. n counts all units. |
 | $G_i,X_i,V_i$ | Correlated pair of covariates | X is recorded only after outcome-stratified second-phase selection. V is always recorded. |
+| $\Sigma$ | Covariate covariance matrix | The two diagonal variances are one and the off-diagonal covariances are 0.3. |
 | $e_i,Y_i,F_Y,a_j$ | Mixture innovation, response distribution and stratum cutpoints | The cutpoints are the population response quantiles. The mixture innovation is independent of the covariates. |
 | $\pi_i$ | Phase-two observation probability | Equals 0.25 in the two outcome tails and 0.014 in the central stratum. |
 | $R_i$ | Observation flag | One means measured, zero means missing. |
