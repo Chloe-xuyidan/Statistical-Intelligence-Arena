@@ -15,7 +15,7 @@ Browse the proposal lists below. Edit the original proposal to update its listin
 | [Nonparametric Regression](nonparametric_regression.md) | 10 |
 | [Quantile Inference](quantile.md) | 19 |
 | [Semi-Supervised Inference](semi_supervised.md) | 18 |
-| [Missing Data](missing_data.md) | 8 |
+| [Missing Data](missing_data.md) | 17 |
 | [Needs classification](unclassified.md) | 0 |
 
 Missing or ambiguous domains appear under Needs classification. Missing keywords appear as Not specified; unresolved estimand names appear as Name pending.
