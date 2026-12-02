@@ -1,32 +1,52 @@
-# 两阶段代理排除条件失效
+# Two-visit treatment effects under violations of proxy exclusion
 
 ## Research question
 
-让两个时点的暴露代理直接影响结局和结局代理，故意破坏序贯近端条件。用全程处理和从不处理的平均结局差的一半作参照，只看方法对这一破坏有多敏感。
+How sensitive are longitudinal proximal estimators when both exposure proxies directly affect the terminal outcome and the outcome proxies? Evaluate the methods against half the mean outcome difference between treatment at both visits and treatment at neither visit.
 
 ## Study design and data source
 
-Ying 等，JRSS-B，2023。[期刊原文](https://doi.org/10.1093/jrsssb/qkad020)。[公开稿](https://arxiv.org/pdf/2109.07030#page=56)。
+- **Motivation and references.** Use the moderate-violation parameter setting in Appendix F.3, Table 5. See [Ying et al. (2023), *JRSS Series B*](https://doi.org/10.1093/jrsssb/qkad020) and the [open manuscript, Appendix F.3, Table 5](https://arxiv.org/pdf/2109.07030#page=56).
+- **Population and sampling.** Generate 1,000 independent replicates of 4,000 individuals each. Each individual contributes two treatment visits and a terminal outcome.
 
-按 Ying 等人补充F.3表5的中等违反参数生成观察数据。与目录中补充F.1的设计相比，变动的是因果箭头，不只是一组新参数。两个阶段斜率不完全相同，因此把目标明确为半联合方案差。
-
-样本量：4000。每档 1,000 次独立重复。
+The [catalog proposal based on Appendix F.1](https://github.com/Statsinference/Statistical-Intelligence-Arena/blob/0476d55eca834d17d7db97e5a520a5f692c27cb1/website/data-submissions/simulated-dgp/submissions/proximal-ying-2023-longitudinal-v1.md) uses treatments as parents of exposure proxies and excludes direct exposure-proxy effects from the terminal outcome. In this Appendix F.3 design, both exposure proxies directly affect Y with coefficient −0.05. Z₀ also affects W₀ and W₁, Z₁ affects W₁, and the W history enters treatment assignment.
 
 ## DAG and identification
 
 - **DAG edges.** `X0 -> Z0, U0 -> Z0, X0 -> W0, U0 -> W0, Z0 -> W0, X0 -> A0, U0 -> A0, W0 -> A0, X0 -> X1, A0 -> X1, U0 -> U1, A0 -> U1, X0 -> Z1, X1 -> Z1, U0 -> Z1, U1 -> Z1, X0 -> W1, X1 -> W1, U0 -> W1, U1 -> W1, Z0 -> W1, Z1 -> W1, A0 -> A1, X0 -> A1, X1 -> A1, U0 -> A1, U1 -> A1, W0 -> A1, W1 -> A1, A0 -> Y, A1 -> Y, X0 -> Y, X1 -> Y, U0 -> Y, U1 -> Y, Z0 -> Y, Z1 -> Y`
-- **识别条件：** 个体独立同分布，按方程时序生成，无干扰。各阶段处理概率在0与1之间。Z0、Z1直接影响结局和 W 过程，W 进入处理模型。常规 POR、PIPW、PDR 在本设定下没有标准近端识别保证。
+- **Assumptions.** Sample independent individuals with no interference and generate each variable in the temporal order below. The logistic assignment probabilities lie strictly between 0 and 1. Direct effects from Z to W and Y, together with the use of W in treatment assignment, violate the sequential proxy restrictions. The benchmark measures how proximal estimators behave under that violation. The intervention reference is computed from the specified generating equations.
 
 ## Variables and data-generating process
 
-观察列：`X0, Z0, W0, A0, X1, Z1, W1, A1, Y`。
-评测种子为 `21261128 + 10000k + r`，k 是从 0 开始的样本量档位，r = 0,…,999。核验设置：观察表用 n=128、种子 20261128，干预另用种子 930010，尝试 300,000 次。
+Export `X0, Z0, W0, A0, X1, Z1, W1, A1, Y`. Use evaluation seed `21261128 + 10000k + r`, with k = 0 for the single sample size and r from 0 through 999. For verification generate 128 observed rows with seed 20261128. Use a separate stream with seed 930010 for 300,000 intervention contrasts.
 
 ### Structural equations
 
 - **Structural parents.** `X0 -> Z0, U0 -> Z0, X0 -> W0, U0 -> W0, Z0 -> W0, X0 -> A0, U0 -> A0, W0 -> A0, X0 -> X1, A0 -> X1, U0 -> U1, A0 -> U1, X0 -> Z1, X1 -> Z1, U0 -> Z1, U1 -> Z1, X0 -> W1, X1 -> W1, U0 -> W1, U1 -> W1, Z0 -> W1, Z1 -> W1, A0 -> A1, X0 -> A1, X1 -> A1, U0 -> A1, U1 -> A1, W0 -> A1, W1 -> A1, A0 -> Y, A1 -> Y, X0 -> Y, X1 -> Y, U0 -> Y, U1 -> Y, Z0 -> Y, Z1 -> Y`
 
-下文的 $`\epsilon`$ 和 $`e_Y`$ 均为独立的零均值高斯误差，标准差为0.5。处理使用独立均匀随机数。令 C_X=X0+X1、C_U=U0+U1。
+Each continuous variable has its own independent Gaussian disturbance, with mean 0 and standard deviation 0.5. Draw each binary treatment using a fresh independent uniform random number and the conditional probability in its row. Write expit(t) = 1 / (1 + exp(−t)).
+
+| Baseline variable | Equation or treatment probability |
+| --- | --- |
+| Observed covariate | X₀ = −0.35 + ε<sub>X0</sub> |
+| Latent confounder | U₀ = 0.35 + ε<sub>U0</sub> |
+| Exposure proxy | Z₀ = 0.2 + 0.5X₀ + 0.75U₀ + ε<sub>Z0</sub> |
+| Outcome proxy | W₀ = 0.2 + 0.5X₀ − 0.75U₀ − 0.07Z₀ + ε<sub>W0</sub> |
+| First treatment | P(A₀ = 1 given its parents) = expit(−0.5 + 0.2X₀ + 0.25U₀ + 0.1W₀) |
+
+At the second visit, first generate X₁ and U₁. Then form C<sub>X</sub> = X₀ + X₁ and C<sub>U</sub> = U₀ + U₁.
+
+| Follow-up variable | Equation or treatment probability |
+| --- | --- |
+| Observed covariate | X₁ = 0.2 + 0.7A₀ + 0.7X₀ + ε<sub>X1</sub> |
+| Latent confounder | U₁ = 0.2 + 0.7A₀ + 0.7U₀ + ε<sub>U1</sub> |
+| Exposure proxy | Z₁ = 0.2 + 0.5C<sub>X</sub> − 0.75C<sub>U</sub> + ε<sub>Z1</sub> |
+| Outcome proxy | W₁ = 0.35 + 0.2C<sub>X</sub> − 0.7C<sub>U</sub> − 0.07Z₀ − 0.07Z₁ + ε<sub>W1</sub> |
+| Second treatment | P(A₁ = 1 given its parents) = expit(−0.5 + 0.5A₀ + 0.15C<sub>X</sub> + 0.25C<sub>U</sub> − 0.1W₀ + 0.1W₁) |
+| Terminal outcome | Y = −1.3 + A₁ + 1.14A₀ + 0.5X₁ − 0.7U₁ + 0.2X₀ − 0.7U₀ − 0.05Z₀ − 0.05Z₁ + e<sub>Y</sub> |
+
+<details>
+<summary>Display equations</summary>
 
 ```math
 X_0=-.35+\epsilon_{X0},\quad U_0=.35+\epsilon_{U0},\quad Z_0=.2+.5X_0+.75U_0+\epsilon_{Z0},\quad W_0=.2+.5X_0-.75U_0-.07Z_0+\epsilon_{W0}.
@@ -48,40 +68,34 @@ W_1=.35+.2C_X-.7C_U-.07Z_0-.07Z_1+\epsilon_{W1},\quad A_1\mid\mathrm{pa}(A_1)\si
 Y=-1.3+A_1+1.14A_0+.5X_1-.7U_1+.2X_0-.7U_0-.05Z_0-.05Z_1+e_Y.
 ```
 
-| 符号 | 类型 | 定义或设置 |
+</details>
+
+| Symbol | Type | Definition |
 | --- | --- | --- |
-| `X0` | 观察列 | 基线协变量 |
-| `Z0` | 观察列 | 第0阶段暴露代理，不满足负对照条件 |
-| `W0` | 观察列 | 第0阶段结局代理 |
-| `A0` | 观察列 | 第0阶段二元处理 |
-| `X1` | 观察列 | 第1阶段协变量 |
-| `Z1` | 观察列 | 第1阶段暴露代理，不满足负对照条件 |
-| `W1` | 观察列 | 第1阶段结局代理 |
-| `A1` | 观察列 | 第1阶段二元处理 |
-| `Y` | 观察列 | 随访结束时的连续结局 |
-| `U0` | 结构变量 | 潜在基线混杂 |
-| `U1` | 结构变量 | 第1阶段潜在混杂 |
-| `C_X,C_U` | 记号 | X0+X1 与 U0+U1，中间量，不另加表列 |
-| `epsilon` | 记号 | 对应变量的独立正态扰动，均值0、标准差0.5 |
-| `pa` | 记号 | DAG 中的父节点集合 |
-| `expit` | 记号 | 逆 logit 函数 1÷(1+exp(−t)) |
-| `a0,a1` | 记号 | 干预固定的两个阶段处理取值0或1 |
-| `n` | 记号 | 每次生成的行数 |
-| `r` | 记号 | 同一样本量下的独立重复编号 |
-| `seed` | 记号 | 随机数种子 |
+| X₀, X₁ | Observed | Covariate at each visit |
+| Z₀, Z₁ | Observed | Exposure proxies with direct effects on the outcome and the outcome-proxy process |
+| W₀, W₁ | Observed | Outcome proxies that enter treatment assignment |
+| A₀, A₁ | Observed | Binary treatments at the first and second visits |
+| Y | Observed | Continuous terminal outcome |
+| U₀, U₁ | Latent | Unobserved confounder at each visit |
+| C<sub>X</sub>, C<sub>U</sub> | Notation | Sums of the observed and latent covariate histories, respectively |
+| pa, expit | Notation | Parents in the graph and inverse-logit function, respectively |
+| a₀, a₁ | Intervention | Binary treatment values set by the joint regimen |
+| n, r, seed | Simulation | Sample size, replicate index and random seed |
 
 ## Data-generating process and estimand
 
-估计两种纵向联合方案均值差的一半，即 $`(E[Y(1,1)]-E[Y(0,0)])/2`$。这不是严格等斜率边际结构嵌套模型的共同系数。
+The target is **(E[Y(1, 1)] − E[Y(0, 0)]) / 2**. Set both treatments to 1 or both to 0 and allow subsequent variables to follow their structural equations. The two visits have different marginal effects.
 
-联合方案改变时 X1、U1 各变化0.7，Z1 变化 0.5×0.7−0.75×0.7=−0.175，Z0 不变。边际均值对第一阶段的系数是 1.14+0.5×0.7−0.7×0.7−0.05×(−0.175)=1.00875，第二阶段为1。取平均为1.004375。另用独立外生扰动模拟核对。 参考值为 **1.004375**。
+Changing the first treatment from 0 to 1 raises the mean of both X₁ and U₁ by 0.7. The resulting change in mean Z₁ is 0.5 × 0.7 − 0.75 × 0.7 = −0.175. Z₀ is measured before treatment. The first treatment therefore contributes 1.14 + 0.5 × 0.7 − 0.7 × 0.7 − 0.05 × (−0.175) = 1.00875 to the regimen contrast. The second treatment contributes 1. The full contrast is 2.00875, giving a benchmark reference of **1.004375** on the half-contrast scale. A simulation check draws independent disturbances under each regimen.
 
 ## Benchmark comparison
 
-以全程处理组与从未处理组的观察均值差除以 2 为对照，单列 POR、PIPW、PDR 在代理条件失效时的结果。
+Use half the observed mean outcome difference between individuals treated at both visits and those treated at neither visit as the crude benchmark. Evaluate proximal outcome regression (POR), proximal inverse probability weighting (PIPW) and proximal doubly robust estimation (PDR) separately on the half-contrast scale.
 
-在同一批模拟表上报告偏差、RMSE 和失败率。给出 95% 区间时，另报覆盖率、平均长度和有效区间数。
+Apply each method to the same simulated tables. Report bias, root mean squared error and failure rate. For 95% intervals, also report coverage, mean length and number of valid intervals.
 
 ## Materials and access
 
-复核目录：`contributions/proximal-ying-2023-sequential-proxy-exclusion-failure-v1/`。
+- **Public materials.** [Ying et al. (2023), *JRSS Series B*](https://doi.org/10.1093/jrsssb/qkad020) and the [open manuscript, Appendix F.3, Table 5](https://arxiv.org/pdf/2109.07030#page=56).
+- **Reproducibility materials.** The review package contains the generator and verification records in `contributions/proximal-ying-2023-sequential-proxy-exclusion-failure-v1/`.
