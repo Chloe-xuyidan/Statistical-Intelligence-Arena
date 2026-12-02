@@ -30,10 +30,10 @@
 
 ```math
 \begin{aligned}
-X_{i1}\sim\operatorname{Exp}(1),\quad X_{i2}\sim N(0,1),\quad X_{i3}\sim\operatorname{Bernoulli}(0.5) ,\\
+X_{i1}\sim\mathrm{Exp}(1),\quad X_{i2}\sim N(0,1),\quad X_{i3}\sim\mathrm{Bernoulli}(0.5) ,\\
 m_i=-1+X_{i1}+X_{i2}+X_{i3},\quad a_i=1+X_{i1} ,\\
 Y_i=m_i+a_i e_{Yi},\quad S_i=m_i-Y_i+a_i e_{Si},\quad (e_{Yi},e_{Si})\sim N_2(0,I_2) ,\\
-R_i\mid X_i,S_i\sim\operatorname{Bernoulli}(\operatorname{expit}(0.5+0.25X_{i1}+0.5X_{i2}+0.25X_{i3}+0.25S_i)) ,\\
+R_i\mid X_i,S_i\sim\mathrm{Bernoulli}(\mathrm{expit}(0.5+0.25X_{i1}+0.5X_{i2}+0.25X_{i3}+0.25S_i)) ,\\
 Y_{i,\mathrm{obs}}=R_i Y_i.
 \end{aligned}
 ```
@@ -44,7 +44,7 @@ Y_{i,\mathrm{obs}}=R_i Y_i.
 | $X_i,m_i,a_i$ | Baseline features and conditional response location and scale | Exponential distribution uses rate. Baseline coordinates and Gaussian innovations are mutually independent. |
 | $Y_i,S_i,e_{Yi},e_{Si}$ | Response, always-observed auxiliary and innovations | Missingness is MAR conditional on X and S. The target conditions on X only. |
 | $R_i$ | Observation flag | One means measured, zero means missing. |
-| $\operatorname{expit}$ | Inverse logit | Inverse of the log odds transformation. |
+| $\mathrm{expit}$ | Inverse logit | Inverse of the log odds transformation. |
 | $\tau$ | Regression quantile level | One source quantile level is recorded in the review configuration. |
 | $O$ | Output node in the diagram | Collects the masked fields listed below. |
 | $Y_{i,\mathrm{obs}}$ | Masked measurement | Column `Y_obs` contains the measured value when R=1. The zero at R=0 is a placeholder. |
