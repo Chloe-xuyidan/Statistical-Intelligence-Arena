@@ -31,7 +31,7 @@
 ```math
 \begin{aligned}
 P_i=U_i^{1/(\gamma-1)},\quad U_i\sim U(0,1),\quad \eta_i\sim\chi_4^2 ,\\
-Y_i=\cos(2\pi P_i)+(\eta_i-4)/\sqrt8,\quad R_i\mid P_i\sim\operatorname{Bernoulli}(P_i) ,\\
+Y_i=\cos(2\pi P_i)+(\eta_i-4)/\sqrt8,\quad R_i\mid P_i\sim\mathrm{Bernoulli}(P_i) ,\\
 Y_{i,\mathrm{obs}}=R_i Y_i.
 \end{aligned}
 ```
