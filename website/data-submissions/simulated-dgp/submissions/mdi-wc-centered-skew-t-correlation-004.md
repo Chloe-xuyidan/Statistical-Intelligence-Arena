@@ -4,7 +4,7 @@
 
 - **Primary domain.** missing_data
 - **Keywords.** Nonlinearity; MAR; Response missingness
-- **Question and intended use.** Estimate the full-data Pearson correlation $\operatorname{Corr}(X,Y)$ in a candidate StatArena evaluation design.
+- **Question and intended use.** Estimate the full-data Pearson correlation $\mathrm{Corr}(X,Y)$ in a candidate StatArena evaluation design.
 - **Behavior under test.** Assess correlation inference with skewed heavy-tailed measurements and a nonlinear MAR mechanism with certainty of recording in the tails.
 
 ## Study design and data source
@@ -33,7 +33,7 @@
 \Omega=\begin{pmatrix}1&0.955\\0.955&1\end{pmatrix},\quad \alpha=(4,1)^\top,\quad \delta=\Omega\alpha/\sqrt{1+\alpha^\top\Omega\alpha},\quad d=5 ,\\
 A_i=\{H_{0i},W_i,Q_i\},\quad H_{0i}\sim N(0,1),\quad W_i\sim N_2(0,\Omega-\delta\delta^\top),\quad Q_i\sim\chi_d^2 ,\\
 T_i=(\delta|H_{0i}|+W_i)\sqrt{d/Q_i},\quad c=\delta\sqrt{d/\pi}\,\Gamma((d-1)/2)/\Gamma(d/2),\quad (X_i,U_i)^\top=T_i-c ,\\
-Y_i=U_i-1.2\min(X_i,0),\quad R_i\mid X_i\sim\operatorname{Bernoulli}\left(\min\{1,0.3+0.175|X_i|\}\right) ,\\
+Y_i=U_i-1.2\min(X_i,0),\quad R_i\mid X_i\sim\mathrm{Bernoulli}\left(\min\{1,0.3+0.175|X_i|\}\right) ,\\
 Y_{i,\mathrm{obs}}=R_i Y_i.
 \end{aligned}
 ```
@@ -50,7 +50,7 @@ Y_{i,\mathrm{obs}}=R_i Y_i.
 
 ## Data-generating process and estimand
 
-- **Estimand.** Pearson correlation. $\theta=\operatorname{Corr}(X,Y)$ in the full-data law.
+- **Estimand.** Pearson correlation. $\theta=\mathrm{Corr}(X,Y)$ in the full-data law.
 - **Truth check.** Compute skew-t means and covariances from the selected normal-scale mixture. Integrate truncated moments over the marginal skew-t and check with a separately simulated selection-based generator. The printed response mean and correlation differ from the values implied by this explicit reconstruction. Exact case-specific reference values and any fixed query are supplied in the private archive.
 
 ## Benchmark comparison
