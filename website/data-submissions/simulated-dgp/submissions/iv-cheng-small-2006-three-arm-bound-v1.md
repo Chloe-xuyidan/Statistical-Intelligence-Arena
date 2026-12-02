@@ -36,7 +36,11 @@ A_i(0)=0,\quad A_i(1)=C_{Ai},\quad A_i(2)=2C_{Bi},\quad A_i=A_i(Z_i).
 ```
 
 ```math
-q_0(C_i)=(r_N,r_A,r_B,r_{AB})_{C_i},\quad q_1(C_i)=0.95,\quad q_2(C_i)=0.70,\quad Y_i(a)=\mathbf 1\{\epsilon_i<q_a(C_i)\},\quad Y_i=Y_i(A_i).
+q_0(C_i)=(r_N,r_A,r_B,r_{AB})_{C_i},\quad q_1(C_i)=0.95,\quad q_2(C_i)=0.70.
+```
+
+```math
+\epsilon_i\sim\mathrm{Uniform}(0,1),\qquad Y_i(a)=\mathbf{1}\{q_a(C_i) > \epsilon_i\},\qquad Y_i=Y_i(A_i).
 ```
 
 | Symbol | Meaning | Definition or setting |
@@ -47,11 +51,11 @@ q_0(C_i)=(r_N,r_A,r_B,r_{AB})_{C_i},\quad q_1(C_i)=0.95,\quad q_2(C_i)=0.70,\qua
 | $A_i(z),A_i$ | Potential uptake at offer $z$, actual uptake | Integer treatment code using the same labels as assignment. |
 | $q_a(C_i)$ | Success risk under actual treatment $a$ | Control risks $r_N,r_A,r_B,r_{AB}$ in [0,1] reproduce the reported success probabilities for untreated participants in all three arms. Their exact values complete the hypothetical law and are supplied privately. Each active treatment uses its reported recipient success risk across strata as an adaptation. |
 | $\epsilon_i$ | Individual outcome disturbance | Uniform on (0,1), independent of assignment and compliance, shared across counterfactuals in this completion. |
-| $Y_i(a),Y_i$ | Potential and observed success | Binary, with one meaning success. |
+| $Y_i(a),Y_i$ | Potential and observed success | Set $Y_i(a)=1$ exactly when the treatment- and stratum-specific risk $q_a(C_i)$ exceeds the shared uniform draw $\epsilon_i$. Otherwise set $Y_i(a)=0$. Use realized treatment $A_i$ for the observed outcome. |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Sharp lower bound on the double-complier causal risk difference. $\inf_{P^*}E_{P^*}[Y(1)-Y(0)\mid A(1)=1,A(2)=2]$, over all full-data laws compatible with assumptions 1–4 and the observed conditional probabilities. The unit is a difference in success probabilities for A versus control. The stratum remains latent even when an individual is seen receiving one active treatment.
+- **Estimand.** Sharp lower bound on the double-complier causal risk difference. $\inf_{P^{\ast}}E_{P^{\ast}}[Y(1)-Y(0)\mid A(1)=1,A(2)=2]$, over all full-data laws compatible with assumptions 1–4 and the observed conditional probabilities. The unit is a difference in success probabilities for A versus control. The stratum remains latent even when an individual is seen receiving one active treatment.
 - **Truth check.** Construct a linear-fractional optimization over the four compliance strata and eight possible triples of potential outcomes. Match the ten observable conditional cells and apply the Charnes–Cooper transformation. Independently profile the control success attributable to participants who refuse both active arms over the feasible overlap in compliance, and exhibit a feasible law attaining the lower endpoint. Table 4 gives a two-decimal cross-check.
 
 ## Benchmark comparison
