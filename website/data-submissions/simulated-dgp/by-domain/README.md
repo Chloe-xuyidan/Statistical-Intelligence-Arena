@@ -8,7 +8,7 @@ Browse the proposal lists below. Edit the original proposal to update its listin
 | [Average Treatment Effect](ate.md) | 30 |
 | [Conditional Average Treatment Effect](cate.md) | 38 |
 | [Causal Mediation Analysis](mediation.md) | 22 |
-| [Instrumental Variables](iv.md) | 31 |
+| [Instrumental Variables](iv.md) | 35 |
 | [Proximal Causal Inference](proximal.md) | 12 |
 | [Difference-in-Differences](did.md) | 4 |
 | [Synthetic Control](synthetic_control.md) | 0 |
