@@ -61,7 +61,7 @@ Y_i=\beta^TM_i+0.01A_i+\zeta_Y^TC_i+\epsilon_{Y,i}.
 ## Data-generating process and estimand
 
 - **Estimand.** Joint NIE. $E[Y(1,M(1))-Y(1,M(0))]=\sum_{j=1}^{400}\alpha_j\beta_j$ for a unit exposure contrast 0 to1 in the author-code unscaled-pixel model, averaged over its nuisance draws.
-- **Truth check.** Holding C, eta and all disturbances fixed, M(1)-M(0)=alpha and the outcome difference is beta^T alpha for every subject and every dataset nuisance draw. Hence the population NIE is the finite sum, not divided by400. The article also defines a normalized spatial integral; that is a different scale and is not substituted for this code target. See truth.py for the main calculation and verify.py for the separate structural calculation. Numerical validation is not independent-person reproduction or scientific approval.
+- **Truth check.** Holding C, $\eta$ and all disturbances fixed, $M(1)-M(0)=\alpha$ and the outcome difference is $\beta^T\alpha$ for every subject and every dataset nuisance draw. Hence the population NIE is the finite sum, not divided by400. The article also defines a normalized spatial integral; that is a different scale and is not substituted for this code target. See truth.py for the main calculation and verify.py for the separate structural calculation. Numerical validation is not independent-person reproduction or scientific approval.
 
 ## Benchmark comparison
 
