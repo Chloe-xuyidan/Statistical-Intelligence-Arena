@@ -27,7 +27,7 @@
 - **Structural parents.** `Z -> A, C -> A, C -> Y, A -> Y, Z -> A_obs, A -> A_obs`
 
 ```math
-Z_i\sim\operatorname{Bernoulli}(12094/23682),\qquad C_i\sim\operatorname{Bernoulli}(\pi),\qquad Z_i\perp C_i,\qquad A_i=Z_i C_i.
+Z_i\sim\mathrm{Bernoulli}(12094/23682),\qquad C_i\sim\mathrm{Bernoulli}(\pi),\qquad Z_i\perp C_i,\qquad A_i=Z_i C_i.
 ```
 
 ```math
@@ -47,7 +47,7 @@ P(A_{\mathrm{obs},i}=1\mid Z_i,A_i,Y_i,C_i)=Z_i\{s A_i+(1-t)(1-A_i)\},\qquad s=0
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
 | $i$ | Synthetic individual | Independently generated row; original aggregate calibration came from a village-randomized trial. |
-| $P,\operatorname{Bernoulli}(p),\perp$ | Probability, a binary draw and independence | Each binary draw has probability $p$ of being one. Fresh independent uniforms implement the stated conditional draws. |
+| $P,\mathrm{Bernoulli}(p),\perp$ | Probability, a binary draw and independence | Each binary draw has probability $p$ of being one. Fresh independent uniforms implement the stated conditional draws. |
 | $Z_i$ | Observed offer | Independent of compliance class and potential outcomes. Assignment probability uses the published aggregate fraction. |
 | $C_i,\pi$ | Latent compliance indicator and prevalence | Value one means the person takes treatment only if offered. Prevalence comes from inversion of the recording matrix. |
 | $A_i$ | Latent true receipt | Offer times compliance. Without access, receipt is zero. |
