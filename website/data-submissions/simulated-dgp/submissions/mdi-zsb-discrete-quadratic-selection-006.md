@@ -30,9 +30,9 @@
 
 ```math
 \begin{aligned}
-X_i\sim\operatorname{DiscreteUniform}(\mathcal X),\quad \mathcal X=\{0,\pm0.02,\pm0.16,\pm0.54,\pm1.28,\pm2.5\} ,\\
-Y_i\mid X_i\sim\operatorname{Bernoulli}(\operatorname{expit}(-b_Y X_i)) ,\\
-R_i\mid X_i\sim\operatorname{Bernoulli}(\operatorname{expit}(b_R X_i+0.1X_i^2)) ,\\
+X_i\sim\mathrm{DiscreteUniform}(\mathcal X),\quad \mathcal X=\{0,\pm0.02,\pm0.16,\pm0.54,\pm1.28,\pm2.5\} ,\\
+Y_i\mid X_i\sim\mathrm{Bernoulli}(\mathrm{expit}(-b_Y X_i)) ,\\
+R_i\mid X_i\sim\mathrm{Bernoulli}(\mathrm{expit}(b_R X_i+0.1X_i^2)) ,\\
 Y_{i,\mathrm{obs}}=R_i Y_i.
 \end{aligned}
 ```
@@ -43,7 +43,7 @@ Y_{i,\mathrm{obs}}=R_i Y_i.
 | $X_i,\mathcal X,Y_i$ | Feature support and binary response | Each of the eleven design levels is equally likely. |
 | $b_Y,b_R$ | Outcome and observation slopes | Use one configuration from the source slope grid. |
 | $R_i$ | Observation flag | One means measured, zero means missing. |
-| $\operatorname{expit}$ | Inverse logit | Inverse of the log odds transformation. |
+| $\mathrm{expit}$ | Inverse logit | Inverse of the log odds transformation. |
 | $O$ | Output node in the diagram | Collects the masked fields listed below. |
 | $Y_{i,\mathrm{obs}}$ | Masked measurement | Column `Y_obs` contains the measured value when R=1. The zero at R=0 is a placeholder. |
 
