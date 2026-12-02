@@ -49,12 +49,12 @@ flowchart LR
     A --> Y
 ```
 
-- **Assumptions.** Consistency, no interference, conditional instrument randomization given X, exclusion, positive conditional first stage and monotonicity D1>=D0. The source gives separate normal treatment disturbances but forces monotonicity by a maximum. The graph expands those shared latent propensities and principal-stratum selection; epsilon_Y and epsilon_C remain equation-only disturbances.
+- **Assumptions.** Consistency, no interference, conditional instrument randomization given X, exclusion, positive conditional first stage and monotonicity $`D1\ge D0`$. The source gives separate normal treatment disturbances but forces monotonicity by a maximum. The graph expands those shared latent propensities and principal-stratum selection; epsilon_Y and epsilon_C remain equation-only disturbances.
 
 ## Variables and data-generating process
 
-- **Variables and observed input.** Observed columns are X1,...,X200,Z,A,Y; latent propensities, potential treatment states and H are excluded. Only the first five coordinates enter structural equations directly. p=200 exceeds the smoke-test n=128, which is the stated high-dimensional meaning; neither redundant variables nor correlation are counted as 200 effective confounders. Actual available columns: `X1`–`X200`, `Z`, `A`, `Y`. All methods receive the same observed table; no oracle nuisance values or potential outcomes.
-- **Draw order and scenarios.** Per subject, draw X and independent latent/noise roots, Z, D0, D1, H, A, then Y. `source_fixed`: p=200, rho=.2, alpha=1, covariance_scale=.5, ar=.5. No heterogeneous-effect or interaction extension is added. H-dependent error selection is explicit, not an exported interaction label. All roots declared independent above are mutually independent; dependence within a row arises exactly through the parent equations. Unless a conditional law is stated, root draws are independent. No interference, cluster dependence or unreported repeated measurements are added.
+- **Variables and observed input.** Observed columns are X1,...,X200,Z,A,Y; latent propensities, potential treatment states and H are excluded. Only the first five coordinates enter structural equations directly. $`p=200`$ exceeds the smoke-test n=128, which is the stated high-dimensional meaning; neither redundant variables nor correlation are counted as 200 effective confounders. Actual available columns: `X1`–`X200`, `Z`, `A`, `Y`. All methods receive the same observed table; no oracle nuisance values or potential outcomes.
+- **Draw order and scenarios.** Per subject, draw X and independent latent/noise roots, Z, D0, D1, H, A, then Y. `source_fixed`: p=200, $`\rho=0.2`$, alpha=1, covariance_scale=.5, ar=.5. No heterogeneous-effect or interaction extension is added. H-dependent error selection is explicit, not an exported interaction label. All roots declared independent above are mutually independent; dependence within a row arises exactly through the parent equations. Unless a conditional law is stated, root draws are independent. No interference, cluster dependence or unreported repeated measurements are added.
 
 ### Structural equations
 
@@ -81,20 +81,20 @@ Y&=\alpha A+\sum_{j=1}^{5}X_j+(1-H)\{\rho L_0+\rho L_1+\sqrt{1-2\rho^2}\epsilon_
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $X,X_j,x_j,p,j,k,\Sigma$ | Baseline vector, dimensions, indices and covariance | Columns `X1` through `X200`; p=200; j,k index coordinates. Covariance diagonal is .5, not standard deviation .5. |
-| $s$ | Assignment score | Half the sum of the first five covariates. Total dimension 200; effective structural dimension 5; correlation does not change this definition. |
-| $X_{\mathrm{latent}},L_0,L_1$ | Shared latent propensity components | Source treatment disturbances reexpressed as a substantive latent vector; independent N(0,1), used in both compliance and outcome. Not exported. |
-| $Z,D0,D1,H,A$ | Instrument, two potential treatment states, complier status and observed treatment | Z and A are observed columns `Z,A`; D0,D1,H are latent deterministic binary quantities. |
-| $Y$ | Outcome | Observed column `Y`; real-valued. Complier noise is independent of both treatment propensity components. |
-| $\epsilon_Z,\epsilon_Y,\epsilon_C$ | Remaining unit disturbances | Independent uniform(0,1), N(0,1), N(0,1), respectively; independent of X and the latent vector and between rows. |
-| $\alpha,\rho$ | Fixed effect and noise correlations | 1 and .2, respectively; residual normal coefficient $\sqrt{1-2(.2)^2}$ preserves variance 1. |
-| $\mathrm{expit},\mathbf{1},\max$ | Link, indicator and monotonicity construction | Logistic link; event indicator; maximum enforces D1 greater than or equal to D0. |
-| $\theta$ | Registered scalar target | $\theta=E\{Y(1)-Y(0)\mid D1>D0\}=\alpha=1$. Treatment 0 to 1 leaves stratum H and latent propensities fixed. |
+| $`X,X_j,x_j,p,j,k,\Sigma`$ | Baseline vector, dimensions, indices and covariance | Columns `X1` through `X200`; $`p=200`$; j,k index coordinates. Covariance diagonal is .5, not standard deviation .5. |
+| $`s`$ | Assignment score | Half the sum of the first five covariates. Total dimension 200; effective structural dimension 5; correlation does not change this definition. |
+| $`X_{\mathrm{latent}},L_0,L_1`$ | Shared latent propensity components | Source treatment disturbances reexpressed as a substantive latent vector; independent $`N(0,1)`$, used in both compliance and outcome. Not exported. |
+| $`Z,D0,D1,H,A`$ | Instrument, two potential treatment states, complier status and observed treatment | Z and A are observed columns `Z,A`; D0,D1,H are latent deterministic binary quantities. |
+| $`Y`$ | Outcome | Observed column `Y`; real-valued. Complier noise is independent of both treatment propensity components. |
+| $`\epsilon_Z,\epsilon_Y,\epsilon_C`$ | Remaining unit disturbances | Independent uniform(0,1), $`N(0,1)`$, $`N(0,1)`$, respectively; independent of X and the latent vector and between rows. |
+| $`\alpha,\rho`$ | Fixed effect and noise correlations | 1 and .2, respectively; residual normal coefficient $`\sqrt{1-2(.2)^2}`$ preserves variance 1. |
+| $`\mathrm{expit},\mathbf{1},\max`$ | Link, indicator and monotonicity construction | Logistic link; event indicator; maximum enforces D1 greater than or equal to D0. |
+| $`\theta`$ | Registered scalar target | $`\theta=E\{Y(1)-Y(0)\mid D1\gt D0\}=\alpha=1`$. Treatment 0 to 1 leaves stratum H and latent propensities fixed. |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Local average treatment effect (LATE) among compliers. $\theta=E\{Y(1)-Y(0)\mid D1>D0\}=\alpha=1$. Treatment 0 to 1 leaves stratum H and latent propensities fixed.
-- **Truth check.** The structural intervention changes only alpha*A. Independent integration uses the complier probability Phi(1-s)Phi(1+s), obtains the reduced-form/first-stage ratio, and checks covariance and variance construction. The null treatment path yields zero. Source coefficients are shared; the independent verifier does not import generator/truth code.
+- **Estimand.** Local average treatment effect (LATE) among compliers. $`\theta=E\{Y(1)-Y(0)\mid D1\gt D0\}=\alpha=1`$. Treatment 0 to 1 leaves stratum H and latent propensities fixed.
+- **Truth check.** The structural intervention changes only $`\alpha A`$. Independent integration uses the complier probability $`\Phi(1-s)\Phi(1+s)`$, obtains the reduced-form/first-stage ratio, and checks covariance and variance construction. The null treatment path yields zero. Source coefficients are shared; the independent verifier does not import generator/truth code.
 
 ## Benchmark comparison
 

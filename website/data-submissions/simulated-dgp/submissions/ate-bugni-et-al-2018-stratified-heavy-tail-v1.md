@@ -52,7 +52,7 @@ A_i&=\mathbf{1}\{i\in\bigcup_{s=1}^4 S_s\},\qquad{} Y_i=Y_i(A_i).
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,a,n$ | Individual, arm and total table size | Use n=200 in the source case. Arms are control 0 and treatment 1. |
+| $i,a,n$ | Individual, arm and total table size | Use $`n=200`$ in the source case. Arms are control 0 and treatment 1. |
 | $X_i,x,B_s,s$ | Stratifying covariate, realized value, interval and index | Uniform on $[-2,2]$, exported as X1. $B_s$ are the four unit-width intervals from −2 to 2, closed on the left and open on the right except for the final right endpoint. |
 | $m(x)$ | Common centered baseline | $2x^2$ inside $[-1,1]$ and $2(2-x^2)$ outside it. |
 | $\epsilon_{ai},t_3$ | Independent arm disturbances and distribution | Student $t$ with three degrees of freedom, divided by 3. Independent of $X_i$. |

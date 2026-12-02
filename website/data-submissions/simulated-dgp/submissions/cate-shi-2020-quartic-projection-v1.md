@@ -55,7 +55,7 @@ b(x)&=1+(x_1-x_2)/2,\quad\mu_0(x)=b(x),\quad\mu_1(x)=b(x)+h(x),\\
 | $h,\ b$ | Quartic contrast and baseline | Source Scenario 4 formulas above. |
 | $\delta$ | Strength calibrated to source VD=.2 | Source value difference $\mathrm{VD}=0.2$; $\mathrm{VD}=2\delta/\pi$, hence $\delta=\pi/10$. |
 | $\epsilon_i$ | Independent Gaussian outcome disturbance | Independent Gaussian error with mean $0$, variance $0.25$ and standard deviation $0.5$; not exported. |
-| $A_i,\ Y_i$ | Observed treatment and outcome | Treatment column `A` takes values in $\{0,1\}$; outcome column `Y` follows the law above. |
+| $A_i,\ Y_i$ | Observed treatment and outcome | Treatment column `A` takes values in $`\{0,1\}`$; outcome column `Y` follows the law above. |
 | $\mu_a$ | Intervention-specific conditional means | Defined explicitly above; internal simulator quantities are not exported. |
 | $x_\star$ | Prespecified scalar-target query | Exact coordinates in private config.json; common to all methods and held fixed across tables. |
 | $\tau$ | Additive conditional average treatment effect | $\mathbb{E}[Y(1)-Y(0)\mid\text{target conditioning variables at the fixed query}]$; the conditioning set is specified in the estimand section. No averaging over the fixed query. |
@@ -63,8 +63,8 @@ b(x)&=1+(x_1-x_2)/2,\quad\mu_0(x)=b(x),\quad\mu_1(x)=b(x)+h(x),\\
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE. $\tau(x_\star)=\mathbb{E}[Y(1)-Y(0)\mid X=x_\star]$. This is one prespecified scalar difference in outcome units; identify it by adjustment for $X$. The query is fixed across repeated datasets. The pointwise coverage probability is $\Pr\{\tau(q_\star)\in C(D_n;q_\star)\}$, where $q_\star$ denotes the declared query and $C$ an interval computed from the observed dataset $D_n$. It is not a simultaneous band or a population-average effect.
-- **Truth check.** For independent $U,V,W\sim N(0,1)$, $\mathrm{VD}=\mathbb{E}[(-h(X))_+]=\delta\mathbb{E}[(V^2-U^2)_+]\mathbb{E}[W^2]=2\delta/\pi$. Since $U^2-V^2=(U-V)(U+V)$ with independent normal factors, the source setting $\mathrm{VD}=0.2$ yields $\delta=\pi/10$. The verifier independently integrates the absolute-normal first moment. The CATE is $\tau(x)=h(x)$. A separately written scalar reconstruction and numerical integration in `verify.py` check multiple queries and structural controls. The fixed-query scalar reference stays in the private ZIP. These checks share the source specification and numerical library and do not replace independent human replication.
+- **Estimand.** CATE. $\tau(x_\star)=\mathbb{E}[Y(1)-Y(0)\mid X=x_\star]$. This is one prespecified scalar difference in outcome units; identify it by adjustment for $X$. The query is fixed across repeated datasets. The pointwise coverage probability is $`\Pr\{\tau(q_\star)\in C(D_n;q_\star)\}`$, where $q_\star$ denotes the declared query and $C$ an interval computed from the observed dataset $D_n$. It is not a simultaneous band or a population-average effect.
+- **Truth check.** For independent $U,V,W\sim N(0,1)$, $`\mathrm{VD}=\mathbb{E}[(-h(X))_+]=\delta\mathbb{E}[(V^2-U^2)_+]\mathbb{E}[W^2]=2\delta/\pi`$. Since $U^2-V^2=(U-V)(U+V)$ with independent normal factors, the source setting $\mathrm{VD}=0.2$ yields $\delta=\pi/10$. The verifier independently integrates the absolute-normal first moment. The CATE is $\tau(x)=h(x)$. A separately written scalar reconstruction and numerical integration in `verify.py` check multiple queries and structural controls. The fixed-query scalar reference stays in the private ZIP. These checks share the source specification and numerical library and do not replace independent human replication.
 
 ## Benchmark comparison
 

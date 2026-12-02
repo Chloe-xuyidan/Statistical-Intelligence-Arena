@@ -4,7 +4,7 @@
 
 - **Primary domain.** `iv`
 - **Keywords.** Invalid instruments; Negative-control population; Nonlinearity; Interactions.
-- **Question and intended use.** Estimate the average treatment effect among treated subjects in the population S=1, using a treatment-free reference population to remove the instrument's direct outcome association. Candidate for evaluation after scientific review. The primary domain is `iv` because evaluation uses the instrumental-variable identification framework; the target-specific name below distinguishes this task from a generic IV slope.
+- **Question and intended use.** Estimate the average treatment effect among treated subjects in the population $`S=1`$, using a treatment-free reference population to remove the instrument's direct outcome association. Candidate for evaluation after scientific review. The primary domain is `iv` because evaluation uses the instrumental-variable identification framework; the target-specific name below distinguishes this task from a generic IV slope.
 - **Behavior under test.** Test whether a negative-control population can remove a direct instrument-outcome pathway without assuming ordinary exclusion; conventional IV can remain biased even with a strong first stage.
 
 ## Study design and data source
@@ -48,11 +48,11 @@ flowchart LR
     A --> Y
 ```
 
-- **Assumptions.** Consistency, no interference, overlap for Z and population membership given covariates, and nonzero first stage in S=1 are required. The negative-control reference has A=0. Identification uses the source parallel baseline Z-association and no-effect-modification restrictions (source assumptions 1–5 and Appendix C); the equations have the same direct Z term in both populations. Ordinary IV exclusion is deliberately false. The displayed source equations do not introduce a Z–U association, so none is added here.
+- **Assumptions.** Consistency, no interference, overlap for Z and population membership given covariates, and nonzero first stage in $`S=1`$ are required. The negative-control reference has $`A=0`$. Identification uses the source parallel baseline Z-association and no-effect-modification restrictions (source assumptions 1–5 and Appendix C); the equations have the same direct Z term in both populations. Ordinary IV exclusion is deliberately false. The displayed source equations do not introduce a Z–U association, so none is added here.
 
 ## Variables and data-generating process
 
-- **Variables and observed input.** One row is one subject. Only C1,C2,S,Z,A,Y are supplied to estimators. S=0 subjects must remain available. No U, propensity, conditional mean or individual treatment effect is returned. Logistic links and the explicit products X1*X2 and Z*X1*X2 create nonlinearity/interactions; there is no high-dimensional claim. Actual available columns: `C1`, `C2`, `S`, `Z`, `A`, `Y`. All methods receive the same observed table; no oracle nuisance values or potential outcomes.
+- **Variables and observed input.** One row is one subject. Only C1,C2,S,Z,A,Y are supplied to estimators. $`S=0`$ subjects must remain available. No U, propensity, conditional mean or individual treatment effect is returned. Logistic links and the explicit products $`X_1X_2\text{ and }ZX_1X_2`$ create nonlinearity/interactions; there is no high-dimensional claim. Actual available columns: `C1`, `C2`, `S`, `Z`, `A`, `Y`. All methods receive the same observed table; no oracle nuisance values or potential outcomes.
 - **Draw order and scenarios.** Draw independent baseline roots and disturbances per subject, then S and Z, then A, then Y. The single `source_fixed` scenario uses effect=1. The shared latent variable is a substantive confounder; the epsilon disturbances stay outside the DAG. All roots declared independent above are mutually independent; dependence within a row arises exactly through the parent equations. Unless a conditional law is stated, root draws are independent. No interference, cluster dependence or unreported repeated measurements are added.
 
 ### Structural equations
@@ -60,9 +60,11 @@ flowchart LR
 - **Structural parents.** `X_1 -> S, X_2 -> S, X_1 -> Z, X_2 -> Z, X_1 -> A, X_2 -> A, X_latent -> A, S -> A, Z -> A, X_1 -> Y, X_2 -> Y, X_latent -> Y, S -> Y, Z -> Y, A -> Y`
 
 ```math
-X_1\sim\mathrm{Bernoulli}(1/2),\quad X_2\sim N(0,1),\quad
-X_{\mathrm{latent}}\sim\mathrm{Bernoulli}(1/2),\quad
-\epsilon_S,\epsilon_Z,\epsilon_A\sim\mathrm{Uniform}(0,1),\quad\epsilon_Y\sim N(0,1).
+\begin{aligned}
+&X_1\sim\mathrm{Bernoulli}(1/2),\quad X_2\sim N(0,1),\quad\\
+&X_{\mathrm{latent}}\sim\mathrm{Bernoulli}(1/2),\quad\\
+&\epsilon_S,\epsilon_Z,\epsilon_A\sim\mathrm{Uniform}(0,1),\quad\epsilon_Y\sim N(0,1).
+\end{aligned}
 ```
 
 ```math
@@ -79,20 +81,20 @@ Y&=1+X_{\mathrm{latent}}+.5X_1+.5X_2-.5X_1X_2
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $X_1,X_2$ | Observed baseline covariates | Columns `C1,C2`; Bernoulli(.5) and standard normal; total/effective dimension 2/2. |
-| $X_{\mathrm{latent}}$ | Unobserved confounder | Source $U$; independent Bernoulli(.5), shared by treatment and outcome equations; never exported. |
-| $S$ | Observed population indicator | Column `S`; 1 = population of interest, 0 = treatment-free reference. |
-| $Z$ | Observed candidate instrument | Column `Z`; binary logistic equation above. Direct effect on outcome deliberately present. |
-| $A,Y$ | Observed treatment and outcome | Columns `A,Y`; binary and real-valued, respectively; $A=0$ when $S=0$. |
-| $\epsilon_S,\epsilon_Z,\epsilon_A,\epsilon_Y$ | Unit disturbances | Independent uniform thresholds and standard normal outcome noise; independent of baseline roots and between rows. |
-| $\mathrm{expit},v,\mathbf{1}$ | Link, argument, indicator | Logistic link, real argument, and event indicator. |
+| $`X_1,X_2`$ | Observed baseline covariates | Columns `C1,C2`; $`\mathrm{Bernoulli}(0.5)`$ and standard normal; total/effective dimension 2/2. |
+| $`X_{\mathrm{latent}}`$ | Unobserved confounder | Source $`U`$; independent $`\mathrm{Bernoulli}(0.5)`$, shared by treatment and outcome equations; never exported. |
+| $`S`$ | Observed population indicator | Column `S`; $`S=1`$ denotes the population of interest and $`S=0`$ denotes the treatment-free reference. |
+| $`Z`$ | Observed candidate instrument | Column `Z`; binary logistic equation above. Direct effect on outcome deliberately present. |
+| $`A,Y`$ | Observed treatment and outcome | Columns `A,Y`; binary and real-valued, respectively; $`A=0`$ when $`S=0`$. |
+| $`\epsilon_S,\epsilon_Z,\epsilon_A,\epsilon_Y`$ | Unit disturbances | Independent uniform thresholds and standard normal outcome noise; independent of baseline roots and between rows. |
+| $`\mathrm{expit},v,\mathbf{1}`$ | Link, argument, indicator | Logistic link, real argument, and event indicator. |
 | Numeric coefficients | Fixed source settings | Every number in the displayed equations is fixed at the source initial-experiments setting; treatment coefficient is 1. No coefficient is estimated from generated data. |
-| $\theta$ | Registered scalar target | $\theta=E\{Y(1)-Y(0)\mid A=1,S=1\}=1$, treatment 0 to 1, in outcome units. Potential outcomes are defined by replacing A in the S=1 outcome equation while holding baseline variables fixed. |
+| $`\theta`$ | Registered scalar target | $`\theta=E\{Y(1)-Y(0)\mid A=1,S=1\}=1`$, treatment 0 to 1, in outcome units. Potential outcomes are defined by replacing A in the $`S=1`$ outcome equation while holding baseline variables fixed. |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Average treatment effect on the treated (ATT). $\theta=E\{Y(1)-Y(0)\mid A=1,S=1\}=1$, treatment 0 to 1, in outcome units. Potential outcomes are defined by replacing A in the S=1 outcome equation while holding baseline variables fixed.
-- **Truth check.** The intervention contrast is exactly 1. Independently enumerate the binary latent confounder at several fixed covariates; subtract the S=0 Z-outcome contrast from the S=1 contrast and divide by the S=1 Z-treatment contrast. This also gives 1. A zero treatment-coefficient special case gives zero while the direct Z term remains. The independent verification shares the stated coefficients, but does not import generator.py or truth.py; it is not an independent scientific review.
+- **Estimand.** Average treatment effect on the treated (ATT). $`\theta=E\{Y(1)-Y(0)\mid A=1,S=1\}=1`$, treatment 0 to 1, in outcome units. Potential outcomes are defined by replacing A in the $`S=1`$ outcome equation while holding baseline variables fixed.
+- **Truth check.** The intervention contrast is exactly 1. Independently enumerate the binary latent confounder at several fixed covariates; subtract the $`S=0`$ Z-outcome contrast from the $`S=1`$ contrast and divide by the $`S=1`$ Z-treatment contrast. This also gives 1. A zero treatment-coefficient special case gives zero while the direct Z term remains. The independent verification shares the stated coefficients, but does not import generator.py or truth.py; it is not an independent scientific review.
 
 ## Benchmark comparison
 

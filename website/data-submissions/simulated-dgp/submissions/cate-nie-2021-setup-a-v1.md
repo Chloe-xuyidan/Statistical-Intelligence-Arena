@@ -10,7 +10,7 @@
 ## Study design and data source
 
 - **Motivation and references.** Nie and Wager (2021), [Quasi-oracle estimation of heterogeneous treatment effects](https://doi.org/10.1093/biomet/asaa076), Section 6.1, Setup A; [arXiv v4](https://arxiv.org/abs/1712.04912v4), PDF pp. 15–16. Preserve the legacy generator's five covariates, unit noise scale and outcome equation below. The paper uses a centered treatment term, whereas this submission uses an uncentered term: relative to the paper's baseline convention this adds half the conditional effect to both arm means, a covariate-dependent shift. The CATE is unchanged but the observed outcome law differs. The original paper's dimension and noise grids are not claimed to be reproduced.
-- **Population and sampling.** Independent individuals, each with five independent uniform covariates, binary treatment and a real-valued outcome. Any positive integer sample size is supported by the legacy interface. Proposed evaluation uses n=1000; a generation check can use n=128. These are explicitly declared use settings, not reported evaluation results.
+- **Population and sampling.** Independent individuals, each with five independent uniform covariates, binary treatment and a real-valued outcome. Any positive integer sample size is supported by the legacy interface. Proposed evaluation uses $`n=1000`$; a generation check can use $`n=128`$. These are explicitly declared use settings, not reported evaluation results.
 
 ## DAG and identification
 
@@ -27,7 +27,7 @@ flowchart LR
 
 ## Variables and data-generating process
 
-- **Variables and observed input.** Each row contains X1, X2, X3, X4, X5, A and Y. Covariates lie in [0,1], A in {0,1}, and Y is real-valued. Methods receive these columns and the query, but not the propensity, arm means, potential outcomes or reference effect as data columns.
+- **Variables and observed input.** Each row contains X1, X2, X3, X4, X5, A and Y. Covariates lie in [0,1], $`A\in\{0,1\}`$, and Y is real-valued. Methods receive these columns and the query, but not the propensity, arm means, potential outcomes or reference effect as data columns.
 - **Draw order and scenarios.** Generate the five independent covariates, then treatment conditional on X, then independent outcome noise and Y. Preserve the single `original` scenario with `tau_scale=1` and `noise_scale=1`. These parameters stay fixed across datasets; changing the sample size or seed does not create a new mechanism.
 
 ### Structural equations
@@ -49,7 +49,7 @@ Y_i&=b(X_i)+A_i h(X_i)+\epsilon_{Y,i}.
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
 | $i,j,n$ | Individual index, coordinate index and sample size | $i=1,\ldots,n$; $j=1,\ldots,5$; positive integer $n$, with 1000 proposed for evaluation. |
-| $X_i,x$ | Observed covariate vector and its argument | Five independent Uniform(0,1) coordinates, exported as X1–X5. |
+| $X_i,x$ | Observed covariate vector and its argument | Five independent $`\mathrm{Uniform}(0,1)`$ coordinates, exported as X1–X5. |
 | $e(x)$ | Treatment propensity | Explicit clipped sinusoidal function above; clipping bounds 0.1 and 0.9. |
 | $A_i$ | Binary treatment | Conditional Bernoulli draw with probability $e(X_i)$. |
 | $b(x),h(x)$ | Prognostic mean and conditional effect | Explicit functions above; both legacy scale parameters equal 1. |

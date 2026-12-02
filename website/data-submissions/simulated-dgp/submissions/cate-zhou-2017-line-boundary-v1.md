@@ -50,9 +50,9 @@ Y_i &= Q_0(X_i,\,2A_i-1)+\epsilon_{Y,i}.
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
 | $i,n$ | Row index and table size | $i=1,\ldots,n$; proposed $n=400$, one of the source sizes 100 and 400. |
-| $j$ | Covariate index | $j=1,\ldots,5$, fixed by the source. |
+| $`j`$ | Covariate index | $j=1,\ldots,5$, fixed by the source. |
 | $X_{ij},X_i$ | Observed covariates | Columns `X1`–`X5`; iid $\mathrm{Uniform}(-1,1)$; $X_i=(X_{i1},\ldots,X_{i5})$. |
-| $x,x_j$ | Covariate argument | A point of the support and its $j$th coordinate. |
+| $x,x_j$ | Covariate argument | A point of the support and its $`j`$th coordinate. |
 | $A_i$ | Observed treatment | Column `A`; $\mathrm{Bernoulli}(1/2)$, constant propensity $1/2$. |
 | $2A_i-1$ | Source coding | Maps 0/1 to the source's $-1/+1$; deterministic. |
 | $\epsilon_{Y,i}$ | Outcome noise | $\mathcal N(0,1)$ (source: standard deviation 1); not given to methods. |
@@ -60,14 +60,14 @@ Y_i &= Q_0(X_i,\,2A_i-1)+\epsilon_{Y,i}.
 | $g(x)$ | Effect shape | $g(x) = 0.3-x_1-x_2$; fixed source form. |
 | $c$ | Effect scale | $c=1.8$, fixed source value. |
 | $a$ | Source treatment level | $a=+1$ treatment, $a=-1$ control. |
-| $Q_0(x,a)$ | Arm mean | $\mu_0(x)+c\,g(x)\,a$. |
+| $Q_0(x,a)$ | Arm mean | $`\mu_0(x)+c\,g(x)\,a`$. |
 | $Y_i$ | Observed outcome | Column `Y`; arm mean plus noise. |
-| $\tau(x)$ | CATE function | $\tau(x)=Q_0(x,+1)-Q_0(x,-1)=2c\,g(x)$. |
+| $\tau(x)$ | CATE function | $`\tau(x)=Q_0(x,+1)-Q_0(x,-1)=2c\,g(x)`$. |
 | $x_\star$ | Fixed query | One interior point of the support, fixed across tables; coordinates in the private `config.json`, given equally to all methods. |
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE. $\tau(x_\star)=\mathbb E[Y(1)-Y(0)\mid X=x_\star]=2c\,g(x_\star)$, treatment $A=1$ versus control $A=0$. $\mu_0$ cancels; the factor 2 comes from the source's $\pm1$ coding. Pointwise, not an ATE or policy value.
+- **Estimand.** CATE. $`\tau(x_\star)=\mathbb E[Y(1)-Y(0)\mid X=x_\star]=2c\,g(x_\star)`$, treatment $A=1$ versus control $A=0$. $\mu_0$ cancels; the factor 2 comes from the source's $\pm1$ coding. Pointwise, not an ATE or policy value.
 - **Truth check.** `truth.py` evaluates the closed form. `verify.py` integrates the generator's arm means against the noise by Gauss–Hermite quadrature and matches the closed form, reproduces the source's Table 1 optimal value (a 10,000-row test-set estimate, PDF p. 24) by Monte Carlo over $X$ (tolerance 0.05), and confirms $\tau=0$ on the line $x_1$ + $x_2$ = 0.3. The reference value stays private.
 
 ## Benchmark comparison

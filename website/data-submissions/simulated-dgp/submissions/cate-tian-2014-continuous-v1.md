@@ -10,7 +10,7 @@
 ## Study design and data source
 
 - **Motivation and references.** [Tian et al. (2014), JASA 109(508), 1517–1532](https://doi.org/10.1080/01621459.2014.951443); [PMC4338439 author manuscript](https://pmc.ncbi.nlm.nih.gov/articles/PMC4338439/), Section 3.1, Equation (11), Settings 1–4; [earlier author PDF](https://tibshirani.su.domains/ftp/JASA.complete-new.pdf), pp. 21–23, Equation (12). The specified manuscript supplies the Gaussian covariance, treatment assignment, squared baseline, interaction coefficients, noise and four settings. Tables 1–2 label correlated settings 0.5, whereas the numbered settings specify 1/3; this proposal uses the latter. Unlisted baseline coefficients are interpreted as zero, not explicitly enumerated in the source. The fixed query and 0/1 treatment coding are benchmark adaptations. The Gaussian common-factor sampler is an equivalent implementation, not recovered author code. Exact PMC PDF page, separate supplement and author experiment commit remain missing.
-- **Population and sampling.** A synthetic randomized-trial population, one independent individual per row, no interference. Source table size 100, with 50 or 1000 covariates. The fixed-schema collection tool requires the same observed columns in all scenarios, so this version implements all four settings at p=1000 only. The p=50 branch remains outside this version, not a new family. The software check uses 128 rows per setting.
+- **Population and sampling.** A synthetic randomized-trial population, one independent individual per row, no interference. Source table size 100, with 50 or 1000 covariates. The fixed-schema collection tool requires the same observed columns in all scenarios, so this version implements all four settings at $`p=1000`$ only. The $`p=50`$ branch remains outside this version, not a new family. The software check uses 128 rows per setting.
 
 ## DAG and identification
 
@@ -21,7 +21,14 @@
 ## Variables and data-generating process
 
 - **Variables and observed input.** One individual per row. All 1000 real-valued X columns, binary A and continuous Y are observed (1002 columns). Common and coordinate Gaussian innovations, outcome noise, signed recoding T, baseline, arm means and reference effects are not exported. Inactive covariates may correlate with active covariates in Settings 2 and 4.
-- **Draw order and scenarios.** Independently for each row draw one common Gaussian innovation and 1000 independent coordinate innovations, combine to form X, draw randomized A, recode T, draw outcome noise, then evaluate the outcome. Four fixed settings are retained: (k,rho)=(6,0), (6,1/3), (3,0), (3,1/3). All other generation parameters are fixed. Each replicate receives a local RNG with its own seed. No random coefficient draws. The same query is used in every setting; exact query and seeds remain private.
+- **Draw order and scenarios.** Independently for each row draw one common Gaussian innovation and 1000 independent coordinate innovations, combine to form X, draw randomized A, recode T, draw outcome noise, then evaluate the outcome. Settings 1–4 vary the baseline denominator k and the common off-diagonal covariance rho. The table gives the setting pairs. All other generation parameters are fixed. Each replicate receives a local RNG with its own seed. No random coefficient draws. The same query is used in every setting; exact query and seeds remain private.
+
+| Source setting | Baseline denominator k | Off-diagonal covariance rho |
+| --- | ---: | ---: |
+| 1 | 6 | 0 |
+| 2 | 6 | 1/3 |
+| 3 | 3 | 0 |
+| 4 | 3 | 1/3 |
 
 ### Structural equations
 
@@ -89,13 +96,13 @@ All innovations are mutually independent across rows and indices, except that th
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE (conditional average treatment effect), $\tau(x^*)=E[Y(1)-Y(0)\mid X=x^*]$, treatment A=1 versus control A=0 in the synthetic population at the shared query profile, measured in outcome units. This corresponds to the source T=+1 versus T=-1 contrast. Randomization identifies it by the conditional arm mean difference.
+- **Estimand.** CATE (conditional average treatment effect), $`\tau(x^*)=E[Y(1)-Y(0)\mid X=x^*]`$, treatment $`A=1`$ versus control $`A=0`$ in the synthetic population at the shared query profile, measured in outcome units. This corresponds to the source $`T=+1`$ versus $`T=-1`$ contrast. Randomization identifies it by the conditional arm mean difference.
 - **Truth check.** Subtract the two arm means: the squared baseline cancels and the contrast is twice g(x). Equivalently, the source gives the same expression immediately before Figure 3. Exact rational evaluation at the private profile and a separate 60-digit Decimal arm-mean calculation agree; the private package also checks analytic zero and origin profiles, invariance to nonmodifiers, covariance factor algebra and a 32-row reconstruction. The routes share equations and config; replay also shares RNG and draw order. No independent human replication or Monte Carlo truth is claimed.
 
 ## Benchmark comparison
 
 - **Output and comparator.** Return one scalar CATE estimate at the shared query. A proposed comparator is ridge regression of the modified outcome $2(2A_i-1)Y_i$ on all measured covariates with an unpenalized intercept and standardized features, selecting the penalty by five-fold cross-validation within each training table. The conditional expectation of this modified outcome equals CATE under randomization. The linear working model is intentionally potentially misspecified, as in the source. Ridge avoids the nonuniqueness of unregularized OLS when p exceeds n. Every method receives the same observed table and query; no oracle feature selection or nuisance values.
-- **Scoring and replication.** Proposed, not run: 500 attempted independent tables per scenario at n=100, equal scenario weights of 1/4. Use distinct deterministic seeds derived from a private master seed and scenario/replicate indices, sharing each table across methods. Report per-scenario and equally weighted bias and RMSE (aggregate squared errors before square root), success counts and failure rates. For methods returning intervals, report nominal 95% coverage and mean length among valid intervals and all-attempt coverage counting missing or invalid intervals as noncoverage. No retries or silent exclusions; point metrics use finite successful estimates and are undefined if none succeed. This scalar scoring is an adaptation of the source rank-based comparison, not a replication of the published method comparison.
+- **Scoring and replication.** Proposed, not run: 500 attempted independent tables per scenario at $`n=100`$, equal scenario weights of 1/4. Use distinct deterministic seeds derived from a private master seed and scenario/replicate indices, sharing each table across methods. Report per-scenario and equally weighted bias and RMSE (aggregate squared errors before square root), success counts and failure rates. For methods returning intervals, report nominal 95% coverage and mean length among valid intervals and all-attempt coverage counting missing or invalid intervals as noncoverage. No retries or silent exclusions; point metrics use finite successful estimates and are undefined if none succeed. This scalar scoring is an adaptation of the source rank-based comparison, not a replication of the published method comparison.
 
 ## Materials and access
 

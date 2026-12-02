@@ -9,7 +9,7 @@
 
 ## Study design and data source
 
-- **Motivation and references.** [Wager and Athey (2018), Estimation and Inference of Heterogeneous Treatment Effects using Random Forests](https://doi.org/10.1080/01621459.2017.1319839), JASA 113(523), 1228–1242; [arXiv:1510.04342v4 (10 July 2017)](https://arxiv.org/pdf/1510.04342v4), Section 5.1, p.20, first experiment, Eq. (27), and Table 1, p.21. Preserve the first experiment only. Select the source d=30 branch because the collection schema is fixed; the other five source dimensions are not implemented and remain the same family. Rename W to A and replace the random test profile with a fixed query; use local Python RNG rather than the original R implementation. Publisher supplement and original code commit have not been verified.
+- **Motivation and references.** [Wager and Athey (2018), Estimation and Inference of Heterogeneous Treatment Effects using Random Forests](https://doi.org/10.1080/01621459.2017.1319839), JASA 113(523), 1228–1242; [arXiv:1510.04342v4 (10 July 2017)](https://arxiv.org/pdf/1510.04342v4), Section 5.1, p.20, first experiment, Eq. (27), and Table 1, p.21. Preserve the first experiment only. Select the source $`d=30`$ branch because the collection schema is fixed; the other five source dimensions are not implemented and remain the same family. Rename W to A and replace the random test profile with a fixed query; use local Python RNG rather than the original R implementation. Publisher supplement and original code commit have not been verified.
 - **Population and sampling.** Independent synthetic individuals; one row per unit; independent uniform baseline coordinates, conditional treatment assignment and Gaussian outcome noise. No interference or clustering. Source sample size is 500; the local check uses 128 rows separately.
 
 ## DAG and identification
@@ -68,7 +68,7 @@ Coordinates are independent across units and within each vector. Treatment is dr
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
 | $i$, $j$ | Individual and coordinate indices | $i=1,\ldots,n$; $j=1,\ldots,d$. |
-| $n$, $d$ | Table size and baseline dimension | Source Table 1 uses n=500 and d in 2, 5, 10, 15, 20, 30; this fixed-schema contribution selects d=30. Exact evaluation settings are in private review. |
+| $n$, $d$ | Table size and baseline dimension | Source Table 1 uses $`n=500`$ and d in 2, 5, 10, 15, 20, 30; this fixed-schema contribution selects $`d=30`$. Exact evaluation settings are in private review. |
 | $U$, $N$, $B$ | Distribution notation | Uniform (lower, upper), normal (mean, variance), binomial (trials, probability). |
 | $X_i$, $X_{ij}$ | Baseline vector and its components | Independent U(0,1) coordinates; columns X1–X30. |
 | $x$, $x_j$, $u$ | Covariate argument, coordinate, scalar density argument | Values in the unit cube or unit interval. |
@@ -77,19 +77,19 @@ Coordinates are independent across units and within each vector. Treatment is dr
 | $A_i$, $a$ | Observed treatment and intervention level | Conditional B(1,e); levels 0 and 1. |
 | $m(x)$ | Centered main effect | $2x_1-1$. |
 | $\tau(x)$ | Conditional average treatment effect | Constant zero, as stated in source. |
-| $\epsilon_{Y,i}$ | Unobserved outcome disturbance | Independent N(0,1), independent of X and A. |
+| $\epsilon_{Y,i}$ | Unobserved outcome disturbance | Independent $`N(0,1)`$, independent of X and A. |
 | $Y_i$ | Continuous outcome | Main effect plus disturbance; no treatment term. |
 | $\mu_0(x)$ | Control-arm conditional mean | $2x_1-1$. |
 | $\mu_1(x)$ | Treated-arm conditional mean | $2x_1-1$. |
-| $Y(a)$ | Potential outcome | Outcome under intervention A=a; both arms have the same conditional marginal law. |
+| $Y(a)$ | Potential outcome | Outcome under intervention $`A=a`$; both arms have the same conditional marginal law. |
 | $x^*$ | Fixed query profile | In the 30-dimensional unit cube; exact coordinates reserved for private review. |
 | $E$ | Expectation | Taken under the declared synthetic population law. |
 
-Only X1 is active in treatment and outcome equations; the CATE active dimension is zero. The propensity is nonlinear, the outcome mean is linear, and no cross-coordinate or treatment interaction is present. Dimension 30 versus n=500 is not high-dimensional confounding.
+Only X1 is active in treatment and outcome equations; the CATE active dimension is zero. The propensity is nonlinear, the outcome mean is linear, and no cross-coordinate or treatment interaction is present. Dimension 30 versus $`n=500`$ is not high-dimensional confounding.
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE (conditional average treatment effect), $\tau(x^*)=E[Y(1)-Y(0)\mid X=x^*]$, treatment 1 minus control 0, in simulated outcome units at a fixed profile in the synthetic population. Under the assumptions, the conditional arm mean contrast identifies the target.
+- **Estimand.** CATE (conditional average treatment effect), $`\tau(x^*)=E[Y(1)-Y(0)\mid X=x^*]`$, treatment 1 minus control 0, in simulated outcome units at a fixed profile in the synthetic population. Under the assumptions, the conditional arm mean contrast identifies the target.
 - **Truth check.** Both intervention means are identical, giving an exact null effect for every profile. Verify with separate rational arm-mean arithmetic at the query and boundary profiles, polynomial integration of the propensity and unadjusted association, and a 32-row replay using the expanded propensity polynomial. Replay shares RNG and draw order; all routes share the scientific equations and configuration. This is not independent-person scientific reproduction.
 
 ## Benchmark comparison

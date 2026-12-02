@@ -9,8 +9,8 @@
 
 ## Study design and data source
 
-- **Motivation and references.** Nie and Wager, “Quasi-oracle estimation of heterogeneous treatment effects,” *Biometrika* 108(2), 299–319 (2021), [DOI:10.1093/biomet/asaa076](https://doi.org/10.1093/biomet/asaa076). The specified source version is [arXiv:1712.04912v4, 6 August 2020](https://arxiv.org/abs/1712.04912v4). Setup D is in Section 6.1, PDF and printed page 16; the common sampling and outcome equations are on PDF page 15. Setup D equations are not separately numbered. We select one source-reported setting with d=6; exact sample size and noise scale are reserved for private review. Figure 3 (p.18) and Appendix B Table 4 (p.46) support the selected combination but disagree on the largest noise scale (3 versus 4). The fixed query point is an explicit benchmark adaptation because the paper does not prescribe one. The implementation renames W to A and uses a local Python RNG; these are implementation adaptations, not changes to the source mechanism.
-- **Population and sampling.** One row represents one individual. Covariates are independent standard normal variables; treatment is drawn conditionally on X using the source propensity; the outcome disturbance is standard normal. Rows are independent and there is no interference. The schema fixes d=6; the selected source sample size is private. The collection smoke check uses n=128 separately.
+- **Motivation and references.** Nie and Wager, “Quasi-oracle estimation of heterogeneous treatment effects,” *Biometrika* 108(2), 299–319 (2021), [DOI:10.1093/biomet/asaa076](https://doi.org/10.1093/biomet/asaa076). The specified source version is [arXiv:1712.04912v4, 6 August 2020](https://arxiv.org/abs/1712.04912v4). Setup D is in Section 6.1, PDF and printed page 16; the common sampling and outcome equations are on PDF page 15. Setup D equations are not separately numbered. We select one source-reported setting with $`d=6`$; exact sample size and noise scale are reserved for private review. Figure 3 (p.18) and Appendix B Table 4 (p.46) support the selected combination but disagree on the largest noise scale (3 versus 4). The fixed query point is an explicit benchmark adaptation because the paper does not prescribe one. The implementation renames W to A and uses a local Python RNG; these are implementation adaptations, not changes to the source mechanism.
+- **Population and sampling.** One row represents one individual. Covariates are independent standard normal variables; treatment is drawn conditionally on X using the source propensity; the outcome disturbance is standard normal. Rows are independent and there is no interference. The schema fixes $`d=6`$; the selected source sample size is private. The collection smoke check uses $`n=128`$ separately.
 
 ## DAG and identification
 
@@ -21,7 +21,7 @@
 ## Variables and data-generating process
 
 - **Variables and observed input.** Each row contains X1,...,X6 (real-valued covariates), A (binary treatment) and Y (continuous outcome). All eight columns are observed by estimators. No oracle propensity, baseline, arm means, potential outcomes, individual effects or true CATE are included in the generated table.
-- **Draw order and scenarios.** For each independent individual, draw six independent N(0,1) covariates; draw A from Bernoulli(e(X)); draw an independent N(0,1) outcome disturbance; then construct Y. One declared scenario is used: d=6 with a fixed source-reported sample size and positive noise scale recorded privately. The 128-row check table is a software smoke test, not a new scientific scenario.
+- **Draw order and scenarios.** For each independent individual, draw six independent $`N(0,1)`$ covariates; draw A from $`\mathrm{Bernoulli}(e(X))`$; draw an independent $`N(0,1)`$ outcome disturbance; then construct Y. One declared scenario is used: $`d=6`$ with a fixed source-reported sample size and positive noise scale recorded privately. The 128-row check table is a software smoke test, not a new scientific scenario.
 
 ### Structural equations
 
@@ -88,7 +88,7 @@ Five covariates are outcome-active and CATE-active; X1 and X2 also confound trea
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE (conditional average treatment effect), $\tau(x^*)=E[Y(1)-Y(0)\mid X=x^*]$, treatment 1 minus control 0 at the fixed profile in the synthetic superpopulation, in outcome units. Under the stated assumptions, the conditional observational arm contrast identifies this target.
+- **Estimand.** CATE (conditional average treatment effect), $`\tau(x^*)=E[Y(1)-Y(0)\mid X=x^*]`$, treatment 1 minus control 0 at the fixed profile in the synthetic superpopulation, in outcome units. Under the stated assumptions, the conditional observational arm contrast identifies this target.
 - **Truth check.** Substitute the two treatment levels in the structural equation: the treated mean is u(x) and the control mean is v(x). Subtract to obtain the analytic truth at the private query. Exact rational arithmetic and a separate 60-digit Decimal centered-arm calculation agree. Verify zero, positive, negative and inactive-coordinate profiles, propensity direction and 32-row replay with direct arm selection. These share source equations and config; replay also shares RNG and draw order. No independent human reproduction is claimed.
 
 ## Benchmark comparison

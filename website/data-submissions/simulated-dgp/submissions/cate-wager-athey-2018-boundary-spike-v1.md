@@ -9,7 +9,7 @@
 
 ## Study design and data source
 
-- **Motivation and references.** [Wager and Athey (2018), Estimation and Inference of Heterogeneous Treatment Effects using Random Forests](https://doi.org/10.1080/01621459.2017.1319839), JASA 113(523), 1228–1242; [arXiv:1510.04342v4 (10 July 2017)](https://arxiv.org/pdf/1510.04342v4), Section 5.1, pp.20–21, third experiment, Eq. (29), and Table 3, p.23. Preserve Eq. (29) only. Select the source d=8 branch to maintain a fixed schema; other Table 3 dimensions and the Figure 2 d=20 illustration are not implemented. This is a related scenario in the same product-logistic mechanism family as Eq. (28), not additional independent-family credit. Rename W to A, implement a local Python RNG, and use a fixed near-boundary query instead of the source random test point. Original simulation software commit and separate publisher supplement are unverified.
+- **Motivation and references.** [Wager and Athey (2018), Estimation and Inference of Heterogeneous Treatment Effects using Random Forests](https://doi.org/10.1080/01621459.2017.1319839), JASA 113(523), 1228–1242; [arXiv:1510.04342v4 (10 July 2017)](https://arxiv.org/pdf/1510.04342v4), Section 5.1, pp.20–21, third experiment, Eq. (29), and Table 3, p.23. Preserve Eq. (29) only. Select the source $`d=8`$ branch to maintain a fixed schema; other Table 3 dimensions and the Figure 2 $`d=20`$ illustration are not implemented. This is a related scenario in the same product-logistic mechanism family as Eq. (28), not additional independent-family credit. Rename W to A, implement a local Python RNG, and use a fixed near-boundary query instead of the source random test point. Original simulation software commit and separate publisher supplement are unverified.
 - **Population and sampling.** Independent synthetic individuals, one row per unit, independent uniform coordinates, randomized binary treatment and Gaussian outcome noise. No interference or clustering. Source sample size is 10000; a separate 128-row smoke check is used.
 
 ## DAG and identification
@@ -21,7 +21,7 @@
 ## Variables and data-generating process
 
 - **Variables and observed input.** Each row contains X1 through X8 (unit interval), A (0 or 1) and Y (continuous simulated outcome units). All ten observed columns and the separate common query are provided to estimators. No latent innovation, potential outcomes, propensity or effect labels are included as columns.
-- **Draw order and scenarios.** Draw baseline coordinates, independently draw treatment, evaluate deterministic effect functions, draw normal outcome noise, then compute Y. One declared scenario uses source d=8 and n=10000. The fixed query is an adaptation and the smoke-check size is not another scenario.
+- **Draw order and scenarios.** Draw baseline coordinates, independently draw treatment, evaluate deterministic effect functions, draw normal outcome noise, then compute Y. One declared scenario uses source $`d=8`$ and $`n=10000`$. The fixed query is an adaptation and the smoke-check size is not another scenario.
 
 ### Structural equations
 
@@ -68,7 +68,7 @@ Coordinates are mutually independent across and within rows. Treatment is indepe
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
 | $i$, $j$ | Individual and coordinate indices | $i=1,\ldots,n$; $j=1,\ldots,d$. |
-| $n$, $d$ | Table size and baseline dimension | Source n=10000 and d in 2, 3, 4, 5, 6, 8; selected fixed schema d=8. Exact evaluation configuration is private. |
+| $n$, $d$ | Table size and baseline dimension | Source $`n=10000`$ and d in 2, 3, 4, 5, 6, 8; selected fixed schema $`d=8`$. Exact evaluation configuration is private. |
 | $U$, $N$, $B$ | Distribution notation | Uniform (lower, upper), normal (mean, variance), binomial (trials, probability). |
 | $X_i$, $X_{ij}$ | Baseline vector and component | Independent U(0,1); observed columns X1–X8. |
 | $x$, $x_j$, $t$ | Covariate argument, component, scalar function argument | Unit cube or unit interval. |
@@ -77,19 +77,19 @@ Coordinates are mutually independent across and within rows. Treatment is indepe
 | $A_i$, $a$ | Treatment and intervention level | B(1,0.5), independently of X; levels 0 and 1. |
 | $\zeta(t)$ | Scaled logistic function | $2/(1+\exp(-12(t-1/2)))$; source slope 12, center 1/2. |
 | $\tau(x)$ | Conditional treatment effect | $\zeta(x_1)\zeta(x_2)$; only X1 and X2 active. |
-| $\epsilon_{Y,i}$ | Unobserved outcome innovation | Independent N(0,1); independent of X and A; variance 1. |
+| $\epsilon_{Y,i}$ | Unobserved outcome innovation | Independent $`N(0,1)`$; independent of X and A; variance 1. |
 | $Y_i$ | Observed continuous outcome | $(A_i-0.5)\tau(X_i)+\epsilon_{Y,i}$. |
 | $\mu_0(x)$ | Control conditional mean | $-\zeta(x_1)\zeta(x_2)/2$. |
 | $\mu_1(x)$ | Treated conditional mean | $\zeta(x_1)\zeta(x_2)/2$. |
-| $Y(a)$ | Potential outcome | $m(X)+(a-0.5)\tau(X)+\epsilon_Y$ under intervention A=a. |
+| $Y(a)$ | Potential outcome | $m(X)+(a-0.5)\tau(X)+\epsilon_Y$ under intervention $`A=a`$. |
 | $x^*$ | Fixed query profile | Exact coordinates in private review; eight-dimensional unit cube. |
 | $E$ | Expectation | Under the synthetic population law. |
 
-Total dimension is eight, active dimension two, confounding dimension zero. The product of scaled logistic functions produces a nonlinear cross-coordinate interaction; the treatment multiplier produces effect modification. The selected dimension is not high-dimensional relative to n=10000.
+Total dimension is eight, active dimension two, confounding dimension zero. The product of scaled logistic functions produces a nonlinear cross-coordinate interaction; the treatment multiplier produces effect modification. The selected dimension is not high-dimensional relative to $`n=10000`$.
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE (conditional average treatment effect), $\tau(x^*)=E[Y(1)-Y(0)\mid X=x^*]$, treated minus control in simulated outcome units at a fixed profile. Under the assumptions the conditional arm mean contrast identifies this target.
+- **Estimand.** CATE (conditional average treatment effect), $`\tau(x^*)=E[Y(1)-Y(0)\mid X=x^*]`$, treated minus control in simulated outcome units at a fixed profile. Under the assumptions the conditional arm mean contrast identifies this target.
 - **Truth check.** Subtract the control conditional mean from the treated conditional mean to recover the product of the two scaled logistic functions. Compare Decimal evaluations at 50 and 80 digits and the float conversion, independently evaluate the arm contrast using a hyperbolic tangent representation, check the midpoint anchor and inactive-coordinate invariance, equal-intervention zero contrast, nonadditive interaction and replay 32 rows. The replay shares RNG and order; all routes share scientific equations and configuration. Numerical error is a diagnostic, not a rigorous uniform bound. Exact query and numeric truth are reserved for private review.
 
 ## Benchmark comparison

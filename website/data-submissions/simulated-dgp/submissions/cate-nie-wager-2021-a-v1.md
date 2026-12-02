@@ -66,7 +66,7 @@ Here U denotes the uniform distribution, N denotes the normal distribution, and 
 | $X_i$, $X_{ij}$, $x$, $x_j$ | Baseline vector, components and generic profile | Independent uniform draws on (0,1); observed columns X1–X6. X1–X5 active overall, X1–X2 active in treatment and CATE; X6 inactive. |
 | $s(x)$ | Nonlinear shared component | $\sin(\pi x_1x_2)$; $\pi$ is the mathematical constant. |
 | $e(x)$ | Propensity | $\max(0.1,\min(0.9,\sin(\pi x_1x_2)))$; source clipping bounds. |
-| $\epsilon_{Ai}$ | Treatment innovation | Independent Uniform(0,1), not observed. |
+| $\epsilon_{Ai}$ | Treatment innovation | Independent $`\mathrm{Uniform}(0,1)`$, not observed. |
 | $A_i$, $a$ | Observed treatment and intervention level | $A_i=I(\epsilon_{Ai}\lt e(X_i))$; a is 0 or 1; indicator is one when its condition holds. |
 | $b(x)$ | Centered baseline response | $\sin(\pi x_1x_2)+2(x_3-0.5)^2+x_4+0.5x_5$; source coefficients. |
 | $\tau(x)$ | CATE function | $(x_1+x_2)/2$; source coefficients. |
@@ -82,7 +82,7 @@ The overall mechanism has five active covariates, with two confounders/effect mo
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE (conditional average treatment effect). The superpopulation contrast is $\tau(x^*)=E[Y(1)-Y(0)\vert X=x^*]$, treatment 1 minus treatment 0, in outcome units at the prespecified profile. Under the declared assumptions it equals the difference of observed arm-specific conditional means. There is no mediator or time-to-event target.
+- **Estimand.** CATE (conditional average treatment effect). The superpopulation contrast is $`\tau(x^*)=E[Y(1)-Y(0)\vert X=x^*]`$, treatment 1 minus treatment 0, in outcome units at the prespecified profile. Under the declared assumptions it equals the difference of observed arm-specific conditional means. There is no mediator or time-to-event target.
 - **Truth check.** Substitute each intervention into the centered outcome equation and integrate the zero-mean outcome disturbance. Subtraction gives $\mu_1(x)-\mu_0(x)=(x_1+x_2)/2$. The reviewer can evaluate this expression at the private query using exact rational arithmetic and independently subtract the expanded arm means. The private verifier also checks zero and unit effects, an asymmetric profile, invariance to non-modifiers and a 32-row equation replay. The replay shares the RNG and draw order; neither calculation constitutes independent human reproduction. No Monte Carlo approximation is required for the target. The case-specific numeric truth and diagnostic report are supplied privately.
 
 ## Benchmark comparison

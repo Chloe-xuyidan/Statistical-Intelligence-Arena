@@ -21,7 +21,7 @@
 ## Variables and data-generating process
 
 - **Variables and observed input.** X1, X2, X3 in [-1,1], A in 0 or 1, Y real-valued in simulated outcome units. One row per individual, five observed columns plus a separately supplied query. No oracle, latent noise, or effect labels in the table.
-- **Draw order and scenarios.** Draw independent X coordinates, compute propensity, draw A, compute baseline and constant effect, draw independent normal noise, compute Y. Four scenarios vary only nominal sample size; query fixed across them. The smoke check overrides sample size to 128.
+- **Draw order and scenarios.** Draw independent X coordinates, compute propensity, draw A, compute baseline and constant effect, draw independent normal noise, compute Y. The four scenarios use nominal sample sizes of 250, 500, 1,000 and 2,000. They share the same three-covariate law, constant treatment effect of 3/4, outcome noise standard deviation of 3 and fixed query. The 128-row smoke check is a software check.
 
 ### Structural equations
 
@@ -72,7 +72,7 @@ Coordinates are independent within and across rows. Draw treatment conditionally
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
 | $i$, $j$ | Individual and coordinate indices | $i=1,\ldots,n$; $j=1,2,3$. |
-| $n$, $p$ | Sample size and dimension | Source n=250, 500, 1000, 2000; p=3; all four sample sizes implemented. |
+| $n$, $p$ | Sample size and dimension | Source $`n=250`$, 500, 1000, 2000; $`p=3`$; all four sample sizes implemented. |
 | $X_i$, $X_{ij}$ | Baseline vector and component | Three independent U(-1,1) draws; columns X1, X2, X3. |
 | $x$, $x_j$, $t$ | Covariate profile, coordinate and scalar function argument | Profile in the three-dimensional cube [-1,1]; t is a real number. |
 | $U$, $B$, $N$ | Distributions | Uniform (lower, upper), binomial (trials, probability), normal (mean, variance). |
@@ -82,11 +82,11 @@ Coordinates are independent within and across rows. Draw treatment conditionally
 | $A_i$, $a$ | Treatment and intervention | Observed A; levels 0 and 1; conditional B(1,e(X)). |
 | $h(x)$ | Baseline response | $x_1+1/(1+\exp(-(x_2+x_3)/2))$; source coefficient 1/2. |
 | $\gamma(x_3)$ | Effect function | Source Setting 1 constant 3/4, no effect modification. |
-| $\epsilon_{Y,i}$ | Outcome innovation | Independent N(0,9), standard deviation 3, variance 9; unobserved. |
+| $\epsilon_{Y,i}$ | Outcome innovation | Independent $`N(0,9)`$, standard deviation 3, variance 9; unobserved. |
 | $Y_i$ | Continuous outcome | $x_1+L((x_2+x_3)/2)+3A_i/4+\epsilon_{Y,i}$ evaluated at the unit's X; observed Y. |
 | $\mu_0(x)$ | Control arm mean | $x_1+1/(1+\exp(-(x_2+x_3)/2))$. |
 | $\mu_1(x)$ | Treated arm mean | $x_1+1/(1+\exp(-(x_2+x_3)/2))+3/4$. |
-| $Y(a)$ | Potential outcome | $h(X)+a\gamma(X_3)+\epsilon_Y$ under intervention A=a. |
+| $Y(a)$ | Potential outcome | $h(X)+a\gamma(X_3)+\epsilon_Y$ under intervention $`A=a`$. |
 | $x^*$ | Fixed query profile | Exact coordinates private; in the three-dimensional support. |
 | $E$, $\tau(x)$ | Expectation and conditional effect | Synthetic population expectation; $\tau(x)=\mu_1(x)-\mu_0(x)$. |
 
@@ -94,7 +94,7 @@ Total dimension 3, active dimension 3, confounding dimension 2, CATE dimension 0
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE (conditional average treatment effect), $\tau(x^*)=E[Y(1)-Y(0)\mid X=x^*]$, treated minus control in outcome units at a fixed profile in the synthetic population, with no time index. Identified by the conditional arm mean contrast under the stated assumptions.
+- **Estimand.** CATE (conditional average treatment effect), $`\tau(x^*)=E[Y(1)-Y(0)\mid X=x^*]`$, treated minus control in outcome units at a fixed profile in the synthetic population, with no time index. Identified by the conditional arm mean contrast under the stated assumptions.
 - **Truth check.** Subtract the two arm means; the shared baseline and zero-mean noise cancel. Exact rational arithmetic gives the constant source effect. Independently evaluate both arm means in Decimal at several profiles, check a zero-path diagnostic and propensity symmetry/bounds, and replay 32 rows with an equivalent hyperbolic tangent link. Replay shares RNG and draw order, and all routes share scientific equations/configuration. Exact query, computed truth records and seeds are private; the source effect coefficient itself is public.
 
 ## Benchmark comparison
