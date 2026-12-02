@@ -39,12 +39,12 @@ Y=A+M+\beta AM+0.5X+\epsilon_Y.
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $X,\,P,\,Q$ | Exogenous baseline and instrument draws | Independent; $X$,$P$ standard normal; $Q$ as above; independent of the joint Gaussian disturbances. |
+| $X,\,P,\,Q$ | Exogenous baseline and instrument draws | Independent; $X,\,P$ standard normal; $Q$ as above; independent of the joint Gaussian disturbances. |
 | $\Sigma,\,\epsilon_Y,\,\epsilon_M,\,\epsilon_A$ | Unobserved joint disturbances | Unit diagonal and all off-diagonal correlations 0.5; not output. |
 | $X_{\mathrm{latent}}$ | DAG shared latent cause | Three-dimensional independent-normal root that generates the correlated disturbance vector by a Cholesky transform; no observed column. |
-| $Z_1,\,Z_2$ | Observed instruments | Equations above; excluded from the outcome except through $A$,$M$. |
+| $Z_1,\,Z_2$ | Observed instruments | Equations above; excluded from the outcome except through $A,\,M$. |
 | $A,\,M,\,Y$ | Treatment mediator outcome | One individual per row; n=128 check, source n=1250,5000. |
-| $\alpha,\,\beta$ | Source scenarios | Continuous-IV case $\alpha\in\{1,2,3\}$, $\beta\in\{0,1\}$; six scenarios of one family. |
+| $\alpha,\,\beta$ | Source scenarios | Continuous-IV case $\alpha\in\{1,2,3\},\,\beta\in\{0,1\}$; six scenarios of one family. |
 | $i,\,\mathbf{1}(\cdot)$ | Index and indicator | Independent rows $i=1,\ldots,n$; indicator is 1 exactly when its condition holds. |
 
 ## Data-generating process and estimand
