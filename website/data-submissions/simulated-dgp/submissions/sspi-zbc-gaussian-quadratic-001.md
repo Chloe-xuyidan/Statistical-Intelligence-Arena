@@ -32,7 +32,7 @@
 \begin{aligned}
 G=(\mu,\beta_0,\beta),\ \mu\sim N_p(0,I_p),\ (\beta_0,\beta)\sim N_{p+1}(0,I_{p+1}) ,\\
 X_i\mid G\sim N_p(\mu,\Sigma),\quad \Sigma_{jj}=1,\ \Sigma_{jk}=1/(2p)\ (j\ne k) ,\\
-Y_i=\|X_i\|^2-p+\beta_0+\beta^\top X_i+\sqrt{2\|X_i\|^2/p}\,e_i,\quad e_i\sim N(0,1) ,\\
+Y_i=X_i^\top X_i-p+\beta_0+\beta^\top X_i+\sqrt{2X_i^\top X_i/p}\,e_i,\quad e_i\sim N(0,1) ,\\
 n_L=\max(1,\min(n-1,\lfloor n\lambda\rfloor)),\quad R_i=\mathbf{1}\{i\le n_L\} ,\\
 Y_{i,\mathrm{obs}}=R_i Y_i.
 \end{aligned}
@@ -51,7 +51,7 @@ Y_{i,\mathrm{obs}}=R_i Y_i.
 ## Data-generating process and estimand
 
 - **Estimand.** Population mean. $\theta=E[Y\mid G]$ conditional on the fixed population draw.
-- **Truth check.** Gaussian second moments give $E[Y\mid G]=\beta_0+\beta^\top\mu+\|\mu\|^2$. Marginal Gaussian quadrature gives a second calculation. Exact case-specific reference values and any fixed query are supplied in the private archive.
+- **Truth check.** Gaussian second moments give $E[Y\mid G]=\beta_0+\beta^\top\mu+\mu^\top\mu$. Marginal Gaussian quadrature gives a second calculation. Exact case-specific reference values and any fixed query are supplied in the private archive.
 
 ## Benchmark comparison
 
