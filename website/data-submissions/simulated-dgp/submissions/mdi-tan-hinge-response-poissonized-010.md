@@ -32,7 +32,7 @@
 \begin{aligned}
 W_i\sim\chi^2_2,\quad (\delta_i,e_i)\sim N_2(0,I_2),\quad Z_i=2+0.5W_i+\delta_i ,\\
 Y_i=1+Z_i+(Z_i-3)_+^2+e_i ,\\
-R_i\mid W_i\sim\operatorname{Bernoulli}(\min\{1,kW_i\}),\quad E[\min\{1,kW\}]=0.10 ,\\
+R_i\mid W_i\sim\mathrm{Bernoulli}(\min\{1,kW_i\}),\quad E[\min\{1,kW\}]=0.10 ,\\
 Y_{i,\mathrm{obs}}=R_i Y_i.
 \end{aligned}
 ```
