@@ -31,7 +31,7 @@
 ```math
 \begin{aligned}
 X_i,e_i\overset{\mathrm{ind}}{\sim}N(0,1),\quad Y_i=1+X_i+e_i ,\\
-R_i\mid X_i\sim\operatorname{Bernoulli}\left(\operatorname{expit}(-4+1.5|X_i|^{1/2}+0.75X_i+0.5|X_i|^{3/2})\right) ,\\
+R_i\mid X_i\sim\mathrm{Bernoulli}\left(\mathrm{expit}(-4+1.5|X_i|^{1/2}+0.75X_i+0.5|X_i|^{3/2})\right) ,\\
 Y_{i,\mathrm{obs}}=R_i Y_i.
 \end{aligned}
 ```
@@ -41,7 +41,7 @@ Y_{i,\mathrm{obs}}=R_i Y_i.
 | $i,n$ | Row index and number of rows | One row per independent unit. n counts all units. |
 | $X_i,Y_i,e_i$ | Feature, full response and response noise | The independent unit Gaussian noise and the Gaussian covariate give an exact marginal mean. |
 | $R_i$ | Observation flag | One means measured, zero means missing. |
-| $\operatorname{expit}$ | Inverse logit | Inverse of the log odds transformation. |
+| $\mathrm{expit}$ | Inverse logit | Inverse of the log odds transformation. |
 | $O$ | Output node in the diagram | Collects the masked fields listed below. |
 | $Y_{i,\mathrm{obs}}$ | Masked measurement | Column `Y_obs` contains the measured value when R=1. The zero at R=0 is a placeholder. |
 
