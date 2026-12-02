@@ -1,39 +1,51 @@
-# 截断结局下的条件可分离效应
+# A conditional separable effect when an event truncates the outcome
 
 ## Research question
 
-一旦发生截断事件，后续结局就没有定义。本例固定决定事件的处理成分，只在这个方案下能存活的人里比较另一处理成分的效应。
+Among individuals who would survive under event component 0, how much would the mean outcome change if the outcome component switched from 0 to 1?
 
 ## Study design and data source
 
-Park 等，JRSS-B，2026。[期刊原文](https://doi.org/10.1093/jrsssb/qkag051)。[公开稿](https://arxiv.org/abs/2402.11020)。[作者代码](https://github.com/qkrcks0218/PCSE/blob/35760c4b441a5fe8881b9fc5683e7fc52d6695f9/Section6_Simulation/1.Est_PMMR_Obs.R#L59-L124)。
-
-取 Park 等人第6节及补充A.9.1的观察性场景。沿用作者复现脚本第59至124行的0.99存活概率上限及未定义结局的0占位。使用独立 NumPy 随机流，复现数据律而非原 R 随机序列。
-
-样本量：500、2000。每档 500 次独立重复。
+- **Motivation and references.** Use the observational simulation from Section 6 and Supplement A.9.1 of Park et al. The generator follows the authors’ probability cap of 0.99 and their zero placeholder for undefined outcomes. NumPy supplies independent random draws from the specified data law. See [Park et al. (2026), *JRSS Series B*](https://doi.org/10.1093/jrsssb/qkag051), the [open manuscript](https://arxiv.org/abs/2402.11020) and the [authors’ observational simulation, lines 59–124](https://github.com/qkrcks0218/PCSE/blob/35760c4b441a5fe8881b9fc5683e7fc52d6695f9/Section6_Simulation/1.Est_PMMR_Obs.R#L59-L124).
+- **Population and sampling.** Draw independent individuals at sample sizes of 500 and 2,000, with 500 independent replicates at each size.
 
 ## DAG and identification
 
 - **DAG edges.** `X0 -> A, U -> A, X0 -> Z, U -> Z, A -> Z, X0 -> W, U -> W, X0 -> X1, U -> X1, A -> X1, X0 -> D, X1 -> D, U -> D, A -> D, A -> Y, X0 -> Y, W -> Y, X1 -> Y, U -> Y, D -> Y`
-- **识别条件：** 独立个体，观察处理 (A,A) 满足一致性，具有正值性且无干扰。D 成分决定处理后的协变量与事件，Y 成分直接影响已定义结局。近端识别仍需潜在序贯条件、代理限制、桥和完备性。存活概率有上限，不把无截断解析桥外推到尾部。图中的 D→Y 指定义和编码。
+- **Assumptions.** Assume consistency under the observed joint treatment (A, A), positivity and no interference. Proximal identification also requires the latent sequential conditions, proxy restrictions, bridge existence and completeness from the source model. The survival cap limits the use of analytic bridges derived for uncapped probabilities in the tails. The edge D → Y represents whether Y is defined and how the data file encodes it.
 
 ## Variables and data-generating process
 
-观察列：`Y, A, D, W, Z, X0_1, X0_2, X0_3, X0_4, X0_5, X1_1, X1_2, X1_3, X1_4, X1_5`。
-评测种子为 `21061128 + 10000k + r`，k 是从 0 开始的样本量档位，r = 0,…,499。核验设置：观察表用 n=128、种子 20261128，干预另用种子 930008，尝试 300,000 次。
+Observed columns are `Y, A, D, W, Z, X0_1, X0_2, X0_3, X0_4, X0_5, X1_1, X1_2, X1_3, X1_4, X1_5`. Use evaluation seed `21061128 + 10000k + r`, with k = 0 for 500 individuals and k = 1 for 2,000, and r from 0 through 499. Generate the verification table with 128 individuals and seed 20261128. For the intervention check, use seed 930008 and draw 300,000 individuals before selecting survivors.
 
 ### Structural equations
 
 - **Structural parents.** `X0 -> A, U -> A, X0 -> Z, U -> Z, A -> Z, X0 -> W, U -> W, X0 -> X1, U -> X1, A -> X1, X0 -> D, X1 -> D, U -> D, A -> D, A -> Y, X0 -> Y, W -> Y, X1 -> Y, U -> Y, D -> Y`
 
-独立抽取六个标准正态变量组成 $`(U,X_0)`$。令 $`S_k=\sum_{j=1}^5 X_{kj}`$，$`s(t)=(1+e^{-t})^{-1}`$。下列高斯误差为独立标准正态，也独立于 Bernoulli 抽样。
+Draw U and the five components of X₀ independently from the standard normal distribution. S₀ and S₁ are the sums of the five covariates at baseline and after treatment, respectively. Let s(t) = 1 / (1 + exp(−t)). Draw each Gaussian disturbance independently from the standard normal distribution, and use independent random draws for the Bernoulli steps.
+
+In the observed data, both treatment components equal A. Under intervention, the event component a<sub>D</sub> determines the post-treatment covariates and survival. The outcome component a<sub>Y</sub> enters the outcome equation among survivors.
+
+| Step | Distribution or equation |
+| --- | --- |
+| Observed treatment | A is Bernoulli with probability s(0.02S₀ + 0.1U). |
+| Treatment proxy | Z = −0.5A + 0.1S₀ − 1.5U + ε<sub>Z</sub> |
+| Outcome proxy | W = 0.1S₀ + 2U + ε<sub>W</sub> |
+| Post-treatment covariate j | X<sub>1j</sub>(a<sub>D</sub>) = 0.015(2a<sub>D</sub> − 1) + 0.02X<sub>0j</sub> + 0.05U + ε<sub>1j</sub>, for j = 1, …, 5. |
+| Log-survival predictor at a<sub>D</sub> = 0 | ℓ₀ = −0.5 + 0.01S₀ + 0.02S₁(0) + 0.025U |
+| Log-survival predictor at a<sub>D</sub> = 1 | ℓ₁ = −0.5 + 0.01S₀ − 0.02S₁(1) − 0.125U |
+| Truncating event | For the selected component value, let p = min(0.99, exp(ℓ)). Draw D from a Bernoulli distribution with event probability 1 − p. |
+| Outcome when D(a<sub>D</sub>) = 0 | Y(a<sub>Y</sub>, a<sub>D</sub>) = 2 + 2a<sub>Y</sub> + 0.1W + 0.05S₀ + 0.02S₁(a<sub>D</sub>) + 1.5U + ε<sub>Y</sub>. |
+
+When D = 1, the outcome is undefined. The data file uses 0 as a placeholder for these rows. Coefficients are fixed across samples.
+
+<details>
+<summary>Display equations</summary>
 
 ```math
 A\sim\mathrm{Bernoulli}(s(0.02S_0+0.1U)),\quad
 Z=-0.5A+0.1S_0-1.5U+\epsilon_Z,\quad W=0.1S_0+2U+\epsilon_W.
 ```
-
-干预时将处理拆为 $`a_Y`$ 和 $`a_D`$。生成观察数据时二者均取 $`A`$。
 
 ```math
 X_{1j}(a_D)=0.015(2a_D-1)+0.02X_{0j}+0.05U+\epsilon_{1j},\quad j=1,\ldots,5.
@@ -53,42 +65,34 @@ Y(a_Y,a_D)\mid D(a_D)=0
 =2+2a_Y+0.1W+0.05S_0+0.02S_1(a_D)+1.5U+\epsilon_Y.
 ```
 
-$`D=1`$ 时 $`Y=0`$ 只作占位。参数固定。观察表分别为 $`X_0`$、$`X_1`$ 提供五列。
+</details>
 
-| 符号 | 类型 | 定义或设置 |
+| Symbol | Type | Definition |
 | --- | --- | --- |
-| `U` | 结构变量 | 标准正态潜在混杂 |
-| `A` | 观察列 | 观察二元处理，两个可分离成分均取 A |
-| `Z` | 观察列 | 处理后、事件前测量的连续代理 |
-| `W` | 观察列 | 连续结局代理 |
-| `X0` | 结构变量 | 五个观察基线协变量 |
-| `X1` | 结构变量 | 五个处理后观察协变量 |
-| `D` | 观察列 | 处理后的二元事件 |
-| `Y` | 观察列 | 事件未发生时的连续结局，事件发生时仅用0占位 |
-| `X0_1`, `X0_2`, `X0_3`, `X0_4`, `X0_5` | 观察列 | 5 个基线协变量分量 |
-| `X1_1`, `X1_2`, `X1_3`, `X1_4`, `X1_5` | 观察列 | 5 个处理后协变量分量 |
-| `S0,S1` | 记号 | 对应协变量向量的五个分量之和 |
-| `j` | 记号 | 坐标索引1至5，k 为测量时点0或1 |
-| `a_Y,a_D` | 记号 | 两个干预处理成分，观察生成时均取 A |
-| `ell_0,ell_1` | 记号 | 当 a_D=0、1 时的对数存活线性预测值 |
-| `s` | 记号 | 逆 logit 函数 1÷(1+exp(−t)) |
-| `epsilon` | 记号 | 各变量或坐标的独立标准正态扰动 |
-| `n` | 记号 | 每次生成的行数 |
-| `r` | 记号 | 同一样本量下的独立重复编号 |
-| `seed` | 记号 | 随机数种子 |
+| U | Latent | Standard normal confounder |
+| A | Observed | Binary treatment |
+| Z, W | Observed | Continuous treatment and outcome proxies, respectively. Z is measured after treatment and before the event. |
+| X₀, X₁ | Observed vectors | Five baseline covariates and five post-treatment covariates |
+| D, Y | Observed columns | Event indicator and continuous outcome recorded for survivors |
+| S₀, S₁(a<sub>D</sub>) | Notation | Baseline covariate sum and post-treatment sum under the specified event component |
+| j | Index | Covariate component from 1 to 5 |
+| a<sub>Y</sub>, a<sub>D</sub> | Intervention | Binary outcome and event components of treatment |
+| ℓ₀, ℓ₁ | Notation | Log-survival predictors before the probability cap |
+| n, r, seed | Simulation | Sample size, replicate index within sample size, and random seed |
 
 ## Data-generating process and estimand
 
-估计 $`E[Y(1,0)-Y(0,0)\mid D(0)=0]`$。固定截断事件成分 a_D=0，只切换结局成分。不能换用观察存活者差或整组处理差。
+The target is **E[Y(1, 0) − Y(0, 0) given D(0) = 0]**. Fix the event component at 0 in both interventions, so both means refer to the same survivor population. Switching the outcome component adds 2 to the conditional mean in every covariate state. The reference effect is therefore **2 outcome units**.
 
-在共同的 a_D=0 方案下，每个状态的结局条件均值都相差2。对数存活线性预测值为高斯，按截顶存活权重积分，基线存活概率约0.606664，两组均值约2.0548和4.0548。模拟仅保留 D(0)=0 的个体，再比较两组独立中心噪声下的结局。 参考值为 **2**。
+Integrating over the Gaussian log-survival predictor with the capped survival weights gives a survival probability of approximately 0.606664. Among survivors the mean outcomes are approximately 2.0548 at outcome component 0 and 4.0548 at component 1. The simulation check selects individuals who survive under event component 0, then evaluates both outcomes with independent mean-zero disturbances.
 
 ## Benchmark comparison
 
-以观察存活者均值差为对照，近端方法用论文的 PMMR。结果只在同一条件可分离效应目标下比较。
+Evaluate the paper’s PMMR estimator and the crude difference in observed survivor means between treatment groups against the same conditional separable effect. The crude contrast compares groups selected by survival under their observed treatments.
 
-在同一批模拟表上报告偏差、RMSE 和失败率。给出 95% 区间时，另报覆盖率、平均长度和有效区间数。按样本量分别统计，各档等权汇总。
+Use the same simulated tables for both methods. Report bias, root mean squared error and failure rate by sample size, weighting the two sizes equally in the summary. For 95% intervals, also report coverage, mean length and the number of valid intervals.
 
 ## Materials and access
 
-复核目录：`contributions/proximal-park-2026-observational-separable-effect-v1/`。
+- **Public materials.** [Park et al. (2026), *JRSS Series B*](https://doi.org/10.1093/jrsssb/qkag051), the [open manuscript](https://arxiv.org/abs/2402.11020) and the [authors’ observational simulation, lines 59–124](https://github.com/qkrcks0218/PCSE/blob/35760c4b441a5fe8881b9fc5683e7fc52d6695f9/Section6_Simulation/1.Est_PMMR_Obs.R#L59-L124).
+- **Reproducibility materials.** The review package contains the generator and verification records in `contributions/proximal-park-2026-observational-separable-effect-v1/`.
