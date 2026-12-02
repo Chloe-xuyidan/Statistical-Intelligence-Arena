@@ -32,7 +32,7 @@
 \begin{aligned}
 Z_i,\xi_i,\nu_i\overset{\mathrm{ind}}{\sim}N_5(0,I_5),\quad X_i=Z_i+\xi_i,\ S_i=Z_i+\nu_i ,\\
 P_i=S_{i1}+\sin(S_{i2})+S_{i3}S_{i4}+\eta_i,\quad (\eta_i,e_i)\sim N_2(0,I_2) ,\\
-Y_i=X_i^\top\gamma+\sin(P_i)+P_i\tanh(X_{i2})+e_i,\quad \gamma=(1,-1,1,0,0)^\top ,\\
+Y_i=X_i^\top\gamma+\sin(P_i)+P_i\mathrm{tanh}(X_{i2})+e_i,\quad \gamma=(1,-1,1,0,0)^\top ,\\
 n_L=\max(1,\min(n-1,\lfloor n\lambda\rfloor)),\quad R_i=\mathbf{1}\{i\le n_L\} ,\\
 Y_{i,\mathrm{obs}}=R_i Y_i.
 \end{aligned}
@@ -44,14 +44,14 @@ Y_{i,\mathrm{obs}}=R_i Y_i.
 | $Z_i,\xi_i,\nu_i$ | Latent Gaussian vectors | Independent standard Gaussian vectors. |
 | $X_i,S_i$ | Baseline and auxiliary features | Only X is observed. The auxiliary vector is used to generate P. |
 | $P_i,\eta_i,e_i$ | Predicted score and innovations | P is available for every unit. Both unit noises are independent of the feature vectors. |
-| $Y_i,\gamma$ | Full response and linear coefficient | The response includes a product of the score and a transformed baseline coordinate. |
+| $Y_i,\gamma$ | Full response and linear coefficient | The response includes a product of the score and the hyperbolic tangent of the second baseline coordinate. |
 | $\lambda,n_L,R_i$ | Label fraction, number of observed labels and label indicator | The private configuration fixes the fraction. R equals one for the first n_L rows and zero for the remainder. |
 | $O$ | Output node in the diagram | Collects the masked fields listed below. |
 | $Y_{i,\mathrm{obs}}$ | Masked measurement | Column `Y_obs` contains the measured value when R=1. The zero at R=0 is a placeholder. |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Linear projection slope. $\theta=\beta_1$, where $(\alpha,\beta)=\arg\min_{a,b}E[(Y-a-X^\top b)^2]$.
+- **Estimand.** Linear projection slope. $\theta=\beta_1$, where $(\alpha,\beta)$ minimizes $E[(Y-a-X^\top b)^2]$ over all scalar intercepts $a$ and slope vectors $b$.
 - **Truth check.** Gaussian integration by parts gives the slope $1+E[\cos(P)]/2$. The product term has zero covariance with $X_1$. Factor the characteristic function of $P$ and compare Gaussian quadrature with direct integration. Exact case-specific reference values and any fixed query are supplied in the private archive.
 
 ## Benchmark comparison
