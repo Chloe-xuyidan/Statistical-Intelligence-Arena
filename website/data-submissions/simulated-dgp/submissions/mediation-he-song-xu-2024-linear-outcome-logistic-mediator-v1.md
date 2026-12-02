@@ -30,7 +30,7 @@
 ```math
 \begin{aligned}
 X\sim\mathrm{Bern}(0.5),\quad A\sim\mathrm{Bern}(0.5),\quad X\perp A,\\
-M\mid A,X\sim\mathrm{Bern}\{\operatorname{expit}(-1+\alpha A+X)\},\\
+M\mid A,X\sim\mathrm{Bern}\{\mathrm{expit}(-1+\alpha A+X)\},\\
 Y=-1+\beta M+X+A+\epsilon_Y,\quad\epsilon_Y\sim N(0,0.5^2).
 \end{aligned}
 ```
