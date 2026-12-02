@@ -28,12 +28,12 @@
 - **Structural parents.** `Z -> A, C -> A, X -> Y`
 
 ```math
-(C_{ij})\sim\left[\prod_{i=1}^{M}\prod_{j=1}^{2}\operatorname{Categorical}(0.58,0.21,0.21)\right]\ \bigg|\ K>0,
+(C_{ij})\sim\left[\prod_{i=1}^{M}\prod_{j=1}^{2}\mathrm{Categorical}(0.58,0.21,0.21)\right]\ \bigg|\ K>0,
 \qquad K=\sum_{i,j}\mathbf1\{C_{ij}=c\}.
 ```
 
 ```math
-X_{ih}\sim U(0,1),\qquad Z_{i1}\sim\operatorname{Bernoulli}(1/2),\qquad Z_{i2}=1-Z_{i1},\qquad
+X_{ih}\sim U(0,1),\qquad Z_{i1}\sim\mathrm{Bernoulli}(1/2),\qquad Z_{i2}=1-Z_{i1},\qquad
 A_{ij}(z)=\mathbf1\{C_{ij}=t\}+z\mathbf1\{C_{ij}=c\},\qquad A_{ij}=A_{ij}(Z_{ij}).
 ```
 
