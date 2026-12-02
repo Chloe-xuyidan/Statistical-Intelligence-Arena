@@ -31,7 +31,7 @@
 \begin{aligned}
 X_1\sim\mathrm{Bern}(0.4),\quad X_2\mid X_1\sim\mathrm{Bern}(0.3+0.4X_1),\\
 X_3=-0.024-0.4X_1+0.4X_2+\epsilon_3,\quad\epsilon_3\sim N(0,1),\\
-A\mid X\sim\mathrm{Bern}\{\operatorname{expit}(0.4+X_1-X_2+0.1X_3-1.5X_1X_3)\},\\
+A\mid X\sim\mathrm{Bern}\{\mathrm{expit}(0.4+X_1-X_2+0.1X_3-1.5X_1X_3)\},\\
 M=0.5-X_1+0.5X_2-0.9X_3+A-1.5X_1X_3+\epsilon_M,\quad\epsilon_M\sim N(0,1),\\
 Y=1+0.2X_1+0.3X_2+1.4X_3-2.5A-3.5M+5AM+\epsilon_Y,\quad\epsilon_Y\sim N(0,1).
 \end{aligned}
