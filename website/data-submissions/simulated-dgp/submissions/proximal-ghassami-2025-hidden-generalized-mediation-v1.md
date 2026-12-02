@@ -1,30 +1,39 @@
-# 隐藏中介且存在处理直接效应
+# A hidden mediator with a direct treatment effect on the outcome
 
 ## Research question
 
-这里同样看不到中介，但处理可以直接改变结局。为了把中介作用单独拿出来，两次计算固定同一个自然处理 A，只把中介从 M(A) 换成 M(0)。
+Can proxies for a hidden mediator recover the population indirect effect when treatment also has a direct effect on the outcome? For each individual, keep the naturally assigned treatment A in both outcome evaluations. Compare the mediator under that treatment, M(A), with the mediator under a reference treatment of zero, M(0).
 
 ## Study design and data source
 
-Ghassami 等，Biometrika，2025。[期刊原文](https://doi.org/10.1093/biomet/asae037)。[作者代码](https://github.com/syanga/hidmed/blob/c80bbbed2ef7f89691e699112efc64771144b650/hidmed/linear_dgp.py)。
-
-使用 Ghassami 等人第6节、附录C和图2(c)的作者代码，系数来自 run.py 的任务4、种子5。expit 符号约定及高斯噪声按固定代码，潜在根变量和四个误差的方差为0.5。用两个中介方案的差作为目标。
-
-样本量：500、2000。每档 500 次独立重复。
+- **Motivation and references.** The design follows Figure 2(c), Section 6 and Appendix C of [Ghassami et al. (2025), *Biometrika*](https://doi.org/10.1093/biomet/asae037). Task 4 in the authors' `run.py` with seed 5 supplies the coefficients. The logistic sign convention and Gaussian noise variances follow the [authors' implementation at commit c80bbbe](https://github.com/syanga/hidmed/blob/c80bbbed2ef7f89691e699112efc64771144b650/hidmed/linear_dgp.py). The benchmark scores the difference between the two mediator regimes.
+- **Population and sampling.** Draw independent individuals at sample sizes 500 and 2,000, with 500 independent replicates per size.
 
 ## DAG and identification
 
 - **DAG edges.** `X -> A, X_latent -> A, X -> M, A -> M, M -> W, X -> W, M -> Z, X -> Z, A -> Z, X -> Y, X_latent -> Y, M -> Y, W -> Y, A -> Y`
-- **识别条件：** 结构扰动独立，满足一致性、中介正值性和所列图的代理排除条件。在适当条件下不存在未观测的 A 与 M、M 与 Y 的共同原因。给定 A、X，非零负载与加性高斯误差使相关平滑算子为单射，仍需桥存在。识别声明只针对间接效应。
+- **Assumptions.** Assume independent structural disturbances, consistency, mediator positivity and the proxy exclusion restrictions encoded in the graph. With appropriate conditioning, there is no unobserved common cause of treatment and mediator or of mediator and outcome. At fixed A and X, the nonzero proxy loadings and additive Gaussian noise make the relevant smoothing operator injective on the paper's function class. Identification of the indirect effect also requires a bridge to exist.
 
 ## Variables and data-generating process
 
-观察列：`X, A, Z, W, Y`。
-评测种子为 `20961128 + 10000k + r`，k 是从 0 开始的样本量档位，r = 0,…,499。核验设置：观察表用 n=128、种子 20261128，干预另用种子 930007，尝试 300,000 次。
+The observed columns are `X, A, Z, W, Y`. Use seed `20961128 + 10000k + r`, where k indexes sample size starting at zero and r ranges from 0 to 499. For verification, the observed table uses 128 individuals and seed 20261128. The paired intervention simulation uses seed 930007 and 300,000 draws.
 
 ### Structural equations
 
 - **Structural parents.** `X -> A, X_latent -> A, X -> M, A -> M, M -> W, X -> W, M -> Z, X -> Z, A -> Z, X -> Y, X_latent -> Y, M -> Y, W -> Y, A -> Y`
+
+Draw X from a standard normal distribution and X<sub>latent</sub> from a normal distribution with mean 0 and variance 0.5. The four disturbances for M, W, Z and Y also have mean 0 and variance 0.5. All six normal draws and the uniform draw for treatment assignment are mutually independent within an individual. Individuals are independent.
+
+| Variable | Generation rule (coefficients rounded to four decimal places for display) |
+| --- | --- |
+| Treatment A | Draw A from a Bernoulli distribution with probability expit(0.2110 X + 0.2413 X<sub>latent</sub>). |
+| Hidden mediator M | M = −0.9897 X − 0.8059 A + ε<sub>M</sub> |
+| Outcome proxy W | W = 0.7618 M + 0.8000 X + ε<sub>W</sub> |
+| Treatment proxy Z | Z = 0.9400 M − 0.6021 X − 0.6480 A + ε<sub>Z</sub> |
+| Outcome Y | Y = 1.3541 X + 1.9452 X<sub>latent</sub> + 0.9041 M − 0.6213 W + 0.8692 A + ε<sub>Y</sub> |
+
+<details>
+<summary>Full-precision structural equations</summary>
 
 ```math
 \begin{aligned}
@@ -37,37 +46,35 @@ Y&=+1.3541380429150014X+1.9452007523643331X_{latent}+0.90414084151663354M-0.6212
 \end{aligned}
 ```
 
-四个扰动均服从 $`N(0,0.5)`$，第二参数表示方差。两个根节点、四个误差与用于抽取处理的均匀随机数相互独立，个体之间也独立。
+</details>
 
-| 符号 | 类型 | 定义或设置 |
+| Symbol | Type | Definition |
 | --- | --- | --- |
-| `X` | 观察列 | 标准正态基线协变量 |
-| `X_latent` | 结构变量 | 正态潜在处理–结局混杂，方差0.5 |
-| `A` | 观察列 | 二元处理，按逻辑模型分配 |
-| `M` | 结构变量 | 潜在连续中介，不发布 |
-| `W` | 观察列 | 连续中介代理，也在通往 Y 的有向路径上 |
-| `Z` | 观察列 | 连续中介代理，无直接通向 Y 的路径 |
-| `Y` | 观察列 | 连续结局，决定目标量纲 |
-| `epsilon` | 记号 | 四个独立个体高斯误差，处理用独立抽样 |
-| `expit` | 记号 | 逻辑函数 1÷(1+exp(−x)) |
-| `i` | 记号 | 独立个体索引，式中省略 |
-| `a` | 记号 | 干预处理取0或1，间接效应的两次结局计算保留自然 A |
-| `n` | 记号 | 每次生成的行数 |
-| `r` | 记号 | 同一样本量下的独立重复编号 |
-| `seed` | 记号 | 随机数种子 |
+| X | Observed | Standard normal baseline covariate |
+| X<sub>latent</sub> | Latent | Common cause of treatment and outcome, with variance 0.5 |
+| A | Observed | Binary treatment |
+| M | Latent | Continuous mediator omitted from the observed data |
+| W | Observed | Continuous proxy for M that also lies on the path from M to Y |
+| Z | Observed | Continuous proxy for M with no direct effect on Y |
+| Y | Observed | Continuous outcome on whose scale the effect is measured |
+| ε | Notation | Independent Gaussian disturbances indexed by the variable they affect |
+| expit | Notation | Logistic function, expit(t) = 1 / (1 + exp(−t)) |
+| i, a | Notation | Individual index (suppressed in the equations) and treatment level (0 or 1); both counterfactual outcomes retain natural A |
+| n, r, seed | Simulation | Sample size, replicate index within a sample size, and random seed |
 
 ## Data-generating process and estimand
 
-估计总体干预间接效应 $`E[Y(A,M(A))-Y(A,M(0))]`$，两次结局计算均保留自然处理 A。
+The population intervention indirect effect is **E[Y(A, M(A)) − Y(A, M(0))]**. Draw natural A once. Use that A in the outcome equation for both evaluations, so the direct A → Y term cancels. In each evaluation, recompute W from the corresponding mediator value and reuse the same exogenous draws across the pair.
 
-先算 M 改变传到 Y 的直接和经 W 两部分。处理指数中心对称，因此 P(A=1)=1/2，将总中介改变量乘以1/2。蒙特卡洛先抽自然 A，两次计算固定该 A。 参考值为 **-0.173598438716**。
+For a naturally untreated individual, the two mediator values coincide. For a naturally treated individual, multiply the A → M coefficient by the sum of the M → Y coefficient and the product of the M → W and W → Y coefficients. The treatment logit is symmetric about zero, so half the population is treated in expectation. The population mean is therefore half the treated individual's mediated contrast, giving **−0.173598438716**.
 
 ## Benchmark comparison
 
-比较隐藏中介近端结局回归与把 W 代替 M 的代入法，两种方法都以自然处理固定后的中介方案差为目标。
+Compare proximal outcome regression for a hidden mediator with a plug-in method that substitutes W for M. Score both methods on the population contrast between mediator regimes with treatment held at its natural value.
 
-在同一批模拟表上报告偏差、RMSE 和失败率。给出 95% 区间时，另报覆盖率、平均长度和有效区间数。按样本量分别统计，各档等权汇总。
+Use the same simulated tables for both methods. Report bias, RMSE and failure rate separately by sample size and give the two sizes equal weight in the summary. For 95% intervals, also report coverage, mean length and the number of valid intervals.
 
 ## Materials and access
 
-复核目录：`contributions/proximal-ghassami-2025-hidden-generalized-mediation-v1/`。
+- **Public materials.** [Ghassami et al. (2025), *Biometrika*](https://doi.org/10.1093/biomet/asae037) and the [authors' implementation at commit c80bbbe](https://github.com/syanga/hidmed/blob/c80bbbed2ef7f89691e699112efc64771144b650/hidmed/linear_dgp.py).
+- **Reproducibility materials.** The review package contains the generator and verification records in `contributions/proximal-ghassami-2025-hidden-generalized-mediation-v1/`.
