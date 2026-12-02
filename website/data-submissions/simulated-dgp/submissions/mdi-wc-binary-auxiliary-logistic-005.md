@@ -31,9 +31,9 @@
 ```math
 \begin{aligned}
 X_{i1}\sim N(0,0.5^2),\quad X_{i2}\sim N(3,0.5^2) ,\\
-Y_i\mid X_i\sim \operatorname{Bernoulli}(\operatorname{expit}(-1+X_{i1}+0.5X_{i2})) ,\\
-X_{i3}\mid X_i,Y_i\sim\operatorname{Bernoulli}(\operatorname{expit}(-1+X_{i1}+X_{i2}-1.5Y_i)) ,\\
-R_i\mid X_i,X_{i3}\sim\operatorname{Bernoulli}(\operatorname{expit}(-0.5-2X_{i1}-X_{i2}+3X_{i3})) ,\\
+Y_i\mid X_i\sim \mathrm{Bernoulli}(\mathrm{expit}(-1+X_{i1}+0.5X_{i2})) ,\\
+X_{i3}\mid X_i,Y_i\sim\mathrm{Bernoulli}(\mathrm{expit}(-1+X_{i1}+X_{i2}-1.5Y_i)) ,\\
+R_i\mid X_i,X_{i3}\sim\mathrm{Bernoulli}(\mathrm{expit}(-0.5-2X_{i1}-X_{i2}+3X_{i3})) ,\\
 Y_{i,\mathrm{obs}}=R_i Y_i.
 \end{aligned}
 ```
@@ -44,13 +44,13 @@ Y_{i,\mathrm{obs}}=R_i Y_i.
 | $X_i=(X_{i1},X_{i2})$ | Gaussian baseline | Always observed. Choose independent marginal normals. |
 | $Y_i,X_{i3}$ | Binary predictor and binary response | X3 is always observed and responds to the partly measured Y. Selection conditions on X and X3. |
 | $R_i$ | Observation flag | One means measured, zero means missing. |
-| $\operatorname{expit}$ | Inverse logit | Inverse of the log odds transformation. |
+| $\mathrm{expit}$ | Inverse logit | Inverse of the log odds transformation. |
 | $O$ | Output node in the diagram | Collects the masked fields listed below. |
 | $Y_{i,\mathrm{obs}}$ | Masked measurement | Column `Y_obs` contains the measured value when R=1. The zero at R=0 is a placeholder. |
 
 ## Data-generating process and estimand
 
-- **Estimand.** Logistic regression slope. $\theta=\beta_Y$ in $\operatorname{logit}\{P(X_3=1\mid X_1,X_2,Y)\}=\beta_0+\beta_1X_1+\beta_2X_2+\beta_Y Y$.
+- **Estimand.** Logistic regression slope. $\theta=\beta_Y$ in $\mathrm{logit}\left(P(X_3=1\mid X_1,X_2,Y)\right)=\beta_0+\beta_1X_1+\beta_2X_2+\beta_Y Y$.
 - **Truth check.** The target is the conditional log odds ratio of X3 across Y=1 and Y=0. Check it at multiple baseline points. Exact case-specific reference values and any fixed query are supplied in the private archive.
 
 ## Benchmark comparison
