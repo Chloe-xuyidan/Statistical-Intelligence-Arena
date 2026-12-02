@@ -47,16 +47,16 @@ Y_i=\beta^TM_i+0.01A_i+\zeta_Y^TC_i+\epsilon_{Y,i}.
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| s_j,j,p | Fixed observed pixel coordinates and ordering | 20x20 uniform grid [-1,1]^2; j=1+ix+20*iy with ix,iy=0,...,19. Mj is observed at sj. One wide row per subject. |
-| S_v,(x)_+ | Soft threshold and positive part | S_v(x)=sign(x) max(abs(x)-v,0), applied elementwise. v=1.2,1 for input images and .5 after projection. |
-| f_alpha,f_beta,alpha,beta | Fixed activation images and final path coefficients | Radial formulas from docs/small_example.R; helper multiplies beta input image by1.5 before projection; no learned parameters. |
-| H_r,H_t,r,t,F,Q,P,c,u | Spatial basis and projector | Physicists Hermite polynomials; all nonnegative r,t with r+t<=10 (66 directions). c=sqrt(.2001), u=6s. Q any orthonormal basis of F; P=QQ^T. Fixed across all rows and replications. |
-| zeta_Y,zeta_M | Dataset-level nuisance coefficient vectors | Each has2 independent entries; independent uniforms shown above, drawn once per table and shared by its rows; original helper behavior retained. |
-| C_i,A_i | Observed confounders and exposure | Independent N(0,25) entries. C is two-dimensional; A is continuous, no binary recoding. |
-| theta_i,eta_i | Subject-level spatial noise | theta_i independent normal SD .1; eta covariance .01P with 66 spatial directions, not a confounder because it has no direct Y arrow. |
-| epsilon_M,i,epsilon_Y,i | Independent measurement and outcome errors | Pixel errors SD2; outcome SD.1. Independent of all preceding roots and across subjects/pixels. |
-| M_i,Y_i,1_400,I_d | Observed image, scalar outcome and constants | M has400 observed pixels; Y uses the unscaled sum beta^T M exactly as author helper; 1_400 is ones and I_d is identity. |
-| i,n | Sampling level | Source worked example n=300; executable check n=128 seed1729. Conditional on dataset-level zeta draws, subjects are iid; all400 pixel values stay in one row. |
+| $s_j,\,j,\,p$ | Fixed observed pixel coordinates and ordering | $20\times20$ uniform grid on $[-1,1]^2$; $j=1+i_x+20i_y$, with $i_x,i_y\in\{0,\ldots,19\}$. The observed $M_j$ corresponds to $s_j$. One wide row per subject. |
+| $S_v,\,(x)_+$ | Soft threshold and positive part | $S_v(x)=\mathrm{sign}(x)\max(\lvert x\rvert-v,0)$, applied elementwise. Use $v=1.2$ and $v=1$ for the input images, and $v=0.5$ after projection. |
+| $f_\alpha,\,f_\beta,\,\alpha,\,\beta$ | Fixed activation images and final path coefficients | Radial formulas from `docs/small_example.R`; the author helper multiplies the $\beta$ input image by $1.5$ before projection. These are fixed inputs, with no learned parameters. |
+| $H_r,\,H_t,\,r,\,t,\,F,\,Q,\,P,\,c,\,u$ | Spatial basis and projector | Physicists Hermite polynomials, with $r,t\ge0$ and $r+t\le10$ ($66$ directions). Set $c=\sqrt{0.2001}$ and $u=6s$. The columns of $Q$ are an orthonormal basis for the column space of $F$; $P=QQ^T$. Fixed across all rows and replications. |
+| $\zeta_Y,\,\zeta_M$ | Dataset-level nuisance coefficient vectors | Each vector has $2$ independent entries. Draw $\zeta_Y$ from $U(-2,2)^2$ and $\zeta_M$ from $U(-0.02,0.02)^2$, once per table; all rows share those draws. This retains the original helper behavior. |
+| $C_i,\,A_i$ | Observed confounders and exposure | Independent $N(0,25)$ entries. The vector $C_i$ has dimension $2$; $A_i$ is continuous, with no binary recoding. |
+| $\theta_i,\,\eta_i$ | Subject-level spatial noise | $\theta_i\sim N_{66}(0,0.01I_{66})$ independently across subjects, and $\eta_i=Q\theta_i$ has covariance $0.01P$. This spatial noise has $66$ basis directions and no direct arrow to $Y$. |
+| $\epsilon_{M,i},\,\epsilon_{Y,i}$ | Independent measurement and outcome errors | Pixel errors have standard deviation $2$; outcome errors have standard deviation $0.1$. Independent of the preceding roots, across subjects and across pixel measurement errors. |
+| $M_i,\,Y_i,\,\mathbf{1}_{400},\,I_d$ | Observed image, scalar outcome and constants | The observed $M_i$ contains $400$ pixels. The outcome $Y_i$ uses the unscaled sum $\beta^TM_i$, exactly as in the author helper. The vector $\mathbf{1}_{400}$ contains ones; $I_d$ is the identity matrix. |
+| $i,\,n$ | Sampling level | The source worked example uses $n=300$; the executable check uses $n=128$ and seed $1729$. Conditional on the table-level $\zeta$ draws, subjects are iid. All $400$ pixel values remain in one row. |
 
 ## Data-generating process and estimand
 
