@@ -37,13 +37,13 @@ Y=-1+\beta M+X+A+\epsilon_Y,\quad\epsilon_Y\sim N(0,0.5^2).
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| i,n | Rows | i=1,...,n independent people; n=128 for executed check; proposed n=500. |
-| X,A | Baseline and randomized treatment | Independent Bernoulli(0.5). |
-| M | Binary mediator | logit mean = -1+alpha A+X. |
-| Y | Outcome | Conditional law above. |
-| alpha,beta | Two mediation paths | Alternative = .25,.25; null pairs (0,0),(2,0),(0,2); fixed per scenario. |
-| expit(z) | Inverse logit | 1/(1+exp(-z)). |
-| epsilon_Y | Outcome disturbance | Only in continuous-outcome case: independent N(0,0.25); binary draws use independent uniform thresholds. |
+| $i,\,n$ | Rows | $i=1,\ldots,n$ independent people; n=128 for executed check; proposed n=500. |
+| $X,\,A$ | Baseline and randomized treatment | Independent Bernoulli(0.5). |
+| $M$ | Binary mediator | $\mathrm{logit}\,\Pr(M=1\mid A,X)=-1+\alpha A+X$. |
+| $Y$ | Outcome | Conditional law above. |
+| $\alpha,\,\beta$ | Two mediation paths | Alternative = .25,.25; null pairs (0,0),(2,0),(0,2); fixed per scenario. |
+| $\mathrm{expit}(z)$ | Inverse logit | $1/(1+\exp(-z))$. |
+| $\epsilon_Y$ | Outcome disturbance | Only in continuous-outcome case: independent $N(0,0.25)$; binary draws use independent uniform thresholds. |
 
 ## Data-generating process and estimand
 
