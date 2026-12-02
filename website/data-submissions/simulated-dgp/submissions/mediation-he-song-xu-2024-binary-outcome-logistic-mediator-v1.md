@@ -30,8 +30,8 @@
 ```math
 \begin{aligned}
 X\sim\mathrm{Bern}(0.5),\quad A\sim\mathrm{Bern}(0.5),\quad X\perp A,\\
-M\mid A,X\sim\mathrm{Bern}\{\operatorname{expit}(-1+\alpha A+X)\},\\
-Y\mid A,M,X\sim\mathrm{Bern}\{\operatorname{expit}(-1+\beta M+X+A)\}.
+M\mid A,X\sim\mathrm{Bern}\{\mathrm{expit}(-1+\alpha A+X)\},\\
+Y\mid A,M,X\sim\mathrm{Bern}\{\mathrm{expit}(-1+\beta M+X+A)\}.
 \end{aligned}
 ```
 
@@ -47,7 +47,7 @@ Y\mid A,M,X\sim\mathrm{Bern}\{\operatorname{expit}(-1+\beta M+X+A)\}.
 
 ## Data-generating process and estimand
 
-- **Estimand.** Conditional NIE log odds ratio. $\operatorname{logit}P\{Y(0,M(0))=1\mid X=0\}-\operatorname{logit}P\{Y(0,M(1))=1\mid X=0\}$. This preserves the source reverse direction 0 versus 1 at outcome arm 0.
+- **Estimand.** Conditional NIE log odds ratio. $\mathrm{logit}P\{Y(0,M(0))=1\mid X=0\}-\mathrm{logit}P\{Y(0,M(1))=1\mid X=0\}$. This preserves the source reverse direction 0 versus 1 at outcome arm 0.
 - **Truth check.** Let p0=expit(-1), p1=expit(-1+alpha), q0=expit(-1), q1=expit(-1+beta). Set rj=q0+(q1-q0)pj. The target is logit(r0)-logit(r1). This is neither the marginal log odds ratio nor the coefficient product. See truth.py for the main calculation and verify.py for the separate structural calculation. Numerical validation is not independent-person reproduction or scientific approval.
 
 ## Benchmark comparison
