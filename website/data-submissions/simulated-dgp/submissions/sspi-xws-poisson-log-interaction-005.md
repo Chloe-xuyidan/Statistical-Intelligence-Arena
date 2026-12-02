@@ -32,7 +32,7 @@
 \begin{aligned}
 X_{i1},X_{i2}\overset{\mathrm{ind}}{\sim}U(0,1) ,\\
 h(x)=-1.70x_1x_2-6.94x_1x_2^2-1.35x_1^2x_2+2.28x_1^2x_2^2 ,\\
-Y_i\mid X_i\sim\operatorname{Poisson}(\exp\{h(X_i)\}) ,\\
+Y_i\mid X_i\sim\mathrm{Poisson}(\exp\{h(X_i)\}) ,\\
 n_L=\max(1,\min(n-1,\lfloor n\lambda\rfloor)),\quad R_i=\mathbf{1}\{i\le n_L\} ,\\
 Y_{i,\mathrm{obs}}=R_i Y_i.
 \end{aligned}
@@ -51,7 +51,7 @@ Y_{i,\mathrm{obs}}=R_i Y_i.
 ## Data-generating process and estimand
 
 - **Estimand.** Population mean. $\theta=E[Y]$ under the specified full-data population.
-- **Truth check.** Integrate $\exp\{h(X)\}$ by tensor Gauss–Legendre quadrature and cross-check against adaptive integration. Exact case-specific reference values and any fixed query are supplied in the private archive.
+- **Truth check.** Integrate $\exp(h(X))$ by tensor Gauss–Legendre quadrature and cross-check against adaptive integration. Exact case-specific reference values and any fixed query are supplied in the private archive.
 
 ## Benchmark comparison
 
