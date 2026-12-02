@@ -32,7 +32,7 @@
 \begin{aligned}
 U_{i1},U_{i2}\overset{\mathrm{ind}}{\sim}\chi_1^2,\quad e_i\sim N(0,1) ,\\
 X_i=3.14+0.18U_{i1}+0.68U_{i2},\quad Z_i=3.14+0.68U_{i1}+0.18U_{i2} ,\\
-Y_i=1+X_i+Z_i+0.5(X_i+Z_i)e_i,\quad R_i\sim\operatorname{Bernoulli}(0.75) ,\\
+Y_i=1+X_i+Z_i+0.5(X_i+Z_i)e_i,\quad R_i\sim\mathrm{Bernoulli}(0.75) ,\\
 X_{i,\mathrm{obs}}=R_i X_i.
 \end{aligned}
 ```
