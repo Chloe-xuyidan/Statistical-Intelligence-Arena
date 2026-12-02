@@ -29,11 +29,11 @@
 
 ```math
 \begin{aligned}
-Z&\sim\operatorname{Bernoulli}(1/2),\qquad U\sim\operatorname{Categorical}(0.1,0.3,0.5,0.1),\qquad Z\perp U,\\
+Z&\sim\mathrm{Bernoulli}(1/2),\qquad U\sim\mathrm{Categorical}(0.1,0.3,0.5,0.1),\qquad Z\perp U,\\
 A&=a_U(Z),\qquad (a_1(z),a_2(z),a_3(z),a_4(z))=(0,1,z,1-z),\\
 g(t)&=(1+\exp(-t))^{-1},\quad b=(-0.66,2.30,-0.15,-1.19),\quad c=(-0.17,0.01,-0.45,0.25),\\
-Y\mid A,U&\sim\operatorname{Bernoulli}\{g(-0.1+b_U-\log(2)A)\},\\
-O\mid Z,U,A,Y&\sim\operatorname{Bernoulli}\{g(1.5+c_U-1.56Y+1.10A-0.98Z)\},\\
+Y\mid A,U&\sim\mathrm{Bernoulli}\{g(-0.1+b_U-\log(2)A)\},\\
+O\mid Z,U,A,Y&\sim\mathrm{Bernoulli}\{g(1.5+c_U-1.56Y+1.10A-0.98Z)\},\\
 A_{\mathrm{obs}}&=OA,\qquad Y_{\mathrm{obs}}=OY.
 \end{aligned}
 ```
@@ -50,7 +50,7 @@ A_{\mathrm{obs}}&=OA,\qquad Y_{\mathrm{obs}}=OY.
 
 ## Data-generating process and estimand
 
-- **Estimand.** Sharp lower ATE bound. For the full trial population and single binary endpoint, $L(P)=\inf_{Q\in\mathcal M:\, Q_{\mathrm{obs}}=P}\{E_Q[Y(1)]-E_Q[Y(0)]\}$, where $P$ is the observed distribution, $Y(a)$ is the outcome under treatment $a$, and $\mathcal M$ is the unrestricted binary randomized IV model in Figure 2(d). The unit is an absolute difference in event probabilities. The lower endpoint is point identified as a functional of the observed law. The underlying ATE generally ranges over an interval.
+- **Estimand.** Sharp lower ATE bound. For the full trial population and single binary endpoint, $L(P)=\inf_{Q\in\mathcal M:\thinspace Q_{\mathrm{obs}}=P}\lbrace E_Q[Y(1)]-E_Q[Y(0)]\rbrace$, where $P$ is the observed distribution, $Y(a)$ is the outcome under treatment $a$, and $\mathcal M$ is the unrestricted binary randomized IV model in Figure 2(d). The unit is an absolute difference in event probabilities. The lower endpoint is point identified as a functional of the observed law. The underlying ATE generally ranges over an interval.
 - **Truth check.** Sum over compliance types to obtain each joint probability $P(A=x,Y=y,O=1\mid Z=z)$, using all randomized people in the arm as the denominator. Take the maximum of the eight affine expressions in Result 3, equation (4). Independently minimize the risk difference over probability masses on 64 possible binary response types $(A(0),A(1),Y(0),Y(1),O_0,O_1)$, matching the eight observed cells and unit total mass. $O_z$ denotes natural response under assignment $z$. Direct assignment effects on response make every pair $(O_0,O_1)$ available, so each feasible mixture is attainable. A feasible optimum certifies sharpness.
 
 ## Benchmark comparison
