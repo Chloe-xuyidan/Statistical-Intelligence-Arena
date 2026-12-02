@@ -21,7 +21,7 @@
 ## Variables and data-generating process
 
 - **Variables and observed input.** Each method receives `cluster,G,Z,A,Y`. G, Z and A are binary, Y is continuous in outcome units, and cluster is a group identifier. Potential treatment receipts, compliance ranks, potential outcomes and cluster effects stay internal.
-- **Draw order and scenarios.** Fix the ICC of the individual treatment gain at 0.2. Draw the two assignment vectors, independent of latent population variables. Draw individual ranks, cluster gain deviations, baseline levels and personal gain noise, then compute uptake and the observed outcome. The sole scoring size is 2,500 rows. For an interface requesting a different positive row count, form the smallest even number of size-50 clusters accommodating that count, with at least 50 clusters. Keep a simple random sample of the requested rows without replacement, independent of the study variables. A thinned table can therefore show incomplete quotas.
+- **Draw order and scenarios.** Fix the ICC of the individual treatment gain at 0.2. Draw the two assignment vectors, independent of latent population variables. Draw individual ranks, cluster gain deviations, baseline levels and personal gain noise, then use the assigned offer and policy in the threshold rule to compute actual treatment $A_{ij}$. The potential outcome $Y_{ij}(d)$ gives the response at treatment status $d\in\lbrace 0,1\rbrace{}$. Evaluate it at $d=A_{ij}$ to obtain the observed response. The sole scoring size is 2,500 rows. For an interface requesting a different positive row count, form the smallest even number of size-50 clusters accommodating that count, with at least 50 clusters. Keep a simple random sample of the requested rows without replacement, independent of the study variables. A thinned table can therefore show incomplete quotas.
 
 ### Structural equations
 
@@ -34,22 +34,26 @@
 
 ```math
 U_{ij}\sim\mathrm{Uniform}(0,1),\quad l_g=0.3-0.2g,\quad
-A_{ij}(z,g)=\mathbf1\{U_{ij}\ge l_g+0.6(1-z)\},\quad A_{ij}=A_{ij}(Z_{ij},G_j).
+A_{ij}(z,g)=\mathbf{1}\{U_{ij}\ge l_g+0.6(1-z)\},\quad A_{ij}=A_{ij}(Z_{ij},G_j).
 ```
 
 ```math
 B_j\sim N(0,0.2),\quad \epsilon_{0ij}\sim N(0,1),\quad \epsilon_{1ij}\sim N(0,0.8),
-\quad Y_{ij}(d)=\epsilon_{0ij}+d(1+B_j+\epsilon_{1ij}),\quad Y_{ij}=Y_{ij}(A_{ij}).
+\quad d\in\{0,1\},\quad Y_{ij}(d)=\epsilon_{0ij}+d(1+B_j+\epsilon_{1ij}).
+```
+
+```math
+Y_{ij}=Y_{ij}(A_{ij})=\epsilon_{0ij}+A_{ij}(1+B_j+\epsilon_{1ij}).
 ```
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
 | $j,i,J,m$ | Indexing and sampling | Cluster $j=1,\ldots,J$, subject $i=1,\ldots,m$; the scored study has $J=m=50$. Cluster IDs in the table start at zero. |
 | $G_j,g,Z_{ij},z$ | Randomized policy and offer | A high policy has $g=1$, a low policy $g=0$. Assign half the clusters high. Independently across clusters given policy, assign exactly 30 or 20 offers. A bold assignment vector is uniform among those with its stated count. |
-| $U_{ij},l_g$ | Latent rank and cutoff | Ranks are independent across people. Low/high lower cutoffs are .3/.1; the upper cutoff is .6 higher. Below the lower cutoff a person never takes treatment; between cutoffs they comply; above the upper cutoff they always take it. |
-| $A_{ij}(z,g),A_{ij},d$ | Potential and actual treatment receipt | $d,z,g$ are binary. The indicator $\mathbf1$ equals one when the inequality holds. Only realized A is observed. |
+| $U_{ij},l_g$ | Latent rank and cutoff | Ranks are independent across people. Low/high lower cutoffs are .3/.1; the upper cutoff is .6 higher. A rank below the lower cutoff never takes treatment. A rank at or above the lower cutoff and below the upper cutoff complies. A rank at or above the upper cutoff always takes treatment. |
+| $A_{ij}(z,g),A_{ij}$ | Potential and actual treatment receipt | Evaluate the threshold rule at the assigned offer $z=Z_{ij}$ and policy $g=G_j$. Its indicator is one exactly when the individual's rank reaches or exceeds that threshold. The resulting $A_{ij}$ is observed. |
 | $B_j,\epsilon_{0ij},\epsilon_{1ij}$ | Cluster gain, untreated level, personal gain deviation | All independent across the listed components, independent of assignment and ranks, with the variances shown. B is shared by all members of one cluster. The gain variance is 1 and its intraclass correlation is 0.2. |
-| $Y_{ij}(d),Y_{ij}$ | Potential and observed outcomes | Own receipt adds mean gain 1 and the corresponding cluster and individual deviations. Peer uptake has no direct effect on Y in this D.1 setting. |
+| $d,Y_{ij}(d),Y_{ij}$ | Treatment status, potential outcome and observed outcome | In the potential outcome, $d=0$ means untreated and $d=1$ means treated. After computing actual receipt, substitute $d=A_{ij}$ to obtain $Y_{ij}=Y_{ij}(A_{ij})$. Own treatment adds mean gain 1 plus cluster and individual deviations; peer uptake has no direct effect in this D.1 setting. |
 
 ## Data-generating process and estimand
 
