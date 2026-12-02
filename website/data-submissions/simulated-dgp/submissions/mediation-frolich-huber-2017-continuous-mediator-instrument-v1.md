@@ -50,7 +50,7 @@ Y=A+M+\beta AM+0.5X+\epsilon_Y.
 ## Data-generating process and estimand
 
 - **Estimand.** Complier NIE. $E[Y(1,M(1))-Y(1,M(0))\mid A(Z_1=1)>A(Z_1=0)]$, holding the mediator instrument and all pre-treatment roots fixed under the contrast.
-- **Truth check.** M(1)-M(0)=0.5 for every individual. Y(1,m) has mediator slope 1+beta, so the source complier NIE is 0.5*(1+beta) exactly. No complier label is observed. Correlated disturbances invalidate ordinary sequential exchangeability. Identification uses the source IV exclusion/exogeneity conditional on X, treatment monotonicity, mediator monotonicity/control-function assumptions and relevance. The fixed structural effect also holds for compliers without needing to estimate their proportion. See truth.py for the main calculation and verify.py for the separate structural calculation. Numerical validation is not independent-person reproduction or scientific approval.
+- **Truth check.** $M(1)-M(0)=0.5$ for every individual. $Y(1,m)$ has mediator slope $1+\beta$, so the source complier NIE is $0.5(1+\beta)$ exactly. No complier label is observed. Correlated disturbances invalidate ordinary sequential exchangeability. Identification uses the source IV exclusion/exogeneity conditional on X, treatment monotonicity, mediator monotonicity/control-function assumptions and relevance. The fixed structural effect also holds for compliers without needing to estimate their proportion. See truth.py for the main calculation and verify.py for the separate structural calculation. Numerical validation is not independent-person reproduction or scientific approval.
 
 ## Benchmark comparison
 
