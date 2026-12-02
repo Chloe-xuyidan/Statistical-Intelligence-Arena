@@ -48,7 +48,7 @@ Y\mid A,M,X\sim\mathrm{Bern}\{\mathrm{expit}(-1+\beta M+X+A)\}.
 ## Data-generating process and estimand
 
 - **Estimand.** Conditional NIE log odds ratio. $\mathrm{logit}P\{Y(0,M(0))=1\mid X=0\}-\mathrm{logit}P\{Y(0,M(1))=1\mid X=0\}$. This preserves the source reverse direction 0 versus 1 at outcome arm 0.
-- **Truth check.** Let $p_0=\mathrm{expit}(-1)$, $p_1=\mathrm{expit}(-1+\alpha)$, $q_0=\mathrm{expit}(-1)$, $q_1=\mathrm{expit}(-1+\beta)$. Set $r_j=q_0+(q_1-q_0)p_j$. The target is $\mathrm{logit}(r_0)-\mathrm{logit}(r_1)$. This is neither the marginal log odds ratio nor the coefficient product. See truth.py for the main calculation and verify.py for the separate structural calculation. Numerical validation is not independent-person reproduction or scientific approval.
+- **Truth check.** Let $p_0=\mathrm{expit}(-1),\,p_1=\mathrm{expit}(-1+\alpha),\,q_0=\mathrm{expit}(-1),\,q_1=\mathrm{expit}(-1+\beta)$. Set $r_j=q_0+(q_1-q_0)p_j$. The target is $\mathrm{logit}(r_0)-\mathrm{logit}(r_1)$. This is neither the marginal log odds ratio nor the coefficient product. See truth.py for the main calculation and verify.py for the separate structural calculation. Numerical validation is not independent-person reproduction or scientific approval.
 
 ## Benchmark comparison
 
