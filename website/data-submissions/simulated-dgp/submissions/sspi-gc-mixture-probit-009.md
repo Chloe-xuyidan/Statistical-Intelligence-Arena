@@ -30,9 +30,9 @@
 
 ```math
 \begin{aligned}
-B_i\sim\operatorname{Binomial}(3,0.3),\quad G_i\sim N_p(0,3\rho\,\mathbf1\mathbf1^\top+3(1-\rho)I_p) ,\\
+B_i\sim\mathrm{Binomial}(3,0.3),\quad G_i\sim N_p(0,3\rho\,\mathbf1\mathbf1^\top+3(1-\rho)I_p) ,\\
 X_i=G_i+B_i\mathbf1,\quad z_i=-4+X_{i1}+X_{i2}+X_{i3}/2+X_{i4}/2 ,\\
-Y_i\mid X_i\sim\operatorname{Bernoulli}\left(\Phi((z_i+2)/2)\right) ,\\
+Y_i\mid X_i\sim\mathrm{Bernoulli}\left(\Phi((z_i+2)/2)\right) ,\\
 n_L=\max(1,\min(n-1,\lfloor n\lambda\rfloor)),\quad R_i=\mathbf{1}\{i\le n_L\} ,\\
 Y_{i,\mathrm{obs}}=R_i Y_i.
 \end{aligned}
