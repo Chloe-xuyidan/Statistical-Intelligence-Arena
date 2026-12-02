@@ -30,12 +30,12 @@
 ```math
 \begin{aligned}
 s_j\in\{-1,-1+2/19,\ldots,1\}^2,\quad p=400,\quad j=1,\ldots,p,\\
-S_v(x)=\operatorname{sign}(x)(|x|-v)_+,\\
+S_v(x)=\mathrm{sign}(x)(|x|-v)_+,\\
 f_\alpha(s)=2\log\{1+S_{1.2}(2-\|s-(-0.1,-0.1)\|^2)^2\},\\
 f_\beta(s)=2\log\{1+S_1(2-\|s-(0.3,0.3)\|^2)^2\},\\
 c=\sqrt{0.01^2+2(0.01)(10)},\quad u_j=6s_j,\\
 F_{j,(r,t)}=e^{-c\|u_j\|^2}H_r(\sqrt{2c}u_{j1})H_t(\sqrt{2c}u_{j2}),\quad r+t\le10,\\
-Q=\operatorname{orth}(F)\in\mathbb R^{400\times66},\quad P=QQ^T,\\
+Q=\mathrm{orth}(F)\in\mathbb R^{400\times66},\quad P=QQ^T,\\
 \alpha=S_{0.5}(Pf_\alpha),\quad\beta=S_{0.5}(1.5Pf_\beta),\\
 \zeta_Y\sim U(-2,2)^2,\quad\zeta_M\sim U(-0.02,0.02)^2,\\
 C_i\sim N_2(0,25I_2),\quad A_i\sim N(0,25),\quad\theta_i\sim N_{66}(0,0.01I_{66}),\\
