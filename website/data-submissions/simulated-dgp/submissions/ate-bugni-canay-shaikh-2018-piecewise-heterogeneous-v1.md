@@ -40,15 +40,25 @@ block-beta
 
 - **Structural parents.** `X -> A, X -> Y, A -> Y`
 
-$$X_i\overset{\mathrm{iid}}\sim\operatorname{Uniform}(-2,2),\quad \epsilon_{0i},\epsilon_{1i}\overset{\mathrm{iid}}\sim t_3/3,\quad f_0(x)=x^2\mathbf1\{|x|\le1\}+x\mathbf1\{|x|>1\},\quad f_1(x)=x\mathbf1\{|x|\le1\}+x^2\mathbf1\{|x|>1\}.$$
+```math
+X_i\overset{\mathrm{iid}}\sim\mathrm{Uniform}(-2,2),\quad \epsilon_{0i},\epsilon_{1i}\overset{\mathrm{iid}}\sim t_3/3,\quad f_0(x)=x^2\mathbf{1}\{|x|\le1\}+x\mathbf{1}\{|x|>1\},\quad f_1(x)=x\mathbf{1}\{|x|\le1\}+x^2\mathbf{1}\{|x|>1\}.
+```
 
-$$Y_i(0)=2\{f_0(X_i)-c_0\}+|X_i|^q\epsilon_{0i},\quad Y_i(1)=\theta+2\{f_1(X_i)-c_1\}+|X_i|^q\epsilon_{1i},\quad\theta\in\{0,0.5\}.$$
+```math
+Y_i(0)=2\{f_0(X_i)-c_0\}+|X_i|^q\epsilon_{0i},\quad Y_i(1)=\theta+2\{f_1(X_i)-c_1\}+|X_i|^q\epsilon_{1i},\quad\theta\in\{0,0.5\}.
+```
 
-$$ (c_0,c_1,q)=(1/6,7/6,2)\ \text{(paper)},\quad(c_0,c_1,q)=(0.1724343,1.158188,1)\ \text{(named literal-code scenario)}.$$
+```math
+ (c_0,c_1,q)=(1/6,7/6,2)\ \text{(paper)},\quad(c_0,c_1,q)=(0.1724343,1.158188,1)\ \text{(named literal-code scenario)}.
+```
 
-$$I_s=\{i:-2+(s-1)<X_i\le-2+s\},\quad n_s=|I_s|,\quad J_s\sim\operatorname{Uniform}\{J\subseteq I_s:|J|=\lfloor n_s/2\rfloor\},\quad A_i=\mathbf1\{i\in\cup_{s=1}^4J_s\},\quad s=1,\ldots,4,\quad Y_i=A_iY_i(1)+(1-A_i)Y_i(0).$$
+```math
+I_s=\{i:-2+(s-1)<X_i\le-2+s\},\quad n_s=|I_s|,\quad J_s\sim\mathrm{Uniform}\{J\subseteq I_s:|J|=\lfloor n_s/2\rfloor\},\quad A_i=\mathbf{1}\{i\in\cup_{s=1}^4J_s\},\quad s=1,\ldots,4,\quad Y_i=A_iY_i(1)+(1-A_i)Y_i(0).
+```
 
-$$E[Y(1)-Y(0)]=\theta+2(1+c_0-c_1).$$
+```math
+E[Y(1)-Y(0)]=\theta+2(1+c_0-c_1).
+```
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
