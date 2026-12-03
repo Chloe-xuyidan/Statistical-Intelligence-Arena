@@ -58,20 +58,20 @@ e(x)=\mathrm{expit}\{f_1(x)-f_2(x)+f_3(x)-f_4(x)+f_5(x)\},\quad A_i\mid X_i\sim\
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n,j,p$ | Person, sample size and coordinate indices | Independent people; p=5; j=1,...,5; proposed n=500. |
-| $X_i,X_{ij},x,x_j$ | Observed baseline vector and coordinate values | Five independent Uniform(0,1) coordinates; columns X1–X5; product law is a declared completion. |
-| $f_j,e,\mathrm{expit}$ | Coordinate transformation and propensity | Numeric f_j is displayed above; e(x)=expit(f1-f2+f3-f4+f5); expit(z)=1/(1+exp(-z)). |
-| $A_i,a$ | Observed assignment and intervention | Conditional Bernoulli e(X_i); a=1 versus0. |
-| $\epsilon_i$ | Response disturbance | Normal mean0,variance1, independent of X and assignment innovations; not a graph node. |
-| $\mu_0,\mu_1,Y_i$ | Arm means and observed outcome | mu0(x)=2*(1+sum_j f_j(x)); mu1(x)=2*(2+2*sum_j f_j(x)); Y is the selected mean plus epsilon. |
-| $\theta$ | Population ATE | E[mu1(X)-mu0(X)] on the continuous response scale. |
+| $`i,n,j,p`$ | Person, sample size and coordinate indices | Independent people; p=5; j=1,...,5; proposed n=500. |
+| $`X_i,X_{ij},x,x_j`$ | Observed baseline vector and coordinate values | Five independent Uniform(0,1) coordinates; columns X1–X5; product law is a declared completion. |
+| $`f_j,e,\mathrm{expit}`$ | Coordinate transformation and propensity | Numeric f_j is displayed above; e(x)=expit(f1-f2+f3-f4+f5); expit(z)=1/(1+exp(-z)). |
+| $`A_i,a`$ | Observed assignment and intervention | Conditional Bernoulli e(X_i); a=1 versus0. |
+| $`\epsilon_i`$ | Response disturbance | Normal mean0,variance1, independent of X and assignment innovations; not a graph node. |
+| $`\mu_0,\mu_1,Y_i`$ | Arm means and observed outcome | mu0(x)=2*(1+sum_j f_j(x)); mu1(x)=2*(2+2*sum_j f_j(x)); Y is the selected mean plus epsilon. |
+| $`\theta`$ | Population ATE | E[mu1(X)-mu0(X)] on the continuous response scale. |
 
 
 Independent people. Coordinate and noise independence is specified in the equations; outcome SD is the square root of the displayed variance. Treatment draws use independent uniforms conditional on X. No within-unit dependence, missingness or censoring.
 
 ## Data-generating process and estimand
 
-- **Estimand.** ATE (average treatment effect). $\theta=E[Y(1)-Y(0)]$ over the full declared synthetic population, intervention A=1 versus A=0, on the continuous outcome scale.
+- **Estimand.** ATE (average treatment effect). $`\theta=E[Y(1)-Y(0)]`$ over the full declared synthetic population, intervention A=1 versus A=0, on the continuous outcome scale.
 - **Truth check.** Symmetry of expit(20*(U-.5)) gives expectation.5; ATE2*(1+5*.5)=7. Independently integrate each source coordinate function by96-point Gauss–Legendre quadrature. Separate arm-mean algebra/integration verifies the target and generated observable residuals test the declared outcome variance. Covariate/assignment law diagnostics use a fixed collector seed. Shared source constants are disclosed; no independent human reproduction or benchmark interval experiment is claimed.
 
 ## Benchmark comparison
