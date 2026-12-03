@@ -59,15 +59,15 @@ h=2,\qquad Y_i=\min(T_i,C_i,h),\quad\Delta_i=\mathbf{1}\{\min(T_i,h)\le C_i\}.
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n,j$ | Unit and coordinate indices | Independent people; source n=5000; j=1,...,15. |
-| $X_i,x$ | Observed baseline and value | Fifteen independent Uniform[0,1] coordinates. |
-| $e,A_i,a$ | Assignment and intervention | Displayed source propensity; a=1 versus 0. |
-| $T_i,C_i$ | Failure and censoring | Displayed conditional laws; independent sampling innovations conditional on X,A. |
-| $h,Y_i,\Delta_i$ | Horizon and observed follow-up | h=2; Y=min(T,C,h); Delta=I(min(T,h)<=C), including ties. |
-| $x_\star,\tau$ | Query and RMST CATE | Interior fixed query; mean contrast of min(T(a),h). |
-| $X_{ij},x_j$ | Individual baseline coordinates | j=1,...,15; coordinate j maps to column Xj. |
-| $r_a,\lambda_T,t$ | Failure multiplier, hazard and time | r_a(x)=exp(x1+(-0.5+x2)*a); lambda_T(t given a,x)=0.5*t^(-1/2)*r_a(x), t>0; cumulative hazard=r_a(x)*sqrt(t). |
-| $\epsilon_{T,i}$ | Failure-generation disturbance | Exp(rate=1), independent across people and of baseline, treatment and censoring innovations; T=(epsilon_T/r_A(X))^2. |
+| $`i,n,j`$ | Unit and coordinate indices | Independent people; source n=5000; j=1,...,15. |
+| $`X_i,x`$ | Observed baseline and value | Fifteen independent Uniform[0,1] coordinates. |
+| $`e,A_i,a`$ | Assignment and intervention | Displayed source propensity; a=1 versus 0. |
+| $`T_i,C_i`$ | Failure and censoring | Displayed conditional laws; independent sampling innovations conditional on X,A. |
+| $`h,Y_i,\Delta_i`$ | Horizon and observed follow-up | h=2; Y=min(T,C,h); Delta=I(min(T,h)<=C), including ties. |
+| $`x_\star,\tau`$ | Query and RMST CATE | Interior fixed query; mean contrast of min(T(a),h). |
+| $`X_{ij},x_j`$ | Individual baseline coordinates | j=1,...,15; coordinate j maps to column Xj. |
+| $`r_a,\lambda_T,t`$ | Failure multiplier, hazard and time | r_a(x)=exp(x1+(-0.5+x2)*a); lambda_T(t given a,x)=0.5*t^(-1/2)*r_a(x), t>0; cumulative hazard=r_a(x)*sqrt(t). |
+| $`\epsilon_{T,i}`$ | Failure-generation disturbance | Exp(rate=1), independent across people and of baseline, treatment and censoring innovations; T=(epsilon_T/r_A(X))^2. |
 | r,s | Query multiplier and transformed integration variable used in the truth check | r=r_a(x_star)>0; s=sqrt(t); both are calculation variables, not additional observed columns. |
 
 
@@ -75,7 +75,7 @@ Independence holds across people and between failure/censoring innovations condi
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE on restricted mean survival time (RMST). $E[\min(T(1),2)-\min(T(0),2)\mid X=x_\star]$; intervention A=1 versus A=0, in survival-time units. It is not unrestricted mean survival or a log hazard contrast.
+- **Estimand.** CATE on restricted mean survival time (RMST). $`E[\min(T(1),2)-\min(T(0),2)\mid X=x_\star]`$; intervention A=1 versus A=0, in survival-time units. It is not unrestricted mean survival or a log hazard contrast.
 - **Truth check.** At the fixed query, set r=r_a(x_star). The cumulative failure hazard is r*sqrt(t), so RMST is 2*[1-(1+r*sqrt(h))*exp(-r*sqrt(h))]/r^2. Subtract arm values. Independent verification integrates survival after t=s^2 removes the derivative singularity at zero. Censoring is retained in the observed table but is excluded from the causal outcome min(T(a),h). Independently integrate conditional survival with 256-point Gauss–Legendre quadrature (continuous) or sum Poisson tail probabilities from log-factorials (discrete), compare with analytic truth and check a zero-treatment path. Additionally test conditional assignment calibration, horizon/tie rules and observable follow-up survival on 30,000 rows. These checks share source constants and do not establish scientific acceptance.
 
 ## Benchmark comparison
