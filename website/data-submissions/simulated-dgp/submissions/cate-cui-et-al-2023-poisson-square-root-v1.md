@@ -41,11 +41,17 @@ flowchart LR
 
 - **Structural parents.** `X -> A, X -> T, A -> T, X -> C, T -> Y, C -> Y, T -> Delta, C -> Delta`
 
-$$X_{ij}\overset{\mathrm{iid}}\sim\operatorname{Uniform}[0,1],\quad j=1,\ldots,15,\qquad e(x)=\{1+20x_1(1-x_1)^3\}/4,\quad A_i\mid X_i\sim\operatorname{Bernoulli}\{e(X_i)\}.$$
+```math
+X_{ij}\overset{\mathrm{iid}}\sim\mathrm{Uniform}[0,1],\quad j=1,\ldots,15,\qquad e(x)=\{1+20x_1(1-x_1)^3\}/4,\quad A_i\mid X_i\sim\mathrm{Bernoulli}\{e(X_i)\}.
+```
 
-$$T_i\mid A_i,X_i\sim\operatorname{Poisson}\{X_{i2}^2+X_{i3}+6+2(\sqrt{X_{i1}}-0.3)A_i\},\quad C_i\mid X_i\sim\operatorname{Poisson}\{12+\log(1+\exp X_{i3})\}.$$
+```math
+T_i\mid A_i,X_i\sim\mathrm{Poisson}\{X_{i2}^2+X_{i3}+6+2(\sqrt{X_{i1}}-0.3)A_i\},\quad C_i\mid X_i\sim\mathrm{Poisson}\{12+\log(1+\exp X_{i3})\}.
+```
 
-$$h=15,\qquad Y_i=\min(T_i,C_i,h),\quad\Delta_i=\mathbf1\{\min(T_i,h)\le C_i\}.$$
+```math
+h=15,\qquad Y_i=\min(T_i,C_i,h),\quad\Delta_i=\mathbf{1}\{\min(T_i,h)\le C_i\}.
+```
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
