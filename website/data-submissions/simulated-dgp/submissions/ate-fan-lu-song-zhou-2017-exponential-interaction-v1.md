@@ -49,19 +49,19 @@ b(x)=0.1(1+x_1x_2+0.5x_3^2),\quad q(x)=x_1+x_2-x_3+x_4-1,\quad Y_i=\exp\{b(X_i)+
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n,j$ | Row and coordinate indices | Independent people; source n=200; j=1,...,4. |
-| $X_i,x$ | Observed baseline and its value | Four independent standard normal coordinates. |
-| $A_i,a$ | Assignment and intervention | Independent Bernoulli(0.5); treatment 1 versus 0. |
-| $b,q$ | Baseline and treatment index | Complete numeric functions displayed above. |
-| $\epsilon_i,Y_i,\mu_a$ | Noise, response and arm mean | Noise variance 0.25; mu_a=exp(b+a*q); only Y observed. |
-| $\theta$ | Population ATE | Gaussian-population mean contrast, not an optimal regime value. |
+| $`i,n,j`$ | Row and coordinate indices | Independent people; source n=200; j=1,...,4. |
+| $`X_i,x`$ | Observed baseline and its value | Four independent standard normal coordinates. |
+| $`A_i,a`$ | Assignment and intervention | Independent Bernoulli(0.5); treatment 1 versus 0. |
+| $`b,q`$ | Baseline and treatment index | Complete numeric functions displayed above. |
+| $`\epsilon_i,Y_i,\mu_a`$ | Noise, response and arm mean | Noise variance 0.25; mu_a=exp(b+a*q); only Y observed. |
+| $`\theta`$ | Population ATE | Gaussian-population mean contrast, not an optimal regime value. |
 
 
 All covariate coordinates are independent; individuals and all treatment/noise draws are mutually independent. N(m,v) uses variance v; noise SD is 0.5, variance 0.25. No within-unit repeated measurements, censoring, missingness or response boundaries.
 
 ## Data-generating process and estimand
 
-- **Estimand.** ATE (average treatment effect). $E[Y(1)-Y(0)]$ in the full independent-standard-normal population,treatment1 versus0,on the continuous outcome scale. This is not the source optimal-regime value.
+- **Estimand.** ATE (average treatment effect). $`E[Y(1)-Y(0)]`$ in the full independent-standard-normal population,treatment1 versus0,on the continuous outcome scale. This is not the source optimal-regime value.
 - **Truth check.** For X~N(0,I), use E exp(X^T B X+l^T X)=det(I-2B)^(-1/2)*exp(0.5*l^T*(I-2B)^(-1)*l). Here det(I-2B)=0.99*0.9 and l=(1,1,-1,1); ATE=exp(0.1)/sqrt(0.891)*[exp{-1+0.5*(2/0.9+1/0.9+1)}-1]. The matrix is positive definite,so these moments exist. Verify independently by factorized40-point Gauss–Hermite integration. Compare analytic Gaussian quadratic moment with factorizedGauss–Hermite integrals that separately calculate each arm mean. Also check Gaussian baseline,randomized assignment and observable residual variance on40000rows. Shared source constants are disclosed.
 
 ## Benchmark comparison
