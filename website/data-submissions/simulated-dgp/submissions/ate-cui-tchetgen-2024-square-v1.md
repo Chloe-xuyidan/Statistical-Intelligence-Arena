@@ -40,19 +40,27 @@ block-beta
 
 - **Structural parents.** `X -> A, X -> Y, A -> Y`
 
-$$X_{ij}\overset{\mathrm{iid}}\sim\operatorname{Uniform}(0,1),\quad j=1,\ldots,5,\quad f_j(x)=x_j^2.$$
+```math
+X_{ij}\overset{\mathrm{iid}}\sim\mathrm{Uniform}(0,1),\quad j=1,\ldots,5,\quad f_j(x)=x_j^2.
+```
 
-$$e(x)=\operatorname{expit}\{f_1(x)-f_2(x)+f_3(x)-f_4(x)+f_5(x)\},\quad A_i\mid X_i\sim\operatorname{Bernoulli}\{e(X_i)\}.$$
+```math
+e(x)=\mathrm{expit}\{f_1(x)-f_2(x)+f_3(x)-f_4(x)+f_5(x)\},\quad A_i\mid X_i\sim\mathrm{Bernoulli}\{e(X_i)\}.
+```
 
-$$\epsilon_i\sim N(0,1),\quad Y_i=2\{1+\sum_{j=1}^{5}f_j(X_i)+A_i\sum_{j=1}^{5}f_j(X_i)+A_i\}+\epsilon_i.$$
+```math
+\epsilon_i\sim N(0,1),\quad Y_i=2\{1+\sum_{j=1}^{5}f_j(X_i)+A_i\sum_{j=1}^{5}f_j(X_i)+A_i\}+\epsilon_i.
+```
 
-$$\mu_0(x)=2\{1+\sum_{j=1}^{5}f_j(x)\},\quad\mu_1(x)=2\{2+2\sum_{j=1}^{5}f_j(x)\}.$$
+```math
+\mu_0(x)=2\{1+\sum_{j=1}^{5}f_j(x)\},\quad\mu_1(x)=2\{2+2\sum_{j=1}^{5}f_j(x)\}.
+```
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
 | $i,n,j,p$ | Person, sample size and coordinate indices | Independent people; p=5; j=1,...,5; proposed n=500. |
 | $X_i,X_{ij},x,x_j$ | Observed baseline vector and coordinate values | Five independent Uniform(0,1) coordinates; columns X1–X5; product law is a declared completion. |
-| $f_j,e,\operatorname{expit}$ | Coordinate transformation and propensity | Numeric f_j is displayed above; e(x)=expit(f1-f2+f3-f4+f5); expit(z)=1/(1+exp(-z)). |
+| $f_j,e,\mathrm{expit}$ | Coordinate transformation and propensity | Numeric f_j is displayed above; e(x)=expit(f1-f2+f3-f4+f5); expit(z)=1/(1+exp(-z)). |
 | $A_i,a$ | Observed assignment and intervention | Conditional Bernoulli e(X_i); a=1 versus0. |
 | $\epsilon_i$ | Response disturbance | Normal mean0,variance1, independent of X and assignment innovations; not a graph node. |
 | $\mu_0,\mu_1,Y_i$ | Arm means and observed outcome | mu0(x)=2*(1+sum_j f_j(x)); mu1(x)=2*(2+2*sum_j f_j(x)); Y is the selected mean plus epsilon. |
