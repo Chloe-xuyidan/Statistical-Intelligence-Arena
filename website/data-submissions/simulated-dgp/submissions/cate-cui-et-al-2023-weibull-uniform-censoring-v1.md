@@ -41,13 +41,21 @@ flowchart LR
 
 - **Structural parents.** `X -> A, X -> T, A -> T, T -> Y, C -> Y, T -> Delta, C -> Delta`
 
-$$X_{ij}\overset{\mathrm{iid}}\sim\operatorname{Uniform}[0,1],\quad j=1,\ldots,15,\qquad e(x)=\{1+20x_2(1-x_2)^3\}/4,\quad A_i\mid X_i\sim\operatorname{Bernoulli}\{e(X_i)\}.$$
+```math
+X_{ij}\overset{\mathrm{iid}}\sim\mathrm{Uniform}[0,1],\quad j=1,\ldots,15,\qquad e(x)=\{1+20x_2(1-x_2)^3\}/4,\quad A_i\mid X_i\sim\mathrm{Bernoulli}\{e(X_i)\}.
+```
 
-$$r_a(x)=\exp\{x_1+(-0.5+x_2)a\},\quad\lambda_T(t\mid a,x)=\tfrac12 t^{-1/2}r_a(x),\quad C_i\sim\operatorname{Uniform}(0,3).$$
+```math
+r_a(x)=\exp\{x_1+(-0.5+x_2)a\},\quad\lambda_T(t\mid a,x)=\tfrac12 t^{-1/2}r_a(x),\quad C_i\sim\mathrm{Uniform}(0,3).
+```
 
-$$\epsilon_{T,i}\sim\operatorname{Exp}(\mathrm{rate}=1),\quad T_i=\{\epsilon_{T,i}/r_{A_i}(X_i)\}^2.$$
+```math
+\epsilon_{T,i}\sim\mathrm{Exp}(\mathrm{rate}=1),\quad T_i=\{\epsilon_{T,i}/r_{A_i}(X_i)\}^2.
+```
 
-$$h=2,\qquad Y_i=\min(T_i,C_i,h),\quad\Delta_i=\mathbf1\{\min(T_i,h)\le C_i\}.$$
+```math
+h=2,\qquad Y_i=\min(T_i,C_i,h),\quad\Delta_i=\mathbf{1}\{\min(T_i,h)\le C_i\}.
+```
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
