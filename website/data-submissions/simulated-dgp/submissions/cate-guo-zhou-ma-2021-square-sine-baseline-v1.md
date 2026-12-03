@@ -49,21 +49,21 @@ g(x)=u(x)^2,\quad b(x)=\sin\{\pi v(x)/2\},\quad\mu_a(x)=\mathrm{expit}\{b(x)+a g
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n,j,k,p$ | Unit/coordinate indices | iid units, source n=500 in proposed run; p=10,j,k=1,...,10. |
-| $Z_i,\Sigma$ | Latent Gaussian and covariance | Mean0, unit variances, covariance0.5^abs(j-k), before clipping. |
-| $X_i,x,X_{ij}$ | Observed baseline | Clip each Z coordinate at -2 and2; columns X1–X10. |
-| $A_i,a$ | Treatment and intervention | Independent Bernoulli0.5, A=1 versus0. |
-| $u,v$ | Two source indices | Fixed coefficients1/sqrt3 and(1,-2)/sqrt5 exactly as displayed. |
-| $b,g$ | Baseline logit and log-odds treatment curve | Exact source Example function with numeric coefficients as displayed. |
-| $\mu_a,Y_i,\mathrm{expit}$ | Response law | expit(z)=1/(1+exp(-z)); binary Y column. |
-| $x_\star,\tau$ | Query and scalar CATE | Interior query fixed in private config; risk difference, not g. |
+| $`i,n,j,k,p`$ | Unit/coordinate indices | iid units, source n=500 in proposed run; p=10,j,k=1,...,10. |
+| $`Z_i,\Sigma`$ | Latent Gaussian and covariance | Mean0, unit variances, covariance0.5^abs(j-k), before clipping. |
+| $`X_i,x,X_{ij}`$ | Observed baseline | Clip each Z coordinate at -2 and2; columns X1–X10. |
+| $`A_i,a`$ | Treatment and intervention | Independent Bernoulli0.5, A=1 versus0. |
+| $`u,v`$ | Two source indices | Fixed coefficients1/sqrt3 and(1,-2)/sqrt5 exactly as displayed. |
+| $`b,g`$ | Baseline logit and log-odds treatment curve | Exact source Example function with numeric coefficients as displayed. |
+| $`\mu_a,Y_i,\mathrm{expit}`$ | Response law | expit(z)=1/(1+exp(-z)); binary Y column. |
+| $`x_\star,\tau`$ | Query and scalar CATE | Interior query fixed in private config; risk difference, not g. |
 
 
 Individuals are independent. Within Z, covariance is 0.5^|j-k| with unit variances before clipping. A and response uniforms are mutually independent and independent of Gaussian draws. Clipping creates atoms at -2 and2, not a conditional continuous truncated-normal law. No separate additive outcome noise or missingness.
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE (conditional average treatment effect on probability scale). $E[Y(1)-Y(0)\mid X=x_\star]=\mathrm{expit}\{b(x_\star)+g(x_\star)\}-\mathrm{expit}\{b(x_\star)\}$, randomized treatment1 versus0. This differs from the source log-odds CSTE.
+- **Estimand.** CATE (conditional average treatment effect on probability scale). $`E[Y(1)-Y(0)\mid X=x_\star]=\mathrm{expit}\{b(x_\star)+g(x_\star)\}-\mathrm{expit}\{b(x_\star)\}`$, randomized treatment1 versus0. This differs from the source log-odds CSTE.
 - **Truth check.** Analytic Bernoulli arm probabilities and their difference, independently evaluated using 60-digit Decimal arm probabilities; sine still uses platform math. Verify high-precision arm contrast, zero/negative treatment-path identities, boundary-atom mass and marginal symmetry, randomized treatment and Bernoulli mean residual calibration on30000 generated rows. Shared source equations/config and lack of original2021 script are explicit.
 
 ## Benchmark comparison
