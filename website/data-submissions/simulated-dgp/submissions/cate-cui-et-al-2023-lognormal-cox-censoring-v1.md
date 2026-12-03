@@ -47,7 +47,7 @@ X_{ij}\overset{\mathrm{iid}}\sim\mathrm{Uniform}[0,1],\quad j=1,\ldots,15,\qquad
 ```
 
 ```math
-m_a(x)=-1.85-0.8\mathbf{1}\{x_1<0.5\}+0.7\sqrt{x_2}+0.2x_3+(0.7-0.4\mathbf{1}\{x_1<0.5\}-0.4\sqrt{x_2})a.
+m_a(x)=-1.85-0.8\mathbf{1}\{x_1\lt{}0.5\}+0.7\sqrt{x_2}+0.2x_3+(0.7-0.4\mathbf{1}\{x_1\lt{}0.5\}-0.4\sqrt{x_2})a.
 ```
 
 ```math
@@ -55,7 +55,7 @@ m_a(x)=-1.85-0.8\mathbf{1}\{x_1<0.5\}+0.7\sqrt{x_2}+0.2x_3+(0.7-0.4\mathbf{1}\{x
 ```
 
 ```math
-c_a(x)=-1.75-0.5\sqrt{x_2}+0.2x_3+(1.15+0.5\mathbf{1}\{x_1<0.5\}-0.3\sqrt{x_2})a,\quad \lambda_C(t\mid a,x)=2t\exp\{c_a(x)\}.
+c_a(x)=-1.75-0.5\sqrt{x_2}+0.2x_3+(1.15+0.5\mathbf{1}\{x_1\lt{}0.5\}-0.3\sqrt{x_2})a,\quad \lambda_C(t\mid a,x)=2t\exp\{c_a(x)\}.
 ```
 
 ```math
@@ -64,15 +64,15 @@ h=1.5,\qquad Y_i=\min(T_i,C_i,h),\quad\Delta_i=\mathbf{1}\{\min(T_i,h)\le C_i\}.
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n,j$ | Unit and coordinate indices | Independent people; source n=5000; j=1,...,15. |
-| $X_i,x$ | Observed baseline and value | Fifteen independent Uniform[0,1] coordinates. |
-| $e,A_i,a$ | Assignment and intervention | Displayed source propensity; a=1 versus 0. |
-| $T_i,C_i$ | Failure and censoring | Displayed conditional laws; independent sampling innovations conditional on X,A. |
-| $h,Y_i,\Delta_i$ | Horizon and observed follow-up | h=1.5; Y=min(T,C,h); Delta=I(min(T,h)<=C), including ties. |
-| $x_\star,\tau$ | Query and RMST CATE | Interior fixed query; mean contrast of min(T(a),h). |
-| $X_{ij},x_j$ | Individual baseline coordinates | j=1,...,15; coordinate j maps to column Xj. |
-| $m_a,\epsilon_i$ | Log-failure location and disturbance | Explicit numeric m_a(x) above; epsilon_i~Normal(0,1), independent of treatment and censoring innovations conditional on X. |
-| $c_a,\lambda_C,t$ | Censoring predictor, conditional hazard and time | Numeric c_a(x) above; lambda_C(t given a,x)=2*t*exp(c_a(x)), t>=0; cumulative hazard=t^2*exp(c_a(x)). |
+| $`i,n,j`$ | Unit and coordinate indices | Independent people; source n=5000; j=1,...,15. |
+| $`X_i,x`$ | Observed baseline and value | Fifteen independent Uniform[0,1] coordinates. |
+| $`e,A_i,a`$ | Assignment and intervention | Displayed source propensity; a=1 versus 0. |
+| $`T_i,C_i`$ | Failure and censoring | Displayed conditional laws; independent sampling innovations conditional on X,A. |
+| $`h,Y_i,\Delta_i`$ | Horizon and observed follow-up | h=1.5; Y=min(T,C,h); Delta=I(min(T,h)<=C), including ties. |
+| $`x_\star,\tau`$ | Query and RMST CATE | Interior fixed query; mean contrast of min(T(a),h). |
+| $`X_{ij},x_j`$ | Individual baseline coordinates | j=1,...,15; coordinate j maps to column Xj. |
+| $`m_a,\epsilon_i`$ | Log-failure location and disturbance | Explicit numeric m_a(x) above; epsilon_i~Normal(0,1), independent of treatment and censoring innovations conditional on X. |
+| $`c_a,\lambda_C,t`$ | Censoring predictor, conditional hazard and time | Numeric c_a(x) above; lambda_C(t given a,x)=2*t*exp(c_a(x)), t>=0; cumulative hazard=t^2*exp(c_a(x)). |
 | Phi | Standard normal cumulative distribution function in the truth calculation | Phi(z)=P(standard Normal<=z); m in that calculation means m_a(x_star). |
 
 
@@ -80,7 +80,7 @@ Independence holds across people and between failure/censoring innovations condi
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE on restricted mean survival time (RMST). $E[\min(T(1),1.5)-\min(T(0),1.5)\mid X=x_\star]$; intervention A=1 versus A=0, in survival-time units. It is not unrestricted mean survival or a log hazard contrast.
+- **Estimand.** CATE on restricted mean survival time (RMST). $`E[\min(T(1),1.5)-\min(T(0),1.5)\mid X=x_\star]`$; intervention A=1 versus A=0, in survival-time units. It is not unrestricted mean survival or a log hazard contrast.
 - **Truth check.** Closed-form restricted lognormal mean: E[min(T,h)]=exp(m+1/2)*Phi(log(h)-m-1)+h*Phi(m-log(h)). Subtract treatment and control means at the fixed query. Independent verification integrates conditional survival numerically. Censoring is retained in the observed table but is excluded from the causal outcome min(T(a),h). Independently integrate conditional survival with 256-point Gauss–Legendre quadrature (continuous) or sum Poisson tail probabilities from log-factorials (discrete), compare with analytic truth and check a zero-treatment path. Additionally test conditional assignment calibration, horizon/tie rules and observable follow-up survival on 30,000 rows. These checks share source constants and do not establish scientific acceptance.
 
 ## Benchmark comparison
