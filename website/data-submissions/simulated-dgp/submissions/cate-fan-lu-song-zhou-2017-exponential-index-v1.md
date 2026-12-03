@@ -35,11 +35,17 @@ flowchart LR
 
 - **Structural parents.** `X -> Y, A -> Y`
 
-$$X_{ij}\overset{\mathrm{iid}}\sim N(0,1),\quad j=1,\ldots,4,\quad A_i\sim\operatorname{Bernoulli}(0.5),\quad \epsilon_i\sim N(0,0.25).$$
+```math
+X_{ij}\overset{\mathrm{iid}}\sim N(0,1),\quad j=1,\ldots,4,\quad A_i\sim\mathrm{Bernoulli}(0.5),\quad \epsilon_i\sim N(0,0.25).
+```
 
-$$b(x)=1+x_1-x_2+x_3+x_4,\qquad d(x)=\exp(x_1+x_2-x_3+x_4)-1.$$
+```math
+b(x)=1+x_1-x_2+x_3+x_4,\qquad d(x)=\exp(x_1+x_2-x_3+x_4)-1.
+```
 
-$$Y_i=b(X_i)+A_i d(X_i)+\epsilon_i,\qquad \mu_0(x)=b(x),\quad\mu_1(x)=b(x)+d(x).$$
+```math
+Y_i=b(X_i)+A_i d(X_i)+\epsilon_i,\qquad \mu_0(x)=b(x),\quad\mu_1(x)=b(x)+d(x).
+```
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
