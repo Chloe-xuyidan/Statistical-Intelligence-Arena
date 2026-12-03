@@ -49,26 +49,26 @@ X_{i1},X_{i2}\overset{\mathrm{ind}}\sim\mathrm{Uniform}(-2,2),\quad A_i\mid X_i\
 ```
 
 ```math
-C_i\sim\mathrm{Uniform}(0,C_0),\quad P(C_i<T_i)=0.15,\quad Y_i=\min(T_i,C_i,2),\quad\Delta_i=\mathbf{1}\{\min(T_i,2)\le C_i\}.
+C_i\sim\mathrm{Uniform}(0,C_0),\quad P(C_i\lt{}T_i)=0.15,\quad Y_i=\min(T_i,C_i,2),\quad\Delta_i=\mathbf{1}\{\min(T_i,2)\le C_i\}.
 ```
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n$ | Person and sample size | Independent people; source n=250/500, proposed n=500. |
-| $X_i,x$ | Observed baseline and value | Independent Uniform(-2,2) coordinates X1,X2. |
-| $A_i,a,\eta_a$ | Assignment, intervention and location | Source propensity above; a=1 versus 0; eta_a=-0.5*x1+a*(x1-x2). |
-| $\epsilon_i$ | Latent error | Logistic location 0, scale 1 (explicit completion); variance pi^2/3. |
-| $T_i,C_i,C_0$ | Failure, censoring and upper bound | T from the inverse transformation; independent uniform C; C0=17.82503762048797 solves 15% marginal censoring under the declared standard-logistic completion; this is a calibrated collector value, not a quoted source constant. |
-| $Y_i,\Delta_i$ | Observed follow-up and indicator | Administrative horizon 2; Delta uses <= including ties. |
-| $\theta,\mathrm{expit}$ | ATE and logistic function | P(T(1)>2)-P(T(0)>2); expit(z)=1/(1+exp(-z)). |
-| $X_{ij},x_j,t$ | Baseline coordinates and survival time argument | j=1,2; x_j maps to Xj; t>=0 is in the same units as T,C,Y; target time is2. |
+| $`i,n`$ | Person and sample size | Independent people; source n=250/500, proposed n=500. |
+| $`X_i,x`$ | Observed baseline and value | Independent Uniform(-2,2) coordinates X1,X2. |
+| $`A_i,a,\eta_a`$ | Assignment, intervention and location | Source propensity above; a=1 versus 0; eta_a=-0.5*x1+a*(x1-x2). |
+| $`\epsilon_i`$ | Latent error | Logistic location 0, scale 1 (explicit completion); variance pi^2/3. |
+| $`T_i,C_i,C_0`$ | Failure, censoring and upper bound | T from the inverse transformation; independent uniform C; C0=17.82503762048797 solves 15% marginal censoring under the declared standard-logistic completion; this is a calibrated collector value, not a quoted source constant. |
+| $`Y_i,\Delta_i`$ | Observed follow-up and indicator | Administrative horizon 2; Delta uses <= including ties. |
+| $`\theta,\mathrm{expit}`$ | ATE and logistic function | P(T(1)>2)-P(T(0)>2); expit(z)=1/(1+exp(-z)). |
+| $`X_{ij},x_j,t`$ | Baseline coordinates and survival time argument | j=1,2; x_j maps to Xj; t>=0 is in the same units as T,C,Y; target time is2. |
 
 
 Independent people and independent X coordinates. Assignment uniforms, logistic noises and censoring uniforms are mutually independent and independent of baseline X. Standard logistic noise has location 0, scale 1 and variance pi^2/3. C0 is calibrated using the observational treatment mixture.
 
 ## Data-generating process and estimand
 
-- **Estimand.** ATE on survival-probability scale at t=2. $E[\mathbf{1}\{T(1)>2\}-\mathbf{1}\{T(0)>2\}]$ over the independentUniform[-2,2]^2 population; intervention1versus0. Not unrestricted mean survival or optimal policy value.
+- **Estimand.** ATE on survival-probability scale at t=2. $`E[\mathbf{1}\{T(1)\gt{}2\}-\mathbf{1}\{T(0)\gt{}2\}]`$ over the independentUniform[-2,2]^2 population; intervention1versus0. Not unrestricted mean survival or optimal policy value.
 - **Truth check.** Conditional survival is S_a(t|x)=expit(eta_a(x)-log(expm1(t))+2). Integrate S_1-S_0 over Uniform[-2,2]^2 using 64- and 96-point tensor Gauss–Legendre quadrature. The reported error is empirical convergence, not a rigorous bound. Verification integrates X2 analytically and X1 by composite Simpson. Check the separate semi-analytic Simpson target, the exact zero ATE at the symmetry time log(1+exp(2)), observable follow-up survival, baseline moments, assignment and the administrative observation mask. Source equations and the declared standard-logistic completion are shared; original-code replay and estimator coverage are not claimed. Also compare the delivered law’s optimal-regime survival with the source rounded Monte Carlo value0.672 at t2; this is corroboration, not exact scale identification.
 
 ## Benchmark comparison
