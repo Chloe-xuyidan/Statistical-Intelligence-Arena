@@ -134,7 +134,7 @@ class MarkdownTests(unittest.TestCase):
                 validate_markdown((directory / "TEMPLATE.md").read_bytes(), track)
 
     def test_track_guides_contain_the_canonical_copyable_template(self):
-        for track in (SIMULATED, REAL):
+        for track in (SIMULATED,):
             with self.subTest(track=track):
                 directory = SITE / "data-submissions" / track
                 guide = (directory / "README.md").read_text(encoding="utf-8")
@@ -149,6 +149,32 @@ class MarkdownTests(unittest.TestCase):
                           if line.startswith("## ")),
                     required_sections(track),
                 )
+
+    def test_real_dataset_guide_links_to_canonical_template(self):
+        guide = (SITE / "data-submissions/real-data/README.md").read_text()
+        self.assertIn("(TEMPLATE.md)", guide)
+
+    def test_legacy_real_cases_remain_valid(self):
+        raw = "# Legacy case\n" + "".join(
+            "\n## " + heading + "\nDocumented case details.\n"
+            for heading in required_sections(REAL, legacy=True))
+        validate_markdown(raw.encode(), REAL)
+        with self.assertRaises(ValidationError):
+            validate_markdown(raw.replace("## Materials and access", "## Missing section").encode(), REAL)
+
+    def test_real_dataset_preview_and_schema_validation(self):
+        raw = proposal(REAL)
+        preview = b"\n### Data preview (first five rows)\n| x |\n| --- |\n| 1 |\n| 2 |\n| 3 |\n| 4 |\n| 5 |\n"
+        validate_markdown(raw + preview, REAL)
+        # A heading inside a code example must not select the legacy schema.
+        validate_markdown(raw + b"\n```markdown\n## Research question\n```\n", REAL)
+        for altered in (
+            raw.replace(b"## Data contents", b"## Missing section"),
+            raw + b"\n## Dataset overview\nRepeated section.\n",
+            raw.replace(b"## Origin and collection", b"## Data contents", 1),
+        ):
+            with self.assertRaises(ValidationError):
+                validate_markdown(altered, REAL)
 
     def test_empty_placeholder_wrong_track_and_duplicate_heading(self):
         unfinished = proposal().replace(b"A short explanation", b"[TODO: add this]")

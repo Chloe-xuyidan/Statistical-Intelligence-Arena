@@ -1,51 +1,77 @@
-# Real-data problem
+# Contribute a real dataset
 
-Propose one statistically answerable question about an existing dataset. A reviewer should be able to identify the outcome and its timing, understand what the design supports, and run the same comparison on the same analysis sample.
+Help build StatArena's collection of real datasets for statistical research. We welcome datasets available from existing providers and datasets contributed by the people or teams who collect or hold them. Data can be openly downloadable, available by application, or shared directly under an arrangement with the contributor.
 
-[Copy the Markdown template](#3-copy-the-markdown-template) · [Submission steps](#4-check-and-open-the-pull-request) · [Worked example](#worked-public-example)
+A proposal introduces one dataset: what it records, how it was collected, why it is worth collecting, and how it can be made available. Research questions and analysis tasks can be developed from the collected data later.
 
-## 1. Check that the problem fits
+## 1. Introduce the dataset and its value
 
-- Start with a real decision or scientific question. Name the target population, analysis unit, intervention or contrast, outcome, and follow-up period. Identify which StatArena domain the question fits and state what claim the study design supports.
-- Explain what the design can support. State how treatment, exposure or group membership arose, what was measured before and after it, and which assumptions matter. For a causal claim, explain identification using a DAG or a written account of the relevant pathways.
-- Give competing methods the same eligible units and information. Propose an appropriate conventional baseline and at least one quantity a reviewer can compare, such as point estimates, interval widths, runtime or sensitivity to a documented design choice.
+Give the dataset a clear name and describe the real-world setting it records. Briefly explain features that make it useful for research, such as the study design, variables, follow-up, repeated measurements, grouping, or collection setting.
 
-## 2. Prepare the evidence
+State your connection to the data: for example, collector, custodian, collaborator, curator, or someone recommending an existing dataset. Describe its current state, such as already available, files inspected, being organized, or ready to share.
 
-| Required section | What a reviewer should be able to verify |
+Possible research uses are welcome as optional suggestions. Link an existing entry if you are contributing a new release, additional documentation or an extension of a dataset already collected.
+
+### Add a five-row preview
+
+Place the first five rows of the offered version in the overview as a Markdown table, retaining the column names and row order. Identify the file or table shown. For wide data, select useful columns and note the selection; for multiple tables, show the main table and add other previews where helpful.
+
+Use a preview suitable for the PR, such as a public or appropriately masked version, and describe any masking. A non-public preview can instead be provided to the maintainers through the agreed sharing route. If the files are still being prepared, the preview can be added later.
+
+## 2. Describe its origin and collection
+
+Explain who collected or maintains the data, its purpose, the setting and period, the observed people or units, and how the observations were obtained.
+
+For an existing published dataset, use its study report, provider page or codebook and cite the relevant materials. Identify the original study and the copy or version being proposed, including any intermediary collection such as TabArena.
+
+For data contributed by its collector or custodian, provide this description directly. A collection note, field definitions and an explanation of the files serve as dataset documentation. Include related publications or project materials when available; a paper or public dataset page is optional.
+
+If there has been sampling, treatment assignment, follow-up, linkage or another important collection step, describe it as part of the collection process. Keep the account focused on the actual dataset.
+
+## 3. Describe the available contents
+
+State what each record represents, the number and format of files or tables, and the available size information. For data still being organized, give the current or approximate size and label it accordingly.
+
+Introduce the main fields or groups of fields with their meanings, units, coding and timing where relevant. A short variable table is enough to start; an existing codebook can supply further detail.
+
+Describe useful structure such as participant/group identifiers, time fields, repeated observations, treatment records, follow-up, weights and links between tables. Mention missing-value conventions and preparation already performed when they help a reader use the data.
+
+Identify the version or portion being contributed. If it is an extract or a processed version, explain how it relates to the original collection. At this stage, document the available information so later researchers can choose suitable samples and variables.
+
+## 4. Explain how the data will be shared
+
+Choose the arrangement that fits the dataset:
+
+| Arrangement | What to provide |
 | --- | --- |
-| Research question | Why the question matters, who it concerns, and what result is expected from a method. |
-| Study design and data source | The study citation and dataset version, sampling or assignment, measurement dates, observation unit, and variable roles. Specify inclusion and exclusion rules, missing-data handling, transformations, and the final sample size or a way to obtain it. |
-| DAG and identification | Whether the proposed contrast follows from the design and assumptions. Map nodes to columns, specify relevant unmeasured variables, and describe a credible limitation or check. A DAG is helpful when the relationships can be shown. |
-| Target estimand and reference estimate | The estimand, contrast direction, target population and units. A reference needs a reproducible calculation or citation and a description of its design and uncertainty. |
-| Benchmark comparison | What each method receives and returns, which estimator serves as the baseline, and how sampling, preprocessing, and metrics are shared. State whether the evaluation uses a single study or repeated datasets. |
-| Materials and access | A durable study and data link, a codebook, a script or exact instructions to reproduce the sample, and the conditions for access and reuse. For restricted data, give the official access procedure and arrange the review with a maintainer. |
+| Open download | Dataset/file link, version and stated license or usage terms. |
+| Application or permission required | The provider or contact route, application steps and applicable use conditions. |
+| Direct contribution | What files or access you can provide, the intended recipients/use, and how to coordinate delivery with the maintainers. |
+| Provider-managed environment | How researchers or reviewers can access the data in that environment and what materials can be exchanged. |
 
-For an optional causal diagram, [use the variable labels in the case guide](../../website/data-submissions/real-data/README.md#label-variables-in-a-causal-diagram) and map observed variables to their dataset columns. You can also explain the pathways and assumptions in prose.
+Data origin and access are separate: a contributor's own dataset may be offered publicly or shared with agreed recipients. State the arrangement the contributor or custodian offers, including attribution and any relevant use or onward-sharing conditions. Details still being arranged can be marked “to be agreed with the maintainers.”
 
-### Choose an evaluation that matches the reference
+The PR records the dataset description and sharing arrangement. Data files are delivered through that arrangement. For non-public files, coordinate review and transfer directly with the maintainers rather than attaching them to the public PR.
 
-- **A comparable reference estimate exists.** Say how it was obtained and whether it matches the proposed target, population, timing and units. For example, a randomized contrast can anchor a comparison on the corresponding experimental sample. Report its standard error or interval when available.
-- **A comparable reference estimate is unavailable.** Say so in the estimand section. Propose a comparison with a documented baseline, uncertainty reporting, and a concrete stability or sensitivity check. A single observed study can show estimator agreement or disagreement and interval length. Absolute bias and repeated-sampling coverage require a design that supports those quantities.
+List the supporting materials available now: variable descriptions, collection notes, loading scripts, notebooks or existing preparation code. They can be linked, included in the description, or provided with the data. State what has already been prepared and what you plan to provide next.
 
-## 3. Copy the Markdown template
+## 5. Submit and review the entry
 
-Copy the [current Markdown template](../../website/data-submissions/real-data/TEMPLATE.md) to `website/data-submissions/real-data/submissions/<slug>.md`. Use a lowercase, hyphenated slug, keep the section headings in order and replace all placeholders.
+Copy the [template](../../website/data-submissions/real-data/TEMPLATE.md) into `website/data-submissions/real-data/submissions/<dataset-slug>.md`. Use a lowercase, hyphenated filename and keep the four sections:
 
-## 4. Check and open the pull request
+1. Dataset overview
+2. Origin and collection
+3. Data contents
+4. Sharing and available materials
 
-1. Create a branch from `main` in your fork of the [StatArena repository](https://github.com/Statsinference/Statistical-Intelligence-Arena). If you have write access, you can create the branch in StatArena directly. Add the single Markdown proposal.
-2. Check the section headings and follow the preparation steps from the cited data source. Verify sample counts and the reference calculation, if supplied. Keep restricted records, credentials, and links that require temporary access out of the PR.
-3. Run the format check locally from the repository root. Replace `your-study` with your file slug.
+Use the [PR template](../../.github/PULL_REQUEST_TEMPLATE/real-data.md) to introduce the dataset and proposed sharing arrangement. A standard proposal adds or updates one dataset entry.
 
-   ```bash
-   python website/scripts/check_data_contribution.py --track real-data --local-file website/data-submissions/real-data/submissions/your-study.md
-   ```
+Reviewers consider the dataset's research value, whether the origin and contents are understandable, and how the proposed sharing can be carried out. The contributor and maintainers can complete documentation and agree on the data-delivery details in the review process. Once collected, the entry provides a common reference for future research and data preparation.
 
-4. [Open a pull request](https://github.com/Statsinference/Statistical-Intelligence-Arena/compare) to `main) using the [Real-data PR template](../../.github/PULL_REQUEST_TEMPLATE/real-data.md). You can include a DAG preview in the description when it helps explain the design. Address check failures or reviewer feedback in that PR. The automated check validates structure. A reviewer assesses the design, the proposed comparison and reproducibility. Evaluation inclusion is a separate curator decision.
+### Wording for a contributor's own data
 
-## Worked public example
+The following is a fill-in illustration:
 
-The National Supported Work example uses the experimental RE74 sample to ask how program assignment affected 1978 earnings. The worked submission specifies the eligibility rules and column roles, names the causal assumptions, and provides code to reproduce the randomized reference estimate and interval. [Read the example](../../website/data-submissions/real-data/EXAMPLE.md)
+> Our team collected this dataset during [period] as part of [project/purpose]. Each record represents [unit], and the dataset includes [main information]. We can provide [files or access] for [intended use/recipients]. Delivery will be coordinated through [contact or arrangement]. The accompanying materials include [variable descriptions, collection notes or code].
 
-[All contribution tracks](../README.md) · [Reviewer checklist](../../website/data-submissions/REVIEWING.md)
+The [Mayo PBC example](../../website/data-submissions/real-data/EXAMPLE.md) illustrates the open-download route. The same template supports directly contributed and permission-based data.
