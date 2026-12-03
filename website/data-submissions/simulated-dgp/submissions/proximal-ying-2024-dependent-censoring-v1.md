@@ -25,22 +25,26 @@ The old defaults are not additional scenarios in this package. Conditional gener
 
 ## DAG and identification
 
+- **DAG edges.** `X -> Z, U -> Z, X -> W, U -> W, X -> T, U -> T, X -> Cs, U -> Cs, Cs -> C, T -> O, C -> O, T -> D, C -> D`
+
 `X` and `U` precede the proxies and the time-to-event outcomes. The graph below gives the structural parents of the registered law. `T` is the full event time, `C_star` the stochastic censoring time, `C` the administratively capped censoring time, `time` the actual follow-up, and `delta` the observed event indicator.
+
+The graph uses the short aliases `Cs=C_star`, `O=time`, and `D=delta`. In the equations, the corresponding quantities are `C_i^*`, `\widetilde T_i`, and `\Delta_i`. These aliases denote the same variables, not additional generated columns.
 
 ```mermaid
 flowchart LR
-    X["X observed baseline"] --> Z["Z censoring proxy"]
-    U["U latent prognosis"] --> Z
-    X --> W["W event proxy"]
+    X["X (observed baseline covariate)"] --> Z["Z (censoring proxy)"]
+    U["U (latent prognosis)"] --> Z
+    X --> W["W (event proxy)"]
     U --> W
-    X --> T["T full event time"]
+    X --> T["T (full event time)"]
     U --> T
-    X --> Cs["C_star stochastic censoring"]
+    X --> Cs["Cs (stochastic censoring time)"]
     U --> Cs
-    Cs --> C["C = min(C_star,3)"]
-    T --> O["time = min(T,C)"]
+    Cs --> C["C (capped censoring time)"]
+    T --> O["O (observed follow-up time)"]
     C --> O
-    T --> D["delta = I(T <= C)"]
+    T --> D["D (observed event indicator)"]
     C --> D
 ```
 
@@ -56,12 +60,14 @@ Independent normal disturbances enter the four baseline/proxy equations, and ind
 
 ### Structural equations
 
+- **Structural parents.** `X -> Z, U -> Z, X -> W, U -> W, X -> T, U -> T, X -> Cs, U -> Cs, Cs -> C, T -> O, C -> O, T -> D, C -> D`
+
 For each independent subject `i=1,...,n`,
 
 ```math
 \epsilon_{Xi},\epsilon_{Ui},\epsilon_{Zi},\epsilon_{Wi}
 \overset{\mathrm{ind}}\sim N(0,1),\qquad
-E_{Ci},E_{Ti}\overset{\mathrm{ind}}\sim\operatorname{Exp}(\text{rate}=1),
+E_{Ci},E_{Ti}\overset{\mathrm{ind}}\sim\mathrm{Exp}(\text{rate}=1),
 ```
 
 with all six types independent, and
@@ -107,7 +113,7 @@ e^{-(0.1+0.25X_i+U_i)t},&0\le t<3,\\
 
 The `max` operation retains an atom at zero; it is not rejection sampling from a positive truncated normal. The `min` operation retains administrative censoring at exactly `3`. Neither operation is replaced by a smooth approximation.
 
-| Symbol | Meaning | Definition or fixed setting |
+| Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
 | `i,n` | Subject index and sample size | Independent subjects; source table sizes `1500,3000`; local collector smoke size `128`. |
 | `epsilon_X,epsilon_U,epsilon_Z,epsilon_W` | Gaussian innovations | Independent `N(0,1)` draws; baseline SD `0.45`, proxy SD `0.25`. |
