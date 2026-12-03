@@ -40,11 +40,17 @@ block-beta
 
 - **Structural parents.** `X -> A, X -> Y, A -> Y`
 
-$$X_i\overset{\mathrm{iid}}\sim\operatorname{Uniform}(0,1),\quad\epsilon_{0i},\epsilon_{1i}\overset{\mathrm{iid}}\sim N(0,1),\quad Y_i(0)=\sin(X_i-0.5)+\epsilon_{0i},\quad Y_i(1)=\theta+\sin(X_i-0.5)+X_i^2-1/3+\epsilon_{1i}.$$
+```math
+X_i\overset{\mathrm{iid}}\sim\mathrm{Uniform}(0,1),\quad\epsilon_{0i},\epsilon_{1i}\overset{\mathrm{iid}}\sim N(0,1),\quad Y_i(0)=\sin(X_i-0.5)+\epsilon_{0i},\quad Y_i(1)=\theta+\sin(X_i-0.5)+X_i^2-1/3+\epsilon_{1i}.
+```
 
-$$N=2M,\quad X_{\pi(1)}\le\cdots\le X_{\pi(N)},\quad B_j\overset{\mathrm{iid}}\sim\operatorname{Bernoulli}(0.5),\quad A_{\pi(2j-1)}=B_j,\quad A_{\pi(2j)}=1-B_j,\quad j=1,\ldots,M.$$
+```math
+N=2M,\quad X_{\pi(1)}\le\cdots\le X_{\pi(N)},\quad B_j\overset{\mathrm{iid}}\sim\mathrm{Bernoulli}(0.5),\quad A_{\pi(2j-1)}=B_j,\quad A_{\pi(2j)}=1-B_j,\quad j=1,\ldots,M.
+```
 
-$$Y_i=A_iY_i(1)+(1-A_i)Y_i(0),\quad (X_{\pi(k)},A_{\pi(k)},Y_{\pi(k)})\ \text{returned in order}\ k=1,\ldots,N,\quad\theta\in\{0,0.25\}.$$
+```math
+Y_i=A_iY_i(1)+(1-A_i)Y_i(0),\quad (X_{\pi(k)},A_{\pi(k)},Y_{\pi(k)})\ \text{returned in order}\ k=1,\ldots,N,\quad\theta\in\{0,0.25\}.
+```
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
