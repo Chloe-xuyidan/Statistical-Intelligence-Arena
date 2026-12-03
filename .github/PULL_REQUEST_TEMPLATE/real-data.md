@@ -1,30 +1,17 @@
-## StatArena data contribution
+## Real-data dataset proposal
 
-**Track** · Real-data problem
+**Dataset entry** · [Link the dataset Markdown file.]
 
-**Case file** · [Link the single case Markdown file changed by this PR.]
+**Dataset and origin** · [Introduce the dataset and who collected or holds it. State your connection to it.]
 
-**Summary** · [State the scientific question, target and what the observed study design supports.]
+**Research value** · [Briefly describe why it is worth collecting.]
 
-**Materials** · [Link the data source or authorized access procedure and any shareable code.]
+**Sharing arrangement** · [Describe how the data can be provided or accessed and how to coordinate any delivery.]
 
-## Causal design preview (optional)
-
-<!-- Replace the illustrative smoking diagram with your study's variables and arrows, or omit this section if you explain identification in the case file. -->
-
-```mermaid
-block-beta
-  columns 3
-  space X("X (age)") space
-  space:3
-  A("A (smoking)") space Y("Y (lung cancer)")
-  A --> Y
-  X --> Y
-  X --> A
-```
+**Available materials** · [Summarize the data's current state and the documentation or code provided or being prepared.]
 
 ## Checklist
 
-- [ ] This PR adds or updates one Markdown proposal under `website/data-submissions/real-data/submissions/`.
-- [ ] The case file maps variables to dataset columns and explains identification in a diagram or in prose.
-- [ ] I checked sharing permissions and kept restricted data in the agreed review channel.
+- [ ] The dataset's origin and collection process are described.
+- [ ] The data structure and main variables are introduced.
+- [ ] The proposed sharing arrangement, usage terms and supporting materials are explained.

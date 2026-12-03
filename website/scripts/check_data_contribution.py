@@ -53,7 +53,10 @@ class NoRedirects(HTTPRedirectHandler):
         return None
 
 
-def required_sections(track):
+def required_sections(track, *, legacy=False):
+    if track == "real-data" and not legacy:
+        return ("Dataset overview", "Origin and collection", "Data contents",
+                "Sharing and available materials")
     return (
         "Research question",
         "Study design and data source",
@@ -304,7 +307,16 @@ def validate_markdown(raw, track, *, pr_body=None):
     if not re.fullmatch(r"#\s+\S.*", first):
         raise ValidationError("Start the proposal with a Markdown H1 title (# Title).")
 
-    required = required_sections(track)
+    # Preserve existing six-section cases; new entries use the dataset schema.
+    legacy = False
+    if track == "real-data":
+        visible_h2 = []
+        for kind, value in markdown_items(lines):
+            heading = HEADING.fullmatch(value) if kind == "text" else None
+            if heading and heading[1] == "##":
+                visible_h2.append(re.sub(r"\s+#+$", "", heading[2]))
+        legacy = "Research question" in visible_h2 and "Dataset overview" not in visible_h2
+    required = required_sections(track, legacy=legacy)
     populated = dict.fromkeys(required, False)
     seen = []
     current = None
@@ -545,8 +557,8 @@ def main():
         message = "Data contribution precheck failed. " + message
         status = 1
     else:
-        message = ("Proposal path, Markdown structure, and applicable PR preview checks passed. A maintainer still reviews the study design, "
-                   "estimand, data access, and reproducibility." if checked else "No data proposal changed.")
+        message = ("Proposal path, Markdown structure, and applicable PR preview checks passed. A maintainer reviews the contribution using "
+                   "the scientific and sharing criteria for its track." if checked else "No data proposal changed.")
         status = 0
     print(message, file=sys.stderr if status else sys.stdout)
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
