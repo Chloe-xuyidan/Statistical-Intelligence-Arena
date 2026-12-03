@@ -40,13 +40,21 @@ block-beta
 
 - **Structural parents.** `X -> A, X -> Y, A -> Y`
 
-$$U_i\overset{\mathrm{iid}}\sim\operatorname{Beta}(2,2),\quad X_i=\sqrt{20}(U_i-0.5),\quad\epsilon_{0i},\epsilon_{1i}\overset{\mathrm{iid}}\sim N(0,1),\quad Y_i(0)=2X_i+\epsilon_{0i},\quad Y_i(1)=\theta+2X_i+\epsilon_{1i}.$$
+```math
+U_i\overset{\mathrm{iid}}\sim\mathrm{Beta}(2,2),\quad X_i=\sqrt{20}(U_i-0.5),\quad\epsilon_{0i},\epsilon_{1i}\overset{\mathrm{iid}}\sim N(0,1),\quad Y_i(0)=2X_i+\epsilon_{0i},\quad Y_i(1)=\theta+2X_i+\epsilon_{1i}.
+```
 
-$$b=\sqrt5\ \text{(paper)},\quad b=2.25\ \text{(named code variant)},\quad c_s=-b+sb/2,\quad s=0,\ldots,4,\quad I_s=\{i:c_{s-1}<X_i\le c_s\},\quad s=1,\ldots,4.$$
+```math
+b=\sqrt5\ \text{(paper)},\quad b=2.25\ \text{(named code variant)},\quad c_s=-b+sb/2,\quad s=0,\ldots,4,\quad I_s=\{i:c_{s-1}<X_i\le c_s\},\quad s=1,\ldots,4.
+```
 
-$$n_s=|I_s|,\quad k_s=\lfloor n_s/2\rfloor,\quad J_s\sim\operatorname{Uniform}\{J\subseteq I_s:|J|=k_s\},\quad A_i=\mathbf1\{i\in\cup_{s=1}^4J_s\},\quad Y_i=A_iY_i(1)+(1-A_i)Y_i(0).$$
+```math
+n_s=|I_s|,\quad k_s=\lfloor n_s/2\rfloor,\quad J_s\sim\mathrm{Uniform}\{J\subseteq I_s:|J|=k_s\},\quad A_i=\mathbf{1}\{i\in\cup_{s=1}^4J_s\},\quad Y_i=A_iY_i(1)+(1-A_i)Y_i(0).
+```
 
-$$\theta=0.5\ \text{(alternative)},\quad\theta=0\ \text{(weak null)},\quad E[Y(1)-Y(0)]=\theta.$$
+```math
+\theta=0.5\ \text{(alternative)},\quad\theta=0\ \text{(weak null)},\quad E[Y(1)-Y(0)]=\theta.
+```
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
