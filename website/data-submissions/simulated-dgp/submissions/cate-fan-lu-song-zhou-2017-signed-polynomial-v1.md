@@ -49,20 +49,20 @@ Y_i=b(X_i)+A_id(X_i)+\epsilon_i,\quad\mathrm{sign}(0)=0,\quad\mu_0(x)=b(x),\quad
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n,j$ | Row and coordinate indices | Independent people; source n=200; j=1,...,4. |
-| $X_i,x$ | Observed baseline and its value | Four independent standard normal coordinates. |
-| $A_i,a$ | Assignment and intervention | Independent Bernoulli(0.5); treatment 1 versus 0. |
-| $b,q,d$ | Baseline, boundary and contrast | Numeric functions displayed above; sign(0)=0. |
-| $\epsilon_i$ | Additive noise | Normal mean 0, variance 0.25 (SD 0.5), independent of X,A. |
-| $Y_i,\mu_a(x)$ | Observed response and arm mean | mu_a=b+a*d; only Y is exported. |
-| $x_\star,\tau$ | Fixed profile and CATE | Query in config; continuous-response mean difference. |
+| $`i,n,j`$ | Row and coordinate indices | Independent people; source n=200; j=1,...,4. |
+| $`X_i,x`$ | Observed baseline and its value | Four independent standard normal coordinates. |
+| $`A_i,a`$ | Assignment and intervention | Independent Bernoulli(0.5); treatment 1 versus 0. |
+| $`b,q,d`$ | Baseline, boundary and contrast | Numeric functions displayed above; sign(0)=0. |
+| $`\epsilon_i`$ | Additive noise | Normal mean 0, variance 0.25 (SD 0.5), independent of X,A. |
+| $`Y_i,\mu_a(x)`$ | Observed response and arm mean | mu_a=b+a*d; only Y is exported. |
+| $`x_\star,\tau`$ | Fixed profile and CATE | Query in config; continuous-response mean difference. |
 
 
 All covariate coordinates are independent; individuals and all treatment/noise draws are mutually independent. N(m,v) uses variance v; noise SD is 0.5, variance 0.25. No within-unit repeated measurements, censoring, missingness or response boundaries.
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE (conditional average treatment effect). $\tau(x_\star)=E[Y(1)-Y(0)\mid X=x_\star]$, treatment A=1 versus A=0, on the continuous response scale in the declared Gaussian population.
+- **Estimand.** CATE (conditional average treatment effect). $`\tau(x_\star)=E[Y(1)-Y(0)\mid X=x_\star]`$, treatment A=1 versus A=0, on the continuous response scale in the declared Gaussian population.
 - **Truth check.** Evaluate the conditional mean contrast at the fixed query analytically. Verification separately subtracts arm means using 60-digit Decimal arithmetic where applicable; sine uses platform math. No Gaussian-noise quadrature is claimed or needed because the additive noise is centered. Compare direct CATE with a separate high-precision arm-mean subtraction, check the exact zero effect at the origin, and diagnose the observable residual mean/variance, Gaussian covariates and randomized assignment on 20,000 generated rows. These routes share the paper equations; they are not an independent person’s reproduction.
 
 ## Benchmark comparison
