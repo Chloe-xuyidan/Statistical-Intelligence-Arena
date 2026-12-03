@@ -59,21 +59,21 @@ Y_i=A_iY_i(1)+(1-A_i)Y_i(0),\quad X^{obs}_{ij}=(1-M_{ij})X_{ij}.
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,k,N,j$ | Population and coordinate indices | i,k=1,...,N; j=1,...,10; source N=300 or 500. |
-| $L_i$ | Latent severity class | Independent Bernoulli(0.2) before finite-population centering. |
-| $X_{ij},M_{ij}$ | Complete baseline and missingness | Conditional source law above; M1=0; Mj=1 means missing. |
-| $A_i,Y_i(a),Y_i$ | Complete allocation vector, potential and observed response | Fixed-count complete randomization; separately centered arm vectors; only selected Y observed. |
-| $X^{obs}_{ij}$ | Masked baseline | Zero placeholder when Mij=1; X1 and M2–M10 always available. |
-| $\theta_N$ | Finite-population ATE | Mean of Y(1)-Y(0), exactly zero by separate arm centering. |
-| $g,R_i(a),\epsilon_{ai},I_{10},\mathbf{1}$ | Gaussian arm ingredients | g(1)=1,g(0)=0.5; independent Normal(0,1) arm noises; identity covariance and ten-vector of ones. |
-| $a,z,\mathrm{round}$ | Arm, candidate allocation vector and fixed-count rule | a is0/1; z is a length-N binary vector; round(0.2*N) is its nearest-integer treatment count. |
+| $`i,k,N,j`$ | Population and coordinate indices | i,k=1,...,N; j=1,...,10; source N=300 or 500. |
+| $`L_i`$ | Latent severity class | Independent Bernoulli(0.2) before finite-population centering. |
+| $`X_{ij},M_{ij}`$ | Complete baseline and missingness | Conditional source law above; M1=0; Mj=1 means missing. |
+| $`A_i,Y_i(a),Y_i`$ | Complete allocation vector, potential and observed response | Fixed-count complete randomization; separately centered arm vectors; only selected Y observed. |
+| $`X^{obs}_{ij}`$ | Masked baseline | Zero placeholder when Mij=1; X1 and M2–M10 always available. |
+| $`\theta_N`$ | Finite-population ATE | Mean of Y(1)-Y(0), exactly zero by separate arm centering. |
+| $`g,R_i(a),\epsilon_{ai},I_{10},\mathbf{1}`$ | Gaussian arm ingredients | g(1)=1,g(0)=0.5; independent Normal(0,1) arm noises; identity covariance and ten-vector of ones. |
+| $`a,z,\mathrm{round}`$ | Arm, candidate allocation vector and fixed-count rule | a is0/1; z is a length-N binary vector; round(0.2*N) is its nearest-integer treatment count. |
 
 
 Initial population individuals are independent before centering, conditional coordinates independent given L. Latent L~Bernoulli.2; M1=0; Mj|L~Bernoulli(.5L+.05(1-L)) forj2,...,10. Missingness-generation uniforms and response noises are independent given L,X. Allocation independent of population. Centering and without-replacement treatment cause dependence across rows; it is not an iid observed table.
 
 ## Data-generating process and estimand
 
-- **Estimand.** ATE in the fixed finite population. $\theta_N=N^{-1}\sum_i\{Y_i(1)-Y_i(0)\}=0$ because the source centers both complete arm vectors separately. Treatment1 versus0; not a redraw-each-row superpopulation target.
+- **Estimand.** ATE in the fixed finite population. $`\theta_N=N^{-1}\sum_i\{Y_i(1)-Y_i(0)\}=0`$ because the source centers both complete arm vectors separately. Treatment1 versus0; not a redraw-each-row superpopulation target.
 - **Truth check.** Finite-population arm centering gives exactlyzero; verify independently reconstructs the selected-arm law at source N and checks an exact balanced cyclic-assignment expectation identity, not just the truth constant. Checks fixed population across allocation seeds,fixed treatment count,observed-only zero fill,independent selected-arm reconstruction and the exact cyclic randomization expectation. Reconstruction shares the collector RNG algorithm/seed; no original author fixture is claimed.
 
 ## Benchmark comparison
