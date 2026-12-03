@@ -72,10 +72,11 @@ Y_i&=\beta^\top A_i+\delta_Y X_i+\epsilon_{Y,i},\\
 W_i&=\delta_W X_i+\epsilon_{W,i},\\
 \beta&=(1,1,1,1,1,1)^\top,\qquad
 \delta_Y=(1,1),\qquad \delta_W=2I_2,\\
-k&=-1\quad(\text{paper_pi1}),\qquad
-k=-1.5\quad(\text{author_code_pi1}).
+k&\in\{-1,-1.5\}.
 \end{aligned}
 ```
+
+The default scenario `paper_pi1` fixes k=-1; `author_code_pi1` fixes k=-1.5.
 
 The structural response and interventional marginal mean for a complete
 treatment vector a are explicit:
