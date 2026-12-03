@@ -45,7 +45,7 @@ U_i\overset{\mathrm{iid}}\sim\mathrm{Beta}(2,2),\quad X_i=\sqrt{20}(U_i-0.5),\qu
 ```
 
 ```math
-b=\sqrt5\ \text{(paper)},\quad b=2.25\ \text{(named code variant)},\quad c_s=-b+sb/2,\quad s=0,\ldots,4,\quad I_s=\{i:c_{s-1}<X_i\le c_s\},\quad s=1,\ldots,4.
+b=\sqrt5\ \text{(paper)},\quad b=2.25\ \text{(named code variant)},\quad c_s=-b+sb/2,\quad s=0,\ldots,4,\quad I_s=\{i:c_{s-1}\lt{}X_i\le c_s\},\quad s=1,\ldots,4.
 ```
 
 ```math
@@ -58,20 +58,20 @@ n_s=|I_s|,\quad k_s=\lfloor n_s/2\rfloor,\quad J_s\sim\mathrm{Uniform}\{J\subset
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n,a$ | Person, table size and intervention | Source n200; a1 versus0; people independent before assignment. |
-| $U_i,X_i$ | Beta draw and observed standardized baseline | Beta(2,2), X=sqrt20*(U-.5), exported asX1; mean0,variance1. |
-| $\epsilon_{ai},Y_i(a),Y_i$ | Arm noise, potential and observed response | Independent Normal(0,1) arm errors; only selectedY exported. |
-| $\theta$ | Source mean shift and population ATE | 0.5 alternative or0 weak null; not a realized finite-sample effect. |
-| $b,c_s,s$ | Partition bound, cutpoint and stratum index | b=sqrt5 paper or2.25 named official-code variant; four strata; c_s=-b+s*b/2. |
-| $I_s,n_s,k_s,J_s$ | Stratum index set, size, treatment count and selected subset | Uniform subset of sizefloor(n_s/2),independently acrossstrata; same-subset memberships dependent. |
-| $A_i$ | Treatment | Membership in its selected stratum subset; no iid Bernoulli substitution. |
+| $`i,n,a`$ | Person, table size and intervention | Source n200; a1 versus0; people independent before assignment. |
+| $`U_i,X_i`$ | Beta draw and observed standardized baseline | Beta(2,2), X=sqrt20*(U-.5), exported asX1; mean0,variance1. |
+| $`\epsilon_{ai},Y_i(a),Y_i`$ | Arm noise, potential and observed response | Independent Normal(0,1) arm errors; only selectedY exported. |
+| $`\theta`$ | Source mean shift and population ATE | 0.5 alternative or0 weak null; not a realized finite-sample effect. |
+| $`b,c_s,s`$ | Partition bound, cutpoint and stratum index | b=sqrt5 paper or2.25 named official-code variant; four strata; c_s=-b+s*b/2. |
+| $`I_s,n_s,k_s,J_s`$ | Stratum index set, size, treatment count and selected subset | Uniform subset of sizefloor(n_s/2),independently acrossstrata; same-subset memberships dependent. |
+| $`A_i`$ | Treatment | Membership in its selected stratum subset; no iid Bernoulli substitution. |
 
 
 Individuals’ baseline and both arm noises are mutually independent before randomization, as corroborated by the original R generator. Assignment innovations are independent of them conditional on the full baseline. Stratum subsets are independently drawn across strata; membership indicators within each subset are dependent. No censoring, missingness or within-person repeated observations.
 
 ## Data-generating process and estimand
 
-- **Estimand.** ATE. $E[Y(1)-Y(0)]$ in the standardized-Beta superpopulation, treatment1 versus0, on the continuous outcome scale. It equals the configured source mean shift; it is not the noisy realized finite-population average effect.
+- **Estimand.** ATE. $`E[Y(1)-Y(0)]`$ in the standardized-Beta superpopulation, treatment1 versus0, on the continuous outcome scale. It equals the configured source mean shift; it is not the noisy realized finite-population average effect.
 - **Truth check.** The standardizedBeta baseline has mean0 and independent normal errors have mean0. Both source arm means integrate separately to0 andtheta, so ATE=theta. Verify by separate Beta-density/Gaussian quadrature, exact weak-null and sign identities, and independent allocation-count checks. Separate arm integration; weak-null/sign identities; generated residual variance and Beta CDF/moment checks; exact floor counts for n1,3,7,128,200 including empty/singleton cells. The diagnostics share source constants and do not claim original R RNG replay or estimator coverage.
 
 ## Benchmark comparison
