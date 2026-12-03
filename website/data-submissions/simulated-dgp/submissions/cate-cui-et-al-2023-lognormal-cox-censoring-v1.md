@@ -42,15 +42,25 @@ flowchart LR
 
 - **Structural parents.** `X -> A, X -> T, A -> T, X -> C, A -> C, T -> Y, C -> Y, T -> Delta, C -> Delta`
 
-$$X_{ij}\overset{\mathrm{iid}}\sim\operatorname{Uniform}[0,1],\quad j=1,\ldots,15,\qquad e(x)=\{1+20x_1(1-x_1)^3\}/4,\quad A_i\mid X_i\sim\operatorname{Bernoulli}\{e(X_i)\}.$$
+```math
+X_{ij}\overset{\mathrm{iid}}\sim\mathrm{Uniform}[0,1],\quad j=1,\ldots,15,\qquad e(x)=\{1+20x_1(1-x_1)^3\}/4,\quad A_i\mid X_i\sim\mathrm{Bernoulli}\{e(X_i)\}.
+```
 
-$$m_a(x)=-1.85-0.8\mathbf1\{x_1<0.5\}+0.7\sqrt{x_2}+0.2x_3+(0.7-0.4\mathbf1\{x_1<0.5\}-0.4\sqrt{x_2})a.$$
+```math
+m_a(x)=-1.85-0.8\mathbf{1}\{x_1<0.5\}+0.7\sqrt{x_2}+0.2x_3+(0.7-0.4\mathbf{1}\{x_1<0.5\}-0.4\sqrt{x_2})a.
+```
 
-$$\log T_i=m_{A_i}(X_i)+\epsilon_i,\quad\epsilon_i\sim N(0,1).$$
+```math
+\log T_i=m_{A_i}(X_i)+\epsilon_i,\quad\epsilon_i\sim N(0,1).
+```
 
-$$c_a(x)=-1.75-0.5\sqrt{x_2}+0.2x_3+(1.15+0.5\mathbf1\{x_1<0.5\}-0.3\sqrt{x_2})a,\quad \lambda_C(t\mid a,x)=2t\exp\{c_a(x)\}.$$
+```math
+c_a(x)=-1.75-0.5\sqrt{x_2}+0.2x_3+(1.15+0.5\mathbf{1}\{x_1<0.5\}-0.3\sqrt{x_2})a,\quad \lambda_C(t\mid a,x)=2t\exp\{c_a(x)\}.
+```
 
-$$h=1.5,\qquad Y_i=\min(T_i,C_i,h),\quad\Delta_i=\mathbf1\{\min(T_i,h)\le C_i\}.$$
+```math
+h=1.5,\qquad Y_i=\min(T_i,C_i,h),\quad\Delta_i=\mathbf{1}\{\min(T_i,h)\le C_i\}.
+```
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
