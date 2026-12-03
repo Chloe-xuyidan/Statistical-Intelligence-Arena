@@ -55,13 +55,13 @@ h=15,\qquad Y_i=\min(T_i,C_i,h),\quad\Delta_i=\mathbf{1}\{\min(T_i,h)\le C_i\}.
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n,j$ | Unit and coordinate indices | Independent people; source n=5000; j=1,...,15. |
-| $X_i,x$ | Observed baseline and value | Fifteen independent Uniform[0,1] coordinates. |
-| $e,A_i,a$ | Assignment and intervention | Displayed source propensity; a=1 versus 0. |
-| $T_i,C_i$ | Failure and censoring | Displayed conditional laws; independent sampling innovations conditional on X,A. |
-| $h,Y_i,\Delta_i$ | Horizon and observed follow-up | h=15; Y=min(T,C,h); Delta=I(min(T,h)<=C), including ties. |
-| $x_\star,\tau$ | Query and RMST CATE | Interior fixed query; mean contrast of min(T(a),h). |
-| $X_{ij},x_j$ | Individual baseline coordinates | j=1,...,15; coordinate j maps to column Xj. |
+| $`i,n,j`$ | Unit and coordinate indices | Independent people; source n=5000; j=1,...,15. |
+| $`X_i,x`$ | Observed baseline and value | Fifteen independent Uniform[0,1] coordinates. |
+| $`e,A_i,a`$ | Assignment and intervention | Displayed source propensity; a=1 versus 0. |
+| $`T_i,C_i`$ | Failure and censoring | Displayed conditional laws; independent sampling innovations conditional on X,A. |
+| $`h,Y_i,\Delta_i`$ | Horizon and observed follow-up | h=15; Y=min(T,C,h); Delta=I(min(T,h)<=C), including ties. |
+| $`x_\star,\tau`$ | Query and RMST CATE | Interior fixed query; mean contrast of min(T(a),h). |
+| $`X_{ij},x_j`$ | Individual baseline coordinates | j=1,...,15; coordinate j maps to column Xj. |
 | Poisson sampling | Conditional failure and censoring draws | The two numeric Poisson rates in the displayed laws specify the entire conditional distributions; draws use independent innovations given X,A. |
 | lambda,k | Failure rate and summation index in the truth check | lambda is the numeric conditional failure rate above at arm a and x_star; k=0,...,h-1 in the finite Poisson sum. |
 
@@ -70,7 +70,7 @@ Independence holds across people and between failure/censoring innovations condi
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE on restricted mean survival time (RMST). $E[\min(T(1),15)-\min(T(0),15)\mid X=x_\star]$; intervention A=1 versus A=0, in survival-time units. It is not unrestricted mean survival or a log hazard contrast.
+- **Estimand.** CATE on restricted mean survival time (RMST). $`E[\min(T(1),15)-\min(T(0),15)\mid X=x_\star]`$; intervention A=1 versus A=0, in survival-time units. It is not unrestricted mean survival or a log hazard contrast.
 - **Truth check.** For integer h, compute E[min(Poisson(lambda),h)]=h-sum_{k=0}^{h-1}(h-k)*P(T=k) using a probability recurrence. Independent verification uses a separate log-factorial survival-tail sum. Censoring is retained in the observed table but is excluded from the causal outcome min(T(a),h). Independently integrate conditional survival with 256-point Gauss–Legendre quadrature (continuous) or sum Poisson tail probabilities from log-factorials (discrete), compare with analytic truth and check a zero-treatment path. Additionally test conditional assignment calibration, horizon/tie rules and observable follow-up survival on 30,000 rows. These checks share source constants and do not establish scientific acceptance.
 
 ## Benchmark comparison
