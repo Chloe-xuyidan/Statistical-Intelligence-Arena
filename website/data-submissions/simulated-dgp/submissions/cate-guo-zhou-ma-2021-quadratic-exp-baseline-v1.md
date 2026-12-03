@@ -35,11 +35,17 @@ flowchart LR
 
 - **Structural parents.** `X -> Y, A -> Y`
 
-$$Z_i\sim N_{10}(0,\Sigma),\quad\Sigma_{jk}=0.5^{|j-k|},\quad X_{ij}=\min\{2,\max(-2,Z_{ij})\},\quad j=1,\ldots,10.$$
+```math
+Z_i\sim N_{10}(0,\Sigma),\quad\Sigma_{jk}=0.5^{|j-k|},\quad X_{ij}=\min\{2,\max(-2,Z_{ij})\},\quad j=1,\ldots,10.
+```
 
-$$A_i\sim\operatorname{Bernoulli}(0.5),\quad A_i\perp X_i,\quad u(x)=(x_1+x_2+x_3)/\sqrt3,\quad v(x)=(x_1-2x_2)/\sqrt5.$$
+```math
+A_i\sim\mathrm{Bernoulli}(0.5),\quad A_i\perp X_i,\quad u(x)=(x_1+x_2+x_3)/\sqrt3,\quad v(x)=(x_1-2x_2)/\sqrt5.
+```
 
-$$g(x)=u(x)\{1-u(x)\},\quad b(x)=\exp\{v(x)\},\quad\mu_a(x)=\operatorname{expit}\{b(x)+a g(x)\},\quad Y_i\mid X_i,A_i\sim\operatorname{Bernoulli}\{\mu_{A_i}(X_i)\}.$$
+```math
+g(x)=u(x)\{1-u(x)\},\quad b(x)=\exp\{v(x)\},\quad\mu_a(x)=\mathrm{expit}\{b(x)+a g(x)\},\quad Y_i\mid X_i,A_i\sim\mathrm{Bernoulli}\{\mu_{A_i}(X_i)\}.
+```
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
@@ -49,7 +55,7 @@ $$g(x)=u(x)\{1-u(x)\},\quad b(x)=\exp\{v(x)\},\quad\mu_a(x)=\operatorname{expit}
 | $A_i,a$ | Treatment and intervention | Independent Bernoulli0.5, A=1 versus0. |
 | $u,v$ | Two source indices | Fixed coefficients1/sqrt3 and(1,-2)/sqrt5 exactly as displayed. |
 | $b,g$ | Baseline logit and log-odds treatment curve | Exact source Example function with numeric coefficients as displayed. |
-| $\mu_a,Y_i,\operatorname{expit}$ | Response law | expit(z)=1/(1+exp(-z)); binary Y column. |
+| $\mu_a,Y_i,\mathrm{expit}$ | Response law | expit(z)=1/(1+exp(-z)); binary Y column. |
 | $x_\star,\tau$ | Query and scalar CATE | Interior query fixed in private config; risk difference, not g. |
 
 
@@ -57,7 +63,7 @@ Individuals are independent. Within Z, covariance is 0.5^|j-k| with unit varianc
 
 ## Data-generating process and estimand
 
-- **Estimand.** CATE (conditional average treatment effect on probability scale). $E[Y(1)-Y(0)\mid X=x_\star]=\operatorname{expit}\{b(x_\star)+g(x_\star)\}-\operatorname{expit}\{b(x_\star)\}$, randomized treatment1 versus0. This differs from the source log-odds CSTE.
+- **Estimand.** CATE (conditional average treatment effect on probability scale). $E[Y(1)-Y(0)\mid X=x_\star]=\mathrm{expit}\{b(x_\star)+g(x_\star)\}-\mathrm{expit}\{b(x_\star)\}$, randomized treatment1 versus0. This differs from the source log-odds CSTE.
 - **Truth check.** Analytic Bernoulli arm probabilities and their difference, independently evaluated using 60-digit Decimal arm probabilities; sine still uses platform math. Verify high-precision arm contrast, zero/negative treatment-path identities, boundary-atom mass and marginal symmetry, randomized treatment and Bernoulli mean residual calibration on30000 generated rows. Shared source equations/config and lack of original2021 script are explicit.
 
 ## Benchmark comparison
