@@ -53,7 +53,7 @@ Y_i(0)=2[\kappa-\log(X_i+3)\mathbf{1}\{X_i\le0.5\}]+\epsilon_{0i},\quad Y_i(1)=\
 ```
 
 ```math
-b=\sqrt5\ \text{(paper)},\quad b=2.25\ \text{(named code variant)},\quad c_s=-b+sb/2,\quad I_s=\{i:c_{s-1}<X_i\le c_s\},\quad s=1,\ldots,4.
+b=\sqrt5\ \text{(paper)},\quad b=2.25\ \text{(named code variant)},\quad c_s=-b+sb/2,\quad I_s=\{i:c_{s-1}\lt{}X_i\le c_s\},\quad s=1,\ldots,4.
 ```
 
 ```math
@@ -62,20 +62,20 @@ n_s=|I_s|,\quad k_s=\lfloor n_s/2\rfloor,\quad J_s\sim\mathrm{Uniform}\{J\subset
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n,a,U_i,X_i$ | Indices and baseline | Source n200; interventiona1 versus0; iidBeta(2,2) draw and observed standardizationX1. |
-| $\epsilon_{ai},Y_i(a),Y_i$ | Arm noises, potentials and observed response | Independent Normal(0,1) errors; selectedY only. |
-| $r,\kappa_*,\kappa$ | Support bound and centering | r=sqrt5; exact population log moment derived by displayed integral; kappa exact-paper or literal0.5602138 in named code scenario. |
-| $\theta$ | Source mean shift | 0 or0.5; actual population ATE is theta+2*(kappa_star-kappa). |
-| $b,c_s,s$ | Partition bound, cutpoints and index | b=sqrt5 paper or2.25 code; s1,...,4, endpoints c0=-b,c4=b. |
-| $I_s,n_s,k_s,J_s,A_i$ | Stratum set, count, treated count, uniform subset and assignment | floor-half fixed counts; subsets independent across strata, memberships dependent withinstratum. |
-| $x$ | Scalar baseline integration argument | Same standardized-Beta support (-sqrt5,sqrt5); used in the kappa_star integral. |
+| $`i,n,a,U_i,X_i`$ | Indices and baseline | Source n200; interventiona1 versus0; iidBeta(2,2) draw and observed standardizationX1. |
+| $`\epsilon_{ai},Y_i(a),Y_i`$ | Arm noises, potentials and observed response | Independent Normal(0,1) errors; selectedY only. |
+| $`r,\kappa_*,\kappa`$ | Support bound and centering | r=sqrt5; exact population log moment derived by displayed integral; kappa exact-paper or literal0.5602138 in named code scenario. |
+| $`\theta`$ | Source mean shift | 0 or0.5; actual population ATE is theta+2*(kappa_star-kappa). |
+| $`b,c_s,s`$ | Partition bound, cutpoints and index | b=sqrt5 paper or2.25 code; s1,...,4, endpoints c0=-b,c4=b. |
+| $`I_s,n_s,k_s,J_s,A_i`$ | Stratum set, count, treated count, uniform subset and assignment | floor-half fixed counts; subsets independent across strata, memberships dependent withinstratum. |
+| $`x`$ | Scalar baseline integration argument | Same standardized-Beta support (-sqrt5,sqrt5); used in the kappa_star integral. |
 
 
 Individuals’ baseline and both arm noises are mutually independent before randomization, as corroborated by the original R generator. Assignment innovations are independent of them conditional on the full baseline. Stratum subsets are independently drawn across strata; membership indicators within each subset are dependent. No censoring, missingness or within-person repeated observations. The source code explicitly samples two independent Gaussian arm noises; no unknown cross-arm coupling is filled silently.
 
 ## Data-generating process and estimand
 
-- **Estimand.** ATE. $E[Y(1)-Y(0)]$ under the standardizedBeta superpopulation, treatment1 versus0. It is theta under the paper’s exact population centering; the code-literal scenario instead has ATE=theta+2*(kappa_star-0.5602138). Do not label its truth as exactlytheta.
+- **Estimand.** ATE. $`E[Y(1)-Y(0)]`$ under the standardizedBeta superpopulation, treatment1 versus0. It is theta under the paper’s exact population centering; the code-literal scenario instead has ATE=theta+2*(kappa_star-0.5602138). Do not label its truth as exactlytheta.
 - **Truth check.** Let r=sqrt5. The standardizedBeta density is 3*(r^2-x^2)/(4*r^3). Compute kappa_star=E[log(X+3)I(X<=.5)] analytically by integrating (-t^2+6t-4)log(t) with t=x+3 from3-r to3.5. Then ATE=theta+2*(kappa_star-kappa). Independent verification integrates each arm against the density with a split atx=.5. Exact-paper kappa makes the targettheta; official code kappa=.5602138 changes the actual target. Separate split-density arm integrals versus analytic primitive; exact population-centered weak-null and shift identities; explicit code-centering target correction; Beta CDF/noise and exact SBR allocation diagnostics. No code/paper discrepancy is hidden by inflating tolerance.
 
 ## Benchmark comparison
