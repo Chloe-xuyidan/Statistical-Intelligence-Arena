@@ -41,13 +41,21 @@ flowchart LR
 
 - **Structural parents.** `L -> X, L -> M, L -> Y, X -> Y, M -> Y, A -> Y, X -> Xobs, M -> Xobs`
 
-$$L_i\overset{\mathrm{iid}}\sim\operatorname{Bernoulli}(0.2),\quad M_{i1}=0,\quad M_{ij}\mid L_i\overset{\mathrm{ind}}\sim\operatorname{Bernoulli}\{0.5L_i+0.05(1-L_i)\},\quad j=2,\ldots,10.$$
+```math
+L_i\overset{\mathrm{iid}}\sim\mathrm{Bernoulli}(0.2),\quad M_{i1}=0,\quad M_{ij}\mid L_i\overset{\mathrm{ind}}\sim\mathrm{Bernoulli}\{0.5L_i+0.05(1-L_i)\},\quad j=2,\ldots,10.
+```
 
-$$X_i\mid L_i\sim N_{10}(L_i\mathbf1,I_{10}),\quad g(L)=\begin{cases}1&L=1\\0.5&L=0\end{cases},\quad R_i(1)=5L_i+g(L_i)\sum_jX_{ij}+2\sum_jM_{ij}+\epsilon_{1i},\quad R_i(0)=5L_i-g(L_i)\sum_jX_{ij}+2\sum_jM_{ij}+\epsilon_{0i},\quad\epsilon_{0i},\epsilon_{1i}\overset{\mathrm{iid}}\sim N(0,1).$$
+```math
+X_i\mid L_i\sim N_{10}(L_i\mathbf{1},I_{10}),\quad g(L)=\begin{cases}1&L=1\\0.5&L=0\end{cases},\quad R_i(1)=5L_i+g(L_i)\sum_jX_{ij}+2\sum_jM_{ij}+\epsilon_{1i},\quad R_i(0)=5L_i-g(L_i)\sum_jX_{ij}+2\sum_jM_{ij}+\epsilon_{0i},\quad\epsilon_{0i},\epsilon_{1i}\overset{\mathrm{iid}}\sim N(0,1).
+```
 
-$$Y_i(a)=R_i(a)-\frac1N\sum_{k=1}^{N}R_k(a),\quad a\in\{0,1\},\quad A\sim\operatorname{Uniform}\{z\in\{0,1\}^N:\sum_i z_i=\operatorname{round}(0.2N)\}.$$
+```math
+Y_i(a)=R_i(a)-\frac1N\sum_{k=1}^{N}R_k(a),\quad a\in\{0,1\},\quad A\sim\mathrm{Uniform}\{z\in\{0,1\}^N:\sum_i z_i=\mathrm{round}(0.2N)\}.
+```
 
-$$Y_i=A_iY_i(1)+(1-A_i)Y_i(0),\quad X^{obs}_{ij}=(1-M_{ij})X_{ij}.$$
+```math
+Y_i=A_iY_i(1)+(1-A_i)Y_i(0),\quad X^{obs}_{ij}=(1-M_{ij})X_{ij}.
+```
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
@@ -57,8 +65,8 @@ $$Y_i=A_iY_i(1)+(1-A_i)Y_i(0),\quad X^{obs}_{ij}=(1-M_{ij})X_{ij}.$$
 | $A_i,Y_i(a),Y_i$ | Complete allocation vector, potential and observed response | Fixed-count complete randomization; separately centered arm vectors; only selected Y observed. |
 | $X^{obs}_{ij}$ | Masked baseline | Zero placeholder when Mij=1; X1 and M2–M10 always available. |
 | $\theta_N$ | Finite-population ATE | Mean of Y(1)-Y(0), exactly zero by separate arm centering. |
-| $g,R_i(a),\epsilon_{ai},I_{10},\mathbf1$ | Gaussian arm ingredients | g(1)=1,g(0)=0.5; independent Normal(0,1) arm noises; identity covariance and ten-vector of ones. |
-| $a,z,\operatorname{round}$ | Arm, candidate allocation vector and fixed-count rule | a is0/1; z is a length-N binary vector; round(0.2*N) is its nearest-integer treatment count. |
+| $g,R_i(a),\epsilon_{ai},I_{10},\mathbf{1}$ | Gaussian arm ingredients | g(1)=1,g(0)=0.5; independent Normal(0,1) arm noises; identity covariance and ten-vector of ones. |
+| $a,z,\mathrm{round}$ | Arm, candidate allocation vector and fixed-count rule | a is0/1; z is a length-N binary vector; round(0.2*N) is its nearest-integer treatment count. |
 
 
 Initial population individuals are independent before centering, conditional coordinates independent given L. Latent L~Bernoulli.2; M1=0; Mj|L~Bernoulli(.5L+.05(1-L)) forj2,...,10. Missingness-generation uniforms and response noises are independent given L,X. Allocation independent of population. Centering and without-replacement treatment cause dependence across rows; it is not an iid observed table.
