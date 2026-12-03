@@ -41,13 +41,21 @@ flowchart LR
 
 - **Structural parents.** `L -> X, L -> M, L -> Y, X -> Y, M -> Y, A -> Y, X -> Xobs, M -> Xobs`
 
-$$L_i\overset{\mathrm{iid}}\sim\operatorname{Bernoulli}(0.2),\quad M_{i1}=0,\quad M_{ij}\mid L_i\overset{\mathrm{ind}}\sim\operatorname{Bernoulli}\{0.5L_i+0.05(1-L_i)\},\quad j=2,\ldots,10.$$
+```math
+L_i\overset{\mathrm{iid}}\sim\mathrm{Bernoulli}(0.2),\quad M_{i1}=0,\quad M_{ij}\mid L_i\overset{\mathrm{ind}}\sim\mathrm{Bernoulli}\{0.5L_i+0.05(1-L_i)\},\quad j=2,\ldots,10.
+```
 
-$$X_{ij}\mid L_i\overset{\mathrm{ind}}\sim\operatorname{Uniform}(0.3L_i,0.3L_i+0.7),\quad\lambda_i(a)=L_i+\gamma_{a\mid L_i}\sum_jX_{ij}+\sum_jM_{ij},\quad R_i(a)=10/\lambda_i(a),\quad(\gamma_{1\mid1},\gamma_{0\mid1})=(1,0.6),\quad(\gamma_{1\mid0},\gamma_{0\mid0})=(0.5,0.3).$$
+```math
+X_{ij}\mid L_i\overset{\mathrm{ind}}\sim\mathrm{Uniform}(0.3L_i,0.3L_i+0.7),\quad\lambda_i(a)=L_i+\gamma_{a\mid L_i}\sum_jX_{ij}+\sum_jM_{ij},\quad R_i(a)=10/\lambda_i(a),\quad(\gamma_{1\mid1},\gamma_{0\mid1})=(1,0.6),\quad(\gamma_{1\mid0},\gamma_{0\mid0})=(0.5,0.3).
+```
 
-$$Y_i(a)=R_i(a)-\frac1N\sum_{k=1}^{N}R_k(a),\quad a\in\{0,1\},\quad A\sim\operatorname{Uniform}\{z\in\{0,1\}^N:\sum_i z_i=\operatorname{round}(0.2N)\}.$$
+```math
+Y_i(a)=R_i(a)-\frac1N\sum_{k=1}^{N}R_k(a),\quad a\in\{0,1\},\quad A\sim\mathrm{Uniform}\{z\in\{0,1\}^N:\sum_i z_i=\mathrm{round}(0.2N)\}.
+```
 
-$$Y_i=A_iY_i(1)+(1-A_i)Y_i(0),\quad X^{obs}_{ij}=(1-M_{ij})X_{ij}.$$
+```math
+Y_i=A_iY_i(1)+(1-A_i)Y_i(0),\quad X^{obs}_{ij}=(1-M_{ij})X_{ij}.
+```
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
@@ -58,7 +66,7 @@ $$Y_i=A_iY_i(1)+(1-A_i)Y_i(0),\quad X^{obs}_{ij}=(1-M_{ij})X_{ij}.$$
 | $X^{obs}_{ij}$ | Masked baseline | Zero placeholder when Mij=1; X1 and M2–M10 always available. |
 | $\theta_N$ | Finite-population ATE | Mean of Y(1)-Y(0), exactly zero by separate arm centering. |
 | $\gamma_{a\mid L},\lambda_i(a),R_i(a)$ | Reciprocal arm ingredients | Four numeric gamma values shown above; positive denominator; R=10/lambda. |
-| $a,z,\operatorname{round}$ | Arm, candidate allocation vector and fixed-count rule | a is0/1; z is a length-N binary vector; round(0.2*N) is its nearest-integer treatment count. |
+| $a,z,\mathrm{round}$ | Arm, candidate allocation vector and fixed-count rule | a is0/1; z is a length-N binary vector; round(0.2*N) is its nearest-integer treatment count. |
 
 
 Initial population individuals are independent before centering, conditional coordinates independent given L. Latent L~Bernoulli.2; M1=0; Mj|L~Bernoulli(.5L+.05(1-L)) forj2,...,10. Missingness-generation uniforms and response noises are independent given L,X. Allocation independent of population. Centering and without-replacement treatment cause dependence across rows; it is not an iid observed table.
