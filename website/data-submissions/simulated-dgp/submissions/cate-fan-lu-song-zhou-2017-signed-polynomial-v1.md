@@ -35,11 +35,17 @@ flowchart LR
 
 - **Structural parents.** `X -> Y, A -> Y`
 
-$$X_{ij}\overset{\mathrm{iid}}\sim N(0,1),\quad j=1,\ldots,4,\quad A_i\sim\operatorname{Bernoulli}(0.5),\quad\epsilon_i\sim N(0,0.25).$$
+```math
+X_{ij}\overset{\mathrm{iid}}\sim N(0,1),\quad j=1,\ldots,4,\quad A_i\sim\mathrm{Bernoulli}(0.5),\quad\epsilon_i\sim N(0,0.25).
+```
 
-$$b(x)=1+\sin(x_1-x_2+x_3+x_4)+0.5(x_1-x_3)^2,\quad q(x)=x_2-x_1^2+x_3-x_4^2,\quad d(x)=|x_2^2+x_1x_2+x_3x_4|\operatorname{sign}\{q(x)\}.$$
+```math
+b(x)=1+\sin(x_1-x_2+x_3+x_4)+0.5(x_1-x_3)^2,\quad q(x)=x_2-x_1^2+x_3-x_4^2,\quad d(x)=|x_2^2+x_1x_2+x_3x_4|\mathrm{sign}\{q(x)\}.
+```
 
-$$Y_i=b(X_i)+A_id(X_i)+\epsilon_i,\quad\operatorname{sign}(0)=0,\quad\mu_0(x)=b(x),\quad\mu_1(x)=b(x)+d(x).$$
+```math
+Y_i=b(X_i)+A_id(X_i)+\epsilon_i,\quad\mathrm{sign}(0)=0,\quad\mu_0(x)=b(x),\quad\mu_1(x)=b(x)+d(x).
+```
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
