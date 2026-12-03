@@ -41,7 +41,7 @@ block-beta
 - **Structural parents.** `X -> A, X -> Y, A -> Y`
 
 ```math
-X_i\overset{\mathrm{iid}}\sim\mathrm{Uniform}(-2,2),\quad \epsilon_{0i},\epsilon_{1i}\overset{\mathrm{iid}}\sim t_3/3,\quad f_0(x)=x^2\mathbf{1}\{|x|\le1\}+x\mathbf{1}\{|x|>1\},\quad f_1(x)=x\mathbf{1}\{|x|\le1\}+x^2\mathbf{1}\{|x|>1\}.
+X_i\overset{\mathrm{iid}}\sim\mathrm{Uniform}(-2,2),\quad \epsilon_{0i},\epsilon_{1i}\overset{\mathrm{iid}}\sim t_3/3,\quad f_0(x)=x^2\mathbf{1}\{|x|\le1\}+x\mathbf{1}\{|x|\gt{}1\},\quad f_1(x)=x\mathbf{1}\{|x|\le1\}+x^2\mathbf{1}\{|x|\gt{}1\}.
 ```
 
 ```math
@@ -53,7 +53,7 @@ Y_i(0)=2\{f_0(X_i)-c_0\}+|X_i|^q\epsilon_{0i},\quad Y_i(1)=\theta+2\{f_1(X_i)-c_
 ```
 
 ```math
-I_s=\{i:-2+(s-1)<X_i\le-2+s\},\quad n_s=|I_s|,\quad J_s\sim\mathrm{Uniform}\{J\subseteq I_s:|J|=\lfloor n_s/2\rfloor\},\quad A_i=\mathbf{1}\{i\in\cup_{s=1}^4J_s\},\quad s=1,\ldots,4,\quad Y_i=A_iY_i(1)+(1-A_i)Y_i(0).
+I_s=\{i:-2+(s-1)\lt{}X_i\le-2+s\},\quad n_s=|I_s|,\quad J_s\sim\mathrm{Uniform}\{J\subseteq I_s:|J|=\lfloor n_s/2\rfloor\},\quad A_i=\mathbf{1}\{i\in\cup_{s=1}^4J_s\},\quad s=1,\ldots,4,\quad Y_i=A_iY_i(1)+(1-A_i)Y_i(0).
 ```
 
 ```math
@@ -62,18 +62,18 @@ E[Y(1)-Y(0)]=\theta+2(1+c_0-c_1).
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,n,a,X_i$ | Individual, sample size, intervention and baseline | Source n200; a1 versus0; observedX1~Uniform(-2,2). |
-| $\epsilon_{ai},t_3$ | Independent arm innovations | Studentt df3, divided by3: mean0,variance1/3, no fourth moment. |
-| $f_0,f_1,c_0,c_1,q$ | Piecewise curves, centering and scale power | Complete numeric functions and source-version values above. |
-| $\theta,Y_i(a),Y_i$ | Source mean shift, arm potential and observed response | theta0/.5; only selectedY observed. |
-| $s,I_s,n_s,J_s,A_i$ | Stratum index/set/size, uniform subset and assignment | Four unit-width strata; floor-half within each; subsets independent acrossstrata. |
+| $`i,n,a,X_i`$ | Individual, sample size, intervention and baseline | Source n200; a1 versus0; observedX1~Uniform(-2,2). |
+| $`\epsilon_{ai},t_3`$ | Independent arm innovations | Studentt df3, divided by3: mean0,variance1/3, no fourth moment. |
+| $`f_0,f_1,c_0,c_1,q`$ | Piecewise curves, centering and scale power | Complete numeric functions and source-version values above. |
+| $`\theta,Y_i(a),Y_i`$ | Source mean shift, arm potential and observed response | theta0/.5; only selectedY observed. |
+| $`s,I_s,n_s,J_s,A_i`$ | Stratum index/set/size, uniform subset and assignment | Four unit-width strata; floor-half within each; subsets independent acrossstrata. |
 
 
 Baseline/noise tuples are independent across individuals before allocation. The two t3 innovations are independent of X and each other, as in the official R code. Observed disturbances share the X-dependent scale; treatment uniforms are independent conditional on the full X vector. Uniform fixed-count subsets are drawn independently across strata, with dependent membership within each stratum.
 
 ## Data-generating process and estimand
 
-- **Estimand.** ATE. $E[Y(1)-Y(0)]$ under Uniform(-2,2), treatment1 versus0. It equals configuredtheta for exact paper population centering; the literal-code scenario has ATE=theta+2*(1+center0-center1), which is not exactlytheta.
+- **Estimand.** ATE. $`E[Y(1)-Y(0)]`$ under Uniform(-2,2), treatment1 versus0. It equals configuredtheta for exact paper population centering; the literal-code scenario has ATE=theta+2*(1+center0-center1), which is not exactlytheta.
 - **Truth check.** Under Uniform(-2,2), E[X^2*I(absX<=1)+X*I(absX>1)]=1/6 and the complementary linear/quadratic function has mean7/6. Center each arm accordingly. Then ATE=theta+2*(1+center0-center1). Verify by separate piecewise Gauss–Legendre arm integrals, with t innovations contributing zero mean. Separate piecewise arm integrals, population-centered weak-null and shift identities, exact SBR counts, Uniform moments and scaled-t3 CDF diagnostics. A t3 innovation has infinite fourth moment, so no fragile sample-variance PASS is used to assert its variance.
 
 ## Benchmark comparison
