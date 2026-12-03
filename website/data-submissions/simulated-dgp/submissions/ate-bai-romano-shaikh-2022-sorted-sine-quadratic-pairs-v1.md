@@ -54,18 +54,18 @@ Y_i=A_iY_i(1)+(1-A_i)Y_i(0),\quad (X_{\pi(k)},A_{\pi(k)},Y_{\pi(k)})\ \text{retu
 
 | Symbol | Meaning | Definition or setting |
 | --- | --- | --- |
-| $i,k,N,M,j$ | Person,returned row,person count,pair count and pair index | SourceM100,N200;interface n=N;N mustbe even; j1,...,M. |
-| $X_i,\pi$ | Baseline and sorting permutation | Uniform(0,1) before stable sorting;observedX1 sorted;adjacent rows arepairs. |
-| $\epsilon_{ai},Y_i(a),Y_i$ | Independent arm innovations,potentials and observed response | Normal mean0,variance1;only selectedY observed. |
-| $\theta$ | Source mean shift and population ATE | 0 or0.25;populationE[X^2]=1/3;CATE varies withX. |
-| $B_j,A_i$ | Pair orientation and observed treatment | Independent Bernoulli(.5) coins acrosspairs;exactlyone treated perpair. |
+| $`i,k,N,M,j`$ | Person,returned row,person count,pair count and pair index | SourceM100,N200;interface n=N;N mustbe even; j1,...,M. |
+| $`X_i,\pi`$ | Baseline and sorting permutation | Uniform(0,1) before stable sorting;observedX1 sorted;adjacent rows arepairs. |
+| $`\epsilon_{ai},Y_i(a),Y_i`$ | Independent arm innovations,potentials and observed response | Normal mean0,variance1;only selectedY observed. |
+| $`\theta`$ | Source mean shift and population ATE | 0 or0.25;populationE[X^2]=1/3;CATE varies withX. |
+| $`B_j,A_i`$ | Pair orientation and observed treatment | Independent Bernoulli(.5) coins acrosspairs;exactlyone treated perpair. |
 
 
 Before matching,all baseline draws and twoGaussian arm innovations are mutually independent,as verified in author code. Conditional on fullX,the per-pair coins are mutually independent and independent ofpotential outcomes. Within-pair labels sum to1. Sorting and full-sample matching couple observed rows;no iid-row analysis is asserted.
 
 ## Data-generating process and estimand
 
-- **Estimand.** ATE. $E[Y(1)-Y(0)]$ under the source Uniform[0,1] superpopulation,treatment1 versus0. Conditional contrast is theta+x^2-1/3;the population target equals source theta because E[X^2]=1/3. This is not the noisy realized finite-population effect.
+- **Estimand.** ATE. $`E[Y(1)-Y(0)]`$ under the source Uniform[0,1] superpopulation,treatment1 versus0. Conditional contrast is theta+x^2-1/3;the population target equals source theta because E[X^2]=1/3. This is not the noisy realized finite-population effect.
 - **Truth check.** Population mean contrast is theta+E[X^2]-1/3=theta. The common sine curve cancels andGaussian noises arecentered. Independent verification separately integrates both armmeans with64pointGauss–Legendre quadrature;source weak-null and treatment-shift identities are checked. Separate Uniform arm integrals;zero population-ATE weak null;shift identity;observableGaussian residuals andUniform moments;stable sorted output and exactone-treated adjacency forN2,4,6,128,200;orientation calibration. No iid-row variance assumption,source R RNG replay orcoverage experiment isclaimed.
 
 ## Benchmark comparison
