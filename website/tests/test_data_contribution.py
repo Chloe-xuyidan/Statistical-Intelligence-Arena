@@ -1,4 +1,5 @@
 import base64
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -503,6 +504,110 @@ class PreviewNotationTests(unittest.TestCase):
         ):
             with self.subTest(diagram=diagram), self.assertRaises(ValidationError):
                 parse_preview_dag(diagram)
+
+
+class PaperDAGStyleTests(unittest.TestCase):
+    @staticmethod
+    def published_graph(path):
+        return re.search(r"```mermaid\n(.*?)\n```", path.read_text(), re.S)[1]
+
+    def setUp(self):
+        self.example = self.published_graph(SITE / "data-submissions/simulated-dgp/EXAMPLE.md")
+        self.template = self.published_graph(SITE.parent / ".github/PULL_REQUEST_TEMPLATE/simulated-dgp.md")
+
+    def test_published_diagrams_preserve_their_causal_edges(self):
+        self.assertEqual(parse_preview_dag(self.example), {("A", "M"), ("M", "Y"), ("A", "Y")})
+        self.assertEqual(parse_preview_dag(self.template), {("X", "A"), ("X", "Y"), ("A", "Y")})
+
+    def test_styled_causal_preview_still_requires_matching_edges(self):
+        case = simulated_case_with_math(edges="X -> A, X -> Y, A -> Y").replace(
+            b"## Research question\n", b"## Research question\n- **Primary domain.** ate\n")
+        validate_markdown(case, SIMULATED, pr_body=causal_preview(self.template))
+        for graph in (self.template.replace("  X --> A\n", ""), self.template + "\n  A --> X"):
+            with self.subTest(graph=graph), self.assertRaisesRegex(ValidationError, "DAG must match"):
+                validate_markdown(case, SIMULATED, pr_body=causal_preview(graph))
+
+    def test_short_circular_labels_work_in_grids_and_flowcharts(self):
+        header = self.template.split("block-beta", 1)[0]
+        style = self.template.split("  classDef", 1)[1]
+        for direction in ("LR", "RL", "TB", "BT", "TD"):
+            graph = header + f'flowchart {direction}\nX_1(("X_1")) --> A((A))\nA --> Y(("Y"))\nclassDef' + style
+            with self.subTest(direction=direction):
+                self.assertEqual(parse_preview_dag(graph), {("X_1", "A"), ("A", "Y")})
+        self.assertEqual(parse_preview_dag(self.template.replace('X(("X"))', 'X((X))')),
+                         parse_preview_dag(self.template))
+
+    def test_circle_labels_do_not_rename_or_hide_variables(self):
+        for graph in (
+            self.template.replace('X(("X"))', 'X(("Z"))'),
+            self.template.replace('X(("X"))', 'X(("X (noise)"))'),
+            self.template.replace('X(("X"))', 'epsilon(("epsilon"))'),
+            'flowchart LR\nX(("Z")) --> Y(("Y"))',
+        ):
+            with self.subTest(graph=graph), self.assertRaises(ValidationError):
+                parse_preview_dag(graph)
+
+    def test_theme_and_style_values_do_not_gate_the_preview(self):
+        variants = (
+            self.template.replace("theme: base", "theme: forest"),
+            self.template.replace("'#ffffff'", "'#FFFFFF'"),
+            self.template.replace("'#000000'", "'navy'"),
+            self.template.replace("'24px'", "'36px'"),
+            self.template.replace("'Times New Roman, Times, serif'", "'Arial, sans-serif'"),
+            self.template.replace('curve: linear', 'curve: basis'),
+            self.template.replace('padding: 16', 'padding: 120'),
+            self.template.replace('stroke-width:2px', 'stroke-width:2.0px'),
+            self.template.replace('fill: none !important;', 'fill:none !important;'),
+            self.template.replace('scale(0.8)', 'scale(0.7)'),
+            self.template + '\nstyle X fill:lightblue,stroke:navy,stroke-width:3px',
+            self.template + '\nclassDef latent fill:white,stroke:black\nclass X latent',
+            self.template + '\nlinkStyle default stroke:navy,stroke-width:2px',
+            'block-beta' + self.template.split('block-beta', 1)[1].split('  classDef')[0],
+        )
+        case = simulated_case_with_math(edges="X -> A, X -> Y, A -> Y")
+        for graph in variants:
+            with self.subTest(graph=graph):
+                validate_markdown(case, SIMULATED, pr_body=causal_preview(graph))
+
+    def test_equivalent_spacing_comments_and_semicolons_are_accepted(self):
+        variants = (
+            '\n'.join('  ' + line if line.startswith('  ') else line for line in self.template.splitlines()),
+            self.template.replace('theme: base', 'theme: base # theme choice'),
+            self.template.replace('  X --> A', '  X --> A;'),
+            self.template.replace(' --> ', '-->'),
+            self.template.replace('block-beta', '%% diagram\nblock-beta'),
+            self.template.replace('  X --> A', '  X --> A %% treatment assignment'),
+            self.template.replace('X(("X"))', 'X(( X ))'),
+            self.template.replace('X(("X"))', 'X(("X")):::latent') + '\nclassDef latent fill:white',
+            self.template.replace('block-beta', 'block-beta;'),
+        )
+        for graph in variants:
+            with self.subTest(graph=graph):
+                self.assertEqual(parse_preview_dag(graph), {("X", "A"), ("X", "Y"), ("A", "Y")})
+        graph = '%%{init: {"theme": "neutral"}}%%\nflowchart LR; X(("X")) --> A((A)); A --> Y((Y)); X --> Y;'
+        self.assertEqual(parse_preview_dag(graph), {("X", "A"), ("A", "Y"), ("X", "Y")})
+
+    def test_styles_do_not_bypass_edge_comparison(self):
+        case = simulated_case_with_math(edges="X -> A, X -> Y, A -> Y")
+        for graph in (
+            self.template + '\nstyle X fill:red; Y --> X',
+            self.template + '\nclassDef highlight fill:red; A --> X',
+            self.template.replace('  X --> A', '  style X fill:red'),
+        ):
+            with self.subTest(graph=graph), self.assertRaisesRegex(ValidationError, "DAG must match"):
+                validate_markdown(case, SIMULATED, pr_body=causal_preview(graph))
+
+    def test_unsupported_graph_syntax_and_incomplete_grid_still_fail(self):
+        for graph in (
+            self.template.replace('\n---\nblock-beta', '\nblock-beta'),
+            self.template.replace('  space:5', '  space:4'),
+            self.template.replace('  space:5', '  space:6'),
+            self.template.replace('  X --> A', '  Q --> A'),
+            self.template + '\nA --> X --> Y',
+            self.template + '\nX -.-> Y',
+        ):
+            with self.subTest(graph=graph), self.assertRaises(ValidationError):
+                parse_preview_dag(graph)
 
 
 class PRPathTests(unittest.TestCase):

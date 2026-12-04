@@ -34,10 +34,14 @@ FENCE = re.compile(r" {0,3}(`{3,}|~{3,})(.*)")
 EDGE_FIELD = re.compile(r" {0,3}-[ \t]+\*\*(DAG edges|Structural parents)\.\*\*(.*)")
 NODE = r"[A-Za-z][A-Za-z0-9_]*"
 DIRECTED_EDGE = re.compile(rf"({NODE})\s*->\s*({NODE})")
-MERMAID_NODE = rf'({NODE})(?:\["([^"\[\]<>`]+)"\])?'
+MERMAID_LABEL = r'[^"\[\]<>`\n]+'
+MERMAID_TEXT = rf'(?:"{MERMAID_LABEL}"|{NODE})'
+MERMAID_SHAPE = rf'(?:\(\(\s*{MERMAID_TEXT}\s*\)\)|\[\s*{MERMAID_TEXT}\s*\]|\(\s*{MERMAID_TEXT}\s*\))'
+MERMAID_CLASS = rf'(?:[:][:][:]{NODE})?'
+MERMAID_NODE = rf'({NODE})({MERMAID_SHAPE})?{MERMAID_CLASS}'
 MERMAID_LINE = re.compile(rf"{MERMAID_NODE}(?:[ \t]*-->[ \t]*{MERMAID_NODE})?")
-BLOCK_EDGE = re.compile(rf"({NODE})[ \t]+-->[ \t]+({NODE})")
-BLOCK_ITEM = r'(?:space(?::([1-3]))?|(' + NODE + r')\("([^"\[\]<>]+)"\))'
+BLOCK_EDGE = re.compile(rf"({NODE})[ \t]*-->[ \t]*({NODE})")
+BLOCK_ITEM = rf'(?:space(?::([1-9][0-9]*))?|({NODE})({MERMAID_SHAPE}){MERMAID_CLASS})'
 BLOCK_ROW = re.compile(rf"{BLOCK_ITEM}(?:[ \t]+{BLOCK_ITEM})*")
 BLOCK_CELL = re.compile(BLOCK_ITEM)
 CASE_NOTATION = re.compile(r"\*\*Case file notation\.\*\*[ \t]+(.+)")
@@ -162,16 +166,51 @@ def declares_causal_domain(lines):
     return False
 
 
-def check_dag_node(node, label):
+def check_dag_node(node, shape):
+    label = None
+    if shape:
+        for opening, closing in (('[', ']'), ('((', '))'), ('(', ')')):
+            if shape.startswith(opening) and shape.endswith(closing):
+                label = shape[len(opening):-len(closing)].strip().strip('"')
+                break
     if NOISE_ID.fullmatch(node) or (label and label.lower().endswith("(noise)")):
         raise ValidationError("Keep noise terms in Structural equations and omit them from the DAG.")
-    if label and not re.fullmatch(rf"{node} \([^()]+\)", label):
-        raise ValidationError("Use the same variable ID in each Mermaid DAG label, such as 'X (covariate)'.")
+    if label and label != node and not re.fullmatch(rf"{node} \([^()]+\)", label):
+        raise ValidationError("Use the same variable ID in each Mermaid DAG label, such as 'X'.")
+
+
+def dag_graph_lines(graph):
+    """Extract graph statements; presentation settings do not affect edge comparison."""
+    lines = [line.strip() for line in graph.splitlines() if line.strip()]
+    if lines and lines[0] == "---":
+        try:
+            end = lines.index("---", 1)
+        except ValueError as exc:
+            raise ValidationError("Close the Mermaid DAG configuration with '---'.") from exc
+        lines = lines[end + 1:]
+    # Mermaid init directives, like YAML frontmatter, configure presentation.
+    lines = re.sub(r"%%\{.*?\}%%", "", "\n".join(lines), flags=re.S).splitlines()
+    result = []
+    for line in lines:
+        start, quoted = 0, False
+        for index, char in enumerate(line):
+            if char == '"':
+                quoted = not quoted
+            elif not quoted and line[index:index + 2] == "%%":
+                line = line[:index]
+                break
+            elif not quoted and char == ";":
+                result.append(line[start:index].strip())
+                start = index + 1
+        result.append(line[start:].strip())
+    return [line for line in result if line and not re.match(r"(?:classDef|class|style|linkStyle)\s", line)]
 
 
 def parse_dag_grid(lines):
-    if not lines or lines[0] != "columns 3":
-        raise ValidationError("Start the Mermaid DAG grid with 'columns 3'.")
+    columns = re.fullmatch(r"columns ([1-9][0-9]*)", lines[0]) if lines else None
+    if not columns:
+        raise ValidationError("Start the Mermaid DAG grid with a column count, such as 'columns 5'.")
+    columns = int(columns[1])
     nodes, edges = set(), set()
     for line in lines[1:]:
         if edge := BLOCK_EDGE.fullmatch(line):
@@ -188,15 +227,15 @@ def parse_dag_grid(lines):
                 if node in nodes:
                     raise ValidationError("Declare each Mermaid DAG node once in the grid.")
                 nodes.add(node)
-        if width != 3:
-            raise ValidationError("Fill three columns in every Mermaid DAG grid row with nodes or spacers.")
+        if width != columns:
+            raise ValidationError("Fill the declared columns in every Mermaid DAG grid row with nodes or spacers.")
     if not nodes or any(parent not in nodes or child not in nodes for parent, child in edges):
         raise ValidationError("Declare at least one Mermaid DAG node and declare both endpoints of every arrow.")
     return edges
 
 
 def parse_preview_dag(graph):
-    lines = [line.strip() for line in graph.splitlines() if line.strip()]
+    lines = dag_graph_lines(graph)
     if lines and lines[0] == "block-beta":
         return parse_dag_grid(lines[1:])
     if not lines or not re.fullmatch(r"(?:flowchart|graph)\s+(?:LR|RL|TD|TB|BT)", lines[0]):

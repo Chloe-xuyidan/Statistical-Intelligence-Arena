@@ -18,17 +18,35 @@ Guo, Li, Liu and Zeng use a DNA methylation study to motivate a semi-synthetic e
 - **DAG edges.** `A -> M, M -> Y, A -> Y`
 
 ```mermaid
+---
+config:
+  theme: base
+  look: classic
+  themeCSS: '.marker path { fill: none !important; stroke-width: 2px !important; stroke-dasharray: 22.36 10 !important; transform: translate(2px, 1px) scale(0.8); }'
+  themeVariables:
+    primaryColor: '#ffffff'
+    primaryTextColor: '#000000'
+    primaryBorderColor: '#000000'
+    lineColor: '#000000'
+    fontFamily: 'Times New Roman, Times, serif'
+    fontSize: '24px'
+  block:
+    padding: 16
+  flowchart:
+    curve: linear
+---
 block-beta
-  columns 3
-  space M("M (methylation profile)") space
-  space:3
-  A("A (trauma score)") space Y("Y (cortisol response)")
+  columns 5
+  space:2 M(("M")) space:2
+  space:5
+  A(("A")) space:3 Y(("Y"))
   A --> Y
   A --> M
   M --> Y
+  classDef default fill:#ffffff,stroke:#000000,stroke-width:2px,color:#000000
 ```
 
-The observed exposure is `trauma_z`, the mediator is the vector of methylation probe columns, and the observed outcome is `cortisol_response`. The arrow lists and diagram show the union across scenarios. The zero-effect scenario with $c_1=0$ omits `A -> M`.
+`A` denotes the observed trauma score (`trauma_z`), `M` the observed methylation profile (the vector of probe columns), and `Y` the observed cortisol response (`cortisol_response`). The arrow lists and diagram show the union across scenarios. The zero-effect scenario with $c_1=0$ omits `A -> M`.
 
 ## Variables and data-generating process
 

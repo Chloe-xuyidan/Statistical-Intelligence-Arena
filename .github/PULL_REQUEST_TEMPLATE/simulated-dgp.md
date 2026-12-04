@@ -12,18 +12,38 @@
 
 ### DAG
 
-<!-- Required for causal inference domains. Replace the example with your case's DAG arrows. Match both edge lists in the case. Here X -> A is present because the equations make treatment depend on X. Describe disturbances in the equations. -->
+<!-- Required for causal inference domains. Replace the example diagram and symbol definitions with your case's DAG. Keep short variable IDs inside the circles. Match both edge lists in the case. Here X -> A is present because the equations make treatment depend on X. Describe disturbances in the equations. -->
 
 ```mermaid
+---
+config:
+  theme: base
+  look: classic
+  themeCSS: '.marker path { fill: none !important; stroke-width: 2px !important; stroke-dasharray: 22.36 10 !important; transform: translate(2px, 1px) scale(0.8); }'
+  themeVariables:
+    primaryColor: '#ffffff'
+    primaryTextColor: '#000000'
+    primaryBorderColor: '#000000'
+    lineColor: '#000000'
+    fontFamily: 'Times New Roman, Times, serif'
+    fontSize: '24px'
+  block:
+    padding: 16
+  flowchart:
+    curve: linear
+---
 block-beta
-  columns 3
-  space X("X (confounder)") space
-  space:3
-  A("A (treatment)") space Y("Y (outcome)")
+  columns 5
+  space:2 X(("X")) space:2
+  space:5
+  A(("A")) space:3 Y(("Y"))
   A --> Y
   X --> Y
   X --> A
+  classDef default fill:#ffffff,stroke:#000000,stroke-width:2px,color:#000000
 ```
+
+`X` is the observed confounder, `A` the treatment, and `Y` the outcome.
 
 ### Structural equations
 
