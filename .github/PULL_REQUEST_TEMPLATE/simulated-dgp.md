@@ -8,11 +8,13 @@
 
 **Materials** · [Link shareable sources. Name any materials available through the agreed private review channel.]
 
-## Causal design preview
+## DGP preview
+
+<!-- The DAG is optional supporting information for nonparametric_regression, quantile, semi_supervised and missing_data. Causal domains should supply it for scientific review. Format checks permit an omitted DAG for every domain, including an unspecified domain: delete the entire DAG subsection below if not used. Keep Structural equations and the equation table for every domain. The legacy heading "Causal design preview" is also accepted. -->
 
 ### DAG
 
-<!-- Replace the example with your case's DAG arrows. Match both edge lists in the case. Here X -> A is present because the equations make treatment depend on X. Describe disturbances in the equations. -->
+<!-- When including a DAG, replace the example with your case's arrows and supply both matching edge lists in the case. State whether arrows describe causal assumptions or generation dependencies. Here X -> A is present because the equations make treatment depend on X. Describe disturbances in the equations. -->
 
 ```mermaid
 block-beta
@@ -57,6 +59,6 @@ The numeric settings in this example are fixed teaching choices.
 
 - [ ] This PR adds or updates one Markdown proposal under `website/data-submissions/simulated-dgp/submissions/`.
 - [ ] I supplied a primary domain or left it for reviewer clarification.
-- [ ] The preview DAG shows the same arrows as the case's DAG edges and structural parents.
+- [ ] I considered the domain's DAG guidance. Any preview DAG matches the case's DAG edges and structural parents; the format check permits an omitted DAG for every domain.
 - [ ] The preview contains every structural equation from the case in the same order, with one table covering its variables, indices, functions and parameter settings.
 - [ ] I checked sharing permissions and kept protected values in the agreed review channel.

@@ -29,6 +29,8 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
       - name: Validate contribution structure and PR preview
+        # All simulated proposals need an equation preview. DAGs and edge lists
+        # are optional in format checks, regardless of domain metadata.
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 website/scripts/check_data_contribution.py --path-prefix website/ --require-pr-preview

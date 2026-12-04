@@ -26,6 +26,7 @@ REPOSITORY = re.compile(r"[a-zA-Z0-9-]+/[a-zA-Z0-9_.-]+\Z")
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 PLACEHOLDER = re.compile(r"\[\s*(?:todo|tbd|replace)\b", re.I)
 DAG_SECTION = "DAG and identification"
+DGP_SECTION = "DGP structure and assumptions"
 VARIABLES_SECTION = "Variables and data-generating process"
 HEADING = re.compile(r" {0,3}(#{1,6})[ \t]+(.+?)\s*$")
 FENCE = re.compile(r" {0,3}(`{3,}|~{3,})(.*)")
@@ -42,6 +43,7 @@ CASE_NOTATION = re.compile(r"\*\*Case file notation\.\*\*[ \t]+(.+)")
 MATH_TOKEN = re.compile(rf"\\[A-Za-z]+|{NODE}")
 NOISE_ID = re.compile(r"epsilon(?:_.*)?$", re.I)
 PREVIEW_SECTION = "Causal design preview"
+PREVIEW_SECTIONS = {PREVIEW_SECTION, "DGP preview"}
 
 
 class ValidationError(ValueError):
@@ -95,6 +97,8 @@ def validate_simulated_structure(seen_structure, populated_structure, declaratio
         raise ValidationError(f"Add a `### Structural equations` subsection under `{VARIABLES_SECTION}`.")
     if not populated_structure:
         raise ValidationError("Fill the Structural equations subsection with its equations or explanation.")
+    if not declarations:
+        return
     for field, location in (("DAG edges", DAG_SECTION), ("Structural parents", "Structural equations")):
         if field not in declarations:
             raise ValidationError(f"Add `- **{field}.**` under `{location}`, followed by an inline edge list.")
@@ -247,11 +251,11 @@ def validate_pr_preview(body, case_edges, structural_lines):
             level, title = heading.groups()
             title = re.sub(r"\s+#+$", "", title)
             if len(level) <= 2:
-                in_preview = level == "##" and title == PREVIEW_SECTION
+                in_preview = level == "##" and title in PREVIEW_SECTIONS
                 section = None
                 if in_preview:
                     if found:
-                        raise ValidationError("Include one Causal design preview in the PR description.")
+                        raise ValidationError("Include one DGP preview (or Causal design preview) in the PR description.")
                     found = True
             elif in_preview and level == "###":
                 section = title
@@ -266,18 +270,22 @@ def validate_pr_preview(body, case_edges, structural_lines):
             formulas.append(" ".join(value.split()))
 
     if not found:
-        raise ValidationError("Add `## Causal design preview` to the PR description using the Simulated DGP PR template.")
-    if sections != ["DAG", "Structural equations"]:
-        raise ValidationError("In the Causal design preview, include `### DAG` then `### Structural equations` once each.")
-    if len(graphs) != 1:
-        raise ValidationError("Include one visible Mermaid block under the PR preview DAG heading.")
-    graph_edges = parse_preview_dag(graphs[0])
+        raise ValidationError("Add `## DGP preview` (or `## Causal design preview`) to the PR description "
+                              "using the Simulated DGP PR template.")
+    if sections not in (["DAG", "Structural equations"], ["Structural equations"]):
+        raise ValidationError("In the DGP preview, include `### Structural equations` once, "
+                              "optionally preceded by `### DAG`.")
+    if len(graphs) > 1:
+        raise ValidationError("Include at most one visible Mermaid block under the PR preview DAG heading.")
+    graph_edges = parse_preview_dag(graphs[0]) if graphs else None
+    if graph_edges is not None and case_edges is None:
+        raise ValidationError("When including a preview DAG, declare both DAG edges and Structural parents in the Case file.")
     expected = [" ".join(value.split()) for kind, value in markdown_items(structural_lines) if kind == "math"]
     if not expected or not all(expected):
         raise ValidationError("Write the Case file Structural equations in nonempty display math blocks.")
     if aliases:
-        case_edges, expected = translate_case_notation(case_edges, expected, aliases)
-    if graph_edges != case_edges:
+        case_edges, expected = translate_case_notation(case_edges or set(), expected, aliases)
+    if graph_edges is not None and graph_edges != case_edges:
         missing = ", ".join(f"{src} -> {dst}" for src, dst in sorted(case_edges - graph_edges))
         extra = ", ".join(f"{src} -> {dst}" for src, dst in sorted(graph_edges - case_edges))
         raise ValidationError("The PR preview DAG must match the Case file DAG. "
@@ -344,6 +352,8 @@ def validate_markdown(raw, track, *, pr_body=None):
             if heading:
                 level, title = heading.groups()
                 title = re.sub(r"\s+#+$", "", title)
+                if simulated and level == "##" and title == DGP_SECTION:
+                    title = DAG_SECTION
                 if len(level) <= 2:
                     if in_structure:
                         structure_end = index
@@ -393,7 +403,7 @@ def validate_markdown(raw, track, *, pr_body=None):
     if simulated:
         validate_simulated_structure(seen_structure, populated_structure, declarations)
         if pr_body is not None:
-            validate_pr_preview(pr_body, declarations["DAG edges"], lines[structure_start:structure_end])
+            validate_pr_preview(pr_body, declarations.get("DAG edges"), lines[structure_start:structure_end])
 
 
 def in_submission_area(path, path_prefix=""):

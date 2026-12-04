@@ -16,7 +16,8 @@
 
 ## DAG and identification
 
-- **Variables and causal structure.** [TODO: Map observed and latent variables to their roles and available columns. Use `X` for covariates or confounders, with named or indexed variants as needed. Label diagram nodes with the variable and a short meaning such as `A (treatment)` or `X_latent (unobserved confounder)`. Keep disturbances in the equations and state the scenario represented by any diagram.]
+<!-- For nonparametric_regression, quantile, semi_supervised and missing_data, a DAG is optional supporting information. Causal domains should supply a DAG for scientific review. Format checks allow an omitted DAG for every domain, including an unspecified domain. You may rename this section to "DGP structure and assumptions". To omit the graph, delete both the DAG edges and Structural parents bullets; keep the variable roles, dependencies and assumptions. -->
+- **Variables and structure.** [TODO: Map observed and latent variables to their roles and available columns. Describe statistical dependencies, sampling, labeling or missingness mechanisms, and causal relationships where relevant. If including a DAG, label nodes with the variable and a short meaning such as `X (covariate)`, state whether arrows describe causal assumptions or generation dependencies, and identify the scenario shown. Keep disturbances in the equations.]
 - **DAG edges.** `[TODO: List comma-separated arrows for the substantive variables, for example A -> M, M -> Y, A -> Y. Use none for an empty graph.]`
 - **Assumptions.** [TODO: State the assumptions that identify the target or explain which assumption the stress test deliberately violates.]
 
@@ -27,6 +28,7 @@
 
 ### Structural equations
 
+<!-- Format checks allow both edge lists to be omitted. If either edge list is supplied, supply both and keep them consistent. -->
 - **Structural parents.** `[TODO: List parent -> child arrows among substantive variables implied by the equations. Match the DAG edges and describe any scenario-specific changes.]`
 
 [TODO: Write the complete mathematical equations or conditional sampling distributions in draw order. Include deterministic transformations, link functions, disturbances and dependencies. Use $\epsilon$ for disturbances, with subscripts where needed.]
