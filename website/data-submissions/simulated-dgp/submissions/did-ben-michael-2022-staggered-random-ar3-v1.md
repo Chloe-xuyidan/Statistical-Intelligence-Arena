@@ -90,20 +90,37 @@ Y_{it}(\infty)&=\mu_0(X_{it};\rho_t)+\epsilon_{it},\qquad t=4,\ldots,39.
 Here each `rho_t` is shared by all units; it is independent across calendar periods and independent of every initial-history, outcome-innovation and adoption draw. Both arm means are identical; no intercept or treatment term is added to the AR recursion. Initial histories are iid across units and independent of all later draws. Random coefficients have unbounded Gaussian support and no stability filtering.
 
 ```math
-\begin{aligned}
-\mathcal S&=\{7,8,10,11,12,13,14,15,16,17,18,20,26,29\},\\
-\theta_0&=\log(0.04),\qquad\theta_1=-2,\qquad
-\mathrm{expit}(z)=\frac{1}{1+e^{-z}},\\
-H_{it}&=X_{1,it}+X_{2,it}+X_{3,it},\qquad
-g(x)=\mathrm{expit}\{\log(0.04)-2(x_1+x_2+x_3)\},\\
-\epsilon_{A,it}&\overset{\mathrm{iid}}\sim U(0,1),\qquad
-B_{it}=\mathbf 1\{\epsilon_{A,it}<g(X_{it})\}\quad(t\in\mathcal S),\\
-B_{it}&=0\quad(t\notin\mathcal S),\qquad A_{i0}=0,\\
-A_{it}&=A_{i,t-1}+(1-A_{i,t-1})B_{it},\\
-G_i&=\begin{cases}\min\{t:A_{it}=1\},&\text{if adoption occurs},\\0,&\text{otherwise},\end{cases}\\
-Y_{it}(u)&=Y_{it}(\infty)\quad\text{for every intervention onset }u,\qquad
+\mathcal S=\lbrace 7,8,10,11,12,13,14,15,16,17,18,20,26,29\rbrace.
+```
+
+```math
+\theta_0=\log(0.04),\qquad \theta_1=-2,\qquad
+\mathrm{expit}(z)=\frac{1}{1+e^{-z}}.
+```
+
+```math
+H_{it}=X_{1,it}+X_{2,it}+X_{3,it},\qquad
+g(x)=\mathrm{expit}\bigl(\log(0.04)-2(x_1+x_2+x_3)\bigr).
+```
+
+```math
+\epsilon_{A,it}\overset{\mathrm{iid}}\sim U(0,1),\qquad
+B_{it}=\mathbf 1\bigl(\epsilon_{A,it}\lt g(X_{it})\bigr),\quad t\in\mathcal S.
+```
+
+```math
+B_{it}=0\quad(t\notin\mathcal S),\qquad A_{i0}=0,\qquad
+A_{it}=A_{i,t-1}+(1-A_{i,t-1})B_{it}.
+```
+
+```math
+G_i=\min\lbrace t:A_{it}=1\rbrace\quad\text{if adoption occurs};\qquad
+G_i=0\quad\text{otherwise}.
+```
+
+```math
+Y_{it}(u)=Y_{it}(\infty)\quad\text{for every intervention onset }u,\qquad
 Y_{it}=Y_{it}(G_i).
-\end{aligned}
 ```
 
 The adoption uniforms are independent across units and eligible periods and of every outcome draw. The outcome label `Y(G_i)` uses `G_i=0` to denote the never-treated path for storage only. Drawing candidate `B` values for already-treated units is harmless because the recurrence ignores them. The implementation returns factual Y under the null. Its stable expit can round to 0/1 for extreme finite-precision histories; it does not deliberately clip probabilities.
