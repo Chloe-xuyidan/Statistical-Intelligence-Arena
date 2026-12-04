@@ -63,7 +63,7 @@ X_{\mathrm{latent},i}=\frac{X_{\mathrm{common},i}+\epsilon_{U,i}}{\sqrt2},
 ```math
 Z_i=0.5+0.5X_i+X_{\mathrm{latent},i}+\epsilon_{1,i},\qquad
 g(z,x,u)=\frac{1}{1+\exp\{-(-0.5+z+0.5x+0.3u)\}},\qquad
-A_i=1\{B_i<g(Z_i,X_i,X_{\mathrm{latent},i})\}.
+A_i=1\{B_i\lt g(Z_i,X_i,X_{\mathrm{latent},i})\}.
 ```
 
 ```math
