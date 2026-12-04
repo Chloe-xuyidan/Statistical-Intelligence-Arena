@@ -5,9 +5,9 @@ Browse the proposal lists below. Edit the original proposal to update its listin
 
 | Domain | Proposals |
 | --- | ---: |
-| [Average Treatment Effect](ate.md) | 30 |
+| [Average Treatment Effect](ate.md) | 31 |
 | [Conditional Average Treatment Effect](cate.md) | 38 |
-| [Causal Mediation Analysis](mediation.md) | 39 |
+| [Causal Mediation Analysis](mediation.md) | 41 |
 | [Instrumental Variables](iv.md) | 37 |
 | [Proximal Causal Inference](proximal.md) | 22 |
 | [Difference-in-Differences](did.md) | 4 |
@@ -16,7 +16,7 @@ Browse the proposal lists below. Edit the original proposal to update its listin
 | [Quantile Inference](quantile.md) | 19 |
 | [Semi-Supervised Inference](semi_supervised.md) | 26 |
 | [Missing Data](missing_data.md) | 18 |
-| [Needs classification](unclassified.md) | 0 |
+| [Needs classification](unclassified.md) | 1 |
 
 Missing or ambiguous domains appear under Needs classification. Missing keywords appear as Not specified; unresolved estimand names appear as Name pending.
 
