@@ -13,7 +13,7 @@ Browse the proposal lists below. Edit the original proposal to update its listin
 | [Difference-in-Differences](did.md) | 4 |
 | [Synthetic Control](synthetic_control.md) | 0 |
 | [Nonparametric Regression](nonparametric_regression.md) | 10 |
-| [Quantile Inference](quantile.md) | 19 |
+| [Quantile Inference](quantile.md) | 22 |
 | [Semi-Supervised Inference](semi_supervised.md) | 35 |
 | [Missing Data](missing_data.md) | 28 |
 | [Needs classification](unclassified.md) | 1 |
