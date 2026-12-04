@@ -26,6 +26,8 @@ REPOSITORY = re.compile(r"[a-zA-Z0-9-]+/[a-zA-Z0-9_.-]+\Z")
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 PLACEHOLDER = re.compile(r"\[\s*(?:todo|tbd|replace)\b", re.I)
 DAG_SECTION = "DAG and identification"
+CAUSAL_DOMAINS = frozenset({"ate", "cate", "mediation", "iv", "proximal", "did", "synthetic_control"})
+PRIMARY_DOMAIN = re.compile(r" {0,3}[-*][ \t]+\*\*Primary domain\.?\*\*[ \t]*(.*)", re.I)
 VARIABLES_SECTION = "Variables and data-generating process"
 HEADING = re.compile(r" {0,3}(#{1,6})[ \t]+(.+?)\s*$")
 FENCE = re.compile(r" {0,3}(`{3,}|~{3,})(.*)")
@@ -90,11 +92,13 @@ def parse_declared_edges(value, field):
     return edges
 
 
-def validate_simulated_structure(seen_structure, populated_structure, declarations):
+def validate_simulated_structure(seen_structure, populated_structure, declarations, *, require_dag=False):
     if not seen_structure:
         raise ValidationError(f"Add a `### Structural equations` subsection under `{VARIABLES_SECTION}`.")
     if not populated_structure:
         raise ValidationError("Fill the Structural equations subsection with its equations or explanation.")
+    if not declarations and not require_dag:
+        return
     for field, location in (("DAG edges", DAG_SECTION), ("Structural parents", "Structural equations")):
         if field not in declarations:
             raise ValidationError(f"Add `- **{field}.**` under `{location}`, followed by an inline edge list.")
@@ -141,6 +145,21 @@ def markdown_items(lines):
             yield "text", line
     if fence:
         raise ValidationError("Close the Markdown diagram and Structural equations blocks with matching delimiters.")
+
+
+def declares_causal_domain(lines):
+    in_research_question = False
+    for kind, value in markdown_items(lines):
+        if kind != "text":
+            continue
+        if heading := HEADING.fullmatch(value):
+            if len(heading[1]) <= 2:
+                title = re.sub(r"\s+#+$", "", heading[2])
+                in_research_question = heading[1] == "##" and title == "Research question"
+        if in_research_question and (field := PRIMARY_DOMAIN.fullmatch(value)):
+            if field[1].strip().strip("`").casefold() in CAUSAL_DOMAINS:
+                return True
+    return False
 
 
 def check_dag_node(node, label):
@@ -232,7 +251,7 @@ def translate_case_notation(edges, equations, aliases):
     return graph, [MATH_TOKEN.sub(math_replace, equation) for equation in equations]
 
 
-def validate_pr_preview(body, case_edges, structural_lines):
+def validate_pr_preview(body, case_edges, structural_lines, *, require_dag=False):
     if not isinstance(body, str) or len(body) > MAX_PR_BODY_LENGTH:
         raise ValidationError("Use a Markdown PR description that contains the Causal design preview.")
     text = re.sub(r"<!--.*?(?:-->|\Z)", "", body, flags=re.S)
@@ -267,17 +286,24 @@ def validate_pr_preview(body, case_edges, structural_lines):
 
     if not found:
         raise ValidationError("Add `## Causal design preview` to the PR description using the Simulated DGP PR template.")
-    if sections != ["DAG", "Structural equations"]:
-        raise ValidationError("In the Causal design preview, include `### DAG` then `### Structural equations` once each.")
-    if len(graphs) != 1:
-        raise ValidationError("Include one visible Mermaid block under the PR preview DAG heading.")
-    graph_edges = parse_preview_dag(graphs[0])
+    if require_dag and sections != ["DAG", "Structural equations"]:
+        raise ValidationError("For a causal inference domain, include `### DAG` then `### Structural equations` once each.")
+    if sections not in (["DAG", "Structural equations"], ["Structural equations"]):
+        raise ValidationError("In the Causal design preview, include `### Structural equations` once, "
+                              "optionally preceded by `### DAG`.")
+    if len(graphs) > 1:
+        raise ValidationError("Include at most one visible Mermaid block under the PR preview DAG heading.")
+    if require_dag and not graphs:
+        raise ValidationError("For a causal inference domain, include one visible Mermaid block under the PR preview DAG heading.")
+    graph_edges = parse_preview_dag(graphs[0]) if graphs else None
+    if graph_edges is not None and case_edges is None:
+        raise ValidationError("When including a preview DAG, declare both DAG edges and Structural parents in the Case file.")
     expected = [" ".join(value.split()) for kind, value in markdown_items(structural_lines) if kind == "math"]
     if not expected or not all(expected):
         raise ValidationError("Write the Case file Structural equations in nonempty display math blocks.")
     if aliases:
-        case_edges, expected = translate_case_notation(case_edges, expected, aliases)
-    if graph_edges != case_edges:
+        case_edges, expected = translate_case_notation(case_edges or set(), expected, aliases)
+    if graph_edges is not None and graph_edges != case_edges:
         missing = ", ".join(f"{src} -> {dst}" for src, dst in sorted(case_edges - graph_edges))
         extra = ", ".join(f"{src} -> {dst}" for src, dst in sorted(graph_edges - case_edges))
         raise ValidationError("The PR preview DAG must match the Case file DAG. "
@@ -306,6 +332,8 @@ def validate_markdown(raw, track, *, pr_body=None):
     first = next((line.strip() for line in lines if line.strip()), "")
     if not re.fullmatch(r"#\s+\S.*", first):
         raise ValidationError("Start the proposal with a Markdown H1 title (# Title).")
+
+    require_dag = track == "simulated-dgp" and declares_causal_domain(lines)
 
     # Preserve existing six-section cases; new entries use the dataset schema.
     legacy = False
@@ -384,16 +412,20 @@ def validate_markdown(raw, track, *, pr_body=None):
         raise ValidationError("Close all fenced Markdown code or diagram blocks.")
     if title_count != 1:
         raise ValidationError("Use exactly one Markdown H1 title.")
-    if seen != list(required):
+    expected_sections = [title for title in required
+                         if not (simulated and not require_dag and title == DAG_SECTION and title not in seen)]
+    if seen != expected_sections:
         raise ValidationError("Use each of the required section headings once, in template order. "
-                              "Required headings are " + ", ".join(required) + ".")
-    empty_sections = [title for title in required if not populated[title]]
+                              "Required headings are " + ", ".join(expected_sections) + ".")
+    empty_sections = [title for title in expected_sections
+                      if not populated[title] and not (simulated and not require_dag and title == DAG_SECTION)]
     if empty_sections:
         raise ValidationError("Fill the following sections. " + ", ".join(empty_sections) + ".")
     if simulated:
-        validate_simulated_structure(seen_structure, populated_structure, declarations)
+        validate_simulated_structure(seen_structure, populated_structure, declarations, require_dag=require_dag)
         if pr_body is not None:
-            validate_pr_preview(pr_body, declarations["DAG edges"], lines[structure_start:structure_end])
+            validate_pr_preview(pr_body, declarations.get("DAG edges"), lines[structure_start:structure_end],
+                                require_dag=require_dag)
 
 
 def in_submission_area(path, path_prefix=""):

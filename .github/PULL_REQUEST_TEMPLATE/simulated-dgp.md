@@ -12,7 +12,7 @@
 
 ### DAG
 
-<!-- Replace the example with your case's DAG arrows. Match both edge lists in the case. Here X -> A is present because the equations make treatment depend on X. Describe disturbances in the equations. -->
+<!-- Required for causal inference domains. Replace the example with your case's DAG arrows. Match both edge lists in the case. Here X -> A is present because the equations make treatment depend on X. Describe disturbances in the equations. -->
 
 ```mermaid
 block-beta
@@ -57,6 +57,6 @@ The numeric settings in this example are fixed teaching choices.
 
 - [ ] This PR adds or updates one Markdown proposal under `website/data-submissions/simulated-dgp/submissions/`.
 - [ ] I supplied a primary domain or left it for reviewer clarification.
-- [ ] The preview DAG shows the same arrows as the case's DAG edges and structural parents.
+- [ ] For a causal inference submission, the preview DAG shows the same arrows as the case's DAG edges and structural parents.
 - [ ] The preview contains every structural equation from the case in the same order, with one table covering its variables, indices, functions and parameter settings.
 - [ ] I checked sharing permissions and kept protected values in the agreed review channel.
