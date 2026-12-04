@@ -63,12 +63,13 @@ Generate the behavior recommendation, then conditionally independent proxy measu
 
 ```math
 \begin{aligned}
-g(u,h)&=\mathrm{expit}\{-(u-h)\}, &
-\epsilon_{A,it}&\sim\mathrm{Uniform}(0,1),\\
-A_{it}&=\mathbf1\{\epsilon_{A,it}<g(U_{it},h_{it})\}, & B_{it}&=2A_{it}-1,\\
-\epsilon_{W,it},\epsilon_{Z,it}&\overset{\mathrm{ind}}\sim\mathcal N(0,1),\\
-W_{it}&=(h_{it}+U_{it})/2+\sqrt{3/4}\epsilon_{W,it},\\
-Z_{it}&=(h_{it}+U_{it})/2+3B_{it}/4+\sqrt{3/4}\epsilon_{Z,it}.
+g(u,h) &= \mathrm{expit}\bigl(-(u-h)\bigr), \\
+\epsilon_{A,it} &\sim \mathrm{Uniform}(0,1), \\
+A_{it} &= \mathbf{1}\bigl\{\epsilon_{A,it}\lt g(U_{it},h_{it})\bigr\},
+\qquad B_{it}=2A_{it}-1, \\
+\epsilon_{W,it},\epsilon_{Z,it} &\overset{\mathrm{ind}}{\sim} \mathcal{N}(0,1), \\
+W_{it} &= (h_{it}+U_{it})/2+\sqrt{3/4}\epsilon_{W,it}, \\
+Z_{it} &= (h_{it}+U_{it})/2+3B_{it}/4+\sqrt{3/4}\epsilon_{Z,it}.
 \end{aligned}
 ```
 
@@ -76,13 +77,17 @@ Execute the chosen regime, draw its reward and propagate its own state:
 
 ```math
 \begin{aligned}
-D_{it}^{\mathrm{follow}}&=A_{it}, & D_{it}^{\mathrm{reverse}}&=1-A_{it},\\
-C_{it}&=2D_{it}-1, & \epsilon_{Y,it}&\sim\mathrm{Uniform}[-a,a],\\
-\mu_0(u)&=\mathrm{expit}(-u/2), &\mu_1(u)&=\mathrm{expit}(u/2),\\
-Y_{it}&=\mu_{D_{it}}(U_{it})+\epsilon_{Y,it}
-       =\mathrm{expit}\{U_{it}(D_{it}-1/2)\}+\epsilon_{Y,it},\\
-\epsilon_{X,i,t+1}&\sim\mathcal N_2(0,I_2), &
-X_{i,t+1}&=X_{it}+C_{it}U_{it}\mathbf1_2+\epsilon_{X,i,t+1},\quad t<T.
+D_{it}^{\mathrm{follow}} &= A_{it},
+\qquad D_{it}^{\mathrm{reverse}}=1-A_{it}, \\
+C_{it} &= 2D_{it}-1, \\
+\epsilon_{Y,it} &\sim \mathrm{Uniform}[-a,a], \\
+\mu_0(u) &= \mathrm{expit}(-u/2),
+\qquad \mu_1(u)=\mathrm{expit}(u/2), \\
+Y_{it} &= \mu_{D_{it}}(U_{it})+\epsilon_{Y,it}, \\
+       &= \mathrm{expit}\bigl(U_{it}(D_{it}-1/2)\bigr)+\epsilon_{Y,it}, \\
+\epsilon_{X,i,t+1} &\sim \mathcal{N}_2(0,I_2), \\
+X_{i,t+1} &= X_{it}+C_{it}U_{it}\mathbf{1}_2+\epsilon_{X,i,t+1},
+\qquad t\lt T.
 \end{aligned}
 ```
 
