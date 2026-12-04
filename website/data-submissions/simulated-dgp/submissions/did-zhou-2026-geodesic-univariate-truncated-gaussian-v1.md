@@ -62,10 +62,13 @@ Q(p;\mu,\sigma)=\mu+\sigma\Phi^{-1}\left[
 The observed coordinates and their interpretation as measures are
 
 ```math
-p_j=j/100,\quad
-Y0Q_{ij}=Q(p_j;X_{i0},1),\quad
-Y1Q_{ij}=Q(p_j;X_{i1},1+A_i),\quad
-\widetilde Y_{it}=\frac{1}{101}\sum_{j=0}^{100}\delta_{YtQ_{ij}}.
+\begin{aligned}
+&p_j=j/100,\quad j=0,\ldots,100,\qquad
+Y_{it,j}=Q\!\left(p_j;\,X_{it},\,1+A_i t\right),\quad t\in\{0,1\},\\
+&Y_{i0,j}=Q(p_j;X_{i0},1),\qquad
+Y_{i1,j}=Q(p_j;X_{i1},1+A_i),\qquad
+\widetilde Y_{it}=\frac{1}{101}\sum_{j=0}^{100}\delta_{Y_{it,j}}.
+\end{aligned}
 ```
 
 | Symbol | Meaning | Definition or setting |
@@ -81,7 +84,7 @@ Y1Q_{ij}=Q(p_j;X_{i1},1+A_i),\quad
 | TN, Phi, Q | Truncated Gaussian law, normal CDF, quantile function | TN is N(mu,sigma^2) conditioned on [-3,3]; Phi is the N(0,1) CDF; Q is the explicit inverse above |
 | p_j, M | Fixed probabilities and number of intervals | M=100, p_j=j/100; includes both support endpoints |
 | Y_it(a) | Distribution-valued potential outcome | TN with location X_it and scale 1+a*t; not a scalar measurement |
-| Y0Q_ij, Y1Q_ij | Observed coordinates | The Q formulas above; stored with j padded to three digits |
+| Y_it,j | Observed quantile coordinates | The Q formulas above; stored with j padded to three digits |
 | delta_x, tilde Y_it | Point mass and observed discrete measure | delta_x puts unit mass at x; tilde Y assigns 1/101 to each coordinate |
 | W2 | Univariate 2-Wasserstein metric | For equal-mass sorted vectors x,z: W2(x,z)=sqrt(sum_j(x_j-z_j)^2/101) |
 | epsilon, phi | Generic post-location disturbance and its density | epsilon~N(0,1); phi(e)=exp(-e^2/2)/sqrt(2*pi) |
