@@ -16,13 +16,12 @@ Propose one reproducible simulation that mirrors a documented study or isolates 
 | --- | --- |
 | Research question | The statistical target, intended use and behavior under test. Explain why this question is worth adding to the benchmark. |
 | Study design and data source | The population or setting, unit of observation, relevant references and which settings are calibrated or introduced. Include the sampling structure and proposed table sizes. |
-| DAG and identification (or DGP structure and assumptions) | Observed and latent variable roles, dependencies, time ordering and inference assumptions. A DAG is optional supporting information for nonparametric regression, quantile inference, semi-supervised inference and missing data. Document any intentional assumption violations. |
 | Variables and data-generating process | The table schema, full structural equations, sampling order and scenario settings. Follow the [DAG and structural equation instructions](../../website/data-submissions/simulated-dgp/README.md#match-the-dag-to-the-equations). |
 | Data-generating process and estimand | The treatment or contrast, estimand and its units, and how the truth can be checked. |
 | Benchmark comparison | Expected outputs, a baseline, shared inputs and scoring. Specify the number of attempted replicates, scenario weighting if relevant, and the treatment of failures. |
 | Materials and access | Shareable references and reproducibility instructions. For official evaluation candidates, identify the files available for private review. |
 
-For `nonparametric_regression`, `quantile`, `semi_supervised` and `missing_data`, include a DAG only when it helps explain the DGP. Causal-domain submissions should provide a DAG for scientific review. The local format check and PR precheck allow the DAG and both edge lists to be omitted for **every** domain, including an unspecified domain; they still check consistency when graph content is supplied. Full generating equations, assumptions and truth calculations remain required. See the [domain guidance and omission instructions](../../website/data-submissions/simulated-dgp/README.md#dag-requirements-by-domain).
+For causal inference domains, also complete **DAG and identification**: describe observed and latent variable roles, directed edges, time ordering and identification assumptions. Document any intentional violations.
 
 ### Document generation and truth
 
@@ -47,7 +46,7 @@ Copy the [current Markdown template](../../website/data-submissions/simulated-dg
    python website/scripts/check_data_contribution.py --track simulated-dgp --local-file website/data-submissions/simulated-dgp/submissions/your-design.md
    ```
 
-4. [Open a pull request](https://github.com/Statsinference/Statistical-Intelligence-Arena/compare) to `main` using the [Simulated DGP PR template](../../.github/PULL_REQUEST_TEMPLATE/simulated-dgp.md). Follow the [preview instructions](../../website/data-submissions/simulated-dgp/README.md#preview-the-causal-design-in-the-pull-request) to show every generating equation and, when included, the DAG in the PR description. Use the same PR for revisions. A reviewer checks the design, the truth calculation and reproducibility. Evaluation inclusion is a separate curator decision.
+4. [Open a pull request](https://github.com/Statsinference/Statistical-Intelligence-Arena/compare) to `main` using the [Simulated DGP PR template](../../.github/PULL_REQUEST_TEMPLATE/simulated-dgp.md). Follow the [preview instructions](../../website/data-submissions/simulated-dgp/README.md#preview-the-causal-design-in-the-pull-request) to show every structural equation in the PR description. For causal inference domains, also include the DAG. Use the same PR for revisions. A reviewer checks the design, the truth calculation and reproducibility. Evaluation inclusion is a separate curator decision.
 
 ## Worked public example
 

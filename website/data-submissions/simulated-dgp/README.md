@@ -16,23 +16,16 @@ Propose one reproducible simulation that mirrors a documented study or isolates 
 | --- | --- |
 | Research question | The primary domain, optional keywords, statistical target, intended use and behavior under test. Explain why this question is worth adding to the benchmark. |
 | Study design and data source | The population or setting, unit of observation, relevant references and which settings are calibrated or introduced. Include the sampling structure and proposed table sizes. |
-| DAG and identification (or DGP structure and assumptions) | Observed and latent variable roles, dependencies, time ordering and inference assumptions. A DAG is optional for the four domains below and can help explain the DGP. Document any intentional assumption violations. |
-| Variables and data-generating process | Variable definitions and table schema, full equations or conditional sampling distributions, sampling order, dependencies and scenario settings. Include matching parent edges when declaring a DAG. |
+| Variables and data-generating process | Variable definitions and table schema, full structural equations, sampling order, dependencies and scenario settings. |
 | Data-generating process and estimand | The treatment or contrast, estimand and its units, and the calculation used to verify the reference value. |
 | Benchmark comparison | Expected outputs, a baseline, shared inputs and scoring. Specify the number of attempted replicates, scenario weighting if relevant, and the treatment of failures. |
 | Materials and access | Shareable references and reproducibility instructions. For official evaluation candidates, identify the files available for private review. |
 
-### DAG requirements by domain
-
-A DAG is **optional supporting information** for `nonparametric_regression`, `quantile`, `semi_supervised` and `missing_data`. Use it when it helps explain the DGP; its absence is not a format error. Describe variable roles, dependencies, sampling or observation mechanisms, and inference assumptions even when no graph is supplied. For example, explain labeling and sample selection in semi-supervised designs and the missingness mechanism in missing-data designs. A sampling order or conditional distribution does not by itself establish a causal direction.
-
-You may rename `## DAG and identification` to `## DGP structure and assumptions`. To omit the graph, remove both **DAG edges** and **Structural parents**, and omit the PR's `### DAG` subsection or state there that no diagram is supplied. Do not use `none` to mean "not supplied": it denotes a graph with no arrows.
-
-For `ate`, `cate`, `mediation`, `iv`, `proximal`, `did` and `synthetic_control`, a DAG remains part of the scientific submission requirements, assessed by reviewers. **Automated format checks allow the DAG and both edge lists to be omitted for every domain, including a missing or unfamiliar domain.** They do not infer a domain or decide whether a graph is scientifically necessary. If either edge list is supplied, supply both; if a PR DAG is supplied, it must match both lists. Full generating equations, the equation table, assumptions and truth calculation remain required for every domain.
+For causal inference domains (`ate`, `cate`, `mediation`, `iv`, `proximal`, `did` and `synthetic_control`), also complete **DAG and identification**: describe observed and latent variable roles, directed edges, time ordering and identification assumptions. Document any intentional violations.
 
 ### Match the DAG to the equations
 
-When including a DAG, use the same short variable IDs in the graph and equations. Use `A` for treatment or exposure when present, `Y` for the outcome, and `X` for covariates and confounders, with variants such as `X_1` or `X_latent`. In the case file, a diagram is optional. If you include one, show the arrows for the scenario it describes and label each node with its ID and a short meaning such as `A (treatment)`. State whether the arrows represent causal assumptions or generation dependencies. Put definitions and assumptions in the prose.
+For causal inference domains, use the same short variable IDs in the graph and equations. Use `A` for treatment or exposure, `Y` for the outcome, and `X` for covariates and confounders, with variants such as `X_1` or `X_latent`. In the case file, a diagram is optional. If you include one, show the arrows for the scenario it describes and label each node with its ID and a short meaning such as `A (treatment)`. Put definitions and assumptions in the prose.
 
 List arrows between substantive variables, including observed and shared latent causes. Use a variable such as `X_latent (unobserved confounder)` for a shared latent cause. Write disturbances as $\epsilon$ or $\epsilon_Y$ in the equations and specify their distributions and dependencies. Keep them out of the diagram and both edge lists. If scenarios change an edge, list the union in both fields and say which scenarios omit the edge.
 
@@ -54,7 +47,7 @@ Public teaching examples can link authorized code and settings. Cite settings re
 
 ## 3. Copy the Markdown template
 
-Copy the block into `website/data-submissions/simulated-dgp/submissions/<slug>.md`. Use a lowercase, hyphenated slug, keep the seven section headings in order and replace all placeholders. The same text is available as [TEMPLATE.md](TEMPLATE.md).
+Copy the block into `website/data-submissions/simulated-dgp/submissions/<slug>.md`. Use a lowercase, hyphenated slug, keep the applicable section headings in order and replace all placeholders. The same text is available as [TEMPLATE.md](TEMPLATE.md).
 
 ### Declare the domain and describe the target
 
@@ -74,7 +67,7 @@ Under **Research question**, declare one **Primary domain** using an ID below. C
 | `semi_supervised` | Semi-Supervised Inference |
 | `missing_data` | Missing Data |
 
-Use the standard IDs where possible. A reviewer can clarify missing or unfamiliar domain names in PR comments; update the proposal with the agreed ID. The format check does not validate domain values or keywords, require these fields, or issue metadata warnings. DAG optionality in the automated checks does not depend on domain metadata.
+Use the standard IDs where possible. A reviewer can clarify missing or unfamiliar domain names in PR comments; update the proposal with the agreed ID. The format check does not validate domain values or keywords, require these fields, or issue metadata warnings.
 
 **Keywords** are optional: list short mechanism features separated by semicolons, such as `Nonlinearity; Effect heterogeneity`. Include features supported by the proposal; leave the field blank when unspecified.
 
@@ -103,8 +96,8 @@ Continue adding or updating one file directly under `submissions/`; no domain su
 
 ## DAG and identification
 
-<!-- For nonparametric_regression, quantile, semi_supervised and missing_data, a DAG is optional supporting information. Causal domains should supply a DAG for scientific review. Format checks allow an omitted DAG for every domain, including an unspecified domain. You may rename this section to "DGP structure and assumptions". To omit the graph, delete both the DAG edges and Structural parents bullets; keep the variable roles, dependencies and assumptions. -->
-- **Variables and structure.** [TODO: Map observed and latent variables to their roles and available columns. Describe statistical dependencies, sampling, labeling or missingness mechanisms, and causal relationships where relevant. If including a DAG, label nodes with the variable and a short meaning such as `X (covariate)`, state whether arrows describe causal assumptions or generation dependencies, and identify the scenario shown. Keep disturbances in the equations.]
+<!-- Required for causal inference domains. -->
+- **Variables and causal structure.** [TODO: Map observed and latent variables to their roles and available columns. Use `X` for covariates or confounders, with named or indexed variants as needed. Label diagram nodes with the variable and a short meaning such as `A (treatment)` or `X_latent (unobserved confounder)`. Keep disturbances in the equations and state the scenario represented by any diagram.]
 - **DAG edges.** `[TODO: List comma-separated arrows for the substantive variables, for example A -> M, M -> Y, A -> Y. Use none for an empty graph.]`
 - **Assumptions.** [TODO: State the assumptions that identify the target or explain which assumption the stress test deliberately violates.]
 
@@ -115,7 +108,7 @@ Continue adding or updating one file directly under `submissions/`; no domain su
 
 ### Structural equations
 
-<!-- Format checks allow both edge lists to be omitted. If either edge list is supplied, supply both and keep them consistent. -->
+<!-- Structural parents: required for causal inference domains. -->
 - **Structural parents.** `[TODO: List parent -> child arrows among substantive variables implied by the equations. Match the DAG edges and describe any scenario-specific changes.]`
 
 [TODO: Write the complete mathematical equations or conditional sampling distributions in draw order. Include deterministic transformations, link functions, disturbances and dependencies. Use $\epsilon$ for disturbances, with subscripts where needed.]
@@ -156,7 +149,7 @@ Continue adding or updating one file directly under `submissions/`; no domain su
 
    If the domain is undecided, leave its field blank rather than inserting a TODO placeholder.
 
-4. [Open a pull request](https://github.com/Statsinference/Statistical-Intelligence-Arena/compare) to `main` using the [Simulated DGP PR template](../../../.github/PULL_REQUEST_TEMPLATE/simulated-dgp.md). Fill in the DGP preview below, with an optional DAG for the four domains above. Use the same PR for revisions. A reviewer checks the design, the truth calculation and reproducibility. Evaluation inclusion is a separate curator decision.
+4. [Open a pull request](https://github.com/Statsinference/Statistical-Intelligence-Arena/compare) to `main` using the [Simulated DGP PR template](../../../.github/PULL_REQUEST_TEMPLATE/simulated-dgp.md). Fill in the causal design preview below. Use the same PR for revisions. A reviewer checks the design, the truth calculation and reproducibility. Evaluation inclusion is a separate curator decision.
 
 ### Preview the causal design in the pull request
 
@@ -166,15 +159,15 @@ Copy the PR template into the description, or replace `your-branch` with your br
 https://github.com/Statsinference/Statistical-Intelligence-Arena/compare/main...your-branch?template=simulated-dgp.md
 ```
 
-Under `## DGP preview` (the legacy `## Causal design preview` is also accepted), always complete `### Structural equations`. The `### DAG` subsection and its diagram are optional supporting information for `nonparametric_regression`, `quantile`, `semi_supervised` and `missing_data`; omit them if they do not help explain the DGP. Causal-domain submissions should include the DAG for scientific review. The automated precheck permits its omission regardless of domain.
+Under `## Causal design preview`, complete `### Structural equations`. For causal inference domains, also complete `### DAG`.
 
-- **DAG, when included.** Put one fenced `mermaid` block under `### DAG`. For a three-node triangle, use `block-beta` with `columns 3`. Put the baseline covariate or mediator in the upper center and `A` and `Y` on the bottom row. Use `space` for empty cells and `space:3` for an empty row. Enter the arrows one per line, matching both edge lists in the case. Include `X --> A` only if the design makes treatment depend on `X`.
+- **DAG.** Put one fenced `mermaid` block under `### DAG`. For a three-node triangle, use `block-beta` with `columns 3`. Put the baseline covariate or mediator in the upper center and `A` and `Y` on the bottom row. Use `space` for empty cells and `space:3` for an empty row. Enter the causal arrows one per line, matching both edge lists in the case. Include `X --> A` only if the design makes treatment depend on `X`.
 - **Larger DAGs.** Use `flowchart LR` or `graph LR`, with `TD`, `TB`, `RL` or `BT` as alternatives to `LR`. Use a line such as `X["X (covariate)"] --> Y["Y (outcome)"]` or `X --> Y` for each edge. Use standalone declarations for isolated nodes. Omit subgraphs and chained arrows. Explain scenario-specific omissions in the case file and show the union in the PR preview when arrows vary.
 - **Structural equations.** Under `### Structural equations`, put the case file's display-math blocks first, in the same order. Follow them with one table containing the same definitions, explicit functions, shareable values and draw rules. Group related symbols in one row when their meanings and settings remain clear. GitHub renders both fenced `math` and `$$` blocks. Keep any protected parameter values symbolic in both places.
 
 [Mermaid block diagrams](https://mermaid.js.org/syntax/block.html) · [GitHub mathematical expressions](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions)
 
-The local format check validates the proposal structure and any declared edge lists; it does not require a diagram in the case file. The PR precheck runs the same script with `--require-pr-preview`, compares all preview equation blocks with the case file, and checks any supplied preview DAG against its declared edges. Neither mode requires a DAG or edge lists for any domain, including an unspecified domain. To check the PR preview locally too, save the PR description as a Markdown file and add `--pr-body-file path/to/pr-description.md` to the command above.
+The precheck compares supplied DAG arrows and equation blocks with the case file. To run this check locally, save the PR description as a Markdown file and add `--pr-body-file path/to/pr-description.md` to the command above.
 
 ## Worked public example
 
