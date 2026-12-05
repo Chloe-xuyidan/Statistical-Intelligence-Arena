@@ -25,13 +25,23 @@ Draw one undirected ERgraph, add selfloops, draw independent baseline X values, 
 - **Structural parents.** `G -> Y, X -> Y, A -> Y`
 
 ```math
-\begin{aligned}
-G_{ij}&=G_{ji}\sim\mathrm{Bernoulli}(0.15),\quad i<j,\quad G_{ii}=1,\\
-X_j&\overset{\mathrm{iid}}{\sim}\mathcal N(1,4),\quad \epsilon_i\overset{\mathrm{iid}}{\sim}\mathcal N(0,1),\\
-Y_i(0)&=\sum_{j=1}^{500}G_{ij}X_j+\epsilon_i,\quad Y_i(1)=Y_i(0)+1,\\
-A&\sim\mathrm{Uniform}\{a\in\{0,1\}^{500}:\sum_i a_i=250\},\\
-Y_i&=A_iY_i(1)+(1-A_i)Y_i(0).
-\end{aligned}
+G_{ij}=G_{ji}\sim\mathrm{Bernoulli}(0.15),\quad i<j,\quad G_{ii}=1,
+```
+
+```math
+X_j\overset{\mathrm{iid}}{\sim}\mathcal N(1,4),\quad \epsilon_i\overset{\mathrm{iid}}{\sim}\mathcal N(0,1),
+```
+
+```math
+Y_i(0)=\sum_{j=1}^{500}G_{ij}X_j+\epsilon_i,\quad Y_i(1)=Y_i(0)+1,
+```
+
+```math
+A\sim\mathrm{Uniform}\{a\in\{0,1\}^{500}:\sum_i a_i=250\},
+```
+
+```math
+Y_i=A_iY_i(1)+(1-A_i)Y_i(0).
 ```
 
 | Symbol | Meaning | Definition or setting |
