@@ -26,11 +26,11 @@ Rows are independent people. Draw continuous Xc and binary Xb independently, tre
 
 ```math
 \begin{aligned}
-X_{c,i}&\sim\operatorname{Uniform}(-5,5),\quad X_{b,i}\sim\operatorname{Bernoulli}(0.5),\quad X_{c,i}\perp X_{b,i},\\
-\mu_0(x_c,x_b)&=\operatorname{expit}(0.5+0.5x_c+0.5x_b-0.2x_c^2),\\
-\mu_1(x_c,x_b)&=\operatorname{expit}(0.2+0.5x_c+0.5x_b),\\
-A_i&\sim\operatorname{Bernoulli}(0.5),\quad A_i\perp X_i,\\
-Y_i\mid X_i,A_i&\sim\operatorname{Bernoulli}\{\mu_{A_i}(X_{c,i},X_{b,i})\}.
+X_{c,i}&\sim\mathrm{Uniform}(-5,5),\quad X_{b,i}\sim\mathrm{Bernoulli}(0.5),\quad X_{c,i}\perp X_{b,i},\\
+\mu_0(x_c,x_b)&=\mathrm{expit}(0.5+0.5x_c+0.5x_b-0.2x_c^2),\\
+\mu_1(x_c,x_b)&=\mathrm{expit}(0.2+0.5x_c+0.5x_b),\\
+A_i&\sim\mathrm{Bernoulli}(0.5),\quad A_i\perp X_i,\\
+Y_i\mid X_i,A_i&\sim\mathrm{Bernoulli}\{\mu_{A_i}(X_{c,i},X_{b,i})\}.
 \end{aligned}
 ```
 
