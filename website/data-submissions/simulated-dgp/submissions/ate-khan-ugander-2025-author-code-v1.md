@@ -32,7 +32,7 @@ E_i&\overset{\mathrm{iid}}{\sim}\mathcal N(0,1),\quad T_i\overset{\mathrm{iid}}{
 Y_i(0)&=2X_{i1}-X_{i2}+s_nE_i+T_i,\\
 Y_i(1)&=Y_i(0)+2\mathbf1(X_{i3}<0)+\mathbf1(X_{i3}>0)+5X_{i2},\\
 p_i&=\min\{0.95,\max[0.05,\{1+2\exp(X_{i2}-X_{i1})\}^{-1}]\},\\
-A_i\mid X&\overset{\mathrm{ind}}{\sim}\operatorname{Bernoulli}(p_i),\quad Y_i=A_iY_i(1)+(1-A_i)Y_i(0).
+A_i\mid X&\overset{\mathrm{ind}}{\sim}\mathrm{Bernoulli}(p_i),\quad Y_i=A_iY_i(1)+(1-A_i)Y_i(0).
 \end{aligned}
 ```
 
