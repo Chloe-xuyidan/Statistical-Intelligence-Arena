@@ -27,7 +27,7 @@ For each independent pair draw first member W, independent Gaussian increment, a
 ```math
 \begin{aligned}
 W_{i1},V_i&\overset{\mathrm{ind}}{\sim}\mathcal N_4(0,I_4),\quad W_{i2}=W_{i1}+0.5V_i,\\
-\epsilon_{ij}&\overset{\mathrm{iid}}{\sim}\mathcal N(0,1),\quad B_i\overset{\mathrm{iid}}{\sim}\operatorname{Bernoulli}(0.5),\\
+\epsilon_{ij}&\overset{\mathrm{iid}}{\sim}\mathcal N(0,1),\quad B_i\overset{\mathrm{iid}}{\sim}\mathrm{Bernoulli}(0.5),\\
 A_{i1}&=B_i,\quad A_{i2}=1-B_i,\\
 Y_{ij}(1)&=27.4W_{ij1}+13.7W_{ij2}+13.7W_{ij3}+13.7W_{ij4}+\epsilon_{ij},\\
 Y_{ij}(0)&=13.7W_{ij1}+13.7W_{ij2}+3W_{ij3}+27.4W_{ij4}+\epsilon_{ij},\\
