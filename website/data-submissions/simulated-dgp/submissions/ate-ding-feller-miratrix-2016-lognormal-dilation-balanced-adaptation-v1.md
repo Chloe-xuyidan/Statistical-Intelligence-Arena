@@ -30,7 +30,7 @@ One person perrow; only A,Y exported. No pre-treatment covariates are specified.
 \begin{aligned}
 n&=100,\quad \sigma=0.2,\quad \epsilon_i\overset{\mathrm{iid}}\sim N(0,1),\\
 Y_i(0)&=\exp(\epsilon_i),\quad \tau_i=1+\sigma Y_i(0),\quad Y_i(1)=1+(1+\sigma)Y_i(0),\\
-S&\sim\operatorname{Uniform}\{s\subseteq\{1,\ldots,n\}:|s|=50\},\quad A_i=\mathbf1\{i\in S\},\\
+S&\sim\mathrm{Uniform}\{s\subseteq\{1,\ldots,n\}:|s|=50\},\quad A_i=\mathbf1\{i\in S\},\\
 Y_i&=A_iY_i(1)+(1-A_i)Y_i(0),\quad\theta=E\{Y(1)-Y(0)\}=1+\sigma e^{1/2}.
 \end{aligned}
 ```
