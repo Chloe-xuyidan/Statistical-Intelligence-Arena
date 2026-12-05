@@ -30,7 +30,7 @@ Methods receive80 rows containing pair_id, X, A, Y. Potential outcomes and distu
 X_{2k-1}=X_{2k}&=k/4,\quad k=1,\ldots,40,\\
 \epsilon_j&\overset{\mathrm{iid}}\sim\mathcal N(0,100),\quad j=1,\ldots,80,\\
 Y_j(0)&=20X_j+\epsilon_j,\qquad Y_j(1)=100+30X_j+\epsilon_j,\\
-A_{2k-1}&\sim\operatorname{Bernoulli}(0.5),\qquad A_{2k}=1-A_{2k-1},\\
+A_{2k-1}&\sim\mathrm{Bernoulli}(0.5),\qquad A_{2k}=1-A_{2k-1},\\
 Y_j&=A_jY_j(1)+(1-A_j)Y_j(0).
 \end{aligned}
 ```
